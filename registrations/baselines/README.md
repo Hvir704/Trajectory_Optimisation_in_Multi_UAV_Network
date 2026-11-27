@@ -32,25 +32,29 @@ file dates, not public timestamps**; the only third-party timestamps are the git
 ## Corrections and additions (27 Nov 2026, after an independent check of the repository)
 
 The list above was written on 20 Oct and is left as written. Two of its statements claimed more than the repository
-showed at the time:
+showed at the time, because the hashed files themselves were not published:
 
 - "Every file listed in `handover_2026-10-02/SHA256SUMS.txt` matches its hash": until 27 Nov only the two planner
-  files (`gzz_planner.py`, `asghar_planner.py` in the repository root) could be checked here. The seven handed-over
-  files are now published in `handover_2026-10-02/` (copied byte for byte from the handover folder on the machine
-  that ran the grids, located by their hashes), and all seven match `SHA256SUMS.txt`. `.gitattributes` stores all seven
-  without line-ending conversion (`planners/run_grid.py` was hashed with Windows line endings, the other six with
-  Unix ones), so the hashes check on any platform. This `run_grid.py` is the 2 Oct handover copy and differs from every version of the
-  repository's own `run_grid.py`.
-- "the 5 Oct freeze records the two fixes and the new hashes": true of the freeze document. But the 5 Oct versions of
-  `dyn_slot_env.py` (223c0aa4...), `slot_gate.py` (061ce60d...) and `drl_stats.py` (1fe5d9c5...) were not found on
-  that machine (searched 27 Nov), and the versions in this tree (one version each in git, committed in 67becf2 on
-  7 Oct) match neither the 2 Oct nor the 5 Oct hashes. `make_drl_configs.py` is unchanged between the two dates and
-  matches. The DRL attempt and its slotted-world comparators therefore cannot be tied byte for byte to the code
-  frozen on 5 Oct; the 2 Oct versions and the freeze document's description of the two fixes are what can be checked.
-  The paper's hash statement covers only the Gao et al. and Asghar et al. planners.
+  files in the repository root (`gzz_planner.py`, `asghar_planner.py`) could be checked here.
+- "the 5 Oct freeze records the two fixes and the new hashes": the freeze document lists nine hashes (section 6),
+  but only `gzz_planner.py`, `asghar_planner.py` and `baseline_stats.py` were in the repository.
+
+Both sets are now published, copied byte for byte from the machines' working folders (the Ryzen handover folder and
+its WSL home, where the freeze was made), each file located by its hash:
+
+- `handover_2026-10-02/`: all 7 files of `SHA256SUMS.txt` (the two planners, `dyn_slot_env.py`, `slot_gate.py`,
+  the handover's own `run_grid.py`, `make_drl_configs.py` and the DRL patch). All 7 match.
+- `freeze_2026-10-05/code/`: all 9 files of the freeze document's section 6, with a `SHA256SUMS.txt` copied from
+  that section. All 9 match.
+
+`.gitattributes` stores these files without line-ending conversion (`handover_2026-10-02/planners/run_grid.py` was
+hashed with Windows line endings, the others with Unix ones), so the hashes check on any platform: in either folder
+run `sha256sum -c SHA256SUMS.txt`, or
+`python -c "import hashlib;[print(hashlib.sha256(open(p,'rb').read()).hexdigest()==h,p) for h,p in (l.split() for l in open('SHA256SUMS.txt'))]"`.
+
+`dyn_slot_env.py`, `slot_gate.py`, `drl_stats.py` and `make_drl_configs.py` in the repository root are later edits
+(one version each in git, committed in 67becf2 on 7 Oct) and match neither set. The frozen versions are the ones in
+`freeze_2026-10-05/code/`. This repository does not record which copy the 5 Oct DRL runs (`results/drl/`) used.
 
 The 2 Oct registration files of the two planner ports are drafts: the dwell mode, hashes and date they leave blank
 are filled in by the 5 Oct freeze (`freeze_2026-10-05/BASELINE_FREEZE_2026-10-05.md`, section 6).
-
-To check the handover: in `handover_2026-10-02/`, run `sha256sum -c SHA256SUMS.txt` (Linux, macOS, Git Bash), or
-`python -c "import hashlib;[print(hashlib.sha256(open(p,'rb').read()).hexdigest()==h,p) for h,p in (l.split() for l in open('SHA256SUMS.txt'))]"`.
