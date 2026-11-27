@@ -1,0 +1,60 @@
+Static FDMA: R(K) for the link model used (Mb/s):
+   W= 0.1 MHz: K=1:  1.46  K=2:  0.78  K=4:  0.42  K=8:  0.22  K=16:  0.12  K=32:  0.06
+   W= 0.2 MHz: K=1:  2.72  K=2:  1.46  K=4:  0.78  K=8:  0.42  K=16:  0.22  K=32:  0.12
+   W= 0.5 MHz: K=1:  6.15  K=2:  3.32  K=4:  1.79  K=8:  0.96  K=16:  0.51  K=32:  0.27
+   W=   1 MHz: K=1: 11.30  K=2:  6.15  K=4:  3.32  K=8:  1.79  K=16:  0.96  K=32:  0.51
+   W=   2 MHz: K=1: 20.59  K=2: 11.30  K=4:  6.15  K=8:  3.32  K=16:  1.79  K=32:  0.96
+   W=   5 MHz: K=1: 44.88  K=2: 24.94  K=4: 13.72  K=8:  7.48  K=16:  4.05  K=32:  2.18
+
+per-sensor data rate 5 kb/s (x1); optimum of the served-set surrogate vs the fixed-rate model
+   model                feasible  K moved median dK  min dK  strand  upload share
+   fixed 2 Mb/s          272/272       0%       0.0       0     10%          4.2%
+   FDMA W=0.1 MHz        260/272      83%      -1.0     -21      8%         29.5%
+      paper  moved  78%, median dK -1.0, range -8..+0
+      ring   moved  83%, median dK -1.0, range -3..+0
+      core   moved  90%, median dK -2.5, range -21..+2
+   FDMA W=0.2 MHz        272/272      62%      -1.0     -14     10%         15.7%
+      paper  moved  59%, median dK -1.0, range -5..+0
+      ring   moved  50%, median dK -0.5, range -2..+0
+      core   moved  81%, median dK -1.5, range -14..+5
+   FDMA W=0.5 MHz        272/272      33%       0.0      -9      9%          6.8%
+      paper  moved  31%, median dK +0.0, range -3..+0
+      ring   moved  17%, median dK +0.0, range -1..+0
+      core   moved  54%, median dK -1.0, range -9..+9
+   FDMA W=1 MHz          272/272      17%       0.0      -6     10%          3.7%
+      paper  moved  16%, median dK +0.0, range -1..+1
+      ring   moved   0%, median dK +0.0, range +0..+0
+      core   moved  36%, median dK +0.0, range -6..+1
+   FDMA W=2 MHz          272/272      13%       0.0      -3     11%          1.9%
+      paper  moved  18%, median dK +0.0, range -1..+1
+      ring   moved   0%, median dK +0.0, range +0..+0
+      core   moved  17%, median dK +0.0, range -3..+1
+   FDMA W=5 MHz          272/272      22%       0.0      -1     12%          0.9%
+      paper  moved  29%, median dK +0.0, range -1..+1
+      ring   moved   0%, median dK +0.0, range +0..+0
+      core   moved  33%, median dK +0.0, range +0..+1
+
+per-sensor data rate 50 kb/s (x10); optimum of the served-set surrogate vs the fixed-rate model
+   model                feasible  K moved median dK  min dK  strand  upload share
+   fixed 2 Mb/s          210/272       0%       0.0       0     23%         27.8%
+   FDMA W=0.1 MHz          0/272  no instance feasible under both models
+   FDMA W=0.2 MHz         60/272      92%      -1.0      -5     20%         75.2%
+      paper  moved  88%, median dK -1.0, range -4..+0
+      ring   moved 100%, median dK -5.0, range -5..-5
+      core   moved  92%, median dK -0.5, range -5..+6
+   FDMA W=0.5 MHz        174/272      59%      -1.0     -10     14%         61.4%
+      paper  moved  41%, median dK +0.0, range -3..+0
+      ring   moved 100%, median dK -2.0, range -4..-1
+      core   moved  60%, median dK -0.5, range -10..+10
+   FDMA W=1 MHz          210/272      43%       0.0     -10     18%         34.6%
+      paper  moved  25%, median dK +0.0, range -2..+1
+      ring   moved  67%, median dK -1.0, range -2..+0
+      core   moved  58%, median dK -1.0, range -10..+1
+   FDMA W=2 MHz          210/272      30%       0.0     -18     15%         18.6%
+      paper  moved  25%, median dK +0.0, range -1..+1
+      ring   moved  33%, median dK +0.0, range -1..+0
+      core   moved  35%, median dK +0.0, range -18..+1
+   FDMA W=5 MHz          210/272      32%       0.0     -18     14%          8.2%
+      paper  moved  34%, median dK +0.0, range -1..+1
+      ring   moved   0%, median dK +0.0, range +0..+0
+      core   moved  46%, median dK +0.0, range -18..+1

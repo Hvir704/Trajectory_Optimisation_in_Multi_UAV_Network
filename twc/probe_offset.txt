@@ -1,0 +1,43 @@
+Probe 3: does collecting from a horizontal offset x (instead of directly above the sensor) move the fleet-size
+optimum? (TWC feasibility, Nov 2026; exploratory, not registered. Same 272 retrospective instances and served-set
+surrogate as probe_spectrum.py / probe_spectrum2.py.)
+
+Trade-off: hovering at horizontal distance x from the sensor, on the sensor-depot line, saves 2x of flight per visit
+but the link is longer (d = sqrt(h^2 + x^2)), so the upload of a full buffer B takes B / R(x) > B / R(0).
+
+Link (calibrated so that R(0) = 2 Mb/s, the paper's rate; only the decay with x matters):
+  SNR_LoS(x)  = SNR0 h^2 / d^2                 (free-space exponent 2)
+  SNR_NLoS(x) = SNR_LoS(x) 10^(-(eta_N - eta_L)/10)
+  P_LoS(x)    = 1 / (1 + a exp(-b (theta - a))), theta = elevation angle in degrees (Al-Hourani et al., IEEE WCL 2014)
+  R(x)        = 2 Mb/s * g(x) / g(0),  g(x) = P_LoS log2(1 + SNR_LoS) + (1 - P_LoS) log2(1 + SNR_NLoS)
+  channels    : free space (P_LoS = 1) at SNR0 = 10 and 20 dB; suburban (a 4.88, b 0.43, eta 0.1/21 dB), urban
+                (9.61, 0.16, 1/20 dB), dense urban (12.08, 0.11, 1.6/23 dB), all at SNR0 = 20 dB.
+Surrogate with one offset x for all sensors (collection point at r'_i = max(r_i - x, 0) from the depot):
+  reach(K, x) = v (U/K - Ph B / R(x)) / (2 Pf) + x;  gray bracket: r_i <= v U / (2 Pf K) + x
+  H(x)        = sum_served lambda / R(x)
+  r_c, P_bar  = exante_rc.exante at K_ref on the radii r' with R = R(x)  (t_c = 2 r_c / v, r_c of the offset points)
+  d_S, pi     = unchanged (tour through the sensors themselves; conservative: offset points would shorten it)
+  optimum     = joint argmin over integer K (admissible, as in the paper) and x in {0, 25, ..., 1500} m.
+x = 0 reproduces the fixed-rate optimum exactly (checked and reported).
+Closed form for the reach cap: x*_reach = argmax_x [x - c / R(x)], c = v Ph B / (2 Pf) (the hover term of the reach
+in metres); ell(x) = min(K_reach(x), argmax_K Phi_x(K)) at x = x*_reach; 'rule<=1' compares it with K_opt.
+
+instances: 272;  x = 0 reproduces the fixed-rate optimum in 272/272
+
+Rate at offset x (Mb/s):
+   free space, SNR0 10 dB   x=   0: 2.00  x= 100: 1.49  x= 200: 0.92  x= 400: 0.39  x= 800: 0.12  x=1500: 0.04
+   free space, SNR0 20 dB   x=   0: 2.00  x= 100: 1.70  x= 200: 1.32  x= 400: 0.84  x= 800: 0.40  x=1500: 0.16
+   suburban, SNR0 20 dB     x=   0: 2.00  x= 100: 1.70  x= 200: 1.32  x= 400: 0.77  x= 800: 0.14  x=1500: 0.02
+   urban, SNR0 20 dB        x=   0: 2.00  x= 100: 1.66  x= 200: 0.84  x= 400: 0.17  x= 800: 0.03  x=1500: 0.01
+   dense urban, SNR0 20 dB  x=   0: 2.00  x= 100: 1.32  x= 200: 0.42  x= 400: 0.09  x= 800: 0.02  x=1500: 0.01
+
+per-sensor rate 5 kb/s (paper). 'moved': K_opt(best x) != K_opt(x = 0). 'J gain': surrogate value at the best
+(K, x) relative to the best K at x = 0. 'rule<=1': |ell(x*_reach) - K_opt| <= 1.
+   channel                   moved  med dK     range   x>0  med x med x_r med J gain p90 J gain  strand 0->x rule<=1  moved paper/ring/core
+   free space, SNR0 10 dB       2%    +0.0   +0..+1     73%     25      50      -0.2%      -1.1%   10%->10%       92%  3%/0%/3%
+   free space, SNR0 20 dB       5%    +0.0   +0..+18    91%     75     100      -0.5%      -3.7%   10%->10%       92%  5%/0%/11%
+   suburban, SNR0 20 dB         5%    +0.0   +0..+18    91%     75     100      -0.5%      -3.3%   10%->10%       92%  5%/0%/11%
+   urban, SNR0 20 dB            4%    +0.0   +0..+1     91%     75      75      -0.4%      -1.5%   10%->10%       92%  5%/0%/7%
+   dense urban, SNR0 20 dB      2%    +0.0   +0..+1     74%     25      50      -0.2%      -0.8%   10%->10%       92%  3%/0%/3%
+
+(p90 J gain = 10th percentile of the relative change, i.e. the 10% of instances that gain most.)

@@ -1,0 +1,149 @@
+Probe 2: does the K-dependence of a shared-spectrum rate (not its level) move the fleet-size optimum, under three
+access models, and does a closed-form point rule predict the shift? (TWC feasibility, Nov 2026; exploratory, not
+registered. Same 272 retrospective instances and served-set surrogate as probe_spectrum.py.)
+
+Rate models, r(n) = rate of one upload when n uploads share the band W:
+  fixed    : R = 2 Mb/s (the paper)
+  fdma     : static FDMA over all K airborne UAVs: R(K) = (W/K) log2(1 + K SNR_W)
+  ondemand : only concurrent uploads share the band (equal split): r(n) = (W/n) log2(1 + n SNR_W).
+             A UAV uploads a fraction q of its airborne time; the other uploaders N ~ Binomial(K-1, q);
+             R_eff = 1 / E[1 / r(N+1)] (time per bit, averaged); q = Lambda / (K R_eff), Lambda = sum of all
+             generation rates; damped fixed point; q >= 1 means the fleet cannot carry the load (infeasible K).
+  reuse    : full frequency reuse, every upload uses all of W: SINR(N) = S / (N0 W + N I(K)),
+             S = P_s beta0 / h^2, I(K) = P_s beta0 / (h^2 + d(K)^2), d(K) = sqrt(A / K), A = bounding-box area of
+             the sensors (a mean UAV spacing; one interferer distance stands in for the geometry); N as in ondemand.
+  reuse_nn : as reuse but every interferer at d = median nearest-neighbour spacing of the sensors, for every K
+             (two UAVs always at adjacent sensors: a pessimistic bound on co-channel interference).
+Normalisation:
+  raw      : the model as is (rate level and K-dependence both change)
+  matched  : scaled so that R(K_ref) = 2 Mb/s per instance; only dR/dK differs from the paper
+Ex-ante commute inputs (r_c, P_bar) come from exante_rc.exante at K_ref with the model's R(K_ref) and the actual
+generation rate ("consistent"). Probe 1 used R = 2 Mb/s and the nominal 5 kb/s there; row 'fdma raw (probe-1
+inputs)' repeats that to show what the correction changes (it must reproduce probe 1's numbers).
+
+Generalised point rule (closed form, criterion 2, tested against the surrogate only):
+  K_reach(R) = largest K with r_max <= v (U/K - Ph B / R(K)) / (2 Pf)        (every sensor within reach)
+  K_spec     = integer argmax_K [Phi(K) - Lambda / R(K)]                       (= argmax Phi = K_commute if R fixed)
+  ell_R      = min(K_reach(R), K_spec)
+'rule<=1' : share of instances with |ell_R - K_opt| <= 1 (K_opt = the model's surrogate optimum, admissible K only);
+'shift<=1': share with |(ell_R - ell_fixed) - (K_opt - K_opt_fixed)| <= 1 (does the rule predict the shift);
+'spec binds': share where K_spec < min(K_reach(R), argmax Phi) (the spectrum term sets the rule).
+'shift|mv' : 'shift<=1' among the instances whose optimum moved (the unconditional figure counts unmoved ones).
+Per-instance results: probe_spectrum2_instances.csv (written next to the working directory).
+
+instances: 272
+Rates at a glance (Mb/s), 100 sensors, bounding box 11.8 x 11.9 km:
+    5 kb/s W=0.1 MHz fdma:  1.46  0.78  0.42  0.22  0.12  ondemand:  1.46  1.24  1.14  1.08  1.06  reuse:  1.46  1.42  1.37  1.31  1.25  reuse_nn:  1.46  1.02  0.85  0.79  0.76
+    5 kb/s W=0.2 MHz fdma:  2.72  1.46  0.78  0.42  0.22  ondemand:  2.72  2.51  2.40  2.35  2.32  reuse:  2.72  2.69  2.65  2.60  2.54  reuse_nn:  2.72  2.32  2.15  2.06  2.02
+    5 kb/s W=0.5 MHz fdma:  6.15  3.32  1.79  0.96  0.51  ondemand:  6.15  5.94  5.83  5.78  5.75  reuse:  6.15  6.13  6.10  6.07  6.01  reuse_nn:  6.15  5.81  5.65  5.57  5.53
+    5 kb/s W=  1 MHz fdma: 11.30  6.15  3.32  1.79  0.96  ondemand: 11.30 11.09 10.98 10.93 10.90  reuse: 11.30 11.28 11.27 11.24 11.20  reuse_nn: 11.30 11.00 10.86 10.79 10.76
+    5 kb/s W=  2 MHz fdma: 20.59 11.30  6.15  3.32  1.79  ondemand: 20.59 20.39 20.28 20.23 20.21  reuse: 20.59 20.59 20.57 20.56 20.52  reuse_nn: 20.59 20.35 20.23 20.17 20.14
+   50 kb/s W=0.1 MHz fdma:  1.46  0.78  0.42  0.22  0.12  ondemand:   inf   inf   inf   inf   inf  reuse:   inf   inf   inf  0.84  0.71  reuse_nn:   inf   inf   inf   inf   inf
+   50 kb/s W=0.2 MHz fdma:  2.72  1.46  0.78  0.42  0.22  ondemand:   inf   inf   inf   inf   inf  reuse:   inf   inf  2.18  1.94  1.69  reuse_nn:   inf   inf   inf   inf  0.42
+   50 kb/s W=0.5 MHz fdma:  6.15  3.32  1.79  0.96  0.51  ondemand:  6.15  4.02  3.02  2.55  2.31  reuse:  6.15  5.98  5.74  5.44  5.06  reuse_nn:  6.15  2.78  2.44  2.28  2.21
+   50 kb/s W=  1 MHz fdma: 11.30  6.15  3.32  1.79  0.96  ondemand: 11.30  9.20  8.18  7.68  7.43  reuse: 11.30 11.19 11.02 10.77 10.40  reuse_nn: 11.30  8.39  7.35  6.93  6.73
+   50 kb/s W=  2 MHz fdma: 20.59 11.30  6.15  3.32  1.79  ondemand: 20.59 18.53 17.52 17.01 16.76  reuse: 20.59 20.53 20.42 20.24 19.95  reuse_nn: 20.59 18.15 17.07 16.57 16.33
+   (columns K = 1 2 4 8 16; 'inf' = infeasible, upload load exceeds the fleet; reuse_nn shown at d = 600 m)
+   median nearest-neighbour sensor spacing, paper: 217-872 m over instances
+   median nearest-neighbour sensor spacing, ring: 111-541 m over instances
+   median nearest-neighbour sensor spacing, core: 116-375 m over instances
+
+per-sensor rate 5 kb/s. Baseline for 'moved'/'dK': 'fixed' with the same input convention.
+   model                                  both feas  moved med dK     range strand upload rule<=1 shift<=1 shift|mv spec binds  moved paper/ring/core
+   fixed                                   272/272      0%   +0.0   +0..+0      10%   4.2%     92%     100%        -         0%  0%/0%/0%
+   fixed (probe-1 inputs)                  272/272      0%   +0.0   +0..+0      10%   4.2%     92%     100%        -         0%  0%/0%/0%
+   fdma raw (probe-1 inputs) W=0.1         260/272     83%   -1.0  -21..+2       8%  29.5%     92%      90%      88%        23%  78%/83%/90%
+   fdma raw W=0.1                          260/272     83%   -2.0  -21..+2       8%  30.1%     92%      90%      88%        23%  78%/83%/90%
+   fdma matched W=0.1                      272/272     33%   +0.0   -8..+11      9%   8.9%     92%      92%      74%         4%  33%/17%/50%
+   ondemand raw W=0.1                      260/272     32%   +0.0   -6..+12     10%   7.6%     91%      91%      72%         5%  30%/17%/49%
+   ondemand matched W=0.1                  260/272      9%   +0.0   -1..+0       9%   4.3%     92%     100%     100%         0%  3%/0%/26%
+   reuse raw W=0.1                         272/272     21%   +0.0   -5..+14     10%   6.2%     91%      93%      68%         0%  19%/0%/44%
+   reuse matched W=0.1                     272/272      8%   +0.0   -2..+0      10%   4.3%     92%      99%      81%         0%  2%/0%/26%
+   reuse_nn raw W=0.1                      183/272     57%   -1.0  -22..+3       4%  10.0%     95%      95%      90%         9%  60%/37%/70%
+   reuse_nn matched W=0.1                  183/272      9%   +0.0   -2..+1       4%   3.8%     98%      98%      76%         0%  10%/0%/18%
+   fdma raw (probe-1 inputs) W=0.2         272/272     62%   -1.0  -14..+5      10%  15.7%     91%      91%      85%        13%  59%/50%/81%
+   fdma raw W=0.2                          272/272     62%   -1.0  -14..+5      10%  15.7%     91%      91%      85%        13%  59%/50%/81%
+   fdma matched W=0.2                      272/272     33%   +0.0   -8..+11      9%   8.8%     92%      92%      74%         4%  33%/17%/50%
+   ondemand raw W=0.2                      272/272      7%   +0.0   -1..+1       9%   3.5%     92%     100%     100%         0%  5%/0%/17%
+   ondemand matched W=0.2                  272/272      7%   +0.0   -1..+0       9%   4.2%     92%     100%     100%         0%  2%/0%/24%
+   reuse raw W=0.2                         272/272      6%   +0.0   +0..+1      10%   3.2%     92%     100%     100%         0%  9%/0%/7%
+   reuse matched W=0.2                     272/272      7%   +0.0   -1..+0      10%   4.2%     92%     100%     100%         0%  0%/0%/26%
+   reuse_nn raw W=0.2                      212/272     10%   +0.0   -4..+8       4%   4.8%     98%      98%      77%         0%  8%/0%/27%
+   reuse_nn matched W=0.2                  212/272      5%   +0.0   -2..+0       3%   4.3%     98%     100%      90%         0%  3%/0%/15%
+   fdma raw (probe-1 inputs) W=0.5         272/272     33%   +0.0   -9..+9       9%   6.8%     92%      92%      76%         4%  31%/17%/54%
+   fdma raw W=0.5                          272/272     33%   +0.0   -9..+9       9%   6.8%     92%      92%      76%         4%  31%/17%/54%
+   fdma matched W=0.5                      272/272     33%   +0.0   -8..+11      9%   8.7%     92%      92%      74%         4%  33%/17%/50%
+   ondemand raw W=0.5                      272/272     22%   +0.0   +0..+3      11%   1.4%     92%      97%      89%         0%  23%/0%/43%
+   ondemand matched W=0.5                  272/272      3%   +0.0   -1..+0      10%   4.2%     92%     100%     100%         0%  0%/0%/12%
+   reuse raw W=0.5                         272/272     24%   +0.0   +0..+3      12%   1.4%     92%      98%      91%         0%  26%/0%/43%
+   reuse matched W=0.5                     272/272      4%   +0.0   -1..+0      10%   4.2%     92%     100%     100%         0%  0%/0%/15%
+   reuse_nn raw W=0.5                      272/272     17%   +0.0   -3..+2      10%   1.7%     92%      99%      93%         0%  19%/0%/29%
+   reuse_nn matched W=0.5                  272/272      8%   +0.0   -2..+7      10%   4.3%     92%      96%      52%         1%  1%/3%/28%
+   fdma raw (probe-1 inputs) W=1           272/272     17%   +0.0   -6..+1      10%   3.7%     92%      93%      61%         0%  16%/0%/36%
+   fdma raw W=1                            272/272     17%   +0.0   -6..+1      10%   3.7%     92%      93%      61%         0%  16%/0%/36%
+   fdma matched W=1                        272/272     33%   +0.0   -8..+11      9%   8.6%     92%      92%      74%         4%  33%/17%/49%
+   ondemand raw W=1                        272/272     28%   +0.0   -1..+3      12%   0.8%     92%      98%      92%         0%  28%/0%/54%
+   ondemand matched W=1                    272/272      1%   +0.0   -1..+0      10%   4.2%     92%     100%     100%         0%  0%/0%/4%
+   reuse raw W=1                           272/272     28%   +0.0   -1..+3      12%   0.7%     92%      97%      91%         0%  28%/0%/54%
+   reuse matched W=1                       272/272      2%   +0.0   -1..+0      10%   4.2%     92%     100%     100%         0%  0%/0%/7%
+   reuse_nn raw W=1                        272/272     27%   +0.0   -1..+3      11%   0.8%     92%      98%      92%         0%  27%/0%/54%
+   reuse_nn matched W=1                    272/272      7%   +0.0   -1..+0      10%   4.2%     92%     100%     100%         0%  0%/0%/25%
+   fdma raw (probe-1 inputs) W=2           272/272     13%   +0.0   -3..+1      11%   1.9%     92%      97%      80%         0%  18%/0%/17%
+   fdma raw W=2                            272/272     13%   +0.0   -3..+1      11%   1.9%     92%      97%      80%         0%  18%/0%/17%
+   fdma matched W=2                        272/272     33%   +0.0   -8..+11      9%   8.5%     92%      92%      74%         4%  33%/17%/49%
+   ondemand raw W=2                        272/272     31%   +0.0   -1..+4      13%   0.4%     92%      97%      90%         0%  34%/0%/57%
+   ondemand matched W=2                    272/272      1%   +0.0   -1..+0      10%   4.2%     92%     100%     100%         0%  0%/0%/3%
+   reuse raw W=2                           272/272     31%   +0.0   -1..+4      14%   0.4%     92%      97%      91%         0%  34%/0%/57%
+   reuse matched W=2                       272/272      0%   +0.0   +0..+0      10%   4.2%     92%     100%        -         0%  0%/0%/0%
+   reuse_nn raw W=2                        272/272     31%   +0.0   -1..+4      13%   0.4%     92%      97%      90%         0%  33%/0%/57%
+   reuse_nn matched W=2                    272/272      5%   +0.0   -1..+0      10%   4.2%     92%     100%     100%         0%  0%/0%/18%
+
+per-sensor rate 50 kb/s. Baseline for 'moved'/'dK': 'fixed' with the same input convention.
+   model                                  both feas  moved med dK     range strand upload rule<=1 shift<=1 shift|mv spec binds  moved paper/ring/core
+   fixed                                   179/272      0%   +0.0   +0..+0      23%  25.0%     78%     100%        -         0%  0%/0%/0%
+   fixed (probe-1 inputs)                  210/272      0%   +0.0   +0..+0      23%  27.8%     82%     100%        -         0%  0%/0%/0%
+   fdma raw (probe-1 inputs) W=0.1           0/272  none feasible under both
+   fdma raw W=0.1                            0/272  none feasible under both
+   fdma matched W=0.1                      124/272     64%   -1.0   -8..+11      6%  54.3%     94%      94%      90%        36%  57%/100%/42%
+   ondemand raw W=0.1                        0/272  none feasible under both
+   ondemand matched W=0.1                    0/272  none feasible under both
+   reuse raw W=0.1                          48/272     79%   -1.0   -4..+0       0%  37.8%    100%     100%     100%        27%  79%/100%/58%
+   reuse matched W=0.1                      48/272     10%   +0.0   -1..+0       0%  16.5%    100%     100%     100%         0%  12%/0%/17%
+   reuse_nn raw W=0.1                        0/272  none feasible under both
+   reuse_nn matched W=0.1                    0/272  none feasible under both
+   fdma raw (probe-1 inputs) W=0.2          60/272     92%   -1.0   -5..+6      20%  75.2%     80%      80%      78%        33%  88%/100%/92%
+   fdma raw W=0.2                           36/272     97%   -2.0   -9..+6      36%  75.2%     64%      64%      63%        33%  100%/-/96%
+   fdma matched W=0.2                      121/272     63%   -1.0   -8..+11      6%  53.9%     94%      94%      91%        35%  54%/100%/42%
+   ondemand raw W=0.2                       55/272     64%   -1.0   -2..+0       4%  47.8%     96%      96%      94%        35%  74%/100%/38%
+   ondemand matched W=0.2                   69/272     29%   +0.0   -2..+0       3%  24.2%     97%      97%      90%        17%  17%/57%/17%
+   reuse raw W=0.2                         128/272     22%   +0.0  -10..+7       3%  24.8%     97%      98%      89%        12%  14%/36%/22%
+   reuse matched W=0.2                     116/272     20%   +0.0   -2..+7       3%  27.6%     97%      97%      87%        10%  11%/45%/19%
+   reuse_nn raw W=0.2                       12/272     58%   -1.0   -2..+0       0%  30.2%    100%     100%     100%         0%  58%/-/-
+   reuse_nn matched W=0.2                   16/272      0%   +0.0   +0..+0       0%  14.7%    100%     100%        -         0%  0%/0%/-
+   fdma raw (probe-1 inputs) W=0.5         174/272     59%   -1.0  -10..+10     14%  61.4%     90%      90%      82%        21%  41%/100%/60%
+   fdma raw W=0.5                          146/272     74%   -1.0  -10..+10     12%  60.4%     88%      87%      82%        40%  71%/100%/60%
+   fdma matched W=0.5                      120/272     62%   -1.0   -8..+11      6%  52.9%     94%      94%      91%        33%  51%/100%/42%
+   ondemand raw W=0.5                      146/272     24%   +0.0  -10..+1       5%  13.9%     95%      95%      80%         8%  17%/36%/25%
+   ondemand matched W=0.5                  117/272     19%   +0.0   -2..+7      13%  28.5%     87%      96%      77%         3%  9%/8%/33%
+   reuse raw W=0.5                         179/272     30%   +0.0  -18..+2      15%  10.5%     85%      92%      72%         0%  32%/0%/42%
+   reuse matched W=0.5                     168/272     32%   +0.0   -2..+8      24%  27.5%     76%      93%      77%         8%  5%/39%/53%
+   reuse_nn raw W=0.5                       93/272     17%   +0.0   -1..+1       2%  17.2%     98%     100%     100%         3%  23%/10%/12%
+   reuse_nn matched W=0.5                   89/272     11%   +0.0   -2..+0       2%  22.3%     98%      99%      90%         6%  4%/29%/12%
+   fdma raw (probe-1 inputs) W=1           210/272     43%   +0.0  -10..+1      18%  34.6%     86%      83%      62%        11%  25%/67%/58%
+   fdma raw W=1                            179/272     52%   -1.0  -10..+1      17%  33.9%     83%      79%      60%        17%  35%/73%/60%
+   fdma matched W=1                        120/272     61%   -1.0   -8..+11      6%  52.7%     94%      94%      90%        33%  51%/100%/39%
+   ondemand raw W=1                        179/272     33%   +0.0  -18..+3      15%   7.3%     85%      92%      75%         0%  30%/0%/51%
+   ondemand matched W=1                    158/272     30%   +0.0   -2..+8      25%  26.3%     75%      92%      73%         8%  2%/50%/49%
+   reuse raw W=1                           179/272     42%   +0.0  -18..+3      13%   5.2%     87%      87%      70%         0%  34%/0%/71%
+   reuse matched W=1                       175/272     21%   +0.0   -2..+0      24%  25.7%     77%      99%      94%         1%  3%/3%/46%
+   reuse_nn raw W=1                        142/272     32%   +0.0  -10..+16      7%   8.8%     93%      95%      84%         4%  29%/19%/45%
+   reuse_nn matched W=1                    125/272     24%   +0.0   -6..+17     10%  27.8%     90%      91%      63%        10%  9%/48%/32%
+   fdma raw (probe-1 inputs) W=2           210/272     30%   +0.0  -18..+1      15%  18.6%     88%      90%      65%         6%  25%/33%/35%
+   fdma raw W=2                            179/272     31%   +0.0  -18..+1      15%  18.2%     85%      87%      56%         7%  23%/36%/36%
+   fdma matched W=2                        120/272     61%   -1.0   -8..+11      6%  52.0%     94%      94%      90%        33%  51%/100%/39%
+   ondemand raw W=2                        179/272     44%   +0.0  -18..+4      13%   3.3%     87%      86%      68%         0%  34%/0%/74%
+   ondemand matched W=2                    166/272     21%   +0.0   -1..+0      25%  25.7%     76%     100%     100%         2%  0%/12%/44%
+   reuse raw W=2                           179/272     44%   +0.0  -18..+4      13%   2.7%     87%      85%      67%         0%  35%/0%/74%
+   reuse matched W=2                       178/272     16%   +0.0   -1..+0      24%  25.3%     78%     100%     100%         0%  0%/0%/39%
+   reuse_nn raw W=2                        155/272     34%   +0.0  -10..+3       3%   3.6%     97%      92%      77%         0%  34%/0%/58%
+   reuse_nn matched W=2                    129/272     18%   +0.0   -2..+8      13%  26.4%     88%      98%      87%         5%  2%/37%/31%
