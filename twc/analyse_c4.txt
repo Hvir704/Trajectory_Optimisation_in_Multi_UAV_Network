@@ -1,0 +1,20 @@
+cell         seed | fixed                    | shared_ps                | reserved                 | J shared/fixed reserved/shared
+core M100    s1   | K=5 J=167k [sur 4/5]     | K=8 J=332k [sur 7/5]     | K=5 J=1748k [sur 3/9]    | 1.98 5.27
+core M100    s2   | K=6 J=139k [sur 5/6]     | K=5 J=361k [sur 4/6]     | K=5 J=2061k [sur 3/12]   | 2.60 5.70
+core M200    s1   | K=12 J=195k [sur 25/31]  | K=20 J=232k [sur 18/31]  | K=7 J=1986k [sur 7/23]   | 1.19 8.55
+core M200    s2   | K=9 J=230k [sur 25/31]   | K=22 J=275k [sur 18/31]  | K=9 J=2091k [sur 7/22]   | 1.20 7.61
+paper M100   s1   | K=4 J=2436k [sur 4/4]    | K=3 J=4621k [sur 3/3]    | K=2* J=7314k [sur None/None] | 1.90 1.58
+paper M100   s2   | K=5 J=1780k [sur 4/4]    | K=4 J=4326k [sur 3/3]    | K=3 J=7064k [sur None/None] | 2.43 1.63
+paper M200   s1   | K=8 J=1356k [sur 9/9]    | K=7 J=3764k [sur 8/9]    | K=5 J=13022k [sur 4/4]   | 2.78 3.46
+paper M200   s2   | K=8 J=1492k [sur 8/9]    | K=8 J=3380k [sur 8/9]    | K=5 J=12700k [sur 6/6]   | 2.27 3.76
+ring M200    s1   | K=5 J=1652k [sur 6/6]    | K=5 J=4931k [sur 5/5]    | K=3 J=8333k [sur None/None] | 2.98 1.69
+ring M200    s2   | K=6 J=1320k [sur 6/6]    | K=5 J=4829k [sur 5/5]    | K=2* J=8675k [sur None/None] | 3.66 1.80
+
+* = optimum on the edge of the simulated K range
+within one UAV (exact): shifts relative to the fixed-rate optimum; 'fixed level' = the fixed-rate optimum itself
+   fixed level  backlog : 8/10 (4 exact)
+   fixed level  full    : 8/10 (3 exact)
+   reserved     backlog : 1/6 (1 exact)
+   reserved     full    : 3/6 (0 exact)
+   shared_ps    backlog : 7/10 (4 exact)
+   shared_ps    full    : 8/10 (7 exact)

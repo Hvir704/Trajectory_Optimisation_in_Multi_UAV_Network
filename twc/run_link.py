@@ -20,7 +20,8 @@ The planner's rate estimate p.R:
 usage (repo root):
   python twc/run_link.py OUT.csv --cells core:50:1.5e6 paper:100:1.5e6 --seeds 1-3 --K 2 3 4 5 6 \
       --link shared_ps --C1 0.5e6 [--snr0-db 20] [--plan-rate ps] [--iters 1200] [--procs 2]
-Rows already in OUT.csv (same cell, seed, K, link, C1, plan rate) are skipped, so a run can be resumed."""
+--planner: any run_grid planner name (default sa; cyc = C4). Rows already in OUT.csv (same planner, cell, seed, K,
+link, C1, plan rate) are skipped, so a run can be resumed."""
 import argparse, csv, math, os, sys, time
 import numpy as np
 from multiprocessing import Pool
@@ -28,7 +29,7 @@ from scipy.optimize import brentq
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import run_grid
 
-FIELDS = ["layout", "M", "Emax", "K", "seed", "link", "C1", "snr0_db", "plan_rate", "R_plan", "J", "J_age", "n_never",
+FIELDS = ["planner", "layout", "M", "Emax", "K", "seed", "link", "C1", "snr0_db", "plan_rate", "R_plan", "J", "J_age", "n_never",
           "H_meas", "H_pf", "P_bar", "drop_frac", "trunc_frac", "breach_frac", "reserve_dips", "mean_n", "secs",
           "sim_version"]
 _LAST = {}
@@ -53,7 +54,7 @@ def h_pf(W, Lam, K, snr0):
 
 
 def work(a):
-    lay, M, E, K, seed, link, C1, snr0_db, plan_rate, iters = a
+    lay, M, E, K, seed, link, C1, snr0_db, plan_rate, iters, planner = a
     snr0 = 10 ** (snr0_db / 10); W = C1 / math.log2(1 + snr0); Lam = M * run_grid.DynParams.lam_bits
     Hpf = h_pf(W, Lam, K, snr0)
     if link == "reserved": R_plan = r_n(W, K, snr0)
@@ -69,10 +70,10 @@ def work(a):
         _LAST["sim"] = sim
     run_grid._SIM_HOOK = hook
     t = time.time()
-    row = run_grid.one((lay, M, E, K, seed, "exclude", "launch", 0, 0.0, "prior", 0.0, "sa", 12600.0, 43200.0, iters))
+    row = run_grid.one((lay, M, E, K, seed, "exclude", "launch", 0, 0.0, "prior", 0.0, planner, 12600.0, 43200.0, iters))
     sim = _LAST.pop("sim")
     H = sim._H_int / max(sim._measure_time, 1e-9) if link == "shared_ps" else float("nan")
-    return dict(layout=lay, M=M, Emax=E, K=K, seed=seed, link=link, C1=C1, snr0_db=snr0_db,
+    return dict(planner=planner, layout=lay, M=M, Emax=E, K=K, seed=seed, link=link, C1=C1, snr0_db=snr0_db,
                 plan_rate=("exact" if link == "reserved" else plan_rate), R_plan=R_plan,
                 J=row["J"], J_age=row["J_age"], n_never=row["n_never"], H_meas=H, H_pf=Hpf, P_bar=row["P_bar"],
                 drop_frac=row["drop_frac"], trunc_frac=row["trunc_frac"], breach_frac=row["breach_frac"],
@@ -92,12 +93,13 @@ if __name__ == "__main__":
     ap.add_argument("--link", choices=["fixed", "shared_ps", "reserved"], required=True)
     ap.add_argument("--C1", type=float, required=True); ap.add_argument("--snr0-db", type=float, default=20.0)
     ap.add_argument("--plan-rate", default="ps"); ap.add_argument("--iters", type=int, default=1200)
-    ap.add_argument("--procs", type=int, default=2)
+    ap.add_argument("--procs", type=int, default=2); ap.add_argument("--planner", default="sa")
     a = ap.parse_args()
     pr = "exact" if a.link == "reserved" else a.plan_rate
     done = set()
     if os.path.exists(a.out) and os.path.getsize(a.out) > 0:
         for r in csv.DictReader(open(a.out)):
+            if r.get("planner", "sa") != a.planner: continue
             done.add((r["layout"], int(r["M"]), float(r["Emax"]), int(r["K"]), int(r["seed"]), r["link"], float(r["C1"]),
                       r["plan_rate"]))
     jobs = []
@@ -106,7 +108,7 @@ if __name__ == "__main__":
         for s in seeds(a.seeds):
             for K in a.K:
                 if (lay, M, E, K, s, a.link, a.C1, pr) in done: continue
-                jobs.append((lay, M, E, K, s, a.link, a.C1, a.snr0_db, a.plan_rate, a.iters))
+                jobs.append((lay, M, E, K, s, a.link, a.C1, a.snr0_db, a.plan_rate, a.iters, a.planner))
     print(f"{len(jobs)} runs ({len(done)} already in {a.out})", flush=True)
     if not jobs: sys.exit(0)
     new = not os.path.exists(a.out) or os.path.getsize(a.out) == 0
