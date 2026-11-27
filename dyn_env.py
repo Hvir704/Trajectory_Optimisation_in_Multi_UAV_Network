@@ -66,6 +66,12 @@ class DynParams:
     R: float = 2e6                # bits/s, air-to-ground link
     lam_bits: float = 5e3         # bits/s generated per sensor
     B_bits: float = 5e7           # buffer capacity, bits (~167 min of generation)
+    # --- TWC exploration (branch twc-explore): shared uplink band. Default "fixed" leaves every code path unchanged.
+    link_model: str = "fixed"     # "fixed": every upload at R | "shared_ps": one band of link_W Hz shared by the
+                                  # concurrent uploads, each at (W/n) log2(1 + n link_snr0) when n are active
+                                  # (processor sharing). In "shared_ps", R is only the PLANNER's rate estimate.
+    link_W: float = 0.0           # Hz, shared band (shared_ps only)
+    link_snr0: float = 100.0      # SNR of a single upload over the full band (shared_ps only)
     # CONTEXT_65 §4: was 6e6, which saturated in 20 min against 17-67 min revisit
     # intervals. Dwell pinned at B/R, P_bar inert, two-power correction dead.
 
@@ -637,6 +643,9 @@ class DynSim:
         self._depart_skips = 0         # v2.2: departures turned home because next stop + return was unaffordable
         self._reserve_used_max = 0.0   # J, worst reserve draw
         self._seq = 0               # heap tiebreaker
+        self._up: dict = {}         # shared_ps only: k -> bits still to upload for the drone hovering now
+        self._up_t = 0.0            # shared_ps only: time the remaining bits were last brought up to date
+        self._H_int = 0.0           # shared_ps only: post-burn-in integral of the number of concurrent uploads
 
     # -- age integration -------------------------------------------------
     def _accumulate(self, t0: float, t1: float) -> None:
@@ -679,7 +688,32 @@ class DynSim:
     # -- per-drone state --------------------------------------------------
     class _Drone:
         __slots__ = ("route", "ri", "pos", "E", "t_launch", "commute", "travel",
-                     "dwell", "tour_len", "n_visited", "phase", "leg_t0", "leg_len", "served")
+                     "dwell", "tour_len", "n_visited", "phase", "leg_t0", "leg_len", "served", "up_t0")
+
+    # -- shared uplink band (link_model == "shared_ps") ---------------------
+    def _rate_n(self, n: int) -> float:
+        """Rate of each of n concurrent uploads sharing the band equally."""
+        p = self.p
+        return (p.link_W / n) * math.log2(1.0 + n * p.link_snr0)
+
+    def _ps_advance(self, t: float) -> None:
+        """Drain every active upload from self._up_t to t at the current shared rate; integrate the count."""
+        n = len(self._up)
+        if n and t > self._up_t:
+            r = self._rate_n(n); dt = t - self._up_t
+            for kk in self._up:
+                self._up[kk] = max(self._up[kk] - r * dt, 0.0)
+            a, b = max(self._up_t, self.p.T_burnin), min(t, self.p.T_horizon)
+            if b > a: self._H_int += n * (b - a)
+        self._up_t = max(self._up_t, t)
+
+    def _ps_reschedule(self, t: float) -> None:
+        """New end time for every active upload at the current number of uploads (supersedes the old ones)."""
+        n = len(self._up)
+        if not n: return
+        r = self._rate_n(n)
+        for kk, rem in self._up.items():
+            self._push(t + rem / r, ("dwell_end",), kk)
 
     def _plan(self, k: int, t: float, start, E_rem: float, elapsed_frac: float, iters=None, own_done=()):
         """Build a SortieRequest from the CURRENT fleet state and return a route.
@@ -876,7 +910,12 @@ class DynSim:
 
             if action[0] == "arrive_node":
                 j = action[1]
-                td_true = self.field.dwell_time(j)
+                ps = p.link_model == "shared_ps"
+                if ps and p.legacy_clock:
+                    raise ValueError("link_model='shared_ps' needs the event-driven dwell (legacy_clock=False)")
+                # shared_ps: the true dwell depends on future contention; the reserve check uses the rate at the
+                # current number of uploads plus this one, and the hover is charged when the upload ends.
+                td_true = (self.field.backlog[j] / self._rate_n(len(self._up) + 1)) if ps else self.field.dwell_time(j)
                 d_home = float(np.linalg.norm(self.field.pos[j] - p.home))
                 dist_leg = action[2]
                 e_step = p.e_fly(dist_leg) + p.e_hover(td_true)
@@ -914,9 +953,13 @@ class DynSim:
                     self._vis_int[j].append(float(a_arr))   # same quantity, kept per-node for CV
                     if a_arr < t_event - d.t_launch:
                         self._n_dup_post += 1
+                bits = float(self.field.backlog[j])
                 td = self.field.visit(t_event, j)
-                d.dwell += td
-                d.E -= e_step
+                if ps:
+                    d.E -= p.e_fly(dist_leg)             # hover energy is charged at dwell_end
+                else:
+                    d.dwell += td
+                    d.E -= e_step
                 d.pos = self.field.pos[j].copy()
                 d.n_visited += 1
                 d.ri += 1
@@ -927,12 +970,24 @@ class DynSim:
                         self._replan(k, d, t_event + td)
                     t_next, nxt = self._next_event_time(d)
                     self._push(t_next, nxt, k)
+                elif ps:
+                    d.phase = "dwell"
+                    self._ps_advance(t_event)            # others' remaining bits up to now, at the old share
+                    self._up[k] = bits; d.up_t0 = t_event
+                    self._ps_reschedule(t_event)         # every active upload slows to the new share
                 else:
                     d.phase = "dwell"            # not divertible while hovering
                     # Dwell is a heap event: the global clock must not run ahead of other drones' events.
                     self._push(t_event + td, ("dwell_end",), k)
 
             elif action[0] == "dwell_end":
+                if p.link_model == "shared_ps":
+                    self._ps_advance(t_event)
+                    self._up.pop(k, None)
+                    td = t_event - d.up_t0
+                    d.dwell += td
+                    d.E -= p.e_hover(td)
+                    self._ps_reschedule(t_event)         # the remaining uploads speed up
                 d.phase = "flying"
                 if p.replan_mode == "per_leg":
                     self._replan(k, d, t_event)

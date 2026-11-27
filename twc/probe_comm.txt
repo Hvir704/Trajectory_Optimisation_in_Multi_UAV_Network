@@ -1,0 +1,79 @@
+Probe 4: in a communication-heavy regime (hover load H of 1-8 UAV-equivalents), does the access scheme move the
+fleet-size optimum, and is the on-demand case predicted by K-independent closed forms?
+(TWC feasibility, Nov 2026; exploratory, not registered. Same 272 retrospective instances as probes 1-3.)
+
+Productive capacity: the paper's Corollary cor:pbar (P_bar solved from the conservation law, not held at K_ref),
+  Phi_H(K) = K (1 - t_c (K Pf + (Ph - Pf) H_K) / U),   G = v (Phi_H - H_K) / d_S,
+with H_K the served set's hover load at fleet size K under the access model. Reach, gray bracket, stranding term,
+admissibility, tour hop and the square-root profile are as in the paper's surrogate. t_c = 2 r_c / v with r_c from
+exante_rc.exante at K_ref (rate R_eff(K_ref), nominal load).
+
+Link: one upload alone gets C1 = W log2(1 + SNR0) (SNR0 = 20 dB overhead); C1 in {2, 1, 0.5, 0.25} Mb/s sets W.
+n uploads sharing W equally get r(n) = (W/n) log2(1 + n SNR0) each (noise bandwidth shrinks with the share).
+Access models:
+  ideal     : every upload at C1, no contention (the TVT assumption with R = C1)
+  ondemand  : only concurrent uploads share W; other uploaders N ~ Binomial(K-1, H/K); per-bit time E[1/r(N+1)];
+              H = Lambda E[1/r(N+1)] solved as a fixed point at each K (infeasible if H/K -> 1)
+  poisson   : the K -> infinity limit of ondemand: N ~ Poisson(H); H_inf solves H = Lambda E[1/r(N+1)];
+              K-independent, so it gives closed-form corrections (below)
+  reserved  : static FDMA, W split among all K airborne UAVs whether uploading or not: R(K) = r(K)
+              (the bandwidth model of Shen et al., IEEE IoT-J 2022, which sizes fleets with B/U per UAV)
+Closed-form prediction for ondemand from ideal (K-independent H): the commute optimum moves by
+  dK_H = -(Ph - Pf)(H_inf - H_ideal) / (2 Pf)   (Corollary cor:pbar)
+and the reach uses the per-upload rate R_inf = Lambda / H_inf. 'pred<=1': the surrogate optimum under 'poisson' is
+within one UAV of 'ondemand' (checks that treating H as K-independent loses nothing).
+
+instances: 272
+
+On-demand hover load H(K) vs its Poisson limit (UAV-equivalents), SNR0 = 20 dB:
+   C1    2 Mb/s, M 100: ideal H  0.25 | ondemand H at K=2,4,8,16,32:  0.28  0.29  0.30  0.30  0.30 | H_inf  0.31 | reserved H at K=4,16:   0.77   2.50
+   C1    2 Mb/s, M 400: ideal H  1.00 | ondemand H at K=2,4,8,16,32:  1.59  2.15  2.57  2.83  2.97 | H_inf  3.13 | reserved H at K=4,16:   3.08  10.01
+   C1    1 Mb/s, M 100: ideal H  0.50 | ondemand H at K=2,4,8,16,32:  0.61  0.69  0.73  0.76  0.77 | H_inf  0.78 | reserved H at K=4,16:   1.54   5.00
+   C1    1 Mb/s, M 400: ideal H  2.00 | ondemand H at K=2,4,8,16,32:   inf   inf   inf   inf   inf | H_inf 109.57 | reserved H at K=4,16:   6.16  20.02
+   C1  0.5 Mb/s, M 100: ideal H  1.00 | ondemand H at K=2,4,8,16,32:  1.59  2.15  2.57  2.83  2.97 | H_inf  3.13 | reserved H at K=4,16:   3.08  10.01
+   C1  0.5 Mb/s, M 400: ideal H  4.00 | ondemand H at K=2,4,8,16,32:   inf   inf   inf   inf   inf | H_inf 451.18 | reserved H at K=4,16:  12.32  40.03
+   C1 0.25 Mb/s, M 100: ideal H  2.00 | ondemand H at K=2,4,8,16,32:   inf   inf   inf   inf   inf | H_inf 109.57 | reserved H at K=4,16:   6.16  20.02
+   C1 0.25 Mb/s, M 400: ideal H  8.00 | ondemand H at K=2,4,8,16,32:   inf   inf   inf   inf   inf | H_inf 795.12 | reserved H at K=4,16:  24.64  80.06
+
+Comparisons (rows: rate tier; 'A vs B' = optimum under B minus optimum under A, same instances where both
+are feasible). 'J ratio' = surrogate J under B / under A (median, p90).
+
+   ideal fixed-Pbar vs ideal
+         C1     both  moved  med dK      range   <=1 J ratio med     p90  moved paper/ring/core
+        2Mb  272/272     0%    +0.0   +0..+0    100%       0.998   1.000  0%/0%/0%
+        1Mb  272/272     0%    +0.0   +0..+0    100%       0.996   0.999  0%/0%/0%
+      0.5Mb  248/272     0%    +0.0   +0..+0    100%       0.993   0.999  0%/0%/0%
+     0.25Mb  192/272     0%    +0.0   +0..+0    100%       0.990   0.998  0%/0%/0%
+
+   ideal vs ondemand
+         C1     both  moved  med dK      range   <=1 J ratio med     p90  moved paper/ring/core
+        2Mb  272/272    11%    +0.0   -2..+0     98%       1.012   1.206  7%/0%/29%
+        1Mb  248/272    39%    +0.0   -7..+9     90%       1.087   1.620  36%/20%/60%
+      0.5Mb  164/272    65%    -1.0   -8..+2     75%       1.486   3.760  75%/33%/71%
+     0.25Mb   60/272    88%    -1.0   -4..+0     57%       2.669   4.773  83%/100%/88%
+
+   ondemand vs poisson
+         C1     both  moved  med dK      range   <=1 J ratio med     p90  moved paper/ring/core
+        2Mb  272/272     1%    +0.0   -1..+8    100%       1.003   1.037  1%/0%/3%
+        1Mb  227/272    14%    +0.0   -1..+0    100%       1.020   1.205  6%/0%/36%
+      0.5Mb  122/272    30%    +0.0   -1..+4     97%       1.135   1.623  32%/0%/46%
+     0.25Mb   24/272    58%    -1.0   -1..+0    100%       1.955   3.733  50%/-/67%
+
+   ondemand vs reserved
+         C1     both  moved  med dK      range   <=1 J ratio med     p90  moved paper/ring/core
+        2Mb  272/272    67%    -1.0  -14..+5     69%       1.408   1.998  59%/67%/82%
+        1Mb  236/272    86%    -1.0  -13..+2     60%       1.782   3.755  77%/100%/92%
+      0.5Mb  150/272    84%    -1.0   -8..+1     55%       2.323   4.536  69%/100%/100%
+     0.25Mb   47/272    89%    -1.0   -2..+0     89%       4.110  11.659  91%/-/88%
+
+Feasible instances per model (an admissible K exists):
+   C1    2 Mb/s: ideal fixed-Pbar 272  ideal 272  ondemand 272  poisson 272  reserved 272
+   C1    1 Mb/s: ideal fixed-Pbar 272  ideal 272  ondemand 248  poisson 227  reserved 236
+   C1  0.5 Mb/s: ideal fixed-Pbar 248  ideal 248  ondemand 164  poisson 122  reserved 150
+   C1 0.25 Mb/s: ideal fixed-Pbar 192  ideal 192  ondemand 60  poisson 24  reserved 47
+
+Closed-form commute shift dK_H = -(Ph - Pf)(H_inf - H_ideal)/(2 Pf), median over instances:
+   C1    2 Mb/s: -0.01 UAV (range -0.35..-0.00)
+   C1    1 Mb/s: -0.05 UAV (range -17.93..-0.01)
+   C1  0.5 Mb/s: -0.35 UAV (range -74.53..-0.05)
+   C1 0.25 Mb/s: -17.93 UAV (range -131.19..-0.35)
