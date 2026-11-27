@@ -1,0 +1,32 @@
+1) Theorem 1 / Result 2 (hop d_S): K_c = round K_commute, C_0 = ell, minimiser (all, admissible) in the candidates
+   retrospective          272/272
+   held out, test 1       160/160
+   held out, test 2       160/160
+   held out, test 3       160/160
+   held out, test 4       160/160
+   24 h, test 2 horizon arm 45/45
+   24 h, test 1 H5 arm      16/16
+   24 h pairs on fields used in no 12 h arm: 12
+   distinct fields: 912 at 12 h + 12 only at 24 h = 924; all conditions hold in 912/912 at 12 h and 61/61 pairs at 24 h
+   exceptions: none
+
+2) First order: moving one served sensor to the stranded set at the chosen K (272 retrospective instances)
+   H fixed  : smallest relative change +0.4003%; instances where some drop lowers it: 0/272
+   H updated: smallest relative change +0.2968%; instances where some drop lowers it: 0/272
+
+3) Rule v3 (gray sensors charged) on clustered fields, where it strands (exclusion off vs on)
+   retrospective    : v3 strands in 17/128; fleet size above v3.3's: {0: 5, 1: 12}
+      +0 UAV (5 instances): sensors stranded 1-3  (v3.3 strands the same sensors: they lie beyond flight-only reach)
+      +1 UAV (12 instances): sensors stranded 1-9
+   held out, test 1 : v3 strands in 7/64; fleet size above v3.3's: {0: 2, 1: 5}
+      +0 UAV (2 instances): sensors stranded 1-1  (v3.3 strands the same sensors: they lie beyond flight-only reach)
+      +1 UAV (5 instances): sensors stranded 3-6
+
+4) Buffer overflow in stranding-free runs (SA, main grid, 12 h)
+   stranding-free runs: 1390; with any overflow: 359; max 32.1%; median 0.0%
+   per-instance stranding-free optimum (argmin J): 262 instances; with overflow 79 (30%); median 0.0%; max 15.7%
+   runs with stranding: 2490; median 2.8%; max 97.8%
+
+5) Fig. 3: argmin over stranding-free K, relative to floor K_reach at K_ref (non-ring instances)
+   J_age: at 148, above 41, below 1 (of 190; 10 without a stranding-free K)
+   J    : at 147, above 42, below 1 (of 190; 10 without a stranding-free K)

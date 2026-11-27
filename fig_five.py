@@ -1,8 +1,9 @@
 """fig_five.py -- J(K) for every compared planner on two held-out deployments, rule's l marked.
 
-Deployments are fixed by a rule applied before any Gao/Asghar curve was seen (selected.json):
-for the paper and ring families at M=100, 1.5 MJ, the deployment whose C4-vs-cluster own-optimum
-ratio is closest to that family's median (paper seed 10, ring seed 12).
+Deployments are fixed by a rule that uses only the C4 and cluster-patrol results (selected.json):
+for the clustered ("paper") and ring families at M=100, 1.5 MJ, the deployment whose C4-vs-cluster own-optimum
+ratio is closest to that family's median. On the v2.2 data it selects clustered seed 10 and ring seed 2 (on the v1
+data it selected ring seed 12).
 Each curve is J(K) divided by SA's minimum on the same deployment (same convention as fig_planners);
 markers at each planner's own optimum; dashed line at the rule's l (from SA's smallest-K row).
 
@@ -46,7 +47,7 @@ missing = [lab for key, lab, *_ in NAMES if not all(key in data[l] for l in sel)
 if missing: print("not in the inputs (skipped):", ", ".join(missing))
 plt.rcParams.update({"font.size": 8, "font.family": "serif"})
 fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.6))
-for ax, lay, title in zip(axes, ("paper", "ring"), ("clustered (paper), seed %d" % sel["paper"], "ring, seed %d" % sel["ring"])):
+for ax, lay, title in zip(axes, ("paper", "ring"), ("clustered, seed %d" % sel["paper"], "ring, seed %d" % sel["ring"])):
     sa_min = min(data[lay]["sa"].values())
     for key, lab, col, mk in NAMES:
         if key not in data[lay]: continue

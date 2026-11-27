@@ -1,0 +1,18 @@
+# Registered handover files (2 Oct 2026): keep their bytes exactly as hashed in SHA256SUMS.txt
+registrations/baselines/handover_2026-10-02/drl/drl_ucs_modernisation_and_envdyn.patch -text
+registrations/baselines/handover_2026-10-02/drl/make_drl_configs.py -text
+registrations/baselines/handover_2026-10-02/planners/asghar_planner.py -text
+registrations/baselines/handover_2026-10-02/planners/dyn_slot_env.py -text
+registrations/baselines/handover_2026-10-02/planners/gzz_planner.py -text
+registrations/baselines/handover_2026-10-02/planners/run_grid.py -text
+registrations/baselines/handover_2026-10-02/planners/slot_gate.py -text
+# 5 Oct freeze copies: keep their bytes exactly as hashed in BASELINE_FREEZE_2026-10-05.md section 6
+registrations/baselines/freeze_2026-10-05/code/asghar_planner.py -text
+registrations/baselines/freeze_2026-10-05/code/baseline_stats.py -text
+registrations/baselines/freeze_2026-10-05/code/drl_scope.py -text
+registrations/baselines/freeze_2026-10-05/code/drl_stats.py -text
+registrations/baselines/freeze_2026-10-05/code/dyn_slot_env.py -text
+registrations/baselines/freeze_2026-10-05/code/gzz_planner.py -text
+registrations/baselines/freeze_2026-10-05/code/make_drl_configs.py -text
+registrations/baselines/freeze_2026-10-05/code/slot_gate.py -text
+registrations/baselines/freeze_2026-10-05/code/update_2026-10-05.patch -text

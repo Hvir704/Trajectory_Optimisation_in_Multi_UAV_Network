@@ -293,6 +293,8 @@ def main():
         ("commute_exact", "Sec. V-B Corollary (exact productive power): hover conservation and K_H against K_commute",
          ["commute_exact.py", gf]),
         ("paper_numbers", "remaining numbers of the text (each labelled with its section in the output)", ["paper_numbers.py", RES, ASM]),
+        ("verify_candidates", "Sec. IV-F checks: Theorem 1 / Result 2 on all instances, first-order check, buffer overflow, Fig. 3 counts (minutes)",
+         ["verify_candidates.py", RES, ASM]),
         ("c4_classes", "Sec. VII-K: C4 frequency classes at its own optimum (rebuilds the 216 designs; minutes)", ["c4_classes.py", A("eval_all_v2.csv")]),
         ("gao_sizing", "Sec. VII-K: Gao et al.'s own fleet-size rule (Alg. 2) on the primary grid (minutes)",
          ["gao_sizing.py", gf, A("gzz_eval.csv")]),

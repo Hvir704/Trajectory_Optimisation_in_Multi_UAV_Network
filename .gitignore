@@ -20,3 +20,15 @@ models_multi_uav/
 venv/
 __pycache__/
 *.pyc
+
+# Run outputs: published as the release asset results_v2.zip (tag paper-v3), never committed.
+# reproduce_v2.py writes its report under results_v2/report; the committed copies live in report_v22/.
+results_v2/
+results_v2.1_old_*/
+results_v2.1_discarded/
+
+# Local working files on the Ryzen (not part of the repository)
+sim_v2.patch
+check_sim_ryzen.txt
+paper_v22/paper_numbers.py
+github_push_activity.json

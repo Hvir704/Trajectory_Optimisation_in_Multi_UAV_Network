@@ -2,6 +2,7 @@
 import sys, csv, collections, math, statistics as st
 import numpy as np, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 from kref import kref
+NAME={"paper":"clustered","ring":"ring","core":"core"}   # display names; "paper" is the data key of the clustered family
 rows=list(csv.DictReader(open(sys.argv[1])))
 for r in rows:
     for k in r:
@@ -26,7 +27,7 @@ for a,lay in zip(ax,('paper','ring','core')):
     # Fig 1 is illustrative of the curve shape; do not quote its circled K as "the optimum".
     a.axvline(Kr,ls='--',color='C3',lw=1.2,label=r'$K_{\rm reach}$')
     if Kc<max(Ks)+1: a.axvline(Kc,ls=':',color='C0',lw=1.4,label=r'$K_{\rm commute}$')
-    a.set_title(f"{lay}",fontsize=9.5); a.set_xlabel('$K$',fontsize=9)
+    a.set_title(NAME[lay],fontsize=9.5); a.set_xlabel('$K$',fontsize=9)
     a.set_ylim(0,min(max(J),4*lo)*1.08); a.set_xticks(Ks[::2]); a.tick_params(labelsize=8)
     a.legend(fontsize=8,frameon=False)
 ax[0].set_ylabel(r'$J$  ($\times10^5$)',fontsize=9); fig.tight_layout(); fig.savefig('figs/fig_JvsK.pdf')
@@ -46,7 +47,7 @@ for (lay,M,E,L) in {(r['layout'],r['M'],r['Emax'],r.get('L',12600)) for r in bas
         am=min(ks,key=lambda K:served[K]); r0=byK[kref(byK)]
         pts[lay].append((r0['rmax_over_rc'], am/r0['K_reach_i'], r0['regime_bnd']))
 for lay,c in zip(('paper','ring','core'),('C3','C0','C2')):
-    p=np.array(pts[lay]); a.scatter(p[:,0],p[:,1],s=12,color=c,label=lay,alpha=.7)
+    p=np.array(pts[lay]); a.scatter(p[:,0],p[:,1],s=12,color=c,label=NAME[lay],alpha=.7)
 a.axvline(st.mean(r['regime_bnd'] for r in base),color='k',ls='--',label=r'$1+\sqrt{\bar P/P_f}$')
 a.axhline(1,color='gray',lw=.5); a.set_xscale('log'); a.set_xlabel(r'$r_{\max}/r_c$',fontsize=9); a.set_ylabel(r'served argmin $/\,K_{\rm reach}$',fontsize=9)
 a.tick_params(labelsize=8); a.legend(fontsize=8,frameon=False,loc='lower right')

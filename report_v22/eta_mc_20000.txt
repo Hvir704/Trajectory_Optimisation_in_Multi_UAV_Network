@@ -1,0 +1,5 @@
+eta(M): formula (u = 0.3) | Monte Carlo, full model, 20000 fields (standard error) | hotspot sensor beyond L/2 | hotspot sensor sets r_max
+  M= 50  0.851 | 0.853 (0.0005) |   39% |  5.7%
+  M=100  0.891 | 0.891 (0.0004) |   57% |  2.3%
+  M=200  0.921 | 0.922 (0.0003) |   75% |  1.1%
+  M=400  0.944 | 0.944 (0.0002) |   87% |  0.5%

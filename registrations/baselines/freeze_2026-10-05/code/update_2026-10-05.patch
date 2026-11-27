@@ -1,0 +1,41 @@
+diff -ruN a/DRL_UCS_AoI/adept/container/evaluation.py b/DRL_UCS_AoI/adept/container/evaluation.py
+--- a/DRL_UCS_AoI/adept/container/evaluation.py	2026-10-04 23:46:05.826446030 +0000
++++ b/DRL_UCS_AoI/adept/container/evaluation.py	2026-10-04 23:46:05.828114487 +0000
+@@ -120,6 +120,8 @@
+             selected_model = None
+             reward_buf = torch.zeros(nb_env)
+             keys = ['a_poi_collect_ratio','b_emergency_violation_ratio','c_emergency_time','d_aoi','e_weighted_aoi','f_weighted_bar_aoi','h_total_energy_consuming','h_energy_consuming_ratio']
++            if str(self.train_args.get('env', '')).startswith('EnvDyn'):   # [EnvDyn] our extra outputs, incl. the world check
++                keys = keys + ['j_event', 'mean_n', 'n_never', 'z_eval_world']
+             info_buf = {}
+             for k in keys:
+                 info_buf[k] = [0 for _ in range(nb_env)]
+diff -ruN a/DRL_UCS_AoI/adept/env/env_dyn/dyn_slot_env.py b/DRL_UCS_AoI/adept/env/env_dyn/dyn_slot_env.py
+--- a/DRL_UCS_AoI/adept/env/env_dyn/dyn_slot_env.py	2026-10-04 23:46:05.822659595 +0000
++++ b/DRL_UCS_AoI/adept/env/env_dyn/dyn_slot_env.py	2026-10-04 23:46:05.824309705 +0000
+@@ -155,7 +155,13 @@
+                 n = float(np.linalg.norm(mv))
+                 if n > p.v * avail_t: mv *= p.v * avail_t / n
+             new = self.pos[k] + mv
+-            if not ((new >= 0) & (new <= p.L)).all(): mv[:] = 0.0; new = self.pos[k]
++            # [fix 2026-10-05] sensors can sit exactly on the field edge (layouts clip to [0, L]); a straight
++            # flight to them overshoots by float rounding (~1e-12 m) and the move used to be rejected, so the
++            # UAV never arrived. Clip overshoots below 1 mm; still reject genuinely out-of-field moves.
++            if ((new >= -1e-3) & (new <= p.L + 1e-3)).all():
++                new = np.clip(new, 0.0, p.L); mv = new - self.pos[k]
++            else:
++                mv[:] = 0.0; new = self.pos[k]
+             m = float(np.linalg.norm(mv))
+             self.pos[k] = new; self.E[k] -= p.e_fly(m)
+             ready.append((free + m / p.v, k))
+diff -ruN a/DRL_UCS_AoI/adept/env/env_dyn/env_dyn.py b/DRL_UCS_AoI/adept/env/env_dyn/env_dyn.py
+--- a/DRL_UCS_AoI/adept/env/env_dyn/env_dyn.py	2026-10-04 23:46:05.815075784 +0000
++++ b/DRL_UCS_AoI/adept/env/env_dyn/env_dyn.py	2026-10-04 23:46:05.820651483 +0000
+@@ -109,6 +109,7 @@
+                     "f_weighted_bar_aoi": m["J_timeavg"], "h_total_energy_consuming": 0.0,
+                     "h_energy_consuming_ratio": 0.0,
+                     "j_event": m["J_event"], "mean_n": m["mean_n"], "n_never": m["n_never"],
++                    "z_eval_world": 1.0 if self._mode() == "eval" else 0.0,   # must read 1 in evaluate.py output
+                     "f_episode_step": self._steps}
+         return self._obs(), [float(np.mean(r))] + r.tolist(), done, info
+ 
