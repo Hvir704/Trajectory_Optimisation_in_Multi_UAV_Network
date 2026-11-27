@@ -1,0 +1,18 @@
+cell           seed | fixed           | shared_ps/ps    | reserved/exact  | shared/c1 (control)
+core M100      s1   | K=5 J=227k [sur 4/5]        | K=10 J=400k [sur 7/5]       | K=4 J=1559k [sur 3/9]       | K=11 J=407k                
+core M100      s2   | K=6 J=187k [sur 5/6]        | K=9 J=384k [sur 4/6]        | K=5 J=1688k [sur 3/12]      | K=11 J=425k                
+core M200      s1   | K=28* J=219k [sur 25/31]    | K=25* J=251k [sur 18/31]    | K=9 J=2144k [sur 7/23]      | K=20* J=384k               
+core M200      s2   | K=28* J=272k [sur 25/31]    | K=25* J=301k [sur 18/31]    | K=9 J=2145k [sur 7/22]      | -                          
+paper M100     s1   | K=4 J=1646k [sur 4/4]       | K=4 J=3449k [sur 3/3]       | K=3 J=5843k [sur None/None] | K=4 J=3763k                
+paper M100     s2   | K=4 J=1499k [sur 4/4]       | K=4 J=3034k [sur 3/3]       | K=3 J=5953k [sur None/None] | K=4 J=3480k                
+paper M200     s1   | K=9 J=1256k [sur 9/9]       | K=8 J=2584k [sur 8/9]       | K=5 J=10422k [sur 4/4]      | K=8 J=3700k                
+paper M200     s2   | K=8 J=1322k [sur 8/9]       | K=8 J=2892k [sur 8/9]       | K=5 J=10171k [sur 6/6]      | K=7 J=3721k                
+ring M200      s1   | K=6 J=1693k [sur 6/6]       | K=6 J=4628k [sur 5/5]       | K=3 J=8229k [sur None/None] | K=5 J=4097k                
+ring M200      s2   | K=6 J=1595k [sur 6/6]       | K=5 J=3887k [sur 5/5]       | K=3 J=7923k [sur None/None] | K=6 J=3714k                
+
+* = optimum on the edge of the simulated K range
+Shift predicted within one UAV (surrogate shift vs simulated shift, both relative to the fixed-rate optimum):
+   reserved/exact  backlog : 2/6
+   reserved/exact  full    : 6/6
+   shared_ps/ps    backlog : 6/10
+   shared_ps/ps    full    : 6/10
