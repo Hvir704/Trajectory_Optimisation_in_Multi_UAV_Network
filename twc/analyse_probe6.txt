@@ -1,0 +1,18 @@
+
+== SNR0 20 dB, S = 1: n = 45, optimum on top edge 0
+   min J reuse / min J fixed: median 1.004 (range 0.887-1.228); orthogonal shared / fixed on the same instances: median 1.453 (1.007-3.395)
+   K*_reuse - K*_fixed: moved 29% (|dK|>1 7%, range -2..+2); cost of sizing with K*_fixed: mean +1.6%, max +17.5%, >5% in 11%
+   per cell (median J reuse/fixed): core100@100 1.004  core100@500 1.010  core200@100 0.999  paper100@100 1.002  paper100@500 1.065  paper200@100 0.996  ring100@100 1.001  ring100@500 1.044  ring200@100 0.997
+   surrogate regret on the simulated reuse curve: reuse-aware K_hat mean +3.9% (max +28.4%, n 45); fixed-link K_hat mean +3.9% (max +28.4%)
+
+== SNR0 40 dB, S = 1: n = 45, optimum on top edge 0
+   min J reuse / min J fixed: median 1.101 (range 0.909-1.363); orthogonal shared / fixed on the same instances: median 1.453 (1.007-3.395)
+   K*_reuse - K*_fixed: moved 31% (|dK|>1 16%, range -4..+1); cost of sizing with K*_fixed: mean +2.8%, max +21.6%, >5% in 22%
+   per cell (median J reuse/fixed): core100@100 1.023  core100@500 1.114  core200@100 1.064  paper100@100 1.079  paper100@500 1.261  paper200@100 1.185  ring100@100 1.023  ring100@500 1.061  ring200@100 1.149
+   surrogate regret on the simulated reuse curve: reuse-aware K_hat mean +4.6% (max +43.8%, n 45); fixed-link K_hat mean +2.7% (max +60.3%)
+
+== SNR0 40 dB, S = 2: n = 45, optimum on top edge 1
+   min J reuse / min J fixed: median 2.095 (range 1.064-3.576); orthogonal shared / fixed on the same instances: median 1.453 (1.007-3.395)
+   K*_reuse - K*_fixed: moved 58% (|dK|>1 27%, range -6..+13); cost of sizing with K*_fixed: mean +31.8%, max +427.7%, >5% in 38%
+   per cell (median J reuse/fixed): core100@100 1.089  core100@500 1.987  core200@100 1.281  paper100@100 1.868  paper100@500 2.745  paper200@100 2.756  ring100@100 2.678  ring100@500 1.905  ring200@100 3.280
+   surrogate regret on the simulated reuse curve: reuse-aware K_hat mean +12.0% (max +163.4%, n 45); fixed-link K_hat mean +8.3% (max +174.8%)

@@ -32,7 +32,8 @@ def job(a):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("cells", nargs="+")
     ap.add_argument("--seeds", required=True); ap.add_argument("--snr", default="20,30,40"); ap.add_argument("--procs", type=int, default=2)
-    a = ap.parse_args()
+    ap.add_argument("--S", default="1,2,3,4")
+    a = ap.parse_args(); S_LIST[:] = [int(x) for x in a.S.split(",")]
     jobs = []
     for c in a.cells:
         lay, M, E, C1 = c.split(":")
