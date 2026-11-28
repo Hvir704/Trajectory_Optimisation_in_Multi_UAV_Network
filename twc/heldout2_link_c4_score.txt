@@ -1,0 +1,22 @@
+instances with runs: 45 of 45
+optima on the top edge of their sweep: 0 []
+
+P1 shared-band shift within one UAV: 36/45 = 80% of instances with predictions; strict (no prediction = miss): 36/45 = 80%  (pass >= 70%)
+P3 fixed   : K_hat within one UAV 39/45 (87%); regret mean +8.8%, median +5.1%, p90 +19.2%, worst +41.3%; K_hat not simulated (nearest used): 0
+P2 shared  : K_hat within one UAV 34/45 (76%); regret mean +7.8%, median +6.7%, p90 +18.2%, worst +29.2% (pass: mean <= 10%); K_hat not simulated (nearest used): 0
+P4 reserved: K_hat within one UAV 43/45 (96%); regret mean +2.6%, median +0.0%, p90 +9.0%, worst +17.8% (pass: mean <= 10%); K_hat not simulated (nearest used): 7
+
+S1 J shared/fixed at own optima: median 1.52 (range 1.04-3.71); optimum moved in 27/45 (60%)  (criterion 1: median >= 1.1 and >= 30%)
+S2 J reserved/shared at own optima: median 2.02 (range 1.16-10.55); K*_reserved - K*_shared median -2 (range -16..+1), |dK| >= 1 in 84%  (criterion 3: median ratio >= 1.5 or >= 50% move)
+S4 measured H / product form (overflow-corrected) - 1: core median -2.4% (n 236); paper median -3.3% (n 167); ring median -16.9% (n 165)
+
+per cell (shift hits / instances, mean shared regret):
+   paper M100 C1 0.5: 4/5, +0.6%
+   paper M100 C1 1: 5/5, +7.1%
+   paper M200 C1 1: 4/5, +10.4%
+   ring  M100 C1 0.5: 5/5, +9.8%
+   ring  M100 C1 1: 5/5, +0.7%
+   ring  M200 C1 1: 4/5, +1.8%
+   core  M100 C1 0.5: 2/5, +14.7%
+   core  M100 C1 1: 5/5, +11.5%
+   core  M200 C1 1: 2/5, +13.4%
