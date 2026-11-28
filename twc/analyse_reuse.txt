@@ -1,0 +1,18 @@
+SNR0 20.0 dB, n=18: best S counts {1: 18, 2: 0, 3: 0, 4: 0}
+   J / J_fixed (median, range): reuse S=1 1.004 (1.001-1.028); best S 1.004 (1.001-1.028); orthogonal shared 1.546 (1.048-2.793); reserved 3.879
+   K shift vs fixed: S=1 moved 6% (range -1..+0); best S moved 6% (range -1..+0); S=1 rate/C1 at K_hat median 0.99 (0.93-1.00)
+      paper: J S=1/fixed 1.00 1.00 1.01 1.01 1.00 1.00 | best S 1 1 1 1 1 1
+      ring: J S=1/fixed 1.00 1.00 1.00 1.00 1.00 1.00 | best S 1 1 1 1 1 1
+      core: J S=1/fixed 1.00 1.00 1.03 1.02 1.02 1.00 | best S 1 1 1 1 1 1
+SNR0 30.0 dB, n=18: best S counts {1: 18, 2: 0, 3: 0, 4: 0}
+   J / J_fixed (median, range): reuse S=1 1.017 (1.004-1.102); best S 1.017 (1.004-1.102); orthogonal shared 1.629 (1.055-3.239); reserved 4.413
+   K shift vs fixed: S=1 moved 17% (range -1..+1); best S moved 17% (range -1..+1); S=1 rate/C1 at K_hat median 0.95 (0.78-0.99)
+      paper: J S=1/fixed 1.01 1.01 1.03 1.04 1.02 1.02 | best S 1 1 1 1 1 1
+      ring: J S=1/fixed 1.00 1.00 1.01 1.02 1.02 1.01 | best S 1 1 1 1 1 1
+      core: J S=1/fixed 1.02 1.01 1.10 1.06 1.02 1.03 | best S 1 1 1 1 1 1
+SNR0 40.0 dB, n=18: best S counts {1: 18, 2: 0, 3: 0, 4: 0}
+   J / J_fixed (median, range): reuse S=1 1.067 (1.018-1.659); best S 1.067 (1.018-1.659); orthogonal shared 1.645 (1.059-3.482); reserved 4.495
+   K shift vs fixed: S=1 moved 22% (range -3..+0); best S moved 22% (range -3..+0); S=1 rate/C1 at K_hat median 0.86 (0.54-0.97)
+      paper: J S=1/fixed 1.02 1.02 1.14 1.29 1.07 1.06 | best S 1 1 1 1 1 1
+      ring: J S=1/fixed 1.02 1.02 1.08 1.08 1.07 1.06 | best S 1 1 1 1 1 1
+      core: J S=1/fixed 1.04 1.03 1.30 1.66 1.06 1.09 | best S 1 1 1 1 1 1

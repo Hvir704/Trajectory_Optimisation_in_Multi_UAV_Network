@@ -72,6 +72,12 @@ class DynParams:
                                   # (processor sharing). In "shared_ps", R is only the PLANNER's rate estimate.
     link_W: float = 0.0           # Hz, shared band (shared_ps only)
     link_snr0: float = 100.0      # SNR of a single upload over the full band (shared_ps only)
+    # "reuse" (twc-explore, probe 6): band split into link_S sub-bands, each reused by every territory of that colour;
+    # an upload gets (W/S) log2(1 + S snr0 / (1 + S snr0 I)), I = sum of (h^2/(h^2+d^2))^(alpha/2) over the other
+    # co-channel uploads in progress (d = horizontal distance from the interfering sensor to this sensor).
+    link_S: int = 1
+    link_h: float = 100.0
+    link_alpha: float = 2.0
     # CONTEXT_65 §4: was 6e6, which saturated in 20 min against 17-67 min revisit
     # intervals. Dwell pinned at B/R, P_bar inert, two-power correction dead.
 
@@ -646,6 +652,8 @@ class DynSim:
         self._seq = 0               # heap tiebreaker
         self._up_j: dict = {}       # shared_ps only: k -> sensor being uploaded (per-sensor gain, twc-explore)
         self._g = None              # per-sensor SNR gain (twc-explore; None = every sensor at link_snr0)
+        self._col = None            # reuse only: sub-band colour per UAV (set lazily through self._col_fn)
+        self._col_fn = None
         self._up: dict = {}         # shared_ps only: k -> bits still to upload for the drone hovering now
         self._up_t = 0.0            # shared_ps only: time the remaining bits were last brought up to date
         self._H_int = 0.0           # shared_ps only: post-burn-in integral of the number of concurrent uploads
@@ -694,6 +702,22 @@ class DynSim:
                      "dwell", "tour_len", "n_visited", "phase", "leg_t0", "leg_len", "served", "up_t0")
 
     # -- shared uplink band (link_model == "shared_ps") ---------------------
+    def _rate_reuse(self, k, j, others) -> float:
+        """reuse: rate of UAV k uploading sensor j while the uploads in `others` (k' -> sensor) are in progress."""
+        p = self.p
+        if self._col is None:
+            self._col = self._col_fn() if self._col_fn is not None else np.arange(p.K) % p.link_S
+        S = p.link_S; I = 0.0; pj = self.field.pos[j]
+        for kk, jj in others.items():
+            if kk == k or self._col[kk] != self._col[k]: continue
+            d2 = float(((self.field.pos[jj] - pj) ** 2).sum())
+            I += (p.link_h ** 2 / (p.link_h ** 2 + d2)) ** (p.link_alpha / 2)
+        return (p.link_W / S) * math.log2(1.0 + S * p.link_snr0 / (1.0 + S * p.link_snr0 * I))
+
+    def _rate_k(self, kk, n) -> float:
+        if self.p.link_model == "reuse": return self._rate_reuse(kk, self._up_j[kk], self._up_j)
+        return self._rate_n(n, self._up_j.get(kk))
+
     def _rate_n(self, n: int, j=None) -> float:
         """Rate of each of n concurrent uploads sharing the band equally (sensor j's own SNR gain if set)."""
         p = self.p
@@ -706,7 +730,7 @@ class DynSim:
         if n and t > self._up_t:
             dt = t - self._up_t
             for kk in self._up:
-                r = self._rate_n(n, self._up_j.get(kk))
+                r = self._rate_k(kk, n)
                 self._up[kk] = max(self._up[kk] - r * dt, 0.0)
             a, b = max(self._up_t, self.p.T_burnin), min(t, self.p.T_horizon)
             if b > a: self._H_int += n * (b - a)
@@ -717,7 +741,7 @@ class DynSim:
         n = len(self._up)
         if not n: return
         for kk, rem in self._up.items():
-            self._push(t + rem / self._rate_n(n, self._up_j.get(kk)), ("dwell_end",), kk)
+            self._push(t + rem / self._rate_k(kk, n), ("dwell_end",), kk)
 
     def _plan(self, k: int, t: float, start, E_rem: float, elapsed_frac: float, iters=None, own_done=()):
         """Build a SortieRequest from the CURRENT fleet state and return a route.
@@ -918,12 +942,15 @@ class DynSim:
 
             if action[0] == "arrive_node":
                 j = action[1]
-                ps = p.link_model == "shared_ps"
+                ps = p.link_model in ("shared_ps", "reuse")
                 if ps and p.legacy_clock:
                     raise ValueError("link_model='shared_ps' needs the event-driven dwell (legacy_clock=False)")
                 # shared_ps: the true dwell depends on future contention; the reserve check uses the rate at the
                 # current number of uploads plus this one, and the hover is charged when the upload ends.
-                td_true = (self.field.backlog[j] / self._rate_n(len(self._up) + 1, j)) if ps else self.field.dwell_time(j)
+                if ps:
+                    rnew = (self._rate_reuse(k, j, self._up_j) if p.link_model == "reuse"
+                            else self._rate_n(len(self._up) + 1, j))
+                td_true = (self.field.backlog[j] / rnew) if ps else self.field.dwell_time(j)
                 d_home = float(np.linalg.norm(self.field.pos[j] - p.home))
                 dist_leg = action[2]
                 e_step = p.e_fly(dist_leg) + p.e_hover(td_true)
@@ -989,7 +1016,7 @@ class DynSim:
                     self._push(t_event + td, ("dwell_end",), k)
 
             elif action[0] == "dwell_end":
-                if p.link_model == "shared_ps":
+                if p.link_model in ("shared_ps", "reuse"):
                     self._ps_advance(t_event)
                     self._up.pop(k, None); self._up_j.pop(k, None)
                     td = t_event - d.up_t0

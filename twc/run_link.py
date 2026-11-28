@@ -22,6 +22,9 @@ usage (repo root):
       --link shared_ps --C1 0.5e6 [--snr0-db 20] [--plan-rate ps] [--iters 1200] [--procs 2]
 --planner: any run_grid planner name (default sa; cyc = C4). Rows already in OUT.csv (same planner, cell, seed, K,
 link, C1, plan rate, shadow) are skipped, so a run can be resumed.
+--link reuse --S n [--h 100 --alpha 2] (probe 6): frequency reuse with co-channel interference (dyn_env "reuse"); the
+planner's rate is reuse.plan_rate (ex-ante mean field on k-means territories); sub-band colours come from the planner's
+own territories (reuse.sim_colours). The plan_rate field records "mf".
 --shadow none|sh4|sh8|dense|high (probe 5b): per-sensor SNR gain g_i from surrogate_c4_shadow.gains (own RNG stream,
 seed + 7770000). fixed: sensor i uploads at W log2(1 + SNR0 g_i); reserved: (W/K) log2(1 + K SNR0 g_i); shared_ps:
 (W/n) log2(1 + n SNR0 g_i). The planner knows each sensor's factor (site survey); under shared_ps its rate is
@@ -35,7 +38,7 @@ import run_grid
 
 FIELDS = ["planner", "layout", "M", "Emax", "K", "seed", "link", "C1", "snr0_db", "plan_rate", "R_plan", "J", "J_age", "n_never",
           "H_meas", "H_pf", "P_bar", "drop_frac", "trunc_frac", "breach_frac", "reserve_dips", "mean_n", "secs",
-          "sim_version", "shadow"]
+          "sim_version", "shadow", "S"]
 _LAST = {}
 
 
@@ -58,7 +61,8 @@ def h_pf(W, Lam, K, snr0):
 
 
 def work(a):
-    lay, M, E, K, seed, link, C1, snr0_db, plan_rate, iters, planner, shadow = a
+    lay, M, E, K, seed, link, C1, snr0_db, plan_rate, iters, planner, shadow = a[:12]
+    S = a[12] if len(a) > 12 else 1
     snr0 = 10 ** (snr0_db / 10); W = C1 / math.log2(1 + snr0); Lam = M * run_grid.DynParams.lam_bits
     g = None
     if shadow != "none":
@@ -67,7 +71,12 @@ def work(a):
         rho1 = np.log2(1 + snr0 * g) / math.log2(1 + snr0)
         Lam = float((run_grid.DynParams.lam_bits / rho1).sum())       # time-equivalent load at the reference SNR
     Hpf = h_pf(W, Lam, K, snr0)
-    if link == "reserved": R_plan = r_n(W, K, snr0)
+    if link == "reuse":
+        import reuse as _ru
+        from theory_v3 import field as _field
+        _p, _F = _field(lay, M, E, 12600.0, seed)
+        R_plan = _ru.plan_rate(_F.pos, _p.home, K, min(S, K), C1, snr0, run_grid.DynParams.lam_bits); plan_rate = "mf"
+    elif link == "reserved": R_plan = r_n(W, K, snr0)
     elif plan_rate == "c1": R_plan = C1
     elif plan_rate == "ps": R_plan = Lam / Hpf if np.isfinite(Hpf) else r_n(W, K, snr0)   # saturated: worst share
     else: R_plan = float(plan_rate)
@@ -77,6 +86,10 @@ def work(a):
         p.R = R_plan
         if link == "shared_ps":
             p.link_model = "shared_ps"; p.link_W = W; p.link_snr0 = snr0
+        if link == "reuse":
+            import reuse as _ru
+            p.link_model = "reuse"; p.link_W = W; p.link_snr0 = snr0; p.link_S = min(S, K)
+            sim._col_fn = lambda: _ru.sim_colours(sim, p.link_S)
         if g is not None:
             n = K if link == "reserved" else 1
             sim.field.rate_fac = np.log2(1 + n * snr0 * g) / math.log2(1 + n * snr0)
@@ -86,13 +99,13 @@ def work(a):
     t = time.time()
     row = run_grid.one((lay, M, E, K, seed, "exclude", "launch", 0, 0.0, "prior", 0.0, planner, 12600.0, 43200.0, iters))
     sim = _LAST.pop("sim")
-    H = sim._H_int / max(sim._measure_time, 1e-9) if link == "shared_ps" else float("nan")
+    H = sim._H_int / max(sim._measure_time, 1e-9) if link in ("shared_ps", "reuse") else float("nan")
     return dict(planner=planner, layout=lay, M=M, Emax=E, K=K, seed=seed, link=link, C1=C1, snr0_db=snr0_db,
                 plan_rate=("exact" if link == "reserved" else plan_rate), R_plan=R_plan,
                 J=row["J"], J_age=row["J_age"], n_never=row["n_never"], H_meas=H, H_pf=Hpf, P_bar=row["P_bar"],
                 drop_frac=row["drop_frac"], trunc_frac=row["trunc_frac"], breach_frac=row["breach_frac"],
                 reserve_dips=row["reserve_dips"], mean_n=row["mean_n"], secs=time.time() - t,
-                sim_version=row["sim_version"] + ("+ps" if link == "shared_ps" else ""), shadow=shadow)
+                sim_version=row["sim_version"] + {"shared_ps": "+ps", "reuse": "+reuse"}.get(link, ""), shadow=shadow, S=S)
 
 
 def seeds(s):
@@ -104,26 +117,27 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("out"); ap.add_argument("--cells", nargs="+", required=True); ap.add_argument("--seeds", required=True)
     ap.add_argument("--K", nargs="+", type=int, required=True)
-    ap.add_argument("--link", choices=["fixed", "shared_ps", "reserved"], required=True)
+    ap.add_argument("--link", choices=["fixed", "shared_ps", "reserved", "reuse"], required=True)
+    ap.add_argument("--S", type=int, default=1)
     ap.add_argument("--C1", type=float, required=True); ap.add_argument("--snr0-db", type=float, default=20.0)
     ap.add_argument("--plan-rate", default="ps"); ap.add_argument("--iters", type=int, default=1200)
     ap.add_argument("--procs", type=int, default=2); ap.add_argument("--planner", default="sa")
     ap.add_argument("--shadow", default="none")
     a = ap.parse_args()
-    pr = "exact" if a.link == "reserved" else a.plan_rate
+    pr = "exact" if a.link == "reserved" else ("mf" if a.link == "reuse" else a.plan_rate)
     done = set()
     if os.path.exists(a.out) and os.path.getsize(a.out) > 0:
         for r in csv.DictReader(open(a.out)):
             if r.get("planner", "sa") != a.planner: continue
             done.add((r["layout"], int(r["M"]), float(r["Emax"]), int(r["K"]), int(r["seed"]), r["link"], float(r["C1"]),
-                      r["plan_rate"], r.get("shadow") or "none"))
+                      r["plan_rate"], r.get("shadow") or "none", int(r.get("S") or 1)))
     jobs = []
     for c in a.cells:
         lay, M, E = c.split(":"); M = int(M); E = float(E)
         for s in seeds(a.seeds):
             for K in a.K:
-                if (lay, M, E, K, s, a.link, a.C1, pr, a.shadow) in done: continue
-                jobs.append((lay, M, E, K, s, a.link, a.C1, a.snr0_db, a.plan_rate, a.iters, a.planner, a.shadow))
+                if (lay, M, E, K, s, a.link, a.C1, pr, a.shadow, a.S) in done: continue
+                jobs.append((lay, M, E, K, s, a.link, a.C1, a.snr0_db, a.plan_rate, a.iters, a.planner, a.shadow, a.S))
     print(f"{len(jobs)} runs ({len(done)} already in {a.out})", flush=True)
     if not jobs: sys.exit(0)
     new = not os.path.exists(a.out) or os.path.getsize(a.out) == 0
