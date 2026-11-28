@@ -1,0 +1,47 @@
+1215 rows, 45 instances
+
+== sh4: rate factor harmonic mean median 0.952 (range 0.942-0.982), min over sensors median 0.474
+  fixed    n=45 (missing 0)  vs none: moved 11% (|dK|>1 4%, median +0, range -15..+1) | vs matched: moved 16% (|dK|>1 4%, median +0, range -15..+1); J het/matched median 1.000 (range 0.772-1.327); extra stranded median +0 (max +1)
+           per layout, moved vs matched: core 27%  paper 7%  ring 13%
+  shared   n=45 (missing 0)  vs none: moved 38% (|dK|>1 20%, median +0, range -5..+1) | vs matched: moved 47% (|dK|>1 20%, median +0, range -5..+1); J het/matched median 1.000 (range 0.788-1.474); extra stranded median +0 (max +1)
+           per layout, moved vs matched: core 80%  paper 20%  ring 40%
+  reserved n=45 (missing 0)  vs none: moved 40% (|dK|>1 11%, median +0, range -3..+2) | vs matched: moved 40% (|dK|>1 11%, median +0, range -2..+2); J het/matched median 1.002 (range 0.936-1.349); extra stranded median +0 (max +2)
+           per layout, moved vs matched: core 60%  paper 33%  ring 27%
+
+== sh8: rate factor harmonic mean median 0.767 (range 0.718-0.837), min over sensors median 0.106
+  fixed    n=45 (missing 0)  vs none: moved 29% (|dK|>1 16%, median +0, range -17..+1) | vs matched: moved 44% (|dK|>1 16%, median +0, range -16..+1); J het/matched median 1.054 (range 0.925-1.864); extra stranded median +1 (max +5)
+           per layout, moved vs matched: core 67%  paper 40%  ring 27%
+  shared   n=45 (missing 0)  vs none: moved 51% (|dK|>1 27%, median +0, range -11..+2) | vs matched: moved 64% (|dK|>1 20%, median +0, range -6..+5); J het/matched median 0.980 (range 0.581-3.264); extra stranded median +2 (max +12)
+           per layout, moved vs matched: core 93%  paper 47%  ring 53%
+  reserved n=45 (missing 0)  vs none: moved 58% (|dK|>1 16%, median +0, range -4..+1) | vs matched: moved 44% (|dK|>1 9%, median +0, range -3..+1); J het/matched median 0.964 (range 0.618-1.479); extra stranded median +1 (max +19)
+           per layout, moved vs matched: core 60%  paper 40%  ring 33%
+
+== dense: rate factor harmonic mean median 1.000 (range 0.930-1.000), min over sensors median 1.000
+  fixed    n=45 (missing 0)  vs none: moved 9% (|dK|>1 4%, median +0, range -14..+0) | vs matched: moved 9% (|dK|>1 4%, median +0, range -13..+0); J het/matched median 1.000 (range 0.908-1.259); extra stranded median +0 (max +1)
+           per layout, moved vs matched: core 13%  paper 13%  ring 0%
+  shared   n=45 (missing 0)  vs none: moved 7% (|dK|>1 0%, median +0, range -1..+1) | vs matched: moved 13% (|dK|>1 0%, median +0, range -1..+1); J het/matched median 1.000 (range 0.873-1.889); extra stranded median +0 (max +5)
+           per layout, moved vs matched: core 13%  paper 13%  ring 13%
+  reserved n=45 (missing 0)  vs none: moved 0% (|dK|>1 0%, median +0, range +0..+0) | vs matched: moved 9% (|dK|>1 4%, median +0, range -2..+2); J het/matched median 1.000 (range 0.672-1.119); extra stranded median +0 (max +1)
+           per layout, moved vs matched: core 7%  paper 13%  ring 7%
+
+== high: rate factor harmonic mean median 0.078 (range 0.064-0.103), min over sensors median 0.014
+  fixed    n=45 (missing 0)  vs none: moved 27% (|dK|>1 11%, median +0, range -15..+7) | vs matched: moved 91% (|dK|>1 56%, median +2, range -1..+16); J het/matched median 0.290 (range 0.075-0.557); extra stranded median +15 (max +34)
+           per layout, moved vs matched: core 93%  paper 100%  ring 80%
+  shared   n=45 (missing 0)  vs none: moved 36% (|dK|>1 18%, median +0, range -9..+7) | vs matched: moved 98% (|dK|>1 71%, median +2, range +0..+15); J het/matched median 0.194 (range 0.076-0.350); extra stranded median +13 (max +35)
+           per layout, moved vs matched: core 100%  paper 93%  ring 100%
+  reserved n=45 (missing 0)  vs none: moved 36% (|dK|>1 9%, median +0, range -3..+2) | vs matched: moved 87% (|dK|>1 56%, median +2, range -1..+7); J het/matched median 0.140 (range 0.082-0.284); extra stranded median +17 (max +35)
+           per layout, moved vs matched: core 100%  paper 100%  ring 60%
+
+Cost of ignoring heterogeneity, on the heterogeneous surrogate curve: J_het(K_hat_baseline)/min J_het - 1
+  sh4   fixed    K from none: mean +22.6%, median +0.0%, p90 +3.8%, max +592.2%, >5%: 11% | K from matched: mean +19.1%, median +0.0%, p90 +13.4%, max +391.5%, >5%: 16%
+  sh4   shared   K from none: mean +64.8%, median +0.0%, p90 +278.7%, max +562.3%, >5%: 29% | K from matched: mean +50.4%, median +0.0%, p90 +204.8%, max +425.7%, >5%: 31%
+  sh4   reserved K from none: mean +11.5%, median +0.0%, p90 +46.1%, max +95.3%, >5%: 29% | K from matched: mean +10.2%, median +0.0%, p90 +36.2%, max +95.3%, >5%: 27%
+  sh8   fixed    K from none: mean +101.7%, median +0.0%, p90 +446.4%, max +1491.6%, >5%: 29% | K from matched: mean +76.5%, median +0.0%, p90 +348.4%, max +838.6%, >5%: 38%
+  sh8   shared   K from none: mean +65.6%, median +0.1%, p90 +267.7%, max +563.7%, >5%: 33% | K from matched: mean +32.9%, median +1.6%, p90 +112.0%, max +255.8%, >5%: 44%
+  sh8   reserved K from none: mean +27.3%, median +1.8%, p90 +83.3%, max +316.6%, >5%: 47% | K from matched: mean +18.6%, median +0.0%, p90 +31.7%, max +316.6%, >5%: 33%
+  dense fixed    K from none: mean +4.1%, median +0.0%, p90 +0.0%, max +102.0%, >5%: 7% | K from matched: mean +4.1%, median +0.0%, p90 +0.0%, max +102.0%, >5%: 7%
+  dense shared   K from none: mean +0.3%, median +0.0%, p90 +0.0%, max +9.7%, >5%: 2% | K from matched: mean +0.7%, median +0.0%, p90 +2.2%, max +9.7%, >5%: 4%
+  dense reserved K from none: mean +0.0%, median +0.0%, p90 +0.0%, max +0.0%, >5%: 0% | K from matched: mean +0.3%, median +0.0%, p90 +0.0%, max +4.1%, >5%: 0%
+  high  fixed    K from none: mean +0.3%, median +0.0%, p90 +1.2%, max +2.4%, >5%: 0% | K from matched: mean +10.2%, median +3.0%, p90 +35.2%, max +56.9%, >5%: 33%
+  high  shared   K from none: mean +0.3%, median +0.0%, p90 +0.7%, max +3.9%, >5%: 0% | K from matched: mean +13.7%, median +4.2%, p90 +36.3%, max +83.8%, >5%: 49%
+  high  reserved K from none: mean +1.2%, median +0.0%, p90 +3.3%, max +13.2%, >5%: 9% | K from matched: mean +12.7%, median +7.7%, p90 +33.1%, max +56.3%, >5%: 64%

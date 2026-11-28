@@ -21,17 +21,21 @@ usage (repo root):
   python twc/run_link.py OUT.csv --cells core:50:1.5e6 paper:100:1.5e6 --seeds 1-3 --K 2 3 4 5 6 \
       --link shared_ps --C1 0.5e6 [--snr0-db 20] [--plan-rate ps] [--iters 1200] [--procs 2]
 --planner: any run_grid planner name (default sa; cyc = C4). Rows already in OUT.csv (same planner, cell, seed, K,
-link, C1, plan rate) are skipped, so a run can be resumed."""
+link, C1, plan rate, shadow) are skipped, so a run can be resumed.
+--shadow none|sh4|sh8|dense|high (probe 5b): per-sensor SNR gain g_i from surrogate_c4_shadow.gains (own RNG stream,
+seed + 7770000). fixed: sensor i uploads at W log2(1 + SNR0 g_i); reserved: (W/K) log2(1 + K SNR0 g_i); shared_ps:
+(W/n) log2(1 + n SNR0 g_i). The planner knows each sensor's factor (site survey); under shared_ps its rate is
+Lambda'/H(K) with the time-equivalent load Lambda' = sum lam_i / rho_i, rho_i = log2(1 + SNR0 g_i)/log2(1 + SNR0)."""
 import argparse, csv, math, os, sys, time
 import numpy as np
 from multiprocessing import Pool
 from scipy.optimize import brentq
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import run_grid
 
 FIELDS = ["planner", "layout", "M", "Emax", "K", "seed", "link", "C1", "snr0_db", "plan_rate", "R_plan", "J", "J_age", "n_never",
           "H_meas", "H_pf", "P_bar", "drop_frac", "trunc_frac", "breach_frac", "reserve_dips", "mean_n", "secs",
-          "sim_version"]
+          "sim_version", "shadow"]
 _LAST = {}
 
 
@@ -54,8 +58,14 @@ def h_pf(W, Lam, K, snr0):
 
 
 def work(a):
-    lay, M, E, K, seed, link, C1, snr0_db, plan_rate, iters, planner = a
+    lay, M, E, K, seed, link, C1, snr0_db, plan_rate, iters, planner, shadow = a
     snr0 = 10 ** (snr0_db / 10); W = C1 / math.log2(1 + snr0); Lam = M * run_grid.DynParams.lam_bits
+    g = None
+    if shadow != "none":
+        from surrogate_c4_shadow import gains
+        g = gains(shadow, M, seed)
+        rho1 = np.log2(1 + snr0 * g) / math.log2(1 + snr0)
+        Lam = float((run_grid.DynParams.lam_bits / rho1).sum())       # time-equivalent load at the reference SNR
     Hpf = h_pf(W, Lam, K, snr0)
     if link == "reserved": R_plan = r_n(W, K, snr0)
     elif plan_rate == "c1": R_plan = C1
@@ -67,6 +77,10 @@ def work(a):
         p.R = R_plan
         if link == "shared_ps":
             p.link_model = "shared_ps"; p.link_W = W; p.link_snr0 = snr0
+        if g is not None:
+            n = K if link == "reserved" else 1
+            sim.field.rate_fac = np.log2(1 + n * snr0 * g) / math.log2(1 + n * snr0)
+            if link == "shared_ps": sim._g = g
         _LAST["sim"] = sim
     run_grid._SIM_HOOK = hook
     t = time.time()
@@ -78,7 +92,7 @@ def work(a):
                 J=row["J"], J_age=row["J_age"], n_never=row["n_never"], H_meas=H, H_pf=Hpf, P_bar=row["P_bar"],
                 drop_frac=row["drop_frac"], trunc_frac=row["trunc_frac"], breach_frac=row["breach_frac"],
                 reserve_dips=row["reserve_dips"], mean_n=row["mean_n"], secs=time.time() - t,
-                sim_version=row["sim_version"] + ("+ps" if link == "shared_ps" else ""))
+                sim_version=row["sim_version"] + ("+ps" if link == "shared_ps" else ""), shadow=shadow)
 
 
 def seeds(s):
@@ -94,6 +108,7 @@ if __name__ == "__main__":
     ap.add_argument("--C1", type=float, required=True); ap.add_argument("--snr0-db", type=float, default=20.0)
     ap.add_argument("--plan-rate", default="ps"); ap.add_argument("--iters", type=int, default=1200)
     ap.add_argument("--procs", type=int, default=2); ap.add_argument("--planner", default="sa")
+    ap.add_argument("--shadow", default="none")
     a = ap.parse_args()
     pr = "exact" if a.link == "reserved" else a.plan_rate
     done = set()
@@ -101,14 +116,14 @@ if __name__ == "__main__":
         for r in csv.DictReader(open(a.out)):
             if r.get("planner", "sa") != a.planner: continue
             done.add((r["layout"], int(r["M"]), float(r["Emax"]), int(r["K"]), int(r["seed"]), r["link"], float(r["C1"]),
-                      r["plan_rate"]))
+                      r["plan_rate"], r.get("shadow") or "none"))
     jobs = []
     for c in a.cells:
         lay, M, E = c.split(":"); M = int(M); E = float(E)
         for s in seeds(a.seeds):
             for K in a.K:
-                if (lay, M, E, K, s, a.link, a.C1, pr) in done: continue
-                jobs.append((lay, M, E, K, s, a.link, a.C1, a.snr0_db, a.plan_rate, a.iters, a.planner))
+                if (lay, M, E, K, s, a.link, a.C1, pr, a.shadow) in done: continue
+                jobs.append((lay, M, E, K, s, a.link, a.C1, a.snr0_db, a.plan_rate, a.iters, a.planner, a.shadow))
     print(f"{len(jobs)} runs ({len(done)} already in {a.out})", flush=True)
     if not jobs: sys.exit(0)
     new = not os.path.exists(a.out) or os.path.getsize(a.out) == 0

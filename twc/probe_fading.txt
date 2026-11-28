@@ -1,0 +1,38 @@
+Q1. ergodic ratio C_erg(n)/C(n) = E[log2(1 + n S |h|^2)] / log2(1 + n S)
+  SNR0 10 dB
+    Rayleigh      n=1:0.840  n=2:0.852  n=4:0.866  n=8:0.880  n=16:0.892   spread 0.052
+    Rician 3 dB   n=1:0.897  n=2:0.906  n=4:0.915  n=8:0.924  n=16:0.933   spread 0.036
+    Rician 10 dB  n=1:0.968  n=2:0.972  n=4:0.976  n=8:0.979  n=16:0.982   spread 0.013
+    Rician 15 dB  n=1:0.989  n=2:0.991  n=4:0.992  n=8:0.993  n=16:0.994   spread 0.005
+  SNR0 20 dB
+    Rayleigh      n=1:0.884  n=2:0.896  n=4:0.906  n=8:0.915  n=16:0.922   spread 0.039
+    Rician 3 dB   n=1:0.927  n=2:0.935  n=4:0.942  n=8:0.947  n=16:0.952   spread 0.025
+    Rician 10 dB  n=1:0.980  n=2:0.982  n=4:0.984  n=8:0.986  n=16:0.987   spread 0.007
+    Rician 15 dB  n=1:0.993  n=2:0.994  n=4:0.995  n=8:0.995  n=16:0.996   spread 0.002
+  SNR0 30 dB
+    Rayleigh      n=1:0.917  n=2:0.925  n=4:0.931  n=8:0.936  n=16:0.940   spread 0.023
+    Rician 3 dB   n=1:0.949  n=2:0.953  n=4:0.957  n=8:0.960  n=16:0.963   spread 0.014
+    Rician 10 dB  n=1:0.986  n=2:0.987  n=4:0.989  n=8:0.989  n=16:0.990   spread 0.004
+    Rician 15 dB  n=1:0.996  n=2:0.996  n=4:0.996  n=8:0.997  n=16:0.997   spread 0.001
+
+Q2. product-form hover load H(K): faded C(n) vs matched level (C(n) x C_erg(1)/C(1)); Lambda/C1 as stated
+  SNR0 20 dB, Lambda/C1 0.5, Rayleigh      K2: 0.688/0.692 (-0.6%)  K4: 0.778/0.787 (-1.1%)  K8: 0.839/0.852 (-1.5%)  K16: 0.877/0.893 (-1.8%)  K32: 0.898/0.916 (-2.0%)
+  SNR0 20 dB, Lambda/C1 0.5, Rician 3 dB   K2: 0.651/0.653 (-0.4%)  K4: 0.733/0.738 (-0.7%)  K8: 0.788/0.795 (-0.9%)  K16: 0.821/0.830 (-1.1%)  K32: 0.841/0.850 (-1.2%)
+  SNR0 20 dB, Lambda/C1 0.5, Rician 10 dB  K2: 0.611/0.612 (-0.1%)  K4: 0.684/0.686 (-0.2%)  K8: 0.733/0.735 (-0.2%)  K16: 0.763/0.765 (-0.3%)  K32: 0.779/0.782 (-0.3%)
+  SNR0 20 dB, Lambda/C1 0.5, Rician 15 dB  K2: 0.602/0.602 (-0.0%)  K4: 0.673/0.674 (-0.1%)  K8: 0.720/0.721 (-0.1%)  K16: 0.749/0.750 (-0.1%)  K32: 0.765/0.766 (-0.1%)
+  SNR0 20 dB, Lambda/C1 1.0, Rayleigh      K2: 1.846/1.904 (-3.0%)  K4: 2.389/2.487 (-4.0%)  K8: 2.854/3.007 (-5.1%)  K16: 3.228/3.435 (-6.1%)  K32: 3.503/3.761 (-6.9%)
+  SNR0 20 dB, Lambda/C1 1.0, Rician 3 dB   K2: 1.684/1.706 (-1.3%)  K4: 2.182/2.229 (-2.1%)  K8: 2.599/2.675 (-2.8%)  K16: 2.929/3.033 (-3.4%)  K32: 3.168/3.297 (-3.9%)
+  SNR0 20 dB, Lambda/C1 1.0, Rician 10 dB  K2: 1.538/1.542 (-0.3%)  K4: 1.978/1.989 (-0.5%)  K8: 2.344/2.361 (-0.7%)  K16: 2.629/2.653 (-0.9%)  K32: 2.832/2.861 (-1.0%)
+  SNR0 20 dB, Lambda/C1 1.0, Rician 15 dB  K2: 1.506/1.507 (-0.1%)  K4: 1.933/1.936 (-0.2%)  K8: 2.287/2.293 (-0.2%)  K16: 2.562/2.569 (-0.3%)  K32: 2.757/2.766 (-0.3%)
+
+Q3. quasi-static fading: mean dwell / dwell without fading, restricted to |h|^2 > eps (diverges as eps -> 0)
+  SNR0 20 dB Rayleigh      eps 1e-02: 1.25 (P below 1.0e-02)  eps 1e-04: 1.49 (P below 1.0e-04)  eps 1e-06: 1.70 (P below 1.0e-06)  eps 1e-08: 1.91 (P below 1.0e-08)
+  SNR0 20 dB Rician 3 dB   eps 1e-02: 1.15 (P below 4.1e-03)  eps 1e-04: 1.25 (P below 4.1e-05)  eps 1e-06: 1.33 (P below 4.1e-07)  eps 1e-08: 1.42 (P below 4.1e-09)
+  SNR0 20 dB Rician 10 dB  eps 1e-02: 1.03 (P below 7.8e-06)  eps 1e-04: 1.03 (P below 5.0e-08)  eps 1e-06: 1.03 (P below 5.0e-10)  eps 1e-08: 1.03 (P below 5.0e-12)
+  SNR0 20 dB Rician 15 dB  eps 1e-02: 1.01 (P below 1.3e-13)  eps 1e-04: 1.01 (P below 6.3e-17)  eps 1e-06: 1.01 (P below 6.0e-19)  eps 1e-08: 1.01 (P below 6.0e-21)
+
+Q4. Al-Hourani P_LoS at elevation 90 deg (UAV directly above the sensor)
+  suburban        P_LoS = 1.0000
+  urban           P_LoS = 1.0000
+  dense urban     P_LoS = 0.9977
+  highrise urban  P_LoS = 0.8478

@@ -424,7 +424,8 @@ class SensorField:
     def dwell_time(self, i: int) -> float:
         """Hover time to drain sensor i. UNKNOWN to the planner before arrival
         (CONTEXT_60 §1.11) -- planners must use an estimate, not this."""
-        return self.backlog[i] / self.p.R
+        rf = getattr(self, "rate_fac", None)        # twc-explore: per-sensor link factor (None = paper model)
+        return self.backlog[i] / (self.p.R if rf is None else self.p.R * rf[i])
 
     def p_live_prior(self) -> np.ndarray:
         """Stationary P(event live) from known rates: 1 - exp(-nu*tau) (v2; legacy: nu*tau/(1+nu*tau))."""
@@ -643,6 +644,8 @@ class DynSim:
         self._depart_skips = 0         # v2.2: departures turned home because next stop + return was unaffordable
         self._reserve_used_max = 0.0   # J, worst reserve draw
         self._seq = 0               # heap tiebreaker
+        self._up_j: dict = {}       # shared_ps only: k -> sensor being uploaded (per-sensor gain, twc-explore)
+        self._g = None              # per-sensor SNR gain (twc-explore; None = every sensor at link_snr0)
         self._up: dict = {}         # shared_ps only: k -> bits still to upload for the drone hovering now
         self._up_t = 0.0            # shared_ps only: time the remaining bits were last brought up to date
         self._H_int = 0.0           # shared_ps only: post-burn-in integral of the number of concurrent uploads
@@ -691,17 +694,19 @@ class DynSim:
                      "dwell", "tour_len", "n_visited", "phase", "leg_t0", "leg_len", "served", "up_t0")
 
     # -- shared uplink band (link_model == "shared_ps") ---------------------
-    def _rate_n(self, n: int) -> float:
-        """Rate of each of n concurrent uploads sharing the band equally."""
+    def _rate_n(self, n: int, j=None) -> float:
+        """Rate of each of n concurrent uploads sharing the band equally (sensor j's own SNR gain if set)."""
         p = self.p
-        return (p.link_W / n) * math.log2(1.0 + n * p.link_snr0)
+        g = 1.0 if (self._g is None or j is None) else self._g[j]
+        return (p.link_W / n) * math.log2(1.0 + n * p.link_snr0 * g)
 
     def _ps_advance(self, t: float) -> None:
         """Drain every active upload from self._up_t to t at the current shared rate; integrate the count."""
         n = len(self._up)
         if n and t > self._up_t:
-            r = self._rate_n(n); dt = t - self._up_t
+            dt = t - self._up_t
             for kk in self._up:
+                r = self._rate_n(n, self._up_j.get(kk))
                 self._up[kk] = max(self._up[kk] - r * dt, 0.0)
             a, b = max(self._up_t, self.p.T_burnin), min(t, self.p.T_horizon)
             if b > a: self._H_int += n * (b - a)
@@ -711,9 +716,8 @@ class DynSim:
         """New end time for every active upload at the current number of uploads (supersedes the old ones)."""
         n = len(self._up)
         if not n: return
-        r = self._rate_n(n)
         for kk, rem in self._up.items():
-            self._push(t + rem / r, ("dwell_end",), kk)
+            self._push(t + rem / self._rate_n(n, self._up_j.get(kk)), ("dwell_end",), kk)
 
     def _plan(self, k: int, t: float, start, E_rem: float, elapsed_frac: float, iters=None, own_done=()):
         """Build a SortieRequest from the CURRENT fleet state and return a route.
@@ -730,6 +734,8 @@ class DynSim:
             dwell_est = np.minimum(age * lam, p.B_bits) / p.R
         else:
             dwell_est = np.minimum((age + elapsed_frac * max(Ts, p.t_c)) * lam, p.B_bits) / p.R
+        rf = getattr(F, "rate_fac", None)            # twc-explore: planner knows each sensor's link factor
+        if rf is not None: dwell_est = dwell_est / rf
         excluded = None; eta = None
         if self.coordinate:
             eta = np.full(p.M, np.inf)
@@ -742,7 +748,7 @@ class DynSim:
                     cur = other.pos + (F.pos[other.route[other.ri]] - other.pos) * fr
                 for j in other.route[other.ri:]:
                     tt += float(np.linalg.norm(F.pos[j] - cur)) / p.v; cur = F.pos[j]
-                    tt += np.minimum(age[j] * lam[j], p.B_bits) / p.R
+                    tt += np.minimum(age[j] * lam[j], p.B_bits) / p.R / (1.0 if rf is None else rf[j])
                     eta[j] = min(eta[j], tt)
             if p.coord_mode == "exclude":
                 excluded = np.isfinite(eta)
@@ -832,7 +838,9 @@ class DynSim:
         w = F.wi_base * (1 + (p.event_gain - 1) * b) if b is not None else F.wi_base
         d_here = np.linalg.norm(F.pos - here, axis=1)
         d_home = np.linalg.norm(F.pos - p.home, axis=1)
-        need = p.e_fly(d_here + d_home) + p.e_hover(np.minimum(age * F.lam_est, p.B_bits) / p.R)
+        rf = getattr(F, "rate_fac", None)
+        need = p.e_fly(d_here + d_home) + p.e_hover(np.minimum(age * F.lam_est, p.B_bits) / p.R
+                                                    / (1.0 if rf is None else rf))
         feas = (~claimed) & (need <= E_now) & (np.arange(p.M) != j_old)
         if not feas.any():
             return False
@@ -915,7 +923,7 @@ class DynSim:
                     raise ValueError("link_model='shared_ps' needs the event-driven dwell (legacy_clock=False)")
                 # shared_ps: the true dwell depends on future contention; the reserve check uses the rate at the
                 # current number of uploads plus this one, and the hover is charged when the upload ends.
-                td_true = (self.field.backlog[j] / self._rate_n(len(self._up) + 1)) if ps else self.field.dwell_time(j)
+                td_true = (self.field.backlog[j] / self._rate_n(len(self._up) + 1, j)) if ps else self.field.dwell_time(j)
                 d_home = float(np.linalg.norm(self.field.pos[j] - p.home))
                 dist_leg = action[2]
                 e_step = p.e_fly(dist_leg) + p.e_hover(td_true)
@@ -973,7 +981,7 @@ class DynSim:
                 elif ps:
                     d.phase = "dwell"
                     self._ps_advance(t_event)            # others' remaining bits up to now, at the old share
-                    self._up[k] = bits; d.up_t0 = t_event
+                    self._up[k] = bits; self._up_j[k] = j; d.up_t0 = t_event
                     self._ps_reschedule(t_event)         # every active upload slows to the new share
                 else:
                     d.phase = "dwell"            # not divertible while hovering
@@ -983,7 +991,7 @@ class DynSim:
             elif action[0] == "dwell_end":
                 if p.link_model == "shared_ps":
                     self._ps_advance(t_event)
-                    self._up.pop(k, None)
+                    self._up.pop(k, None); self._up_j.pop(k, None)
                     td = t_event - d.up_t0
                     d.dwell += td
                     d.E -= p.e_hover(td)
