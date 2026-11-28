@@ -39,11 +39,13 @@ were poor (mean regret 44%).
 - S3 regret of the reserved-link K_hat (expected poor).
 - Measured hover load H vs the product form (overflow-corrected), shared link.
 
-## Note added after registration, before any run (28 Nov)
+## Note added after registration (28 Nov)
 The predictions file has no K_hat for 10 of 135 rows: ring M100 C1 0.5 Mb/s, shared and reserved links, all five
 seeds (the surrogate finds no feasible K: a territory's hover share reaches 1). P1 is therefore reported two ways:
 over the instances with predictions, and strictly over all 45 with a missing prediction counted as a miss. The pass
 threshold applies to the strict count. Nothing else changed; the predictions file is untouched.
+Correction: this note was written about one minute after the runs had started (before any result was read) and
+was committed only with the results (830ef0b), not before the runs. The strict count is the harsher reading.
 
 ## Seen data behind the design
 The surrogate and both pass thresholds were chosen after the validation runs on seeds 1-2 (twc/validate_c4.csv,
