@@ -1,0 +1,22 @@
+
+== sh4
+  fixed     n=45: optimum moved 13% (|dK|>1 0%, median +0, range -1..+1); cost of sizing without shadowing: mean +0.7%, median +0.0%, p90 +1.1%, max +12.9%, >5% in 7%; min J het/none median 1.010 (0.961-1.161); optimum on top edge 0
+     per cell (moved, mean cost): core100@100 0/5 +0.0%  core100@500 1/5 +0.1%  core200@100 0/5 +0.0%  paper100@100 0/5 +0.0%  paper100@500 2/5 +3.9%  paper200@100 2/5 +0.7%  ring100@100 0/5 +0.0%  ring100@500 0/5 +0.0%  ring200@100 1/5 +1.4%
+     surrogate K_hat regret on the simulated shadowed curve: het: mean +6.0% median +0.0% max +43.2% (n 45)  none: mean +4.0% median +0.0% max +43.2% (n 45)  matched: mean +6.4% median +0.0% max +43.2% (n 45)
+  shared_ps n=45: optimum moved 47% (|dK|>1 22%, median +0, range -3..+7); cost of sizing without shadowing: mean +4.0%, median +0.0%, p90 +12.8%, max +31.2%, >5% in 27%; min J het/none median 1.055 (0.947-1.241); optimum on top edge 0
+     per cell (moved, mean cost): core100@100 1/5 +0.2%  core100@500 3/5 +7.6%  core200@100 3/5 +6.0%  paper100@100 3/5 +4.5%  paper100@500 2/5 +1.8%  paper200@100 4/5 +6.2%  ring100@100 2/5 +3.4%  ring100@500 0/5 +0.0%  ring200@100 3/5 +6.0%
+     surrogate K_hat regret on the simulated shadowed curve: het: mean +14.3% median +8.2% max +135.5% (n 45)  none: mean +6.4% median +4.8% max +21.5% (n 45)  matched: mean +10.4% median +7.4% max +108.6% (n 45)
+  reserved  n=45: optimum moved 16% (|dK|>1 2%, median +0, range -1..+2); cost of sizing without shadowing: mean +0.4%, median +0.0%, p90 +0.3%, max +10.2%, >5% in 2%; min J het/none median 1.017 (0.956-1.192); optimum on top edge 0
+     per cell (moved, mean cost): core100@100 1/5 +0.6%  core100@500 1/5 +2.0%  core200@100 2/5 +0.7%  paper100@100 0/5 +0.0%  paper100@500 0/5 +0.0%  paper200@100 1/5 +0.3%  ring100@100 0/5 +0.0%  ring100@500 0/5 +0.0%  ring200@100 2/5 +0.1%
+     surrogate K_hat regret on the simulated shadowed curve: het: mean +3.2% median +0.0% max +31.8% (n 45)  none: mean +3.2% median +0.0% max +33.2% (n 45)  matched: mean +3.5% median +0.0% max +33.2% (n 45)
+
+== sh8
+  fixed     n=45: optimum moved 27% (|dK|>1 9%, median +0, range -4..+2); cost of sizing without shadowing: mean +2.7%, median +0.0%, p90 +5.9%, max +75.9%, >5% in 13%; min J het/none median 1.175 (0.994-1.628); optimum on top edge 0
+     per cell (moved, mean cost): core100@100 0/5 +0.0%  core100@500 3/5 +16.8%  core200@100 1/5 +0.4%  paper100@100 1/5 +0.5%  paper100@500 3/5 +3.1%  paper200@100 1/5 +0.1%  ring100@100 0/5 +0.0%  ring100@500 0/5 +0.0%  ring200@100 3/5 +3.8%
+     surrogate K_hat regret on the simulated shadowed curve: het: mean +8.5% median +0.6% max +42.2% (n 45)  none: mean +3.3% median +0.0% max +52.2% (n 45)  matched: mean +5.1% median +0.9% max +52.2% (n 45)
+  shared_ps n=45: optimum moved 53% (|dK|>1 24%, median +0, range -6..+7); cost of sizing without shadowing: mean +9.5%, median +1.4%, p90 +26.2%, max +90.1%, >5% in 29%; min J het/none median 1.286 (1.006-3.511); optimum on top edge 0
+     per cell (moved, mean cost): core100@100 3/5 +19.0%  core100@500 5/5 +20.2%  core200@100 3/5 +23.2%  paper100@100 2/5 +4.3%  paper100@500 2/5 +1.9%  paper200@100 3/5 +9.0%  ring100@100 2/5 +1.2%  ring100@500 0/5 +0.0%  ring200@100 4/5 +6.5%
+     surrogate K_hat regret on the simulated shadowed curve: het: mean +26.0% median +12.7% max +151.3% (n 45)  none: mean +6.8% median +3.1% max +58.1% (n 45)  matched: mean +10.0% median +4.1% max +96.1% (n 45)
+  reserved  n=45: optimum moved 33% (|dK|>1 7%, median +0, range -3..+2); cost of sizing without shadowing: mean +1.4%, median +0.0%, p90 +4.2%, max +17.3%, >5% in 7%; min J het/none median 1.145 (1.011-1.814); optimum on top edge 0
+     per cell (moved, mean cost): core100@100 0/5 +0.0%  core100@500 4/5 +7.7%  core200@100 4/5 +2.1%  paper100@100 0/5 +0.0%  paper100@500 4/5 +1.7%  paper200@100 1/5 +0.3%  ring100@100 0/5 +0.0%  ring100@500 0/5 +0.0%  ring200@100 2/5 +0.8%
+     surrogate K_hat regret on the simulated shadowed curve: het: mean +8.0% median +0.0% max +91.0% (n 45)  none: mean +2.6% median +0.0% max +22.4% (n 45)  matched: mean +3.0% median +0.0% max +35.5% (n 45)
