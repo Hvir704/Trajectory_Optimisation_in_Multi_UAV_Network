@@ -104,7 +104,9 @@ def score():
         f, sh = i + ("fixed",), i + ("shared",)
         if f in opt and sh in opt and P[f] is not None and P[sh] is not None:
             p1.append(abs((P[sh] - P[f]) - (opt[sh] - opt[f])) <= 1)
-    print(f"\nP1 shared-band shift within one UAV: {sum(p1)}/{len(p1)} = {np.mean(p1):.0%}  (pass >= 70%)")
+    n_all = sum(1 for i in inst if i + ("fixed",) in opt and i + ("shared",) in opt)
+    print(f"\nP1 shared-band shift within one UAV: {sum(p1)}/{len(p1)} = {np.mean(p1):.0%} of instances with predictions; "
+          f"strict (no prediction = miss): {sum(p1)}/{n_all} = {sum(p1) / n_all:.0%}  (pass >= 70%)")
     for link in LINKS:
         R = [regret(k) for k in S if k[4] == link and regret(k) is not None]
         reg = np.array([x[0] for x in R]); approx = sum(x[1] for x in R)
@@ -136,9 +138,11 @@ def score():
     for (lay, M, E, C1) in CELLS:
         ii = [i for i in inst if i[:3] == (lay, M, C1)]
         h = [abs((P[i + ("shared",)] - P[i + ("fixed",)]) - (opt[i + ("shared",)] - opt[i + ("fixed",)])) <= 1
-             for i in ii if i + ("shared",) in opt and i + ("fixed",) in opt]
-        rg = [regret(i + ("shared",))[0] for i in ii if i + ("shared",) in S]
-        print(f"   {lay:5s} M{M} C1 {C1/1e6:g}: {sum(h)}/{len(h)}, {np.mean(rg):+.1%}" if h else f"   {lay} M{M} C1 {C1/1e6:g}: -")
+             for i in ii if i + ("shared",) in opt and i + ("fixed",) in opt
+             and P[i + ("shared",)] is not None and P[i + ("fixed",)] is not None]
+        rg = [regret(i + ("shared",))[0] for i in ii if i + ("shared",) in S and P[i + ("shared",)] is not None]
+        print(f"   {lay:5s} M{M} C1 {C1/1e6:g}: {sum(h)}/{len(h)}, {np.mean(rg):+.1%}" if h else
+              f"   {lay:5s} M{M} C1 {C1/1e6:g}: no shared-link prediction (surrogate infeasible)")
 
 
 if __name__ == "__main__":
