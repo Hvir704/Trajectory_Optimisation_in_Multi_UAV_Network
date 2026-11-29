@@ -76,6 +76,8 @@ class DynParams:
     # an upload gets (W/S) log2(1 + S snr0 / (1 + S snr0 I)), I = sum of (h^2/(h^2+d^2))^(alpha/2) over the other
     # co-channel uploads in progress (d = horizontal distance from the interfering sensor to this sensor).
     link_S: int = 1
+    # twc-explore (probe 7): record a trace for post-hoc delivery-age analysis (waypoints, visits, landings)
+    trace: bool = False
     link_h: float = 100.0
     link_alpha: float = 2.0
     # CONTEXT_65 §4: was 6e6, which saturated in 20 min against 17-67 min revisit
@@ -652,6 +654,8 @@ class DynSim:
         self._seq = 0               # heap tiebreaker
         self._up_j: dict = {}       # shared_ps only: k -> sensor being uploaded (per-sensor gain, twc-explore)
         self._g = None              # per-sensor SNR gain (twc-explore; None = every sensor at link_snr0)
+        self.trace = ({"wp": {}, "visit": [], "land": []} if p.trace else None)   # probe 7 (twc-explore)
+        self._tr_open: dict = {}    # k -> index of the visit whose upload is in progress
         self._col = None            # reuse only: sub-band colour per UAV (set lazily through self._col_fn)
         self._col_fn = None
         self._up: dict = {}         # shared_ps only: k -> bits still to upload for the drone hovering now
@@ -815,6 +819,7 @@ class DynSim:
         p = self.p
         d = self._Drone()
         d.pos = p.home.copy(); d.E = p.E_usable; d.t_launch = t
+        if self.trace is not None: self.trace["wp"].setdefault(k, []).append((t, float(p.home[0]), float(p.home[1])))
         d.commute = d.travel = d.dwell = d.tour_len = 0.0
         d.n_visited = 0; d.phase = "flying"; d.route, d.ri = [], 0; d.served = []
         d.leg_t0 = t; d.leg_len = 0.0
@@ -884,6 +889,7 @@ class DynSim:
         if d.n_visited == 0: d.commute += sunk / p.v
         else: d.travel += sunk / p.v; d.tour_len += sunk
         d.pos = here
+        if self.trace is not None: self.trace["wp"].setdefault(k, []).append((t, float(here[0]), float(here[1])))
         d.route = d.route[:d.ri] + [j_new]                    # new target; rest is replanned on arrival
         t_next, nxt = self._next_event_time(d)                # leg from `here`, starting now
         self._push(t_next, nxt, k)
@@ -964,6 +970,8 @@ class DynSim:
                         if d.n_visited == 0: d.commute += dist_leg / p.v
                         else: d.travel += dist_leg / p.v; d.tour_len += dist_leg
                         d.pos = self.field.pos[j].copy()
+                        if self.trace is not None:
+                            self.trace["wp"].setdefault(k, []).append((t_event, float(d.pos[0]), float(d.pos[1])))
                     if d.ri < len(d.route) - 1:
                         # nodes remained in the PLANNED route beyond this one:
                         # a genuine mid-route truncation (CONTEXT_69), not just
@@ -990,6 +998,11 @@ class DynSim:
                         self._n_dup_post += 1
                 bits = float(self.field.backlog[j])
                 td = self.field.visit(t_event, j)
+                if self.trace is not None:
+                    pj = self.field.pos[j]
+                    self.trace["wp"].setdefault(k, []).append((t_event, float(pj[0]), float(pj[1])))
+                    self.trace["visit"].append([k, j, t_event, None, bits])
+                    self._tr_open[k] = len(self.trace["visit"]) - 1
                 if ps:
                     d.E -= p.e_fly(dist_leg)             # hover energy is charged at dwell_end
                 else:
@@ -1023,6 +1036,10 @@ class DynSim:
                     d.dwell += td
                     d.E -= p.e_hover(td)
                     self._ps_reschedule(t_event)         # the remaining uploads speed up
+                if self.trace is not None:
+                    self.trace["wp"].setdefault(k, []).append((t_event, float(d.pos[0]), float(d.pos[1])))
+                    i_open = self._tr_open.pop(k, None)
+                    if i_open is not None: self.trace["visit"][i_open][3] = t_event
                 d.phase = "flying"
                 if p.replan_mode == "per_leg":
                     self._replan(k, d, t_event)
@@ -1038,6 +1055,9 @@ class DynSim:
                     self._reserve_used_max = max(self._reserve_used_max, -d.E)
                     if -d.E > p.rho * p.E_each: self._reserve_violations += 1
                 self.field.expire_check(t_event)
+                if self.trace is not None:
+                    self.trace["wp"].setdefault(k, []).append((t_event, float(p.home[0]), float(p.home[1])))
+                    self.trace["land"].append((k, t_event))
 
                 rec = SortieRecord(
                     t_launch=d.t_launch, t_land=t_event, n_visited=d.n_visited,

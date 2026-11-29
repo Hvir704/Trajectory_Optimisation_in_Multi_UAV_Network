@@ -1,0 +1,9 @@
+relay config | measured (J_relay - J_collect)/(J_carry - J_collect): median | predicted: median | median |pred - meas| / (J_carry - J_collect) | K*: sim-relay vs theory-on-sim-collect within one
+  W 100 kHz, 0 dB at 1 km, fs     | 0.85 | 0.97 | 0.079 (p90 0.189, corr 0.82) | 83% within one, regret mean +0.6% max +3.2%
+  W 100 kHz, 10 dB at 1 km, fs     | 0.60 | 0.62 | 0.109 (p90 0.229, corr 0.94) | 94% within one, regret mean +0.2% max +2.7%
+  W 100 kHz, 20 dB at 1 km, fs     | 0.30 | 0.05 | 0.057 (p90 0.282, corr 0.91) | 94% within one, regret mean +0.2% max +4.2%
+  W 1000 kHz, 0 dB at 1 km, fs     | 0.08 | 0.05 | 0.027 (p90 0.124, corr 0.99) | 100% within one, regret mean +0.1% max +1.6%
+  W 1000 kHz, 0 dB at 1 km, urban  | 0.09 | 0.06 | 0.028 (p90 0.141, corr 0.98) | 100% within one, regret mean +0.1% max +1.6%
+  W 1000 kHz, 10 dB at 1 km, fs     | 0.02 | 0.01 | 0.017 (p90 0.157, corr 0.90) | 100% within one, regret mean +0.4% max +6.1%
+  W 1000 kHz, 10 dB at 1 km, urban  | 0.02 | 0.01 | 0.018 (p90 0.166, corr 0.88) | 100% within one, regret mean +0.5% max +6.8%
+  W 1000 kHz, 20 dB at 1 km, urban  | 0.02 | 0.00 | 0.014 (p90 0.019, corr 0.95) | 100% within one, regret mean +0.0% max +0.0%
