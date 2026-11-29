@@ -1,0 +1,72 @@
+
+== Wt 200 kHz, backhaul received power / N0 at 1 km 1e+07 Hz: 12 instances
+   joint-optimal beta: [0.35, 0.35, 0.5, 0.5, 0.5, 0.5, 0.7, 0.7, 0.7, 0.7, 0.9, 0.9]  (interior = not the smallest or largest swept: 10/12)
+   collection-age design (beta, K): regret on delivered age mean +20.8% median +6.5% max +60.2%; K - K*_joint median +0 (-2..+0)
+   beta = max, K by collection age: regret on delivered age mean +21.7% median +7.9% max +60.2%; K - K*_joint median +0 (-2..+0)
+   beta joint, K by collection age: regret on delivered age mean +0.7% median +0.0% max +5.6%; K - K*_joint median +0 (-2..+0)
+      ('core', '100', '1'): joint (beta 0.5, K 5) J 1.37e+05 | collection design (beta 0.9, K 5) x1.50
+      ('core', '100', '2'): joint (beta 0.5, K 6) J 1.22e+05 | collection design (beta 0.9, K 6) x1.60
+      ('core', '200', '1'): joint (beta 0.35, K 12) J 2.16e+05 | collection design (beta 0.9, K 12) x1.55
+      ('core', '200', '2'): joint (beta 0.35, K 10) J 2.38e+05 | collection design (beta 0.9, K 10) x1.51
+      ('paper', '100', '1'): joint (beta 0.5, K 4) J 6.72e+05 | collection design (beta 0.7, K 4) x1.01
+      ('paper', '100', '2'): joint (beta 0.7, K 4) J 6.6e+05 | collection design (beta 0.9, K 4) x1.03
+      ('paper', '200', '1'): joint (beta 0.5, K 9) J 1.01e+06 | collection design (beta 0.9, K 9) x1.08
+      ('paper', '200', '2'): joint (beta 0.7, K 9) J 1.12e+06 | collection design (beta 0.9, K 8) x1.07
+      ('ring', '100', '1'): joint (beta 0.7, K 3) J 9.08e+05 | collection design (beta 0.9, K 3) x1.05
+      ('ring', '100', '2'): joint (beta 0.9, K 4) J 9.4e+05 | collection design (beta 0.9, K 3) x1.03
+      ('ring', '200', '1'): joint (beta 0.9, K 7) J 1.54e+06 | collection design (beta 0.9, K 5) x1.06
+      ('ring', '200', '2'): joint (beta 0.7, K 6) J 1.42e+06 | collection design (beta 0.9, K 6) x1.01
+
+== Wt 1000 kHz, backhaul received power / N0 at 1 km 1e+07 Hz: 12 instances
+   joint-optimal beta: [0.2, 0.35, 0.5, 0.5, 0.5, 0.5, 0.5, 0.7, 0.7, 0.7, 0.7, 0.7]  (interior = not the smallest or largest swept: 12/12)
+   collection-age design (beta, K): regret on delivered age mean +12.0% median +8.8% max +30.2%; K - K*_joint median +0 (-2..+1)
+   beta = max, K by collection age: regret on delivered age mean +16.2% median +17.7% max +30.2%; K - K*_joint median +0 (-1..+1)
+   beta joint, K by collection age: regret on delivered age mean +0.2% median +0.0% max +2.0%; K - K*_joint median +0 (-1..+0)
+      ('core', '100', '1'): joint (beta 0.7, K 5) J 1.25e+05 | collection design (beta 0.9, K 5) x1.02
+      ('core', '100', '2'): joint (beta 0.7, K 6) J 1.1e+05 | collection design (beta 0.7, K 6) x1.00
+      ('core', '200', '1'): joint (beta 0.5, K 12) J 1.77e+05 | collection design (beta 0.9, K 12) x1.27
+      ('core', '200', '2'): joint (beta 0.7, K 10) J 1.94e+05 | collection design (beta 0.7, K 10) x1.00
+      ('paper', '100', '1'): joint (beta 0.5, K 4) J 4.96e+05 | collection design (beta 0.9, K 4) x1.10
+      ('paper', '100', '2'): joint (beta 0.5, K 4) J 4.72e+05 | collection design (beta 0.5, K 4) x1.00
+      ('paper', '200', '1'): joint (beta 0.7, K 9) J 6.67e+05 | collection design (beta 0.9, K 9) x1.30
+      ('paper', '200', '2'): joint (beta 0.7, K 9) J 7.06e+05 | collection design (beta 0.9, K 8) x1.27
+      ('ring', '100', '1'): joint (beta 0.5, K 4) J 7.01e+05 | collection design (beta 0.9, K 4) x1.03
+      ('ring', '100', '2'): joint (beta 0.35, K 4) J 6.98e+05 | collection design (beta 0.7, K 2) x1.14
+      ('ring', '200', '1'): joint (beta 0.2, K 6) J 1.02e+06 | collection design (beta 0.7, K 6) x1.08
+      ('ring', '200', '2'): joint (beta 0.5, K 6) J 9.47e+05 | collection design (beta 0.9, K 7) x1.23
+
+== Wt 200 kHz, backhaul received power / N0 at 1 km 1e+08 Hz: 12 instances
+   joint-optimal beta: [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.7, 0.7, 0.7]  (interior = not the smallest or largest swept: 12/12)
+   collection-age design (beta, K): regret on delivered age mean +25.5% median +14.4% max +64.3%; K - K*_joint median +0 (-2..+0)
+   beta = max, K by collection age: regret on delivered age mean +27.2% median +18.1% max +64.3%; K - K*_joint median +0 (-2..+0)
+   beta joint, K by collection age: regret on delivered age mean +1.0% median +0.0% max +12.2%; K - K*_joint median +0 (-3..+0)
+      ('core', '100', '1'): joint (beta 0.5, K 5) J 1.34e+05 | collection design (beta 0.9, K 5) x1.43
+      ('core', '100', '2'): joint (beta 0.5, K 6) J 1.19e+05 | collection design (beta 0.9, K 6) x1.52
+      ('core', '200', '1'): joint (beta 0.5, K 12) J 1.98e+05 | collection design (beta 0.9, K 12) x1.64
+      ('core', '200', '2'): joint (beta 0.5, K 10) J 2.19e+05 | collection design (beta 0.9, K 10) x1.58
+      ('paper', '100', '1'): joint (beta 0.5, K 4) J 6.03e+05 | collection design (beta 0.7, K 4) x1.01
+      ('paper', '100', '2'): joint (beta 0.7, K 4) J 5.87e+05 | collection design (beta 0.9, K 4) x1.10
+      ('paper', '200', '1'): joint (beta 0.5, K 9) J 8.94e+05 | collection design (beta 0.9, K 9) x1.20
+      ('paper', '200', '2'): joint (beta 0.5, K 8) J 1.01e+06 | collection design (beta 0.9, K 8) x1.16
+      ('ring', '100', '1'): joint (beta 0.7, K 3) J 8.21e+05 | collection design (beta 0.9, K 3) x1.13
+      ('ring', '100', '2'): joint (beta 0.5, K 3) J 8.4e+05 | collection design (beta 0.9, K 3) x1.12
+      ('ring', '200', '1'): joint (beta 0.5, K 7) J 1.43e+06 | collection design (beta 0.9, K 5) x1.11
+      ('ring', '200', '2'): joint (beta 0.7, K 6) J 1.33e+06 | collection design (beta 0.9, K 6) x1.06
+
+== Wt 1000 kHz, backhaul received power / N0 at 1 km 1e+08 Hz: 12 instances
+   joint-optimal beta: [0.5, 0.5, 0.5, 0.5, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.9]  (interior = not the smallest or largest swept: 11/12)
+   collection-age design (beta, K): regret on delivered age mean +7.6% median +1.5% max +49.4%; K - K*_joint median +0 (-1..+1)
+   beta = max, K by collection age: regret on delivered age mean +14.0% median +5.6% max +49.4%; K - K*_joint median +0 (-1..+2)
+   beta joint, K by collection age: regret on delivered age mean +0.0% median +0.0% max +0.0%; K - K*_joint median +0 (+0..+0)
+      ('core', '100', '1'): joint (beta 0.7, K 5) J 1.24e+05 | collection design (beta 0.9, K 5) x1.01
+      ('core', '100', '2'): joint (beta 0.7, K 6) J 1.09e+05 | collection design (beta 0.7, K 6) x1.00
+      ('core', '200', '1'): joint (beta 0.5, K 12) J 1.76e+05 | collection design (beta 0.9, K 12) x1.05
+      ('core', '200', '2'): joint (beta 0.7, K 10) J 1.93e+05 | collection design (beta 0.7, K 10) x1.00
+      ('paper', '100', '1'): joint (beta 0.9, K 4) J 4.81e+05 | collection design (beta 0.9, K 4) x1.00
+      ('paper', '100', '2'): joint (beta 0.5, K 4) J 4.65e+05 | collection design (beta 0.5, K 4) x1.00
+      ('paper', '200', '1'): joint (beta 0.7, K 9) J 6.27e+05 | collection design (beta 0.9, K 9) x1.16
+      ('paper', '200', '2'): joint (beta 0.7, K 9) J 6.63e+05 | collection design (beta 0.9, K 8) x1.15
+      ('ring', '100', '1'): joint (beta 0.7, K 3) J 6.06e+05 | collection design (beta 0.9, K 4) x1.02
+      ('ring', '100', '2'): joint (beta 0.7, K 2) J 5.57e+05 | collection design (beta 0.7, K 2) x1.00
+      ('ring', '200', '1'): joint (beta 0.5, K 6) J 7.15e+05 | collection design (beta 0.7, K 6) x1.03
+      ('ring', '200', '2'): joint (beta 0.5, K 6) J 6.91e+05 | collection design (beta 0.9, K 7) x1.49

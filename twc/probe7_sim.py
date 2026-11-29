@@ -59,10 +59,13 @@ if __name__ == "__main__":
     done = set()
     if os.path.exists(a.out) and os.path.getsize(a.out) > 0:
         for r in csv.DictReader(open(a.out)):
-            done.add((r["layout"], int(r["M"]), float(r["Emax"]), int(r["K"]), int(r["seed"]), float(r["C1"])))
+            if r["mode"] == "relay":     # resume key includes the backhaul set (two configs can share an access rate C1)
+                done.add((r["layout"], int(r["M"]), float(r["Emax"]), int(r["K"]), int(r["seed"]), float(r["C1"]),
+                          float(r["Wb"]), float(r["snr1km_db"]), r["env"]))
     jobs = [(c.split(":")[0], int(c.split(":")[1]), float(c.split(":")[2]), K, s, a.C1)
             for c in a.cells for s in seeds(a.seeds) for K in a.K]
-    jobs = [j for j in jobs if j not in done]
+    jobs = [j for j in jobs if not all(j + (wb, round(s1, 3), env) in {d[:6] + (d[6], round(d[7], 3), d[8]) for d in done}
+                                       for wb, s1, env in BH)]
     jobs.sort(key=lambda j: (j[0] != "core", -j[1]))
     print(f"{len(jobs)} sims", flush=True)
     new = not os.path.exists(a.out) or os.path.getsize(a.out) == 0
