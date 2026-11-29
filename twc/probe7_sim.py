@@ -10,8 +10,8 @@ import run_grid
 import delivery as dv
 
 FIELDS = ["layout", "M", "Emax", "K", "seed", "C1", "mode", "Wb", "snr1km_db", "env", "J_sim_age", "J_del",
-          "busy_frac", "n_never", "secs"]
-BH = None; TRACE_DIR = None
+          "busy_frac", "n_never", "secs", "planner"]
+BH = None; TRACE_DIR = None; PLANNER = "cyc"
 
 
 def work(a):
@@ -24,7 +24,7 @@ def work(a):
         box["sim"] = sim
     run_grid._SIM_HOOK = hook
     t0 = time.time()
-    row = run_grid.one((lay, M, E, K, seed, "exclude", "launch", 0, 0.0, "prior", 0.0, "cyc", 12600.0, 43200.0, 1200))
+    row = run_grid.one((lay, M, E, K, seed, "exclude", "launch", 0, 0.0, "prior", 0.0, PLANNER, 12600.0, 43200.0, 1200))
     sim = box["sim"]; p = sim.p; F = sim.field
     tr, recs = sim.trace, sim.records
     if TRACE_DIR:
@@ -32,7 +32,8 @@ def work(a):
             pickle.dump({"trace": tr, "records": recs, "w": F.wi_base, "pos": F.pos, "home": p.home,
                          "Tb": p.T_burnin, "T": p.T_horizon}, fh)
     w, Tb, T = F.wi_base, p.T_burnin, p.T_horizon
-    base = dict(layout=lay, M=M, Emax=E, K=K, seed=seed, C1=C1, J_sim_age=row["J_age"], n_never=row["n_never"])
+    base = dict(layout=lay, M=M, Emax=E, K=K, seed=seed, C1=C1, J_sim_age=row["J_age"], n_never=row["n_never"],
+                planner=PLANNER)
     out = []
     for mode, deliv in (("collect", dv.collect(tr)), ("carry", dv.carry(tr, recs))):
         out.append(dict(base, mode=mode, Wb="", snr1km_db="", env="", J_del=dv.age_J(deliv, F.M, w, Tb, T), busy_frac=""))
@@ -51,14 +52,16 @@ if __name__ == "__main__":
     ap.add_argument("--K", nargs="+", type=int, required=True); ap.add_argument("--C1", type=float, default=2e6)
     ap.add_argument("--bh", default="1e5:0:fs,1e5:10:fs,1e5:20:fs,1e6:0:fs,1e6:10:fs,1e6:0:urban,1e6:10:urban,1e6:20:urban")
     ap.add_argument("--procs", type=int, default=2); ap.add_argument("--trace-dir", default=None)
+    ap.add_argument("--planner", default="cyc")
     a = ap.parse_args()
     BH = [(float(x.split(":")[0]), float(x.split(":")[1]), x.split(":")[2]) for x in a.bh.split(",")]
-    TRACE_DIR = a.trace_dir
+    TRACE_DIR = a.trace_dir; PLANNER = a.planner
     if TRACE_DIR: os.makedirs(TRACE_DIR, exist_ok=True)
     from run_link import seeds
     done = set()
     if os.path.exists(a.out) and os.path.getsize(a.out) > 0:
         for r in csv.DictReader(open(a.out)):
+            if (r.get("planner") or "cyc") != a.planner: continue
             if r["mode"] == "relay":     # resume key includes the backhaul set (two configs can share an access rate C1)
                 done.add((r["layout"], int(r["M"]), float(r["Emax"]), int(r["K"]), int(r["seed"]), float(r["C1"]),
                           float(r["Wb"]), float(r["snr1km_db"]), r["env"]))
