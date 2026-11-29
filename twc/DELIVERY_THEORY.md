@@ -63,7 +63,15 @@ J_collect falls as beta grows (faster uploads, less hover); the relay term rises
   registered as Q3 in test 4.
 
 ## 6. Held-out test 4 (registered 0323c29, 29 Nov 21:04:20 IST)
-Two planners (C4, cluster patrol), seeds 115-119, K-robust rule as a verdict. Results: pending.
+Two planners (C4, cluster patrol), seeds 115-119, K-robust rule as a verdict. 7480 runs; no edge extension; all ten
+verdicts pass; independent recompute (verify_heldout4.py) agrees (heldout4_delivery_score.txt):
+| planner | Q1 TVT-style | Q2 interior | Q3 K-robust rule D2 | Q4 surrogate D3 | Q5 separability |
+|---|---|---|---|---|---|
+| C4 | +20.4% (max +63.2%) | 97% | +2.6% (max +26.0%) | +5.6% (max +27.7%) | +0.6% (max +18.2%) |
+| cluster patrol | +18.4% (max +66.2%) | 97% | +1.7% (max +10.0%) | +3.6% (max +23.3%) | +0.6% (max +19.2%) |
+Worst cases: split misses (C4 paper M200 at 200 kHz: beta_hat 0.35 vs 0.7, +18-26%); separability fails on a few
+ring instances (delivered K* above collection K*, e.g. 4 vs 2, +14-19%), consistent with section 5: where the
+backhaul saturates the relay term acts as a scaled carry term and pulls K up.
 
 ## 7. Limits
 C4 / cluster patrol only (both territorial); one simulator; synthetic layouts; free-space backhaul with a 10 m mast;
