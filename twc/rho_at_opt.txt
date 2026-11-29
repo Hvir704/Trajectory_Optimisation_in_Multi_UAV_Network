@@ -1,0 +1,2 @@
+n 120: median rho_k at the optimum: median 0.24 (p10 0.04, p90 2.17); max rho_k <= 1 in 66%; median rho_k <= 1 in 76%; delivery penalty at the optimum (J_del/J_collect - 1): median 5.1% (p90 40.3%)
+delivery penalty at the TVT-style design (beta 0.9): median 40.3% (p90 85.3%)
