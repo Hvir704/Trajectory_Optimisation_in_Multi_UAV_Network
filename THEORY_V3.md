@@ -1044,3 +1044,252 @@ best Theorem-1 candidate, and C_0 = l, in 924/924 instances.
 
 **Registered verdicts overall (review 5, H3).** 38 of 43 held: T2-H5 (C4 within-one), T2-H7 (horizon), T4-R4 (C4
 and cluster patrol), T4-L1 (cluster patrol) failed. On test 1's unseen seeds 16-20 alone, T1-H1 ties (median 0 vs 0).
+
+## 15. v3.5: one surrogate per coordination model (theory round 2, 2026-11-27; seen data only until test 6)
+
+**Status.** Designed after tests 1-4 had been run, on their data (652 instances, seeds 13-57), and checked on
+seeds 1-12 (216 instances). Nothing here is evidence until the registered tests 5 (measured layout) and 6
+(seeds 130-137) are run. Code: `theory_v35.py` (new; the registered files theory_v3.py, theory_v34.py and
+localcheck.py are unchanged). Research scripts: `/home/claude/theory2/` (not in the repository).
+
+### 15.1 Diagnosis: where the registered rules still miss
+
+Every 12 h held-out instance from tests 1-4 was pooled, and the registered predictions were recomputed from the
+fields (0 mismatches against the registered predictions). The misses fall into three groups:
+1. **Shared-field planners (SA, tour patrol).** The misses are on the core, and they come from the strand-or-serve
+   decision and from off-by-one errors where J is steep at small K. With the hop at its true fixed point, the
+   surrogate's strand-or-serve margin log(J_strand / J_serve) tracks the measured one closely: correlation 0.985
+   (SA) and 0.982 (tour), mean residual +0.00 / +0.06, and 9 / 6 sign errors in 203 / 192 core instances. For SA
+   the measured / surrogate served term is 1.05-1.23 (cell medians) on every core cell at both stranding levels, and
+   the stranded term is exact (measured / model 1.006-1.015). The level error of round 1 (served term 1.2-3x short
+   with the uniform hop d_S) is thus down to about 1.05-1.23x with the crowding hop at its fixed point.
+2. **Fixed-territory planners (C4, cluster patrol).** The same margin is biased: mean residual +0.18 (C4) and
+   +0.11 (cluster patrol), with 22 / 14 sign errors in 144 / 96. Stranding is worse for these planners than the
+   pooled surrogate says.
+3. **The registered v3.4 solver** (20 plain iterations, 2-cycle; section 14). This accounts for SA's worst case of
+   49.0% (23.1% at the fixed point).
+
+### 15.2 Territorial surrogate (fixed territories)
+
+The pooled visit rate Gamma = v (Phi - H) / d_S assumes any UAV can serve any sensor. In C4 and the cluster patrol,
+UAV k serves only its own set S_k, and cycles through the depot tour of S_k in sortie-sized runs. Two effects are
+missing from the pooled model:
+- a territory whose sensors are all beyond reach (typically the far outlier, which k-means gives its own cluster at
+  large K) leaves its UAV idle;
+- a territory that fits in one sortie ends that sortie with energy to spare, so its cycle is shorter than a
+  full-budget sortie.
+
+Per territory (E_s = U / K, H_k = sum_{S_k} lam_i / R the UAV's hover share by data conservation,
+P*_k = Pf + (Ph - Pf) H_k, instant swap):
+- Energy per sortie E_s = Pf t + P_bar tau, with P_bar = Pf + (Ph - Pf) H_k / phi. This gives a sortie period
+  T_s = E_s / P*_k and a productive share phi_k = 1 - t_k P*_k / E_s, where t_k = 2 rbar_k / v and rbar_k is the
+  mean depot distance over S_k (runs start and end anywhere on the tour).
+- **Budget binds.** Hops take phi_k - H_k of the time. Each of the m_k = C_k / T_s sortie boundaries per cycle
+  replaces a hop by a commute, so
+  C_k = (Lambda_k - m_k Lambda_k / n_k) / (v (phi_k - H_k)),
+  with Lambda_k the closed loop through S_k. C_k is solved as a fixed point in m_k.
+- **One sortie suffices** (its energy Pf C (1 - H_k) + Ph H_k C <= E_s):
+  C_k = (2 r_ends + D_k) / (v (1 - H_k)),
+  with D_k the open path through S_k and r_ends the mean depot distance of the tour's first and last sensor.
+- **Served age.** Cyclic visits give W_k C_k / 2. C4's frequency classes approximate the square-root allocation,
+  (sum sqrt w)^2 C_k / (2 n_k).
+- **Stranding** as in v3: r_i > r_reach(K) costs (T_b + T/2) w_i. Stranded sensors stay in the partition.
+- **Partition.** The planner's own partition, computed as the planner computes it: k-means with seed 0 for the
+  cluster patrol (exact). C4 designs from a k-means and a sector start and deploys the better, so its surrogate takes
+  the lower of the two per K (an approximation: C4's local search moves sensors and sets classes).
+- **Inputs.** No fitted constant and no commute estimate (r_c, P_bar). Scan K = 1-60.
+- **Derivation checks.** E_s = P* T_s follows from the two power levels. C_k is continuous at the switch between the
+  two cases (at m = 1 both give C = E_s / P*).
+
+**Result on tests 1-4 (seen; final rule including the gray exclusion of 15.7).** Within one UAV / mean / p90 (nearest rank) / worst regret; recomputed with separate
+code from the raw CSVs and theory_v35.py (`theory2/indep.py`):
+
+| planner | paper rule l | registered (v3.3) | v3.5 |
+|---|---|---|---|
+| cluster patrol (n = 320) | 0.859 / 7.9 / 24.1 / 121.7% | 0.819 / 6.3 / 19.0 / 90.3% | **0.931 / 2.0 / 6.8 / 37.8%** |
+| C4 (n = 480) | 0.892 / 5.1 / 14.4 / 98.8% | 0.871 / 4.2 / 13.6 / 37.8% | **0.929 / 2.9 / 8.6 / 27.8%** |
+
+By family:
+- cluster patrol: core 0.688 -> 0.917, clustered 0.852 -> 0.930, ring 0.906 -> 0.938;
+- C4: core 0.757 -> 0.889, ring 0.861 -> 0.944, but clustered 0.964 -> 0.948 (exact 0.620 -> 0.531), the one cell
+  family where it is worse.
+
+By test (within one, v3.3 -> v3.5):
+- C4: test 1 0.863 -> 0.931, test 2 0.875 -> 0.912, test 4 0.875 -> 0.944;
+- cluster patrol: test 2 0.831 -> 0.944, test 4 0.806 -> 0.912.
+
+On test 4 alone C4's v3.5 worst case is 27.8% against the paper rule's 27.6%: test 4's R4 would still fail, by
+0.2 points.
+
+**Local check with v3.5's candidates** (tests 1-4, mean / exact / >10% / worst):
+- cluster patrol 0.88% / 0.866 / 10 / 23.3% -> **0.16% / 0.956 / 2 / 15.7%**;
+- C4 0.39% / 0.917 / 2 / 16.7% -> **0.20% / 0.950 / 1 / 20.7%**.
+
+Caveat: 23 (C4) and 6 (cluster) checked sizes lay outside the old sweeps; the nearest swept size was used for those.
+
+**Check on seeds 1-12** (eval_all_v2.csv, 216 instances; the territorial model was never evaluated there while it
+was built). Within one / mean / p90 / worst:
+
+| planner | v3.3 | v3.5 territorial |
+|---|---|---|
+| cluster patrol | 0.852 / 7.1 / 21.8 / 79.1% | 0.917 / 1.8 / 5.8 / 32.2% |
+| C4 without search (`cyc_sector0`: sector partition, all classes 0, cyclic; the model mirrors it exactly; computed before the gray exclusion of 15.7) | 0.898 / 5.8 / 19.4 / 50.1% | 0.935 / 1.3 / 3.8 / 33.7% |
+| C4 | 0.889 / 4.2 / 13.9 / 42.6% | 0.894 / 2.8 / 9.1 / 30.1% |
+
+**Variants tried** (all on tests 1-4; every one is reported):
+- First version without the one-sortie case: cluster patrol 0.872 / 3.7%, C4 (best of two partitions) 0.902 / 3.0%.
+  The ring diagnostic (cluster patrol, M = 200, 3 MJ) showed the model 25% high at K = 4, where each sortie flew
+  the whole territory (measured stops per sortie 49.9 of 50). That is what led to the one-sortie case.
+- Ablations of the final model (cluster patrol within one / mean; C4 within one / mean):
+  - no one-sortie case: 0.881 / 3.7%; 0.902 / 3.0%;
+  - no hop cut at sortie boundaries: 0.922 / 2.0%; 0.892 / 3.6%;
+  - commute radius from the tour ends: 0.884 / 3.5%; 0.923 / 3.5%.
+- C4 with a single partition: k-means 0.887 / 4.2%; sector 0.908 / 3.0%; the best of both 0.929 / 3.0%.
+- Allocation: for the cluster patrol, the square-root allocation and the cyclic one give the same argmin in every
+  instance.
+
+### 15.3 Shared field: the crowding hop at its fixed point
+
+f(d) = d_S / sqrt(1 - min(0.9, (K-1) n(d) / (2|S|))) is non-increasing in d, so f(d) - d has one root on
+[d_S, d_S / sqrt(0.1)]; v3.5 finds it by bisection. Everything else in v3.4 is unchanged.
+- SA (n = 652): within one 0.910 -> 0.916, mean 2.8 -> 2.5%, p90 10.4 -> 9.8%, worst 49.0 -> 29.7%.
+- Tour patrol (n = 640): 0.900 -> 0.908, 3.5 -> 3.3%, 10.5 -> 10.1%, worst 38.4 -> 26.8%.
+- The local check is unchanged (SA 0.14% mean, worst 9.7%; tour 0.26%, worst 8.8%).
+- On test 6's fields v3.5 differs from v3.4 in only 2 of 160 instances for each of SA and the tour patrol. S2 and S3
+  are therefore weak tests.
+
+### 15.4 Negative result: the tour patrol as one cyclic territory
+
+The tour patrol shares one tour pointer. Modelling it as one territory flown by K UAVs (the cycle model of 15.2,
+fleet hop share K phi - H) does worse than v3.4:
+- tour patrol: within one 0.838, mean 5.6%; ring 0.812, the paper rule's level;
+- SA: 0.827 / 4.9%.
+
+The crowding correction is still needed on the ring, and its mechanism in the tour patrol is not this cycle model.
+
+### 15.5 Remaining errors
+
+- **Shared field.** SA's 63 instances above 10% regret are one-UAV misses where J is steep at K = 4-6 (worst
+  29.7%), split 22 clustered / 24 core / 17 ring.
+- **C4.** The worst cases are core M = 200 1.5 MJ (prediction 10, optimum 6, 27.8%) and ring M = 200 3 MJ
+  (prediction 5, optimum 6). C4's measured J(K) is not smooth: the partition changes with K.
+- **Strand branch at 3 MJ (SA).** The measured optimum is 30-31 against the predicted 28. That optimum serves the
+  second-farthest sensor with a part-full buffer (the gray bracket). The regret is at most 2.7%.
+
+### 15.6 Registration
+
+- **Test 5** (Chicago layout, seeds 100-107; `heldout5_real.py`). Its 22 verdicts on v3.3 / v3.4 / l and the local
+  check are unchanged. Added: v3.5 predictions and 8 verdicts:
+  - V1: v3.5 within one >= 0.80 for each planner;
+  - V2: territorial v3.5 mean < v3.3 mean;
+  - V3: the local check on v3.5's candidates has mean < 1%.
+  - The manifest adds theory_v35.py, rr_planner.py and cyclic_sched.py.
+- **Test 6** (`heldout6_v35.py`; 20 cells x seeds 130-137; seed scan: no CSV holds them). 22 verdicts:
+  - T1-T5 and C1-C3 for C4 and the cluster patrol;
+  - S1-S3 for SA and the tour patrol.
+  - Dry run on test 4's data (seen): 21 of 22 hold; T4 for C4 fails (27.8% vs 27.6%).
+  - Local prediction (seeds 130-137, final rule): v3.5 != v3.3 for C4 48 / cluster 52, != v3.4 for sa 2 / tour 2;
+    2,144 sweep runs per planner; manifest sha256 5e79a15c1a579f17a54e2556f8eabcef53c7f7e12f76182a2ae893b9700940ed.
+- Predictions are made on the Ryzen and only the manifest hashes are pushed (branch `tvt`) before either run.
+
+### 15.7 Gray set (report from the TWC chat, 28 Nov 2026)
+
+**The report.** The first territorial version (theory_v35.py LF sha f4afa802...) counted every sensor beyond
+full-buffer reach as stranded, and its docstring said this is what the planners do. That is wrong. The planners skip
+a sensor on its estimated backlog at arrival, dwell_est = min((age + f max(T_s, t_c)) lam, B) / R
+(dyn_env.py l.696-698). So a sensor in the gray band, between full-buffer reach and flight-only reach
+v E_s / (2 Pf), is served while its visits are frequent and lost after one long gap.
+
+**Check on tests 1-4.** Four served-set tests were compared:
+- full = the first version;
+- flight = gray sensors counted as served;
+- cycle = served iff reachable with the backlog of one territory cycle, min(lam C_k, B);
+- grayx = v3.3's exclusion: a size with a gray sensor is not a candidate.
+
+Over every swept size, the surrogate's stranded count equals the measured never-served count at:
+
+| served-set test | C4 | cluster patrol |
+|---|---|---|
+| full | 0.671 | 0.684 |
+| flight | 0.833 | 0.839 |
+| cycle | 0.855 | 0.790 |
+| grayx (of the sizes it keeps) | 0.995 | 0.999 |
+
+So the report is right: with the first version, the served set is wrong at about a third of the swept sizes.
+
+Rule alone (within one / mean / worst):
+
+| served-set test | C4 | cluster patrol | predictions changed |
+|---|---|---|---|
+| full | 0.929 / 3.0 / 27.8% | 0.928 / 2.1 / 37.8% | -- |
+| flight | 0.940 / 2.7 / 87.6% | 0.941 / 1.7 / 80.1% | 88 / 43 |
+| cycle | 0.938 / 2.6 / 31.7% | 0.925 / 2.2 / 37.8% | 61 / 10 |
+| grayx | 0.929 / 2.9 / 27.8% | 0.931 / 2.0 / 37.8% | 19 / 8 |
+
+- flight: best on the core (cluster patrol mean 0.1%) but bad on clustered fields (worst 80-88%).
+- cycle: better for C4 on the core (mean 1.0%), worse on clustered fields.
+
+Seeds 1-12 (within one / mean):
+
+| served-set test | C4 | cluster patrol |
+|---|---|---|
+| full | 0.894 / 2.9% | 0.917 / 1.8% |
+| grayx | 0.894 / 2.8% | 0.917 / 1.8% |
+| cycle | 0.912 / 2.3% | 0.912 / 1.9% |
+| flight | 0.907 / 1.9% | 0.926 / 1.0% (worst 44.4%) |
+
+**Adopted: grayx.** This choice is by mechanism, not by score:
+- it is the exclusion the shared-field rule (v3.3) already uses;
+- it is the paper's own statement that a gray sensor's status is not predictable from the field;
+- it makes the surrogate's served set exact at every size it evaluates.
+
+Its effect on scores is a wash:
+- the rule alone is marginally better (above);
+- the local check is marginally worse: C4 mean 0.18 -> 0.20%, cluster patrol 0.14 -> 0.16%, worst cases unchanged.
+
+flight and cycle are documented alternatives and are not registered.
+
+**Files.** theory_v35.py is now LF sha 0bb4a9772f04f93e: the docstring is corrected and the exclusion is one line in
+territorial_curve. It reproduces the grayx curves in 1,304 of 1,304 planner-instances. Nothing had been registered
+with the first version (the Ryzen predict step had not run), so test 5 and test 6 register the corrected rule.
+
+### 15.8 Registered results (29 Nov 2026)
+
+**Timeline.**
+- Registration: tvt 592743f was pushed at 12:13:09 IST.
+- The two runs: test 5 (1,150 runs) finished by 12:22, and test 6 (8,938 runs) ended at 17:04 with every sweep
+  interior.
+- Every verdict was recomputed independently from the raw CSVs (theory2/verify56.py, pandas only) and matches the
+  registered evaluate output.
+
+**Test 6 (seeds 130-137, 160 instances): 22 of 22 hold.**
+
+| planner | old l | v3.3 | v3.5 |
+|---|---|---|---|
+| C4: within one / mean / p90 / worst | 0.91 / 3.9 / 12.3 / 50.1% | 0.88 / 3.9 / 12.5 / 29.3% | 0.950 / 3.00 / 9.4 / 26.2% |
+| cluster patrol | 0.90 / 6.6 / 19.9 / 92.3% | 0.90 / 5.5 / 18.6 / 50.7% | 0.931 / 1.75 / 5.7 / 24.7% |
+
+- Local check on v3.5's candidates:
+  - C4: mean 0.13%, exact 0.963, worst 7.7%;
+  - cluster patrol: mean 0.15%, exact 0.956, worst 10.9%;
+  - on the registered candidates, C4 0.43% (worst 10.1%) and cluster patrol 0.36% (worst 22.2%).
+- By family, v3.5 vs v3.3 (within one, mean, worst):
+
+| family | C4 | cluster patrol |
+|---|---|---|
+| core | 0.94 vs 0.77; 3.1 vs 5.8%; 24.8 vs 29.3% | 0.90 vs 0.83; 2.9 vs 4.5%; 24.7 vs 24.7% |
+| ring | 0.96 vs 0.83; 2.8 vs 4.7%; 16.7 vs 18.2% | 0.94 vs 0.88; 0.9 vs 5.9%; 21.2 vs 42.6% |
+| clustered | **worse**: 0.95 vs 1.00; 3.1 vs 1.9%; 26.2 vs 14.8% (as on seen data) | 0.95 vs 0.97; 1.5 vs 6.0%; 14.9 vs 50.7% |
+
+- SA and the tour patrol: within one 0.925 / 0.912; S2 and S3 hold as ties, because v3.5 differs from v3.4 in only
+  2 instances each (weak by construction).
+
+**Test 5 (Chicago Array of Things, 93 nodes, 24 instances): 29 of 30 hold.**
+- SA and the tour patrol: every rule is exact in all 24 (0% regret). The reach cap holds on the measured layout.
+- C4: every rule is within one.
+- Cluster patrol: l / v3.3 are within one in 0.958 of instances, v3.5 in 1.000.
+- **V2 for the cluster patrol FAILS:** v3.5 mean regret 2.65% vs v3.3 2.13%. It comes from the 6.53 MJ inventory,
+  where v3.5 predicts 7 (worst 10.9%) and the reach cap's 8 does better.
+- V2 for C4 holds (1.26% vs 1.58%).
+- The local check on v3.5's candidates is exact in all 24 instances for all four planners.
+- Caveat: the positions are fixed, so the 8 seeds per inventory are near-replicates.

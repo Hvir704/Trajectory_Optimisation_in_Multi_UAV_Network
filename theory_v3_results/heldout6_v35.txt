@@ -1,0 +1,52 @@
+manifest sha256 5e79a15c1a579f17a54e2556f8eabcef53c7f7e12f76182a2ae893b9700940ed
+
+== sa  (sweeps still needing extension: 0; rule/check sizes not swept: 0)
+  all   n=160 | old: ex 0.47 w1 0.78 mean 7.7% p90 21.9% max 85.7% | v33: ex 0.52 w1 0.84 mean 4.7% p90 17.3% max 30.0% | v34: ex 0.56 w1 0.93 mean 3.0% p90 9.9% max 29.7% | v35: ex 0.56 w1 0.93 mean 2.9% p90 9.9% max 29.7% | check_v35 (4.0 sizes): ex 0.93 mean 0.10% p90 0.0% max 7.9% >10%: 0 | check_reg (4.0 sizes): ex 0.93 mean 0.10% p90 0.0% max 7.9% >10%: 0
+  core  n= 48 | old: ex 0.38 w1 0.56 mean 14.7% p90 48.1% max 85.7% | v33: ex 0.50 w1 0.79 mean 4.9% p90 19.0% max 29.7% | v34: ex 0.50 w1 0.85 mean 3.7% p90 12.4% max 29.7% | v35: ex 0.50 w1 0.83 mean 3.4% p90 11.6% max 29.7% | check_v35 (6.0 sizes): ex 0.85 mean 0.07% p90 0.2% max 1.1% >10%: 0 | check_reg (6.0 sizes): ex 0.85 mean 0.07% p90 0.2% max 1.1% >10%: 0
+  paper n= 64 | old: ex 0.58 w1 1.00 mean 2.8% p90 9.4% max 25.5% | v33: ex 0.59 w1 1.00 mean 2.8% p90 9.4% max 25.5% | v34: ex 0.59 w1 1.00 mean 2.8% p90 9.4% max 25.5% | v35: ex 0.59 w1 1.00 mean 2.8% p90 9.4% max 25.5% | check_v35 (3.2 sizes): ex 1.00 mean 0.00% p90 0.0% max 0.0% >10%: 0 | check_reg (3.2 sizes): ex 1.00 mean 0.00% p90 0.0% max 0.0% >10%: 0
+  ring  n= 48 | old: ex 0.44 w1 0.69 mean 7.1% p90 20.7% max 30.0% | v33: ex 0.44 w1 0.69 mean 7.1% p90 20.7% max 30.0% | v34: ex 0.58 w1 0.92 mean 2.5% p90 9.9% max 13.0% | v35: ex 0.58 w1 0.92 mean 2.5% p90 9.9% max 13.0% | check_v35 (3.0 sizes): ex 0.92 mean 0.26% p90 0.0% max 7.9% >10%: 0 | check_reg (3.0 sizes): ex 0.92 mean 0.26% p90 0.0% max 7.9% >10%: 0
+
+== rr_tour  (sweeps still needing extension: 0; rule/check sizes not swept: 0)
+  all   n=160 | old: ex 0.51 w1 0.83 mean 7.0% p90 22.0% max 88.5% | v33: ex 0.51 w1 0.84 mean 5.1% p90 15.3% max 33.8% | v34: ex 0.54 w1 0.92 mean 3.7% p90 10.5% max 33.8% | v35: ex 0.54 w1 0.91 mean 3.6% p90 10.5% max 33.8% | check_v35 (4.0 sizes): ex 0.93 mean 0.23% p90 0.0% max 6.1% >10%: 0 | check_reg (4.0 sizes): ex 0.93 mean 0.23% p90 0.0% max 6.1% >10%: 0
+  core  n= 48 | old: ex 0.40 w1 0.62 mean 12.7% p90 35.2% max 88.5% | v33: ex 0.40 w1 0.67 mean 6.0% p90 15.1% max 26.1% | v34: ex 0.42 w1 0.77 mean 5.0% p90 13.8% max 26.1% | v35: ex 0.42 w1 0.75 mean 4.9% p90 13.8% max 26.1% | check_v35 (6.0 sizes): ex 0.81 mean 0.64% p90 2.9% max 6.1% >10%: 0 | check_reg (6.0 sizes): ex 0.81 mean 0.64% p90 2.9% max 6.1% >10%: 0
+  paper n= 64 | old: ex 0.58 w1 0.98 mean 3.4% p90 9.4% max 33.8% | v33: ex 0.56 w1 0.98 mean 3.5% p90 9.4% max 33.8% | v34: ex 0.56 w1 0.98 mean 3.5% p90 9.4% max 33.8% | v35: ex 0.56 w1 0.98 mean 3.5% p90 9.4% max 33.8% | check_v35 (3.2 sizes): ex 0.98 mean 0.07% p90 0.0% max 4.5% >10%: 0 | check_reg (3.2 sizes): ex 0.98 mean 0.07% p90 0.0% max 4.5% >10%: 0
+  ring  n= 48 | old: ex 0.54 w1 0.83 mean 6.1% p90 22.0% max 29.8% | v33: ex 0.54 w1 0.83 mean 6.1% p90 22.0% max 29.8% | v34: ex 0.65 w1 0.98 mean 2.6% p90 7.9% max 18.6% | v35: ex 0.65 w1 0.98 mean 2.6% p90 7.9% max 18.6% | check_v35 (3.0 sizes): ex 0.98 mean 0.03% p90 0.0% max 1.6% >10%: 0 | check_reg (3.0 sizes): ex 0.98 mean 0.03% p90 0.0% max 1.6% >10%: 0
+
+== cyc  (sweeps still needing extension: 0; rule/check sizes not swept: 0)
+  all   n=160 | old: ex 0.54 w1 0.91 mean 3.9% p90 12.3% max 50.1% | v33: ex 0.53 w1 0.88 mean 3.9% p90 12.5% max 29.3% | v34: ex 0.51 w1 0.85 mean 5.5% p90 17.9% max 62.2% | v35: ex 0.57 w1 0.95 mean 3.0% p90 9.4% max 26.2% | check_v35 (4.0 sizes): ex 0.96 mean 0.13% p90 0.0% max 7.7% >10%: 0 | check_reg (4.0 sizes): ex 0.92 mean 0.43% p90 0.0% max 10.1% >10%: 2
+  core  n= 48 | old: ex 0.62 w1 0.88 mean 5.1% p90 22.0% max 50.1% | v33: ex 0.54 w1 0.77 mean 5.8% p90 22.2% max 29.3% | v34: ex 0.42 w1 0.65 mean 11.8% p90 43.5% max 62.2% | v35: ex 0.65 w1 0.94 mean 3.1% p90 9.4% max 24.8% | check_v35 (6.0 sizes): ex 0.98 mean 0.00% p90 0.0% max 0.2% >10%: 0 | check_reg (6.0 sizes): ex 0.90 mean 0.55% p90 0.4% max 10.1% >10%: 2
+  paper n= 64 | old: ex 0.55 w1 1.00 mean 2.3% p90 6.4% max 26.2% | v33: ex 0.56 w1 1.00 mean 1.9% p90 5.9% max 14.8% | v34: ex 0.56 w1 1.00 mean 1.9% p90 5.9% max 14.8% | v35: ex 0.48 w1 0.95 mean 3.1% p90 8.4% max 26.2% | check_v35 (3.3 sizes): ex 0.95 mean 0.24% p90 0.0% max 7.7% >10%: 0 | check_reg (3.2 sizes): ex 1.00 mean 0.00% p90 0.0% max 0.0% >10%: 0
+  ring  n= 48 | old: ex 0.46 w1 0.83 mean 4.7% p90 12.6% max 18.2% | v33: ex 0.46 w1 0.83 mean 4.7% p90 12.6% max 18.2% | v34: ex 0.54 w1 0.85 mean 4.1% p90 17.9% max 28.5% | v35: ex 0.60 w1 0.96 mean 2.8% p90 10.7% max 16.7% | check_v35 (3.0 sizes): ex 0.96 mean 0.11% p90 0.0% max 3.3% >10%: 0 | check_reg (3.0 sizes): ex 0.83 mean 0.90% p90 5.7% max 7.7% >10%: 0
+
+== cluster_patrol  (sweeps still needing extension: 0; rule/check sizes not swept: 0)
+  all   n=160 | old: ex 0.51 w1 0.90 mean 6.6% p90 19.9% max 92.3% | v33: ex 0.50 w1 0.90 mean 5.5% p90 18.6% max 50.7% | v34: ex 0.43 w1 0.86 mean 7.1% p90 21.8% max 53.1% | v35: ex 0.72 w1 0.93 mean 1.8% p90 5.7% max 24.7% | check_v35 (4.0 sizes): ex 0.96 mean 0.15% p90 0.0% max 10.9% >10%: 1 | check_reg (4.0 sizes): ex 0.93 mean 0.36% p90 0.0% max 22.2% >10%: 2
+  core  n= 48 | old: ex 0.54 w1 0.83 mean 8.4% p90 21.9% max 92.3% | v33: ex 0.52 w1 0.83 mean 4.5% p90 18.0% max 24.7% | v34: ex 0.40 w1 0.71 mean 8.8% p90 35.2% max 53.1% | v35: ex 0.62 w1 0.90 mean 2.9% p90 9.6% max 24.7% | check_v35 (6.0 sizes): ex 0.98 mean 0.01% p90 0.0% max 0.5% >10%: 0 | check_reg (6.0 sizes): ex 0.92 mean 0.13% p90 0.0% max 3.6% >10%: 0
+  paper n= 64 | old: ex 0.44 w1 0.97 mean 5.7% p90 18.9% max 50.7% | v33: ex 0.42 w1 0.97 mean 6.0% p90 18.9% max 50.7% | v34: ex 0.42 w1 0.97 mean 6.0% p90 18.9% max 50.7% | v35: ex 0.67 w1 0.95 mean 1.5% p90 5.3% max 14.9% | check_v35 (3.3 sizes): ex 0.95 mean 0.19% p90 0.0% max 10.9% >10%: 1 | check_reg (3.2 sizes): ex 0.97 mean 0.14% p90 0.0% max 8.2% >10%: 0
+  ring  n= 48 | old: ex 0.58 w1 0.88 mean 5.9% p90 21.2% max 42.6% | v33: ex 0.58 w1 0.88 mean 5.9% p90 21.2% max 42.6% | v34: ex 0.48 w1 0.88 mean 7.0% p90 21.8% max 36.3% | v35: ex 0.88 w1 0.94 mean 0.9% p90 2.7% max 21.2% | check_v35 (3.0 sizes): ex 0.94 mean 0.24% p90 0.0% max 6.0% >10%: 0 | check_reg (3.0 sizes): ex 0.88 mean 0.88% p90 2.7% max 22.2% >10%: 2
+
+REGISTERED HYPOTHESES
+  T1 cyc: v3.5 within-one 0.950 (>= 0.85): HOLDS
+  T2 cyc: v3.5 mean 3.00% vs v3.3 3.91%: HOLDS
+  T3 cyc: v3.5 mean 3.00% vs old 3.87%: HOLDS
+  T4 cyc: v3.5 worst 26.2% vs old 50.1%: HOLDS
+  T5 cyc: v3.5 p90 9.4% vs old 12.3%: HOLDS
+  C1 cyc: check mean 0.13% (< 0.5%): HOLDS
+  C2 cyc: check exact 0.963 (>= 0.90): HOLDS
+  C3 cyc: check worst 7.7% (<= 25%): HOLDS
+  T1 cluster_patrol: v3.5 within-one 0.931 (>= 0.85): HOLDS
+  T2 cluster_patrol: v3.5 mean 1.75% vs v3.3 5.51%: HOLDS
+  T3 cluster_patrol: v3.5 mean 1.75% vs old 6.57%: HOLDS
+  T4 cluster_patrol: v3.5 worst 24.7% vs old 92.3%: HOLDS
+  T5 cluster_patrol: v3.5 p90 5.7% vs old 19.9%: HOLDS
+  C1 cluster_patrol: check mean 0.15% (< 0.5%): HOLDS
+  C2 cluster_patrol: check exact 0.956 (>= 0.90): HOLDS
+  C3 cluster_patrol: check worst 10.9% (<= 25%): HOLDS
+  S1 sa: v3.5 within-one 0.925 (>= 0.85): HOLDS
+  S2 sa: p90 v3.5 9.9% vs v3.4 9.9%: HOLDS
+  S3 sa: worst v3.5 29.7% vs v3.4 29.7%: HOLDS
+  S1 rr_tour: v3.5 within-one 0.912 (>= 0.85): HOLDS
+  S2 rr_tour: p90 v3.5 10.5% vs v3.4 10.5%: HOLDS
+  S3 rr_tour: worst v3.5 33.8% vs v3.4 33.8%: HOLDS
+
+SUMMARY T1 cyc HOLDS  T2 cyc HOLDS  T3 cyc HOLDS  T4 cyc HOLDS  T5 cyc HOLDS  C1 cyc HOLDS  C2 cyc HOLDS  C3 cyc HOLDS  T1 cluster_patrol HOLDS  T2 cluster_patrol HOLDS  T3 cluster_patrol HOLDS  T4 cluster_patrol HOLDS  T5 cluster_patrol HOLDS  C1 cluster_patrol HOLDS  C2 cluster_patrol HOLDS  C3 cluster_patrol HOLDS  S1 sa HOLDS  S2 sa HOLDS  S3 sa HOLDS  S1 rr_tour HOLDS  S2 rr_tour HOLDS  S3 rr_tour HOLDS
+22 of 22 verdicts hold

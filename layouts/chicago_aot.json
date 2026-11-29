@@ -1,0 +1,15 @@
+{
+ "name": "chicago_aot",
+ "L": 41113.6,
+ "M": 93,
+ "depot": "centre of the square",
+ "source": "chicago_aot_locations.csv",
+ "selection": "valid lat/lon; status == 'Live' if a status column exists; duplicates once",
+ "centroid_lat": 41.848881,
+ "centroid_lon": -87.653319,
+ "dropped": {
+  "no coordinates": 0,
+  "status": 17,
+  "duplicate": 1
+ }
+}

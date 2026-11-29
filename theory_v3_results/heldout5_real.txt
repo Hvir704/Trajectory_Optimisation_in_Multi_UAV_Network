@@ -1,0 +1,60 @@
+manifest sha256 71754ee56810ac87b436d1b335d7a60e274bc462bc9c9562b65b5b98bd76a8ce
+
+== sa  (rule v34; sweeps still needing extension: 0; checked sizes not swept: 0)
+  all                      n= 24 | old: ex 1.00 w1 1.00 mean 0.0% p90 0.0% max 0.0% [+-1: mean 0.00% max 0.0%] | v33: ex 1.00 w1 1.00 mean 0.0% p90 0.0% max 0.0% [+-1: mean 0.00% max 0.0%] | v34: ex 1.00 w1 1.00 mean 0.0% p90 0.0% max 0.0% [+-1: mean 0.00% max 0.0%] | v35: ex 1.00 w1 1.00 mean 0.0% p90 0.0% max 0.0% | CHECK v35: mean 0.00% max 0.0% | CHECK (3.0 sizes): ex 1.00 mean 0.00% med 0.0% p90 0.0% max 0.0% >10%: 0
+  chicago_aot E=12.67 MJ   n=  8 | old: ex 1.00 w1 1.00 mean 0.0% p90 0.0% max 0.0% [+-1: mean 0.00% max 0.0%] | v33: ex 1.00 w1 1.00 mean 0.0% p90 0.0% max 0.0% [+-1: mean 0.00% max 0.0%] | v34: ex 1.00 w1 1.00 mean 0.0% p90 0.0% max 0.0% [+-1: mean 0.00% max 0.0%] | v35: ex 1.00 w1 1.00 mean 0.0% p90 0.0% max 0.0% | CHECK v35: mean 0.00% max 0.0% | CHECK (3.0 sizes): ex 1.00 mean 0.00% med 0.0% p90 0.0% max 0.0% >10%: 0
+  chicago_aot E=3.46 MJ    n=  8 | old: ex 1.00 w1 1.00 mean 0.0% p90 0.0% max 0.0% [+-1: mean 0.00% max 0.0%] | v33: ex 1.00 w1 1.00 mean 0.0% p90 0.0% max 0.0% [+-1: mean 0.00% max 0.0%] | v34: ex 1.00 w1 1.00 mean 0.0% p90 0.0% max 0.0% [+-1: mean 0.00% max 0.0%] | v35: ex 1.00 w1 1.00 mean 0.0% p90 0.0% max 0.0% | CHECK v35: mean 0.00% max 0.0% | CHECK (3.0 sizes): ex 1.00 mean 0.00% med 0.0% p90 0.0% max 0.0% >10%: 0
+  chicago_aot E=6.53 MJ    n=  8 | old: ex 1.00 w1 1.00 mean 0.0% p90 0.0% max 0.0% [+-1: mean 0.00% max 0.0%] | v33: ex 1.00 w1 1.00 mean 0.0% p90 0.0% max 0.0% [+-1: mean 0.00% max 0.0%] | v34: ex 1.00 w1 1.00 mean 0.0% p90 0.0% max 0.0% [+-1: mean 0.00% max 0.0%] | v35: ex 1.00 w1 1.00 mean 0.0% p90 0.0% max 0.0% | CHECK v35: mean 0.00% max 0.0% | CHECK (3.0 sizes): ex 1.00 mean 0.00% med 0.0% p90 0.0% max 0.0% >10%: 0
+
+== rr_tour  (rule v34; sweeps still needing extension: 0; checked sizes not swept: 0)
+  all                      n= 24 | old: ex 1.00 w1 1.00 mean 0.0% p90 0.0% max 0.0% [+-1: mean 0.00% max 0.0%] | v33: ex 1.00 w1 1.00 mean 0.0% p90 0.0% max 0.0% [+-1: mean 0.00% max 0.0%] | v34: ex 1.00 w1 1.00 mean 0.0% p90 0.0% max 0.0% [+-1: mean 0.00% max 0.0%] | v35: ex 1.00 w1 1.00 mean 0.0% p90 0.0% max 0.0% | CHECK v35: mean 0.00% max 0.0% | CHECK (3.0 sizes): ex 1.00 mean 0.00% med 0.0% p90 0.0% max 0.0% >10%: 0
+  chicago_aot E=12.67 MJ   n=  8 | old: ex 1.00 w1 1.00 mean 0.0% p90 0.0% max 0.0% [+-1: mean 0.00% max 0.0%] | v33: ex 1.00 w1 1.00 mean 0.0% p90 0.0% max 0.0% [+-1: mean 0.00% max 0.0%] | v34: ex 1.00 w1 1.00 mean 0.0% p90 0.0% max 0.0% [+-1: mean 0.00% max 0.0%] | v35: ex 1.00 w1 1.00 mean 0.0% p90 0.0% max 0.0% | CHECK v35: mean 0.00% max 0.0% | CHECK (3.0 sizes): ex 1.00 mean 0.00% med 0.0% p90 0.0% max 0.0% >10%: 0
+  chicago_aot E=3.46 MJ    n=  8 | old: ex 1.00 w1 1.00 mean 0.0% p90 0.0% max 0.0% [+-1: mean 0.00% max 0.0%] | v33: ex 1.00 w1 1.00 mean 0.0% p90 0.0% max 0.0% [+-1: mean 0.00% max 0.0%] | v34: ex 1.00 w1 1.00 mean 0.0% p90 0.0% max 0.0% [+-1: mean 0.00% max 0.0%] | v35: ex 1.00 w1 1.00 mean 0.0% p90 0.0% max 0.0% | CHECK v35: mean 0.00% max 0.0% | CHECK (3.0 sizes): ex 1.00 mean 0.00% med 0.0% p90 0.0% max 0.0% >10%: 0
+  chicago_aot E=6.53 MJ    n=  8 | old: ex 1.00 w1 1.00 mean 0.0% p90 0.0% max 0.0% [+-1: mean 0.00% max 0.0%] | v33: ex 1.00 w1 1.00 mean 0.0% p90 0.0% max 0.0% [+-1: mean 0.00% max 0.0%] | v34: ex 1.00 w1 1.00 mean 0.0% p90 0.0% max 0.0% [+-1: mean 0.00% max 0.0%] | v35: ex 1.00 w1 1.00 mean 0.0% p90 0.0% max 0.0% | CHECK v35: mean 0.00% max 0.0% | CHECK (3.0 sizes): ex 1.00 mean 0.00% med 0.0% p90 0.0% max 0.0% >10%: 0
+
+== cyc  (rule v33; sweeps still needing extension: 0; checked sizes not swept: 0)
+  all                      n= 24 | old: ex 0.50 w1 1.00 mean 1.6% p90 2.6% max 12.7% [+-1: mean 0.00% max 0.0%] | v33: ex 0.50 w1 1.00 mean 1.6% p90 2.6% max 12.7% [+-1: mean 0.00% max 0.0%] | v34: ex 0.50 w1 1.00 mean 1.6% p90 2.6% max 12.7% [+-1: mean 0.00% max 0.0%] | v35: ex 0.50 w1 1.00 mean 1.3% p90 2.7% max 12.7% | CHECK v35: mean 0.00% max 0.0% | CHECK (3.0 sizes): ex 1.00 mean 0.00% med 0.0% p90 0.0% max 0.0% >10%: 0
+  chicago_aot E=12.67 MJ   n=  8 | old: ex 0.75 w1 1.00 mean 0.1% p90 0.8% max 0.8% [+-1: mean 0.00% max 0.0%] | v33: ex 0.75 w1 1.00 mean 0.1% p90 0.8% max 0.8% [+-1: mean 0.00% max 0.0%] | v34: ex 0.75 w1 1.00 mean 0.1% p90 0.8% max 0.8% [+-1: mean 0.00% max 0.0%] | v35: ex 0.50 w1 1.00 mean 0.7% p90 4.1% max 4.1% | CHECK v35: mean 0.00% max 0.0% | CHECK (3.0 sizes): ex 1.00 mean 0.00% med 0.0% p90 0.0% max 0.0% >10%: 0
+  chicago_aot E=3.46 MJ    n=  8 | old: ex 0.38 w1 1.00 mean 2.4% p90 12.7% max 12.7% [+-1: mean 0.00% max 0.0%] | v33: ex 0.38 w1 1.00 mean 2.4% p90 12.7% max 12.7% [+-1: mean 0.00% max 0.0%] | v34: ex 0.38 w1 1.00 mean 2.4% p90 12.7% max 12.7% [+-1: mean 0.00% max 0.0%] | v35: ex 0.38 w1 1.00 mean 2.4% p90 12.7% max 12.7% | CHECK v35: mean 0.00% max 0.0% | CHECK (3.0 sizes): ex 1.00 mean 0.00% med 0.0% p90 0.0% max 0.0% >10%: 0
+  chicago_aot E=6.53 MJ    n=  8 | old: ex 0.38 w1 1.00 mean 2.2% p90 11.4% max 11.4% [+-1: mean 0.00% max 0.0%] | v33: ex 0.38 w1 1.00 mean 2.2% p90 11.4% max 11.4% [+-1: mean 0.00% max 0.0%] | v34: ex 0.38 w1 1.00 mean 2.2% p90 11.4% max 11.4% [+-1: mean 0.00% max 0.0%] | v35: ex 0.62 w1 1.00 mean 0.8% p90 2.7% max 2.7% | CHECK v35: mean 0.00% max 0.0% | CHECK (3.0 sizes): ex 1.00 mean 0.00% med 0.0% p90 0.0% max 0.0% >10%: 0
+
+== cluster_patrol  (rule v33; sweeps still needing extension: 0; checked sizes not swept: 0)
+  all                      n= 24 | old: ex 0.50 w1 0.96 mean 2.1% p90 5.6% max 8.3% [+-1: mean 0.35% max 8.3%] | v33: ex 0.50 w1 0.96 mean 2.1% p90 5.6% max 8.3% [+-1: mean 0.35% max 8.3%] | v34: ex 0.50 w1 0.96 mean 2.1% p90 5.6% max 8.3% [+-1: mean 0.35% max 8.3%] | v35: ex 0.42 w1 1.00 mean 2.6% p90 5.6% max 10.9% | CHECK v35: mean 0.00% max 0.0% | CHECK (3.0 sizes): ex 0.96 mean 0.35% med 0.0% p90 0.0% max 8.3% >10%: 0
+  chicago_aot E=12.67 MJ   n=  8 | old: ex 0.12 w1 1.00 mean 4.3% p90 7.7% max 7.7% [+-1: mean 0.00% max 0.0%] | v33: ex 0.12 w1 1.00 mean 4.3% p90 7.7% max 7.7% [+-1: mean 0.00% max 0.0%] | v34: ex 0.12 w1 1.00 mean 4.3% p90 7.7% max 7.7% [+-1: mean 0.00% max 0.0%] | v35: ex 0.25 w1 1.00 mean 4.0% p90 7.7% max 7.7% | CHECK v35: mean 0.00% max 0.0% | CHECK (3.0 sizes): ex 1.00 mean 0.00% med 0.0% p90 0.0% max 0.0% >10%: 0
+  chicago_aot E=3.46 MJ    n=  8 | old: ex 0.75 w1 1.00 mean 0.2% p90 1.4% max 1.4% [+-1: mean 0.00% max 0.0%] | v33: ex 0.75 w1 1.00 mean 0.2% p90 1.4% max 1.4% [+-1: mean 0.00% max 0.0%] | v34: ex 0.75 w1 1.00 mean 0.2% p90 1.4% max 1.4% [+-1: mean 0.00% max 0.0%] | v35: ex 0.75 w1 1.00 mean 0.2% p90 1.4% max 1.4% | CHECK v35: mean 0.00% max 0.0% | CHECK (3.0 sizes): ex 1.00 mean 0.00% med 0.0% p90 0.0% max 0.0% >10%: 0
+  chicago_aot E=6.53 MJ    n=  8 | old: ex 0.62 w1 0.88 mean 1.9% p90 8.3% max 8.3% [+-1: mean 1.04% max 8.3%] | v33: ex 0.62 w1 0.88 mean 1.9% p90 8.3% max 8.3% [+-1: mean 1.04% max 8.3%] | v34: ex 0.62 w1 0.88 mean 1.9% p90 8.3% max 8.3% [+-1: mean 1.04% max 8.3%] | v35: ex 0.25 w1 1.00 mean 3.7% p90 10.9% max 10.9% | CHECK v35: mean 0.00% max 0.0% | CHECK (3.0 sizes): ex 0.88 mean 1.04% med 0.0% p90 8.3% max 8.3% >10%: 0
+
+REGISTERED HYPOTHESES
+  L1 sa: mean check regret 0.00% (< 1%): HOLDS
+  L2 sa: exact 1.000 (>= 0.85): HOLDS
+  L3 sa: > 10% in 0 of 24 (<= 0): HOLDS
+  L4 sa: worst 0.0% (<= 15%): HOLDS
+  L1 rr_tour: mean check regret 0.00% (< 1%): HOLDS
+  L2 rr_tour: exact 1.000 (>= 0.85): HOLDS
+  L3 rr_tour: > 10% in 0 of 24 (<= 0): HOLDS
+  L4 rr_tour: worst 0.0% (<= 15%): HOLDS
+  L1 cyc: mean check regret 0.00% (< 1%): HOLDS
+  L2 cyc: exact 1.000 (>= 0.8): HOLDS
+  L3 cyc: > 10% in 0 of 24 (<= 1): HOLDS
+  L4 cyc: worst 0.0% (<= 25%): HOLDS
+  L1 cluster_patrol: mean check regret 0.35% (< 1%): HOLDS
+  L2 cluster_patrol: exact 0.958 (>= 0.8): HOLDS
+  L3 cluster_patrol: > 10% in 0 of 24 (<= 1): HOLDS
+  L4 cluster_patrol: worst 8.3% (<= 25%): HOLDS
+  R1 sa: v3.4 within-one 1.000 (>= 0.85): HOLDS
+  R3 sa: p90 v3.4 0.0% vs ell 0.0% (<=): HOLDS
+  R1 rr_tour: v3.4 within-one 1.000 (>= 0.85): HOLDS
+  R3 rr_tour: p90 v3.4 0.0% vs ell 0.0% (<=): HOLDS
+  R2 sa: ell within-one 1.000 (>= 0.80): HOLDS
+  R4 cyc: worst v3.3 12.7% vs ell 12.7% (<=): HOLDS
+  V1 sa: v3.5 within-one 1.000 (>= 0.80): HOLDS
+  V1 rr_tour: v3.5 within-one 1.000 (>= 0.80): HOLDS
+  V1 cyc: v3.5 within-one 1.000 (>= 0.80): HOLDS
+  V1 cluster_patrol: v3.5 within-one 1.000 (>= 0.80): HOLDS
+  V2 cyc: v3.5 mean 1.26% vs v3.3 1.58%: HOLDS
+  V3 cyc: check on v3.5 candidates, mean 0.00% (< 1%): HOLDS
+  V2 cluster_patrol: v3.5 mean 2.65% vs v3.3 2.13%: FAILS
+  V3 cluster_patrol: check on v3.5 candidates, mean 0.00% (< 1%): HOLDS
+
+SUMMARY L1 sa HOLDS  L2 sa HOLDS  L3 sa HOLDS  L4 sa HOLDS  L1 rr_tour HOLDS  L2 rr_tour HOLDS  L3 rr_tour HOLDS  L4 rr_tour HOLDS  L1 cyc HOLDS  L2 cyc HOLDS  L3 cyc HOLDS  L4 cyc HOLDS  L1 cluster_patrol HOLDS  L2 cluster_patrol HOLDS  L3 cluster_patrol HOLDS  L4 cluster_patrol HOLDS  R1 sa HOLDS  R3 sa HOLDS  R1 rr_tour HOLDS  R3 rr_tour HOLDS  R2 sa HOLDS  R4 cyc HOLDS  V1 sa HOLDS  V1 rr_tour HOLDS  V1 cyc HOLDS  V1 cluster_patrol HOLDS  V2 cyc HOLDS  V3 cyc HOLDS  V2 cluster_patrol FAILS  V3 cluster_patrol HOLDS
+29 of 30 verdicts hold

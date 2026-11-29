@@ -84,7 +84,7 @@ class DynParams:
     coord_mode: str = "exclude"   # "none" | "exclude" | "project" (ETA-aware projected age)
     planner_knows_rates: bool = False   # if True, p_live from known hotspot map/rates
     learn_lambda: bool = True           # per-node lambda estimate from visits
-    layout: str = "paper"         # "paper" | "ring" | "core"
+    layout: str = "paper"         # "paper" | "ring" | "core" | "real:<name>" (layouts/<name>.csv)
     divert_mode: bool = False     # if True, a drone re-decides MID-LEG: when another drone's update
                                   # or a new event changes the state, the in-flight drone re-plans from
                                   # its current interpolated position and may abandon the current leg.
@@ -179,6 +179,26 @@ class DynParams:
 # ==============================================================================
 
 
+_REAL_LAYOUTS = {}
+
+
+def load_real_layout(name, L, M):
+    """positions (M x 2, metres, inside [0, L]^2) of a measured layout; checks the field side and sensor count"""
+    if name not in _REAL_LAYOUTS:
+        import json, os
+        d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "layouts")
+        meta = json.load(open(os.path.join(d, name + ".json")))
+        import csv                              # csv module, not np.loadtxt: no compression codecs (bz2) loaded
+        with open(os.path.join(d, name + ".csv"), newline="") as fh:
+            rows = list(csv.reader(fh))[1:]
+        xy = np.array([[float(x), float(y)] for x, y in rows], dtype=float).reshape(-1, 2)
+        _REAL_LAYOUTS[name] = (meta, xy)
+    meta, xy = _REAL_LAYOUTS[name]
+    if abs(meta["L"] - L) > 1e-6 or xy.shape[0] != M:
+        raise ValueError(f"layout {name}: needs L={meta['L']}, M={xy.shape[0]} (got L={L}, M={M})")
+    return xy.copy()
+
+
 class SensorField:
     """
     Sensors, buffers, and events. Owns the age accounting.
@@ -231,6 +251,12 @@ class SensorField:
             r[0] = 0.45 * p.L * np.sqrt(2)          # one peripheral outlier sets r_max
             th = rng.uniform(0, 2 * np.pi, M)
             pos = np.c_[p.L/2 + r*np.cos(th), p.L/2 + r*np.sin(th)]
+            self.in_hotspot[:] = False; self.hot_id[:] = -1
+        elif p.layout.startswith("real:"):
+            # a measured layout (e.g. "real:chicago_aot"): positions in metres from layouts/<name>.csv, made by
+            # make_real_layout.py; the seed still draws priorities, rates and events. The draws above are kept so
+            # the random stream is consumed exactly as for the synthetic layouts.
+            pos = load_real_layout(p.layout[5:], p.L, M)
             self.in_hotspot[:] = False; self.hot_id[:] = -1
         self.pos = np.clip(pos, 0.0, p.L).astype(np.float64)
         # per-node lambda estimate (planner-side); nominal until first visit
