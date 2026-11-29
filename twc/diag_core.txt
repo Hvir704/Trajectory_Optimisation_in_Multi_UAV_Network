@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/claude/trajectory_optimisation_in_multi_uav_network/twc/diag_core.py", line 4, in <module>
+    REPO = sys.argv[1]; sys.path.insert(0, REPO); sys.path.insert(0, os.path.join(REPO, "twc"))
+           ~~~~~~~~^^^
+IndexError: list index out of range

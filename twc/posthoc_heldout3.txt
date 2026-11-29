@@ -1,0 +1,2 @@
+post hoc, beta_hat + K by simulated collection age: mean +2.5% median +0.6% p90 +7.5% max +16.8% (n 120)
+  per cell mean: core100 +0.6%  core200 +0.5%  paper100 +2.9%  paper200 +3.8%  ring100 +2.1%  ring200 +4.9%
