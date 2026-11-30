@@ -14,3 +14,11 @@ The `.txt` files are each test's evaluation output as produced on the Ryzen (tes
 post-registration analyses; tests 2-4: `heldoutN_v3.py evaluate`). Every number was recomputed independently
 (`verify_heldout3.py`, `verify_heldout4.py`, `verify_heldout56.py`, and two external reviews: THEORY_V3.md header).
 Tests 5 and 6: THEORY_V3.md sections 15.6-15.8.
+
+Test 7 (theory v3.6, published territorial methods):
+
+| file | test | registered with |
+|---|---|---|
+| `heldout7_v36.csv` | test 7 (theory v3.6; seeds 140-147; Gao et al. `gzz_rev`, Liu et al. `liu_mpga`) | manifest 4b809a19..., commit ce5e31c |
+| `heldout7_v36.txt` | its registered evaluation (14 of 14 hold), recomputed by `verify_heldout7.py` | |
+| `heldout7_v36_partial_1334.txt` | **void**: evaluate run at 13:34 on a run that had stopped at 01:22 (24 of 144 cells, NaN comparisons); kept for the record, THEORY_V3.md 16.1 | |

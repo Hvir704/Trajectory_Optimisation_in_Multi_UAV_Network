@@ -1256,9 +1256,13 @@ with the first version (the Ryzen predict step had not run), so test 5 and test 
 ### 15.8 Registered results (29 Nov 2026)
 
 **Timeline.**
-- Registration: tvt 592743f was pushed at 12:13:09 IST.
-- The two runs: test 5 (1,150 runs) finished by 12:22, and test 6 (8,938 runs) ended at 17:04 with every sweep
-  interior.
+- Registration: tvt 592743f was committed at 12:13:09 IST and pushed at 12:13:15 IST (06:43:15 UTC, GitHub's activity
+  record for the branch).
+- The two runs (result-CSV creation times on the Ryzen clock):
+  - test 5 (1,150 runs) started 12:13:44 IST, 29 s after the push, and finished by 12:22;
+  - test 6 (8,938 runs) started 12:22:00 IST and ended at 17:04, with every sweep interior.
+- The ordering rests on two clocks, GitHub's and the Ryzen's (Windows time sync), so the 29 s margin assumes the
+  Ryzen clock is within seconds of correct.
 - Every verdict was recomputed independently from the raw CSVs (theory2/verify56.py, pandas only) and matches the
   registered evaluate output.
 
@@ -1293,3 +1297,125 @@ with the first version (the Ryzen predict step had not run), so test 5 and test 
 - V2 for C4 holds (1.26% vs 1.58%).
 - The local check on v3.5's candidates is exact in all 24 instances for all four planners.
 - Caveat: the positions are fixed, so the 8 seeds per inventory are near-replicates.
+
+## 16. v3.6: the territorial surrogate for published territorial methods (theory round 3, 29-30 Nov 2026)
+
+**Idea.** Section 15's surrogate predicts a territorial planner's optimum from the planner's own partition and visit
+pattern. Two of the published methods in the paper are territorial with a reproducible starting partition:
+- **Gao et al.** (`gzz_rev`): CUKK-means territories, computed with the same seeded generator as `gzz_planner.build_plan`;
+  unweighted AoI, cyclic trips.
+- **Liu et al.** (`liu_mpga`): the improved global k-means that seeds Liu's GA; cyclic patrol of each segment.
+
+v3.6 (`theory_v36.py`) adds these two entries. theory_v35.py is unchanged. The paper currently states that Gao's
+optimum is "predicted less well (76%) ... which the theory does not explain".
+
+**Retrospective data** (seeds 1-12, 216 deployments, the paper's Table V data; seen). Within one / mean / p90 / worst:
+
+| method | l | v3.3 | v3.6 | local check, registered candidates -> v3.6 candidates |
+|---|---|---|---|---|
+| Gao | 0.764 / 12.1 / 35.0 / 170.9% | 0.708 / 16.7% | **0.810 / 5.8 / 18.8 / 57.3%** | 3.42% -> 1.86% (worst 63.7 -> 51.0%) |
+| Liu | 0.856 / 6.5 / 18.0 / 89.4% | 0.856 / 4.1% | **0.944 / 2.8 / 11.7 / 22.9%** | 0.70% -> 0.20% (worst 18.0 -> 8.8%) |
+
+**Variants tried** (all reported):
+- **Gao:**
+  - k-means partition: 0.755 / 13.9%;
+  - CUKK partition (adopted): 0.810 / 5.8%;
+  - CUKK with Gao's two-pass trip packing (planned dwell), integer trips: 0.787 / 6.3%; continuous trips: 0.782 / 6.3%.
+- **Liu:**
+  - C4's model (best of k-means and sector partitions, square-root allocation): 0.912 / 3.0%;
+  - cluster-patrol model (k-means, cyclic): 0.880 / 3.8%;
+  - CUKK: 0.852 / 4.6%;
+  - best of k-means and sector, cyclic: 0.917 / 3.0%;
+  - Liu's own improved k-means, cyclic (adopted): 0.944 / 2.8% in theory_v36 (0.940 in the first research
+    implementation).
+- **Asghar et al.** (class-based persistent coverage):
+  - l 0.597 / 32.1%;
+  - C4 model 0.704 / 27.9%;
+  - cluster-patrol model 0.676 / 30.0%;
+  - CUKK 0.708 / 31.1%.
+  - No reliable gain, so Asghar is not covered.
+
+**Choice by mechanism.** Each method gets its own starting partition and its own visit pattern, and nothing is fitted.
+Gao's remaining misses are concentrated on the ring at 3 MJ, where its optima vary over 3-6 between seeds.
+
+**Registration: test 7** (`heldout7_v36.py`):
+- 18 cells (M <= 200, E <= 3 MJ) x seeds 140-147 (no CSV holds 140-159) = 144 instances, planners gzz_rev and liu_mpga.
+- 14 verdicts:
+  - G1-G6 for each method: mean < l, mean < v3.3, p90 < l, worst < l, within-one >= l, check(v3.6) mean < check(registered);
+  - G7 Liu: check mean < 0.5% and worst <= 25%;
+  - G8 Gao: within-one >= 0.75.
+- Dry run on the retrospective data: 14 of 14.
+- Local predict: 1,926 sweep runs per planner; v3.6 != v3.3 for Gao 62 / Liu 56.
+- Manifest sha256 4b809a19aabb2c5c45480bc82d000b53032328a68e6f1581e4201e7ac1bdbf31 (theory_v36 LF 3b30efd2,
+  heldout7_v36 688449f9).
+
+### 16.1 Registered result: test 7 (30 Nov 2026): 14 of 14 hold
+
+**Timeline.**
+- Registration: tvt ce5e31c (registrations/heldout7_manifest.sha256) was pushed at 00:59:45 IST (19:29:45 UTC on
+  29 Nov, GitHub's activity record for the branch).
+- The run's result CSV was created at 01:00:00 IST (Ryzen clock), 15 s after the push. As for tests 5 and 6, the
+  ordering rests on two clocks (GitHub's and the Ryzen's).
+- The first process stopped at 01:22 after 406 of 3,852 round-0 runs (last write 01:22; most likely Windows sleep).
+  It was resumed at 13:36:15 with the same registered command. The resume skips sizes already flown: round 0 had
+  3,446 runs left (3,852 - 406). The extension rounds followed, and the last row was written at 15:00:17. Final file:
+  3,946 rows, 0 duplicates, sim_version v2.2 only, seeds 140-147 only, one configuration (exclude / launch / prior,
+  L = 12.6 km, T = 12 h). The 406 rows written before the stop are in the final file with bit-identical J.
+- **Void partial evaluation.** At 13:34, before the resume, `heldout7_v36.py evaluate` was run on the stopped file.
+  It printed "2 of 14 verdicts hold". Those verdicts are meaningless: 120 of 144 cells per planner had no rows, and
+  every FAIL compared NaN with NaN. The printout is kept as `heldout7_v36_partial_1334.txt`. The registered
+  evaluator prints verdicts on an incomplete file with only a warning line; it is registered, so it is left as is.
+  The independent verifier `verify_heldout7.py` was changed (before the full file existed) to refuse verdicts unless
+  every cell has rows, every sweep is finished and every predicted or checked size was flown.
+- Every verdict and every number below was recomputed from the raw CSV with `verify_heldout7.py` (pandas only).
+  It matches the registered evaluate output.
+
+**Results (144 instances per method).** Within one / mean / p90 (nearest rank) / worst regret:
+
+| method | l | v3.3 | v3.6 | local check: registered candidates -> v3.6 candidates (mean / exact / worst) |
+|---|---|---|---|---|
+| Gao | 0.743 / 15.9 / 44.3 / 108.6% | 0.70 / 19.3 / 49.1 / 122.5% | **0.812 / 7.2 / 23.8 / 69.4%** | 4.19% / 0.74 / 42.3% -> **2.84% / 0.82 / 46.1%** |
+| Liu | 0.868 / 6.0 / 17.4 / 67.5% | 0.85 / 5.6 / 16.2 / 43.3% | **0.944 / 3.0 / 9.6 / 35.4%** | 0.81% / 0.88 / 17.7% -> **0.21% / 0.96 / 18.0%** |
+
+Instances with check regret above 10%: Gao 25 -> 17, Liu 3 -> 1.
+
+By field family (within one; mean; worst), l vs v3.6:
+
+| family | Gao | Liu |
+|---|---|---|
+| core | 0.88 vs 0.92; 10.9 vs 5.9%; 68.0 vs 42.2% | 0.83 vs 0.94; 8.0 vs 4.1%; 67.5 vs 27.5% |
+| paper | 0.56 vs 0.77; 29.5 vs 8.2%; 108.6 vs 69.4% | 0.88 vs 0.92; 7.3 vs 3.5%; 43.3 vs 35.4% |
+| ring | **worse**: 0.79 vs 0.75; 7.3 vs 7.5%; 54.8 vs 46.1% | 0.90 vs 0.98; 2.7 vs 1.4%; 17.4 vs 20.4% |
+
+Local check by family (mean / worst / count > 10%):
+- Gao core 1.98 -> 0.52% / 32.4 -> 13.8% / 5 -> 2; paper 8.80 -> 4.20% / 42.3 -> 42.3% / 16 -> 8;
+  **ring 1.80 -> 3.81% / 23.5 -> 46.1% / 4 -> 7 (worse)**.
+- Liu core 0.58 -> 0.01%; paper 1.32 -> 0.54% (worst 17.7 -> 18.0%); ring 0.53 -> 0.09%.
+
+**What the result supports.**
+- The registered hypotheses are pooled over the three families and all hold. For Liu the gain is on every family,
+  and the check meets the strict target (mean 0.21%; the one instance above 10% is paper, 18.0%).
+- For Gao the gain is on core and paper. **On the ring v3.6 is slightly worse than l, and the check on v3.6's
+  candidates is clearly worse than the check on the registered ones.** The paper must state this per family and not
+  claim a uniform gain for Gao.
+- Gao remains the weakest fit in absolute terms: check mean 2.84%, 17 of 144 instances above 10%, worst 46.1%.
+
+**Error direction (v3.6 minus measured optimum; mean, share over, share under).**
+- Gao: core 1.5 MJ -0.17 (0.08 / 0.38), core 3 MJ -0.42 (0.08 / 0.38), paper 1.5 MJ +0.17 (0.17 / 0.00),
+  **paper 3 MJ +1.33 (0.58 / 0.08)**, ring 1.5 MJ +0.12 (0.29 / 0.17), **ring 3 MJ +1.04 (0.54 / 0.12)**.
+- Liu: every family-inventory cell between -0.58 and +0.17; no cell over-predicts in more than 21% of instances.
+- The eight worst Gao check regrets (23.5-46.1%) are all at 3 MJ on paper or ring fields, with the measured optimum
+  4-6 and v3.6 at 6-9 (l predicts 6-10 in the same instances).
+
+**Negative result: the planner-noise explanation does not hold.** Before seeing the CSV I suggested that Gao's
+regrets come from a noisy J(K) curve, because CUKK is re-drawn at every K. The data say otherwise:
+- the better neighbour of the measured optimum is within 2% of it in only 6% (core), 8% (paper) and 10% (ring) of
+  Gao's instances (Liu: 15 / 17 / 12%), so the curves are not flat near the optimum;
+- Gao's curves have on average 5.65 interior local minima on the core but only 1.58 (paper) and 1.27 (ring), so the
+  paper and ring curves, where the large misses are, are close to unimodal.
+- The large Gao misses are therefore a bias of the surrogate: at 3 MJ on paper and ring fields it over-predicts
+  Gao's optimum by about one UAV on average. The mechanism is not identified. Any fix would be designed on test 7's
+  data and would need a new registered test with new seeds.
+
+**Files (commit after this section).** theory_v36.py, heldout7_v36.py, verify_heldout7.py, heldout7_predictions.csv,
+theory_v3_results/heldout7_v36.csv, heldout7_v36.txt, heldout7_v36_partial_1334.txt.

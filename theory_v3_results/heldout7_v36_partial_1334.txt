@@ -1,0 +1,31 @@
+manifest sha256 4b809a19aabb2c5c45480bc82d000b53032328a68e6f1581e4201e7ac1bdbf31
+
+== gzz_rev  (sweeps still needing extension: 18; rule/check sizes not swept: 243)
+  all   n= 24 | old: ex 0.00 w1 0.00 mean nan% p90 nan% max nan% | v33: ex 0.21 w1 0.29 mean 13.4% p90 nan% max 56.9% | v36: ex 0.00 w1 0.00 mean nan% p90 nan% max nan% | check_v36 (5.1 sizes): ex 0.00 mean 5.03% p90 nan% max 16.3% >10%: 1 | check_reg (5.0 sizes): ex 0.33 mean 23.02% p90 nan% max 78.2% >10%: 8
+  core  n= 16 | old: ex 0.00 w1 0.00 mean nan% p90 nan% max nan% | v33: ex 0.31 w1 0.44 mean 13.4% p90 nan% max 56.9% | v36: ex 0.00 w1 0.00 mean nan% p90 nan% max nan% | check_v36 (6.0 sizes): ex 0.00 mean 5.03% p90 nan% max 16.3% >10%: 1 | check_reg (6.0 sizes): ex 0.50 mean 23.02% p90 52.8% max 78.2% >10%: 8
+  paper n=  8 | old: ex 0.00 w1 0.00 mean nan% p90 nan% max nan% | v33: ex 0.00 w1 0.00 mean nan% p90 nan% max nan% | v36: ex 0.00 w1 0.00 mean nan% p90 nan% max nan% | check_v36 (3.4 sizes): ex 0.00 mean nan% p90 nan% max nan% >10%: 0 | check_reg (3.1 sizes): ex 0.00 mean nan% p90 nan% max nan% >10%: 0
+
+== liu_mpga  (sweeps still needing extension: 23; rule/check sizes not swept: 250)
+  all   n= 24 | old: ex 0.00 w1 0.00 mean nan% p90 nan% max nan% | v33: ex 0.08 w1 0.29 mean 5.2% p90 nan% max 11.3% | v36: ex 0.04 w1 0.08 mean 0.2% p90 nan% max 0.4% | check_v36 (5.0 sizes): ex 0.25 mean 0.07% p90 nan% max 0.4% >10%: 0 | check_reg (5.0 sizes): ex 0.33 mean 2.10% p90 nan% max 7.5% >10%: 0
+  core  n= 16 | old: ex 0.00 w1 0.00 mean nan% p90 nan% max nan% | v33: ex 0.12 w1 0.44 mean 5.2% p90 nan% max 11.3% | v36: ex 0.06 w1 0.12 mean 0.2% p90 nan% max 0.4% | check_v36 (6.0 sizes): ex 0.38 mean 0.07% p90 nan% max 0.4% >10%: 0 | check_reg (6.0 sizes): ex 0.50 mean 2.10% p90 6.2% max 7.5% >10%: 0
+  paper n=  8 | old: ex 0.00 w1 0.00 mean nan% p90 nan% max nan% | v33: ex 0.00 w1 0.00 mean nan% p90 nan% max nan% | v36: ex 0.00 w1 0.00 mean nan% p90 nan% max nan% | check_v36 (3.1 sizes): ex 0.00 mean nan% p90 nan% max nan% >10%: 0 | check_reg (3.1 sizes): ex 0.00 mean nan% p90 nan% max nan% >10%: 0
+
+REGISTERED HYPOTHESES
+  G1 gzz_rev: v3.6 mean nan% vs old nan%: FAILS
+  G2 gzz_rev: v3.6 mean nan% vs v3.3 nan%: FAILS
+  G3 gzz_rev: v3.6 p90 nan% vs old nan%: FAILS
+  G4 gzz_rev: v3.6 worst nan% vs old nan%: FAILS
+  G5 gzz_rev: v3.6 within-one 0.000 vs old 0.000 (>=): HOLDS
+  G6 gzz_rev: check on v3.6 candidates mean nan% vs on registered candidates nan%: FAILS
+  G8 gzz_rev: v3.6 within-one 0.000 (>= 0.75): FAILS
+  G1 liu_mpga: v3.6 mean nan% vs old nan%: FAILS
+  G2 liu_mpga: v3.6 mean nan% vs v3.3 nan%: FAILS
+  G3 liu_mpga: v3.6 p90 nan% vs old nan%: FAILS
+  G4 liu_mpga: v3.6 worst nan% vs old nan%: FAILS
+  G5 liu_mpga: v3.6 within-one 0.083 vs old 0.000 (>=): HOLDS
+  G6 liu_mpga: check on v3.6 candidates mean nan% vs on registered candidates nan%: FAILS
+  G7 liu_mpga: check on v3.6 candidates mean nan% (< 0.5%) and worst nan% (<= 25%): FAILS
+WARNING: a rule or check size was not swept; its regret is NaN and excluded above
+
+SUMMARY G1 gzz_rev FAILS  G2 gzz_rev FAILS  G3 gzz_rev FAILS  G4 gzz_rev FAILS  G5 gzz_rev HOLDS  G6 gzz_rev FAILS  G8 gzz_rev FAILS  G1 liu_mpga FAILS  G2 liu_mpga FAILS  G3 liu_mpga FAILS  G4 liu_mpga FAILS  G5 liu_mpga HOLDS  G6 liu_mpga FAILS  G7 liu_mpga FAILS
+2 of 14 verdicts hold
