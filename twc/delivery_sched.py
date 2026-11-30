@@ -32,19 +32,30 @@ def agew_shares(u, S, iters=40):
     return a / a.sum()
 
 
-def relay_sched(trace, records, Wb, snr_1km_db, env="fs", h=100.0, home=(0.0, 0.0), dt=2.0, policy="equal", w=None):
+def relay_sched(trace, records, Wb, snr_1km_db, env="fs", h=100.0, home=(0.0, 0.0), dt=2.0, policy="equal", w=None,
+                shadow=None):
+    """shadow = (sigma_dB, d_corr_m, seed): log-normal shadowing on each UAV's backhaul, Gudmundson AR(1) along its
+    flown path (correlation exp(-dd/d_corr)), independent across UAVs; None = no shadowing."""
     recs = sorted(records, key=lambda r: r.t_launch)
     K = 1 + max(r.drone for r in recs); T_end = max(r.t_land for r in recs)
-    grid = np.arange(0.0, T_end + dt, dt); pos = {}; air = {}
+    grid = np.arange(0.0, T_end + dt, dt); pos = {}; air = {}; shf = {}
     for k in range(K):
         wp = sorted(trace["wp"].get(k, []))
         if not wp: continue
         tt = np.array([a for a, _, _ in wp]); xx = np.array([b for _, b, _ in wp]); yy = np.array([c for _, _, c in wp])
-        pos[k] = np.hypot(np.interp(grid, tt, xx) - home[0], np.interp(grid, tt, yy) - home[1])
+        gx, gy = np.interp(grid, tt, xx), np.interp(grid, tt, yy)
+        pos[k] = np.hypot(gx - home[0], gy - home[1])
+        if shadow is not None:
+            sig, dc, sd = shadow; rng = np.random.default_rng([int(sd), k])
+            step = np.r_[0.0, np.hypot(np.diff(gx), np.diff(gy))]; rho = np.exp(-step / dc)
+            z = rng.standard_normal(len(grid)); x = np.empty(len(grid)); x[0] = z[0]
+            for i in range(1, len(grid)): x[i] = rho[i] * x[i - 1] + math.sqrt(1 - rho[i] ** 2) * z[i]
+            shf[k] = 10 ** (sig * x / 10)
         m = np.zeros(len(grid), bool)
         for r in recs:
             if r.drone == k: m[(grid >= r.t_launch) & (grid < r.t_land)] = True
         air[k] = m
+    snrk = lambda k, it: float(dv.snr_b(pos[k][it], snr_1km_db, env, h)) * (shf[k][it] if k in shf else 1.0)
     lands = {k: sorted(r.t_land for r in recs if r.drone == k) for k in range(K)}
     vis = sorted(dv.visits(trace), key=lambda v: v[3])
     q = {k: [] for k in range(K)}; out = []; vi = 0; li = {k: 0 for k in range(K)}
@@ -67,23 +78,23 @@ def relay_sched(trace, records, Wb, snr_1km_db, env="fs", h=100.0, home=(0.0, 0.
         elif policy == "maxage":
             sel = [min(act, key=lambda k: q[k][0][2])]; n = 1
         elif policy == "bestrate":
-            sel = [max(act, key=lambda k: float(dv.snr_b(pos[k][it], snr_1km_db, env, h)))]; n = 1
+            sel = [max(act, key=lambda k: snrk(k, it))]; n = 1
         elif policy in ("agew", "agewq", "sumrate"):
             sel = act; n = None
             gain = lambda c: w[c[1]] * max(c[2] - last.get(c[1], 0.0), 0.0)   # age at the GS starts from t = 0
             if policy == "sumrate": u = [1.0] * len(act)
             elif policy == "agew": u = [max(gain(q[k][0]) / q[k][0][0], 1e-12) for k in act]
             else: u = [max(sum(gain(c) for c in q[k]) / sum(c[0] for c in q[k]), 1e-12) for k in act]
-            S = [float(dv.snr_b(pos[k][it], snr_1km_db, env, h)) for k in act]
+            S = [snrk(k, it) for k in act]
             al = dict(zip(act, agew_shares(u, S) if len(act) > 1 else [1.0]))
         else:
             raise ValueError(policy)
         for k in sel:
             if n is None:
-                a = al[k]; r = a * Wb * math.log2(1.0 + float(dv.snr_b(pos[k][it], snr_1km_db, env, h)) / a)
+                a = al[k]; r = a * Wb * math.log2(1.0 + snrk(k, it) / a)
                 if r <= 0: continue
             else:
-                r = (Wb / n) * math.log2(1.0 + n * float(dv.snr_b(pos[k][it], snr_1km_db, env, h)))
+                r = (Wb / n) * math.log2(1.0 + n * snrk(k, it))
             cap = r * dt; tcur = t
             while q[k] and cap > 0:
                 c = q[k][0]
