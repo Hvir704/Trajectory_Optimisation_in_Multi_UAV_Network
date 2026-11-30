@@ -73,9 +73,54 @@ Worst cases: split misses (C4 paper M200 at 200 kHz: beta_hat 0.35 vs 0.7, +18-2
 ring instances (delivered K* above collection K*, e.g. 4 vs 2, +14-19%), consistent with section 5: where the
 backhaul saturates the relay term acts as a scaled carry term and pulls K up.
 
-## 7. Limits
-C4 / cluster patrol only (both territorial); one simulator; synthetic layouts; free-space backhaul with a 10 m mast;
-equal-share FDMA scheduler (no age-aware scheduling); backhaul-unaware planners; no buffer limit at the UAV; the
+## 7. Held-out test 5 (urban backhaul; C4 and cluster patrol part run in the sandbox)
+Seeds 120-122, 124, 125; Al-Hourani urban excess loss on the backhaul; ten of ten verdicts pass for C4 and cluster
+patrol (heldout5_delivery_score.txt; independent recompute agrees):
+| planner | Q1 TVT-style | Q2 interior | Q3 D2 | Q4 D3 | Q5 separability |
+|---|---|---|---|---|---|
+| C4 | +20.2% (max +59.4%) | 95% | +3.5% (max +23.3%) | +5.2% (max +37.8%) | +0.7% (max +16.0%) |
+| cluster patrol | +18.0% (max +67.9%) | 95% | +1.9% (max +19.6%) | +2.8% (max +28.0%) | +0.5% (max +19.6%) |
+The SA part (shared-field planner, split transferred from C4) is running on the Ryzen.
+
+## 8. Backhaul scheduling (post hoc, probe-7 traces; analyse_sched.txt)
+Equal-share FDMA with full power per share beats giving the whole band to one UAV, whether the oldest head-of-line
+sample (max-age) or the best channel (best-rate): J* is 4-17% lower (medians over four backhaul settings). Reason:
+splitting the band among n UAVs multiplies each one's SNR by n (power pooling), so sum rate rises with n.
+
+## 9. Separability: a sufficient condition (derived)
+Fix beta. Write J_del(K) = J_c(K) + R(K) (R = delivery penalty), K_c = argmin J_c, K* = argmin J_del. Then
+  J_del(K_c) - J_del(K*) = [R(K_c) - R(K*)] - [J_c(K*) - J_c(K_c)] <= R(K_c) - R(K*).
+If R is L-Lipschitz in K on an interval containing K_c and K*, and J_c(K) - J_c(K_c) >= (kappa/2)(K - K_c)^2 there,
+then with d = |K* - K_c|,
+  J_del(K_c) - J_del(K*) <= L d - kappa d^2 / 2 <= L^2 / (2 kappa).
+So sizing by collection age is near-optimal whenever the delivery penalty varies slowly in K compared with the
+curvature of collection age. By section 4, when every territory has rho_k <= 1 the penalty is the chunk term, whose
+K-dependence comes only through the chunk size b = lambda 2 J_served/W and n_eff: L is small. When territories
+saturate, R behaves like (W/2) U / (K P_bar) (carry), with L ~ W U / (2 K^2 P_bar): this pulls K up when J_c is flat.
+Check on tests 4-5 (C4 and cluster patrol, at beta*; window K_c, K* +- 3; discrete L and kappa): the bound holds in
+every case (it is a proof); L^2/(2 kappa) < 1% in 53-56% of configurations, and there the regret is 0.00%; it is >= 5%
+in 34-35%, where the mean regret is 1.8% (the bound is loose there). Mean regret 0.63-0.64%, max 19.6%. 7 and 24
+configurations skipped (fewer than two K values with relay rows at beta*). Computed inline 30 Nov; to be scripted.
+
+## 10. Analytical split rule (frozen in split_rule.py; held-out test 6 registered 959471c)
+D2 needs the collection-age surrogate at every beta. The analytical rule needs only the TVT procedure at beta = 0.9:
+K0 and J0 = J_c(0.9, K0). At fixed K0, a lower access rate C1 lengthens each visit: the hover fraction of an
+airborne UAV is h(beta) = Lambda / (K0 C1(beta)) (fleet offered load over fleet upload rate), capped at 0.95. By the
+TVT productive-fraction corollary (cor:pbar), the fraction of the energy budget spent moving between sensors is
+f(beta) = 1 - h - t_c K0 (Pf + (Ph - Pf) h)/U, t_c the round-trip commute time to the territory centroids. Collection
+age scales inversely with f, anchored at 0.9: J_c(beta) = J0 f(0.9)/f(beta). The rule minimises
+J_c(beta) + R(beta) over the beta grid with R from section 4 at K0, then sets K by collection age at the chosen beta
+(the separability result). The 1/f scaling is a modelling assumption, not derived; anchoring removes its constant.
+Seen data (tests 3-5; dev_anchor_rule_energy.txt): mean regret +2.5% to +3.4% per planner and test, against D2
++1.7% to +3.5%; beta_A = beta* in 38-48%. Test-5 C4 and cluster-patrol data (240 configurations): 80% of misses are one grid step;
+one step too low costs +6.7% mean (53 cases), one step too high +1.7% (64), two or more too low +9.6% (14): the rule's
+errors toward a smaller access share are the expensive ones. Without the
+commute term (hover only) the rule is worse (dev_anchor_rule_hover.txt). Test 6: suburban and dense-urban backhaul
+(not used in development), seeds 126-129 and 150, pass if mean regret <= 4% per planner.
+
+## 11. Limits
+C4 / cluster patrol only (both territorial); one simulator; synthetic layouts; free-space or Al-Hourani average excess loss on the backhaul (no fading) with a 10 m mast;
+equal-share FDMA scheduler (age-weighted concurrent shares under test, post hoc); backhaul-unaware planners; no buffer limit at the UAV; the
 access link at a fixed rate (no fading). In-band access/backhaul splitting is well studied for UAV base stations
 (throughput objectives); the new elements are the shared energy inventory, fleet sizing, destination age and the
 separability result.
