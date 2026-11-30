@@ -1,0 +1,5 @@
+test3 cyc: rho-max +69.5% (max +528.5%)  rho-wmean +52.9% (max +500.1%)  rho-q90 +69.1% (max +528.5%)  D2 (surrogate beta) +2.5% (max +16.8%)  TVT-style +20.1% (max +65.3%)
+test4 cluster_patrol: rho-max +63.8% (max +473.8%)  rho-wmean +52.8% (max +473.8%)  rho-q90 +63.9% (max +473.8%)  D2 (surrogate beta) +1.7% (max +10.0%)  TVT-style +18.4% (max +66.2%)
+test4 cyc: rho-max +68.2% (max +495.6%)  rho-wmean +52.7% (max +476.0%)  rho-q90 +65.2% (max +476.0%)  D2 (surrogate beta) +2.6% (max +26.0%)  TVT-style +20.4% (max +63.2%)
+test5 cluster_patrol: rho-max +66.5% (max +503.0%)  rho-wmean +62.1% (max +479.2%)  rho-q90 +65.9% (max +503.0%)  D2 (surrogate beta) +1.9% (max +19.6%)  TVT-style +18.0% (max +67.9%)
+test5 cyc: rho-max +69.2% (max +486.0%)  rho-wmean +64.4% (max +486.0%)  rho-q90 +68.2% (max +486.0%)  D2 (surrogate beta) +3.5% (max +23.3%)  TVT-style +20.2% (max +59.4%)

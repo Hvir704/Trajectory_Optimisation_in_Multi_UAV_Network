@@ -1,0 +1,5 @@
+test3 cyc: anchor +5.8% (max +46.7%)  D2 (surrogate beta) +2.5% (max +16.8%)  beta_anchor = beta* 32%
+test4 cluster_patrol: anchor +5.2% (max +52.8%)  D2 (surrogate beta) +1.7% (max +10.0%)  beta_anchor = beta* 45%
+test4 cyc: anchor +5.5% (max +57.1%)  D2 (surrogate beta) +2.6% (max +26.0%)  beta_anchor = beta* 44%
+test5 cluster_patrol: anchor +4.9% (max +62.8%)  D2 (surrogate beta) +1.9% (max +19.6%)  beta_anchor = beta* 36%
+test5 cyc: anchor +5.7% (max +63.7%)  D2 (surrogate beta) +3.5% (max +23.3%)  beta_anchor = beta* 32%
