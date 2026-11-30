@@ -1,0 +1,28 @@
+Concurrent backhaul share allocation vs equal share (post hoc, probe-7 traces, seed 1, C1 = 2 Mb/s; delivery_sched.py).
+Values: J_del / J_del(equal) - 1 at the same trace (same K). Exploratory; partial run stopped to free CPU for test 6.
+-- sched_concurrent_probe.csv
+  ('core', '100', '10', '100000.0', '10.0', 'fs') sumrate +2.00% agew +5.65%
+  ('core', '100', '10', '100000.0', '20.0', 'fs') sumrate +0.18% agew +1.63%
+  ('core', '100', '10', '1000000.0', '0.0', 'fs') sumrate +0.07% agew +0.10%
+  ('core', '100', '10', '1000000.0', '0.0', 'urban') sumrate +0.09% agew +0.12%
+  ('paper', '100', '4', '100000.0', '10.0', 'fs') sumrate +0.90% agew +0.83%
+  ('paper', '100', '4', '100000.0', '20.0', 'fs') sumrate +2.38% agew +3.40%
+  ('paper', '100', '4', '1000000.0', '0.0', 'fs') sumrate +0.09% agew +0.49%
+  ('paper', '100', '4', '1000000.0', '0.0', 'urban') sumrate +0.10% agew +0.44%
+  ('ring', '100', '3', '100000.0', '10.0', 'fs') sumrate +0.22% agew +0.15%
+  ('ring', '100', '3', '100000.0', '20.0', 'fs') sumrate +1.80% agew +2.69%
+  ('ring', '100', '3', '1000000.0', '0.0', 'fs') sumrate -0.04% agew -0.02%
+  ('ring', '100', '3', '1000000.0', '0.0', 'urban') sumrate -0.09% agew -0.08%
+-- sched_agew_seed1.csv
+  ('core', '100', '10', '100000.0', '10.0', 'fs') agew +5.65% agewq +5.51%
+  ('core', '100', '10', '100000.0', '20.0', 'fs') agew +1.63% agewq +1.20%
+  ('core', '100', '10', '1000000.0', '0.0', 'fs') agew +0.10% agewq +0.10%
+  ('core', '100', '10', '1000000.0', '0.0', 'urban') agew +0.12% agewq +0.12%
+  ('core', '100', '11', '100000.0', '10.0', 'fs') agew +4.98% agewq +5.36%
+  ('core', '100', '11', '100000.0', '20.0', 'fs') agew +2.07% agewq +1.46%
+  ('core', '100', '11', '1000000.0', '0.0', 'fs') agew +0.10% agewq +0.09%
+  ('core', '100', '11', '1000000.0', '0.0', 'urban') agew +0.11% agewq +0.11%
+  ('core', '100', '12', '100000.0', '10.0', 'fs') agew +6.25% agewq +5.54%
+  ('core', '100', '12', '100000.0', '20.0', 'fs') agew +2.39% agewq +1.69%
+  ('core', '100', '12', '1000000.0', '0.0', 'fs') agew +0.10% agewq +0.10%
+  ('core', '100', '12', '1000000.0', '0.0', 'urban') agew +0.12% agewq +0.12%
