@@ -1,0 +1,4 @@
+W_b 100 kHz, 10.0 dB at 1 km, fs: maxage: J*/J*_equal median 1.058 (1.006-1.404), K* moved 6%, relay penalty ratio median 1.18 | bestrate: J*/J*_equal median 1.041 (1.006-1.277), K* moved 6%, relay penalty ratio median 1.15
+W_b 100 kHz, 20.0 dB at 1 km, fs: maxage: J*/J*_equal median 1.087 (1.042-1.268), K* moved 6%, relay penalty ratio median 1.57 | bestrate: J*/J*_equal median 1.097 (1.047-1.317), K* moved 6%, relay penalty ratio median 1.57
+W_b 1000 kHz, 0.0 dB at 1 km, fs: maxage: J*/J*_equal median 1.165 (1.010-1.526), K* moved 17%, relay penalty ratio median 1.90 | bestrate: J*/J*_equal median 1.086 (1.010-1.447), K* moved 11%, relay penalty ratio median 1.62
+W_b 1000 kHz, 0.0 dB at 1 km, urban: maxage: J*/J*_equal median 1.171 (1.008-1.524), K* moved 17%, relay penalty ratio median 1.81 | bestrate: J*/J*_equal median 1.086 (1.008-1.439), K* moved 11%, relay penalty ratio median 1.54
