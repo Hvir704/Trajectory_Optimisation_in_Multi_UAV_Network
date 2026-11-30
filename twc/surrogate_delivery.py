@@ -18,7 +18,7 @@ GA = 1e9
 VARIANT = os.environ.get("SD_VARIANT", "neff")
 
 
-def relay_term(p, F, K, C1, coll_frac, J_served, Wb, gb):
+def relay_term(p, F, K, C1, coll_frac, J_served, Wb, gb, env="fs"):
     U = (1 - p.rho) * p.Emax; lam = p.lam_bits; w = F.wi_base; M = len(w)
     H = coll_frac * M * lam / C1
     Pbar = p.Pf + (p.Ph - p.Pf) * min(H / K, 0.95)
@@ -32,7 +32,7 @@ def relay_term(p, F, K, C1, coll_frac, J_served, Wb, gb):
         d = np.linalg.norm(F.pos[o] - p.home, axis=1)
         terr.append((lam * len(o) * coll_frac, float(w[o].sum()), d))
     def rates(n):        # harmonic mean over the territory's sensor positions of the per-UAV share
-        return [1.0 / np.mean(1.0 / ((Wb / n) * np.log2(1 + n * dv.snr_b(d, s1, "fs")))) for _, _, d in terr]
+        return [1.0 / np.mean(1.0 / ((Wb / n) * np.log2(1 + n * dv.snr_b(d, s1, env)))) for _, _, d in terr]
     n = 1.0
     if VARIANT == "neff":
         for _ in range(60):                     # n_eff = expected number of UAVs transmitting at once
