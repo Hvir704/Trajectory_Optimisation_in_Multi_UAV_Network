@@ -80,7 +80,8 @@ patrol (heldout5_delivery_score.txt; independent recompute agrees):
 |---|---|---|---|---|---|
 | C4 | +20.2% (max +59.4%) | 95% | +3.5% (max +23.3%) | +5.2% (max +37.8%) | +0.7% (max +16.0%) |
 | cluster patrol | +18.0% (max +67.9%) | 95% | +1.9% (max +19.6%) | +2.8% (max +28.0%) | +0.5% (max +19.6%) |
-The SA part (shared-field planner, split transferred from C4) is running on the Ryzen.
+SA part (Ryzen; 9ccd054; independent recompute verify_heldout5_sa.py agrees), split = C4's beta_hat: TVT-style
++14.4% (max +44.9%), interior 92%, D2 +2.2% (max +15.3%), separability +0.6% (max +5.4%). 14 of 14 pass.
 
 ## 8. Backhaul scheduling (post hoc, probe-7 traces; analyse_sched.txt)
 Equal-share FDMA with full power per share beats giving the whole band to one UAV, whether the oldest head-of-line
@@ -117,6 +118,10 @@ one step too low costs +6.7% mean (53 cases), one step too high +1.7% (64), two 
 errors toward a smaller access share are the expensive ones. Without the
 commute term (hover only) the rule is worse (dev_anchor_rule_hover.txt). Test 6: suburban and dense-urban backhaul
 (not used in development), seeds 126-129 and 150, pass if mean regret <= 4% per planner.
+Result (8c76f29; independent recompute verify_heldout6.py agrees): C4 +2.8% (max +21.1%), cluster patrol +2.2% (max
++19.2%), against D2 +2.6% / +1.7%; Q1-Q5 replicate (TVT-style +20.2% / +18.3%, separability +0.6% / +0.6%). The same
+miss asymmetry: one grid step too low +5.6% mean, one too high +2.0%. Post hoc on test-5 SA data (not a verdict):
++2.4% (D2 +2.2%).
 
 ## 11. Limits
 C4 / cluster patrol only (both territorial); one simulator; synthetic layouts; free-space or Al-Hourani average excess loss on the backhaul (no fading) with a 10 m mast;
