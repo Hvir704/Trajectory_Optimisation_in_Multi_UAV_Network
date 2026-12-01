@@ -123,6 +123,27 @@ Result (8c76f29; independent recompute verify_heldout6.py agrees): C4 +2.8% (max
 miss asymmetry: one grid step too low +5.6% mean, one too high +2.0%. Post hoc on test-5 SA data (not a verdict):
 +2.4% (D2 +2.2%).
 
+## 10b. Continuous backhaul delay (RBM), baselines, and the split rule across link budgets
+Defect in section 4's delay: the M/D/1 term (below rho = 1, capped at T_s/2) and the fluid law (above) do not meet at
+rho = 1, so the modelled J(beta) jumps (up to 16% of its value; unimodal in 8 of 24 test-4 configurations, against
+23 of 24 simulated curves). Replacement (delay_rbm.py): the backlog of territory k is a reflected Brownian motion
+from 0 with drift a - c and variance rate a b (Poisson chunks of b bits), and
+  D = (1/T) int_0^T min((E[Q(s)] + b)/c, T - s) ds,
+  P(Q(s) > z) = 1 - Phi((z - mu s)/(sigma sqrt s)) + exp(2 mu z/sigma^2) Phi((-z - mu s)/(sigma sqrt s)).
+No fitted constant; sigma -> 0 with a > c gives the fluid law, T -> infinity with a < c gives the M/D/1 sojourn
+b/c + a b/(2 c (c - a)); continuous in rho. Seen data: penalty log-correlation 0.847 (old 0.837), median
+predicted/simulated 1.11 (old 1.20), model curve unimodal 22/24.
+Baselines (baseline_splits.txt, tests 3-6): the relay-literature rules (two-hop rate balance, fleet throughput
+balance, load balance) cost +62% to +128%; they size the backhaul for throughput, not for age. A fixed equal split
+costs +2.9%, close to our rules, because tests 3-6 kept beta* in 0.35-0.7.
+Probe 9 (seen seeds; analyse_probe9.txt) and held-out test 7 (HELDOUT7_DELIVERY.md, seeds 181-185, 2880
+instance-configs, beee3e6): with the sensor link budget g_a 1e7-1e9 and the backhaul g_b 1e7-1e10, beta* moves from
+0.35-0.5 to 0.7-0.9 and no fixed split is good everywhere. Test 7: rule v2 (RBM delay) +1.7% / +1.6% (C4 / cluster
+patrol), fixed 0.5 +5.1% / +5.7%, fixed 0.7 (best fixed in hindsight on probe 9) +3.1% / +3.1%, TVT-style +16.3% /
++15.4%; worst case rule 25% / 23% against 41% / 37% for fixed 0.7. All 12 verdicts pass; independent recompute
+agrees. The rule's gain over the best fixed split is modest on average (about 1.5 points) and comes mostly from
+avoiding large losses.
+
 ## 11. Limits
 C4 / cluster patrol only (both territorial); one simulator; synthetic layouts; free-space or Al-Hourani average excess loss on the backhaul (no fading) with a 10 m mast;
 equal-share FDMA scheduler (age-weighted concurrent shares under test, post hoc); backhaul-unaware planners; no buffer limit at the UAV; the
