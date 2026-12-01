@@ -1,0 +1,6 @@
+rows 47600 | planners ['cluster_patrol', 'cyc'] | seeds [126, 127, 128, 129, 150] | envs ['dense', 'suburban']
+seeds all registered True | non-finite 0 | repeated keys 0 | simulations 7480
+sandbox partial rows 580 found and bit-identical 377
+cyc: n 240 excluded 0 | A +2.8% (max +21.1) | Q1 +20.2% (max +66.1) | Q2 95% | Q3 +2.6% (max +28.5) | Q4 +5.6% (max +40.3) | Q5 +0.6% (max +11.3)
+cluster_patrol: n 240 excluded 0 | A +2.2% (max +19.2) | Q1 +18.3% (max +67.7) | Q2 92% | Q3 +1.7% (max +20.2) | Q4 +3.7% (max +38.7) | Q5 +0.6% (max +21.4)
+sandbox cross-check detail: all 580 sandbox rows present in the Ryzen file; 377 bit-identical, 203 differ in the last binary digit (max relative difference 2.2e-15; Windows vs Linux floating-point rounding).
