@@ -1,0 +1,19 @@
+manifest sha256 3692dcff39686a6ca68d03ae8b7705ec16f227e2d89a4e0d9c76cb6f5d16298f
+  all   n= 90 | old: w1 0.756 mean 11.89% p90 33.6% max 128.6% | v36: w1 0.833 mean 5.63% p90 23.3% max 51.8% | v37: w1 0.956 mean 1.30% p90 4.0% max 20.6% | check v3.6 1.70% (max 35.4%) v3.7 0.01% (max 1.2%)
+  core  n= 30 | old: w1 0.833 mean 7.74% p90 20.1% max 52.6% | v36: w1 0.767 mean 5.97% p90 15.5% max 33.7% | v37: w1 0.933 mean 3.31% p90 12.5% max 20.6% | check v3.6 1.30% (max 25.5%) v3.7 0.00% (max 0.0%)
+  paper n= 30 | old: w1 0.667 mean 21.34% p90 48.1% max 128.6% | v36: w1 0.900 mean 3.64% p90 13.3% max 27.8% | v37: w1 0.933 mean 0.43% p90 1.2% max 4.0% | check v3.6 0.85% (max 23.0%) v3.7 0.04% (max 1.2%)
+  ring  n= 30 | old: w1 0.767 mean 6.60% p90 25.2% max 36.6% | v36: w1 0.833 mean 7.30% p90 23.5% max 51.8% | v37: w1 1.000 mean 0.14% p90 0.2% max 1.8% | check v3.6 2.96% (max 35.4%) v3.7 0.00% (max 0.0%)
+
+REGISTERED HYPOTHESES
+  K1: v3.7 mean 1.30% vs v3.6 5.63%: HOLDS
+  K2: v3.7 within-one 0.956 vs v3.6 0.833 (>=): HOLDS
+  K3: v3.7 p90 4.0% vs v3.6 23.3%: HOLDS
+  K4: v3.7 worst 20.6% vs v3.6 51.8%: HOLDS
+  K5: v3.7 mean 1.30% vs old 11.89%: HOLDS
+  K6: check v3.7 mean 0.01% vs check v3.6 1.70%: HOLDS
+  K7: check v3.7 mean 0.01% (< 1%) and worst 1.2% (<= 25%): HOLDS
+  K8: 3 MJ clustered+ring (n=30): v3.7 mean 0.37% vs v3.6 7.93%: HOLDS
+  K9: per family v3.7 <= v3.6 mean: core 3.31% vs 5.97%, paper 0.43% vs 3.64%, ring 0.14% vs 7.30%: HOLDS
+  K10: v3.7 within-one 0.956 (>= 0.85): HOLDS
+
+10 of 10 verdicts hold

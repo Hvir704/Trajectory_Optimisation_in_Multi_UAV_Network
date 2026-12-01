@@ -1419,3 +1419,154 @@ regrets come from a noisy J(K) curve, because CUKK is re-drawn at every K. The d
 
 **Files (commit after this section).** theory_v36.py, heldout7_v36.py, verify_heldout7.py, heldout7_predictions.csv,
 theory_v3_results/heldout7_v36.csv, heldout7_v36.txt, heldout7_v36_partial_1334.txt.
+
+## 17. v3.7: Gao et al. sized from Gao's own offline plan (theory round 4, 30 Nov - 1 Dec 2026; seen data until test 8)
+
+**Status.** Designed after test 7, on test 7's Gao data and the retrospective Gao data (seeds 1-12), all seen. The Ryzen
+was busy, so the diagnosis and test 8's predictions ran on the Linux sandbox (2 cores). Test 8 itself ran on the Ryzen. Research scripts:
+`/home/claude/theory4/` (not in the repository). Code: `theory_v37.py` (new). No registered file changed.
+
+### 17.1 Diagnosis
+
+Test 7 showed v3.6 over-predicting Gao's optimum by about one UAV at 3 MJ on clustered and ring fields (16.1).
+Section 16.1's planner-noise explanation was rejected there. Steps:
+1. **Where the model goes wrong.** Measured J_age over the surrogate's served age, by fleet size: on those cells the
+   ratio rises with K, from about 1.0-1.2 at small K to 1.4-1.6 one to three UAVs above the measured optimum. The
+   measured revisit interval (T_rev, the simulator's M * span / visits) over the surrogate's shows the same pattern
+   (ring M = 50/100: 1.03 at K = 2-4, 1.13-1.63 at K = 5-7), so the error is in the cycle time.
+2. **Why.** On ring M = 100 at K = 5-7 the surrogate says one sortie covers each territory, so the cycle is a single
+   tour. Gao's planner (`gzz_planner.build_plan`, dwell_mode "rev") does not do that. It packs each territory into round
+   trips with a **planned** dwell:
+   - first pass: the full buffer, B/R;
+   - second pass: min(lam T_1, B)/R, where T_1 is the first plan's cycle time, which still counts the full-buffer dwells.
+   The planned dwell is larger than the dwell the UAV meets, so the plan splits territories into 2-3 round trips flown
+   one per sortie. Each extra trip adds a depot round trip.
+3. **Check.** For ring M = 100, 3 MJ, seed 140, the cycle computed from Gao's own plan, T_k = F_k / (1 - H_k), gives a
+   revisit interval within 1-3% of the measured one at every K from 3 to 8. Planned trips per UAV: [1,1,1] at K = 3,
+   [2,2,2,2,1] at K = 5, [2,2,3,3,2,2,3,3] at K = 8. The measured revisit interval *grows* from 25.5 min (K = 4) to
+   33.6 min (K = 8).
+
+### 17.2 v3.7 (theory_v37.py)
+
+For `gzz_rev` only; every other planner is v3.6. Per fleet size K:
+- served set, stranding cost and gray-bracket exclusion as in v3.5 / v3.6;
+- Gao's plan is built exactly as the planner builds it (same CUKK generator, same ACO seeds, same planned dwell), from
+  planner-side information only;
+- UAV k's cycle is its planned trips (reachable sensors only) flown in sequence, T_k = F_k / (1 - H_k), where F_k is
+  the planned flight time and H_k = n_k lam / R; served age sum_k W_k T_k / 2;
+- a reachable sensor the plan leaves out counts as stranded (did not occur in the instances checked).
+
+No fitted constant. The argmin over K = 1-60 is exact. The search skips plan building at sizes whose lower bound
+exceeds the best value found: T_k >= max(2 max r_i, MST(depot + S_k)) / (v (1 - H_k)) on the same CUKK territories.
+c2 is the best size whose stranded count differs by one, also exact. Cost: one ACO plan per evaluated size (3-15 s);
+30 s to 4.5 min per instance on one sandbox core (core 3 MJ with a stranding branch is the slow case).
+
+The first research version (`theory4/gplan.py`) bounded T_k by 2 max r_i only, and did not count plan-omitted sensors
+as stranded. The MST term was added for speed. The search is exact either way. Where both versions were run (core M = 50,
+22 instances with recorded output), the argmins are identical. The test-7 numbers below come from the first version.
+
+### 17.3 Results on seen data
+
+Test 7, 3 MJ clustered and ring instances (48; the regime the diagnosis came from). Within one / mean / worst regret:
+
+| | old l | v3.6 | v3.7 |
+|---|---|---|---|
+| rule | 0.375 / 29.6 / 108.6% | 0.521 / 13.2 / 69.4% | **0.958 / 0.1 / 2.7%** |
+| local check | -- | 8.0% mean, worst 46.1% | **0.2% mean, worst 8.0%** |
+
+One v3.7 size was not in test 7's sweep (ring), so its regret is missing from the mean. The other 96 test-7 instances
+(core, and 1.5 MJ) were not evaluated with v3.7, to keep the sandbox free for test 8.
+
+Retrospective Gao data (seeds 1-12; 215 of 216 instances; the last, ring M = 200 3 MJ, was stopped to start test 8's
+predictions). Within one / mean / worst; p90 over all: v3.7 3.5%, v3.6 18.8%, old 34.4%:
+
+| family, inventory | v3.6 | v3.7 | v3.7 local check (mean / worst) |
+|---|---|---|---|
+| all (215) | 0.809 / 5.8 / 57.3% | **0.940 / 1.3 / 21.8%** | 0.19% / 13.4% |
+| core 1.5 MJ | 0.833 / 4.5 / 18.6% | 0.944 / 3.1 / 18.6% | 0.00% / 0.0% |
+| core 3 MJ | 0.917 / 5.1 / 35.2% | 0.972 / 3.6 / 21.8% | 0.01% / 0.2% |
+| clustered 1.5 MJ | 0.972 / 1.4 / 19.3% | 0.972 / 0.2 / 3.8% | 0.02% / 0.6% |
+| clustered 3 MJ | 0.694 / 8.9 / 43.9% | 0.917 / 0.1 / 2.1% | 0.36% / 12.9% |
+| ring 1.5 MJ | **1.000** / 2.0 / 20.3% | 0.972 / 0.7 / 15.7% | 0.08% / 2.8% |
+| ring 3 MJ (35) | 0.429 / 13.0 / 57.3% | 0.857 / 0.1 / 2.2% | 0.69% / 13.4% |
+
+- v3.7 changes 79 of the 215 predictions.
+- **Caveat: 4 v3.7 predictions lie below the old sweeps, so their regret is unknown and excluded from the means.**
+  Clustered M = 50 3 MJ predicts 4 (optimum 8); ring M = 100 3 MJ predicts 3 in three instances (optima 5-7). These are
+  real misses of 2-4 UAVs and count as misses in within-one. On test 7's ring M = 100 3 MJ fields the measured optima
+  were 3-6, so this cell's curve is flat over 3-7.
+- Ring 1.5 MJ within-one falls slightly (1.000 -> 0.972); the mean still falls.
+
+### 17.4 Registration: test 8 (`heldout8_v37.py`)
+
+- **Seeds 151-155.** Seeds 148-199 appear in none of the 364 CSVs on the sandbox (the repository at 4a69495, the
+  results_v2 archive, the test-7 results). **Seed 150 was used for two Gao timing runs on 1 Dec by mistake and is
+  excluded.**
+- Design: test 7's 18 cells x 5 seeds = 90 instances, Gao only. Predicted on the sandbox and run on the Ryzen. Sweep, extension rule and regret
+  as in test 7.
+- Ten verdicts K1-K10:
+  - against v3.6: mean, within-one, p90 and worst;
+  - against old l: mean;
+  - local check against v3.6's check;
+  - local check mean < 1% and worst <= 25%;
+  - 3 MJ clustered + ring subset mean;
+  - no family worse;
+  - within-one >= 0.85 (set from the seen 0.940 / 0.958).
+- The evaluator refuses to give verdicts on an incomplete run.
+- Predictions (sandbox, 1 Dec, 01:30-02:25 IST): v3.7 differs from v3.6 in 30 of 90 instances; 1,207 sweep runs before
+  extension. Manifest sha256 3692dcff39686a6ca68d03ae8b7705ec16f227e2d89a4e0d9c76cb6f5d16298f (heldout8_predictions.csv,
+  heldout8_v37.py, theory_v37.py, theory_v36.py, theory_v35.py, localcheck.py, theory_v34.py, theory_v3.py,
+  rr_planner.py, cyclic_sched.py, gzz_planner.py).
+- The sandbox's local registration commit (d42a4b7) was never pushed. When the Ryzen became free, the same file was
+  committed there and pushed as **de7ec1d** (author Harshvir Singh, no Claude lines; the content is byte-identical).
+- The twc-explore branch (TWC chat) also uses seed 150, in its own test 6. Seeds 151-155 appear on no branch.
+
+### 17.5 Registered result: test 8 (1 Dec 2026): 10 of 10 hold
+
+**Timeline.**
+- Commit de7ec1d at 18:42:45 IST; pushed at 18:42:46 IST (13:12:46 UTC, GitHub's activity record for the branch).
+- The result CSV was created at 18:42:52 IST (Ryzen clock), **6 s after the push**. This is the tightest margin of the
+  registered tests, and the ordering rests on the Ryzen clock agreeing with GitHub's to within a few seconds.
+- The run (22 processes) finished by 18:52.
+- Final file: 1,220 rows, 0 duplicates, sim_version v2.2 only, seeds 151-155 only, planner gzz_rev only, one
+  configuration.
+- The Ryzen's manifest recomputed to the registered 3692dcff...; the predictions file in the results zip is identical
+  (LF sha b7748b97).
+- A run of the same job under the tvt and the twc-explore simulator gave bit-identical J (201240.10964873806, equal to
+  test 7's recorded value).
+- `verify_heldout8.py` (pandas and numpy only, no project imports) recomputes all ten verdicts and every number below
+  and matches the registered evaluation.
+
+**Results (90 instances).** Within one / mean / p90 (nearest rank) / worst regret; local check mean / worst:
+
+| | old l | v3.6 | v3.7 |
+|---|---|---|---|
+| all | 0.756 / 11.89 / 33.6 / 128.6% | 0.833 / 5.63 / 23.3 / 51.8%; check 1.70% / 35.4% | **0.956 / 1.30 / 4.0 / 20.6%; check 0.01% / 1.2%** |
+| core | 0.833 / 7.74 / 20.1 / 52.6% | 0.767 / 5.97 / 15.5 / 33.7% | 0.933 / 3.31 / 12.5 / 20.6%; check 0.00% |
+| clustered | 0.667 / 21.34 / 48.1 / 128.6% | 0.900 / 3.64 / 13.3 / 27.8% | 0.933 / 0.43 / 1.2 / 4.0%; check 0.04% / 1.2% |
+| ring | 0.767 / 6.60 / 25.2 / 36.6% | 0.833 / 7.30 / 23.5 / 51.8% | **1.000** / 0.14 / 0.2 / 1.8%; check 0.00% |
+
+- 3 MJ clustered + ring (30): v3.7 mean 0.37% vs v3.6 7.93% (K8).
+- v3.7 differs from v3.6 in 30 of 90.
+
+**Error direction** (v3.7 minus optimum, mean; v3.6 in brackets):
+- core 1.5 MJ +0.47 (+0.60), core 3 MJ -0.33 (+0.33);
+- clustered 1.5 MJ -0.13 (+0.13), clustered 3 MJ +0.20 (+0.67);
+- ring 1.5 MJ -0.07 (0.00), ring 3 MJ +0.07 (+1.07).
+
+**Misses by more than one UAV (4):**
+- clustered M = 100 1.5 MJ s154 (3 vs 5);
+- clustered M = 50 3 MJ s153 (9 vs 7; v3.6 and l also 9);
+- core M = 100 / 200 1.5 MJ s151 (10 and 9 vs 5). Here v3.7 serves the outlier where the optimum strands it. The second
+  candidate c2 catches both, so the check regret is 0.
+
+**What it supports.**
+- The diagnosis of 17.1 holds on fresh fields: v3.6's over-prediction at 3 MJ on clustered and ring fields is gone.
+- With the local check, Gao's sizing is now as tight as the other planners' (0.01% mean, worst 1.2%).
+- The rule alone is weakest on the core (mean 3.3%, worst 20.6%): the strand-or-serve choice, as for the other planners.
+- **Limits:**
+  - 90 instances and 5 seeds per cell;
+  - Gao only;
+  - Asghar is still not covered;
+  - v3.7 uses Gao's own planning code, so it is a surrogate of that planner, not a closed form;
+  - the 6 s registration margin.

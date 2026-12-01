@@ -22,3 +22,10 @@ Test 7 (theory v3.6, published territorial methods):
 | `heldout7_v36.csv` | test 7 (theory v3.6; seeds 140-147; Gao et al. `gzz_rev`, Liu et al. `liu_mpga`) | manifest 4b809a19..., commit ce5e31c |
 | `heldout7_v36.txt` | its registered evaluation (14 of 14 hold), recomputed by `verify_heldout7.py` | |
 | `heldout7_v36_partial_1334.txt` | **void**: evaluate run at 13:34 on a run that had stopped at 01:22 (24 of 144 cells, NaN comparisons); kept for the record, THEORY_V3.md 16.1 | |
+
+Test 8 (theory v3.7, Gao et al. sized from Gao's own offline plan):
+
+| file | test | registered with |
+|---|---|---|
+| `heldout8_v37.csv` | test 8 (theory v3.7; seeds 151-155; Gao et al. `gzz_rev` only; predicted on the sandbox, run on the Ryzen) | manifest 3692dcff..., commit de7ec1d |
+| `heldout8_v37.txt` | its registered evaluation (10 of 10 hold), recomputed by `verify_heldout8.py` | |
