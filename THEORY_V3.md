@@ -1557,13 +1557,15 @@ predictions). Within one / mean / worst; p90 over all: v3.7 3.5%, v3.6 18.8%, ol
 **Misses by more than one UAV (4):**
 - clustered M = 100 1.5 MJ s154 (3 vs 5);
 - clustered M = 50 3 MJ s153 (9 vs 7; v3.6 and l also 9);
-- core M = 100 / 200 1.5 MJ s151 (10 and 9 vs 5). Here v3.7 serves the outlier where the optimum strands it. The second
-  candidate c2 catches both, so the check regret is 0.
+- core M = 100 / 200 1.5 MJ s151 (10 and 9 vs 5). Here v3.7 strands the outlier (one sensor unserved at K = 9-10)
+  where the optimum serves every sensor with 5 UAVs. The second candidate c2 = 4 (no stranding) puts 5 in the check
+  set, so the check regret is 0. (Corrected 1 Dec: the first version of this line had the direction reversed.)
 
 **What it supports.**
 - The diagnosis of 17.1 holds on fresh fields: v3.6's over-prediction at 3 MJ on clustered and ring fields is gone.
 - With the local check, Gao's sizing is now as tight as the other planners' (0.01% mean, worst 1.2%).
-- The rule alone is weakest on the core (mean 3.3%, worst 20.6%): the strand-or-serve choice, as for the other planners.
+- The rule alone is weakest on the core (mean 3.3%, worst 20.6%): the strand-or-serve choice, here stranding where
+  serving pays, as for the other planners.
 - **Limits:**
   - 90 instances and 5 seeds per cell;
   - Gao only;
