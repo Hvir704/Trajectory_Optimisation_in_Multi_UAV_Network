@@ -1,0 +1,11 @@
+rows 43470 planners ['cluster_patrol', 'cyc', 'sa']
+seeds [120, 121, 122, 124, 125] env ['urban']
+non-finite J_del 0
+keys with conflicting values 0
+keys appearing more than once 0
+SA collect rows (= SA simulations) 2915
+SA cells [('core', '100'), ('paper', '100'), ('paper', '200'), ('ring', '100'), ('ring', '200')]
+non-SA rows: sandbox 31280 ryzen 31280 identical keys True identical values True
+cyc: n 120 (incomplete 0) | Q1 +20.2% (max +59.4) | Q2 95% | Q3 +3.5% (max +23.3) | Q5 +0.7% (max +16.0)
+cluster_patrol: n 120 (incomplete 0) | Q1 +18.0% (max +67.9) | Q2 95% | Q3 +1.9% (max +19.6) | Q5 +0.5% (max +19.6)
+sa: n 100 (incomplete 0) | Q1 +14.4% (max +44.9) | Q2 92% | Q3 +2.2% (max +15.3) | Q5 +0.6% (max +5.4)
