@@ -1,0 +1,2 @@
+tests3-6 (n 1180): fluid +3.56% (max +29)  rbm +2.23% (max +27)
+probe9 (n 576): fluid +2.71% (max +36)  rbm +1.77% (max +24)

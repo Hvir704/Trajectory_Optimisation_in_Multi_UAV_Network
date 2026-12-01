@@ -144,6 +144,46 @@ patrol), fixed 0.5 +5.1% / +5.7%, fixed 0.7 (best fixed in hindsight on probe 9)
 agrees. The rule's gain over the best fixed split is modest on average (about 1.5 points) and comes mostly from
 avoiding large losses.
 
+## 10c. Structure of the optimal split (derived; fluid backhaul)
+Model: J(beta) = J_c(beta) + R(beta), J_c(beta) = kappa / f(beta), f(beta) = 1 - a - (1 + b') h(beta),
+h(beta) = Lambda / (K C1(beta)), a = t_c K Pf / U, b' = t_c K (Ph - Pf) / U, kappa > 0; fluid backhaul
+R(beta) = (T/2) sum_k W_k (1 - c_k(beta)/a_k)^+, c_k = harmonic mean over territory k's sensors of
+r_i(beta) = (x/n) log2(1 + n g_i / x), x = (1 - beta) W_t.
+Assumptions: (A1) T = T_s and (A2) n = n_eff held at their values near the optimum; (A3) on the interval considered
+h < 0.95 and f > 0.02 (no hover or energy cap binds).
+Proposition 2. Under (A1)-(A3), J is strictly convex in beta, so the optimal split is unique and is characterised by
+  -J_c'(beta*) in the subdifferential of R at beta*, i.e. kappa f'(beta*)/f(beta*)^2 = (T/2) sum_{k saturated} (W_k/a_k) |c_k'(beta*)|
+(with the usual one-sided version at a kink where a territory enters saturation).
+Proof. (i) C(x) = x log2(1 + g/x) has C'' = -g^2 / (x (x + g)^2 ln 2) < 0: C1(beta) is increasing and concave, and so
+is each r_i as a function of x, hence concave and decreasing in beta (x affine in beta). (ii) h = Lambda/(K C1) is
+convex and decreasing (reciprocal of a positive concave function); f is affine in h, hence concave and increasing;
+J_c = kappa/f has (1/f)'' = (2 f'^2 - f f'')/f^3 > 0: strictly convex and decreasing. (iii) The harmonic mean is
+concave and nondecreasing in each argument on the positive orthant, so c_k is concave and decreasing in beta;
+1 - c_k/a_k is convex and increasing; its positive part is convex and nondecreasing. (iv) A sum of convex functions
+with one strictly convex term is strictly convex. QED.
+Corollary (limits of the backhaul). As g_b -> 0 every c_k -> 0 and c_k' -> 0, so R -> (T/2) sum_k W_k (carry) with
+R' -> 0 and J is decreasing: beta* goes to the access-heavy end. As g_b -> infinity no territory saturates except as
+beta -> 1, so R' = 0 on any interval bounded away from 1 and again beta* goes to the access-heavy end. The TVT-style
+split is therefore optimal only in the two limits (relaying useless, or backhaul abundant); in between beta* dips,
+and that is where ignoring the backhaul costs most. Model check (old delay; paper M100 s115): beta* 0.95 at
+g_b = 1e5, 0.40 at 1e6, rising to about 0.85 at 1e11.
+Corollary (where saturation starts). With R = 0 until the first territory saturates at beta_1, J is decreasing on
+(0, beta_1], so beta* >= beta_1 in the fluid model: the backhaul must be at least just saturated at the optimum. The
+"load balance" baseline (largest beta whose backhaul carries the load) is this lower bound, which is why it errs low
+(+62% on tests 3-6).
+What is not proved. (a) With the stochastic RBM delay, E[Q_s] is convex and nondecreasing in the drift a - c (Q_s is
+a maximum of functions affine in the drift, path by path), so (E[Q_s] + b)/c is convex and decreasing in c; but the
+cap at landing, min(., T - s), can make the time-averaged delay non-convex in c (in the fluid case the cap integrates
+out to an affine function of c; in general a boundary term of indefinite sign remains). Numerically the full model
+curve is unimodal in 22 of 24 test-4 configurations. (b) (A1)-(A2): with T_s and n_eff varying, the fluid model curve
+is unimodal in 20 of 24. (c) The rule needs the stochastic term: with the fluid delay alone it costs +3.6% / +2.7%
+(tests 3-6 / probe 9) against +2.2% / +1.8% with the RBM delay (dev_fluid_rule.txt). So Proposition 2 explains the
+structure (unique optimum, the limits, why throughput-based rules err low) but the rule in use is not covered by it
+alone.
+Comparative statics (heuristic, not proved). Higher sensor link budget g_a lowers |J_c'| (C1'/C1^2 falls at high
+SNR), so beta* falls; seen in probe 9 (beta* mostly 0.7-0.9 at g_a 1e7, 0.5-0.7 at 1e9). In g_b the two effects
+(larger |c_k'| on the saturated set, fewer saturated territories) oppose; over 1e7-1e10 the second wins in probe 9.
+
 ## 11. Limits
 C4 / cluster patrol only (both territorial); one simulator; synthetic layouts; free-space or Al-Hourani average excess loss on the backhaul (no fading) with a 10 m mast;
 equal-share FDMA scheduler (age-weighted concurrent shares under test, post hoc); backhaul-unaware planners; no buffer limit at the UAV; the
