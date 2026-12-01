@@ -1,45 +1,64 @@
-# TWC/TCOM paper plan (draft, 30 Nov 2026) -- input to the 15 Dec go/no-go memo
+# TWC/TCOM paper plan (revised 2 Dec 2026)
+
+Decision (user, 1 Dec): TWC/TCOM is a go, independent of the 15 Dec TVT date. Earliest realistic submission:
+January-February 2027, after the TVT submission, citing it. TWC and TCOM: 13 pages for new submissions.
 
 ## Working title
-Fleet sizing and access/backhaul band split for age-of-information at the ground station in multi-UAV data collection
-under a shared energy inventory.
+Age of information at the ground station in energy-limited multi-UAV data collection: splitting the band between
+access and backhaul.
 
-## What the paper would claim (and the evidence for each, as of 30 Nov)
-1. Age at the ground station decomposes as age at collection plus mean delivery delay (identity; checked to 0.6% on
-   291 runs, carry_check.txt).
-2. Carry law: with data ferried to the depot, the mean delay is half the sortie, so
-   J_carry(K) = J_collect(K) + (W/2) U/(K P_bar), which pushes the optimal fleet up (E[D]/T_s = 0.48-0.52 on every
-   layout; K* up in 39% of 18 instances, analyse_probe7.txt).
-3. Backhaul law: a fluid queue per UAV gives E[D] = (T_s/2)(1 - 1/rho)^+ plus a chunk term, with the backhaul shared
-   by n_eff UAVs (fixed point). Fit to the simulated relay penalty: correlation 0.82-0.99 (relay_theory_chunk.txt).
-4. The access/backhaul split matters and has an interior optimum: ignoring the backhaul (TVT-style design) costs
-   +20.1% (test 3, C4), +20.4% / +18.4% (test 4, C4 / cluster patrol) on held-out seeds; optimum interior in 97-99%.
-5. Separability: at the right split, sizing the fleet by the TVT collection-age law costs +0.2-0.6% (tests 3-4).
-6. A K-robust design rule (split from the model, K by the TVT procedure) costs +1.7-2.6% (test 4, registered);
-   the fully ex-ante surrogate design +3.6-6.6% (tests 3-4).
-Pending: test 5 (urban backhaul; SA via C4's split; seeds 120-122, 124-125).
+## Positioning against the TVT paper (must hold in the text)
+TVT: fleet size K under a shared energy inventory, age measured at collection, fixed-rate access link, no backhaul.
+TWC: age measured at the ground station; one band shared between sensor access and a UAV-to-ground backhaul with a
+single receiver; the wireless decision (band split) and its interaction with K. The TVT fleet-sizing law is cited and
+used as a black box (the "TVT procedure" at a given access rate); none of its derivations or text is repeated.
+The new elements: (1) the destination-age decomposition and the carry / backhaul delay laws; (2) the split problem
+(structure, limits, closed-form rule); (3) separability (K by the energy law at the chosen split); (4) baselines from
+the relay / IAB literature fail for age.
 
-## Known weaknesses (to state, or to fix before submission)
-- Fleet SIZE barely depends on the channel at the optimal split (claim 5). The channel decides the split, not K.
-  A reviewer may read the fleet-sizing part as inherited from the TVT paper. The TWC contribution is the delivery
-  model, the split and the separability result; the TVT paper must be cited and not repeated.
-- Split misses of the surrogate come from its collection-age model at low access rates (gray band; drift with beta);
-  two fixes tried, neither works (dev_beta_diag.py, dev_ovf2_delivery.py).
-- Planners: C4 and cluster patrol (both territorial) pass; SA (shared field) only through the transfer test in test 5.
-- Channel model: free-space and Al-Hourani average path loss; no fading on the backhaul (probe 5a suggests a level
-  effect), equal-share FDMA scheduler (no age-aware scheduling), backhaul-unaware planners.
-- One simulator, synthetic layouts. The Chicago layout of the TVT paper could be added cheaply.
-- Prior art: in-band access/backhaul splitting is well studied for UAV base stations (throughput objectives).
+## Claims and evidence (as of 2 Dec)
+1. Identity: destination age = collection age + mean delivery delay (checked to 0.6%, 291 runs; carry_check.txt).
+2. Carry law: E[D] = T_s/2 (0.48-0.52 on every layout); J_carry(K) = J_collect(K) + (W/2) U/(K P_bar).
+3. Backhaul delay: finite-horizon RBM per territory (delay_rbm.py; no fitted constant; fluid and M/D/1 limits;
+   continuous in the load ratio) with the n_eff fixed point; penalty log-correlation 0.85 with simulation.
+4. Ignoring the backhaul costs 15-20% delivered age (held-out tests 3-7: C4 +16.3-20.4%, cluster patrol
+   +15.4-18.4%, SA +14.4%); the optimal split is interior in 92-99%.
+5. Split structure (DELIVERY_THEORY 10c): strictly convex under the fluid backhaul with fixed sortie length and
+   sharing count; unique optimum; the access-heavy split is optimal only when the backhaul is useless or abundant;
+   the optimum has the backhaul at least just saturated, so throughput-balancing rules err low.
+6. Separability: K by the collection-age law at the chosen split costs +0.2-0.7% (tests 3-7); proved bound
+   regret <= L^2/(2 kappa) (DELIVERY_THEORY 9).
+7. Closed-form split rule (split_rule_v2.py): +1.6-1.7% (test 7, 2880 configurations across link budgets), beating
+   the best fixed split (0.7, chosen in hindsight) by 1.4-1.5 points with a 40% smaller worst case; relay-literature
+   rules +38% to +128%.
+8. Channel randomness (Rician fading, log-normal shadowing on access and backhaul) changes the level, not the fleet
+   size (probes 5, 8). Concurrent equal-share FDMA is not beaten by age-weighted or sum-rate share allocation.
+Pending: test 8 (Chicago measured layout; transfer test; registered a95ebb4).
 
-## Work needed before a submission (rough order)
-1. Test 5 results; independent recompute; commit.
-2. One age-aware or proportional-fair backhaul scheduler, to show the split result is not an artefact of equal share.
-3. Derivation section: identity, carry law, fluid law with n_eff, and a clear statement that separability is
-   empirical where the backhaul saturates.
-4. Figures: J(beta, K) surface for one instance; loss of the TVT-style design by band and channel; theory vs
-   simulation for the relay penalty; separability scatter (K by collection age vs delivered-age K*).
-5. Literature section placing the split and destination-age work against UAV IAB / backhaul papers.
-6. Decide venue: TWC (channel-prominent via the backhaul path loss and the band split) vs TCOM vs IoT-J.
+## Outline (13 pages)
+1. Introduction (1.25 p): destination age; why the backhaul binds in energy-limited fleets; contributions 1-4.
+2. Related work (0.75 p): UAV data collection and AoI; fleet sizing (cite TVT); IAB / relay band splitting
+   (throughput); destination vs collection age.
+3. System model (1.5 p): fleet, inventory, territories; access link; shared backhaul, one receiver; band split;
+   destination age.
+4. Delivery delay (2 p): identity; carry law; RBM backhaul delay with limits; n_eff.
+5. The split problem (2 p): Proposition 2 and corollaries; separability bound; the closed-form rule.
+6. Validation protocol (0.75 p): registered held-out tests, seeds, independent recomputation.
+7. Results (3.5 p): cost of ignoring the backhaul; split vs link budgets (probe 9 / test 7 figure); rule vs fixed
+   and literature baselines; separability; planners (C4, cluster patrol, SA); measured layout (test 8); robustness
+   (shadowing, fading, scheduler).
+8. Discussion and limits (0.75 p); Conclusion (0.5 p).
 
-## Not a 15 Dec submission
-Realistic earliest submission: January-February 2027, after the TVT submission, citing it.
+## Figures (planned)
+F1 J(beta, K) surface for one instance with the TVT-style point and the optimum. F2 beta* across (g_a, g_b)
+(probe 9 / test 7). F3 regret distributions: rule, fixed 0.5 / 0.7, TVT-style, literature rules. F4 RBM delay vs
+simulated penalty. F5 separability: K by collection age vs delivered-age K*. F6 Chicago results.
+
+## Remaining work
+1. Test 8 results and recompute (Ryzen).
+2. Model justification paragraphs: equal-share FDMA, average path loss, fixed access rate, no MAC overhead,
+   backhaul-unaware planners (state as assumptions with the probes that bound their effect).
+3. Figures F1-F6 from committed CSVs (scripts in twc/, every number traceable).
+4. Literature pass for the related-work section (IAB band splitting, UAV relaying, destination AoI).
+5. Draft in Overleaf (separate project from the TVT paper); highlighted-PDF workflow as for TVT.
+6. Open theory items: convexity with the stochastic delay (landing cap), comparative statics in g_b.
