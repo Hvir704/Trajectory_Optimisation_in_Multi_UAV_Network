@@ -1,0 +1,11 @@
+test3 cyc             n  120: old +3.2% (max +23)  rbm +2.1% (max +19)  fixed0.5 +3.7% (max +23)  D2 +2.5% (max +17)
+test4 cluster_patrol  n  120: old +2.8% (max +29)  rbm +2.1% (max +27)  fixed0.5 +3.2% (max +29)  D2 +1.7% (max +10)
+test4 cyc             n  120: old +3.0% (max +29)  rbm +2.5% (max +18)  fixed0.5 +3.1% (max +29)  D2 +2.6% (max +26)
+test5 cluster_patrol  n  120: old +2.5% (max +25)  rbm +2.0% (max +19)  fixed0.5 +2.7% (max +25)  D2 +1.9% (max +20)
+test5 cyc             n  120: old +3.4% (max +24)  rbm +2.5% (max +21)  fixed0.5 +3.1% (max +24)  D2 +3.5% (max +23)
+test5 sa              n  100: old +2.4% (max +13)  rbm +1.8% (max +8)  fixed0.5 +2.0% (max +13)  D2 +2.2% (max +15)
+test6 cluster_patrol  n  240: old +2.2% (max +19)  rbm +2.0% (max +23)  fixed0.5 +2.6% (max +21)  D2 +1.7% (max +20)
+test6 cyc             n  240: old +2.8% (max +21)  rbm +2.6% (max +22)  fixed0.5 +2.9% (max +20)  D2 +2.6% (max +28)
+pooled n 1180: old +2.7% (max +29)  rbm +2.2% (max +27)  fixed0.5 +2.9% (max +29)  D2 +2.3% (max +28)
+old misses (grid steps: n, mean regret): -3: 1, +14.1%, -2: 65, +10.1%, -1: 257, +6.3%, +0: 502, +0.2%, +1: 309, +1.9%, +2: 34, +4.5%, +3: 10, +5.5%, +4: 2, +2.9%
+rbm misses (grid steps: n, mean regret): -2: 33, +7.9%, -1: 259, +5.8%, +0: 574, +0.5%, +1: 275, +1.6%, +2: 28, +4.2%, +3: 9, +5.1%, +4: 2, +2.9%
