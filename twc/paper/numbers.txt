@@ -1,0 +1,38 @@
+tab_tests: test 3 cyc: n 120, TVT +20.1 (max +65), interior 99%, sep +0.2 <- heldout3_delivery_score.txt
+tab_tests: test 4 cyc: n 120, TVT +20.4 (max +63), interior 97%, sep +0.6 <- heldout4_delivery_score.txt
+tab_tests: test 4 cluster_patrol: n 120, TVT +18.4 (max +66), interior 97%, sep +0.6 <- heldout4_delivery_score.txt
+tab_tests: test 5 cyc: n 120, TVT +20.2 (max +59), interior 95%, sep +0.7 <- heldout5_delivery_score.txt
+tab_tests: test 5 cluster_patrol: n 120, TVT +18.0 (max +68), interior 95%, sep +0.5 <- heldout5_delivery_score.txt
+tab_tests: test 5 sa: n 100, TVT +14.4 (max +45), interior 92%, sep +0.6 <- heldout5_delivery_score.txt
+tab_tests: test 6 cyc: n 240, TVT +20.2 (max +66), interior 95%, sep +0.6 <- heldout6_delivery_score.txt
+tab_tests: test 6 cluster_patrol: n 240, TVT +18.3 (max +68), interior 92%, sep +0.6 <- heldout6_delivery_score.txt
+tab_tests: test 7 cyc: n 1440, TVT +16.3 (max +65), interior 87%, sep +0.2 <- heldout7_delivery_score.txt + rule.csv (interior)
+tab_tests: test 7 cluster_patrol: n 1440, TVT +15.4 (max +65), interior 86%, sep +0.3 <- heldout7_delivery_score.txt + rule.csv (interior)
+tab_tests: test 8 (Chicago) cyc: n 720, TVT +22.4 (max +68), interior 93%, sep +0.1 <- heldout8_delivery_score.txt + rule.csv (interior)
+tab_tests: test 8 (Chicago) cluster_patrol: n 720, TVT +21.0 (max +68), interior 95%, sep +0.0 <- heldout8_delivery_score.txt + rule.csv (interior)
+tab_carry: carry: ratio 1.613 (1.410-2.070), moved 39%, cost +4.2 (max +19.0) <- analyse_probe7.txt
+tab_carry: relay W1000k S0dB fs: ratio 1.270 (1.028-1.844), moved 28%, cost +1.4 (max +8.9) <- analyse_probe7.txt
+tab_carry: relay W1000k S0dB urban: ratio 1.283 (1.029-1.852), moved 28%, cost +1.5 (max +8.9) <- analyse_probe7.txt
+tab_carry: relay W1000k S10dB fs: ratio 1.027 (1.014-1.373), moved 11%, cost +0.4 (max +6.1) <- analyse_probe7.txt
+tab_carry: relay W1000k S10dB urban: ratio 1.029 (1.014-1.406), moved 11%, cost +0.5 (max +6.8) <- analyse_probe7.txt
+tab_carry: relay W1000k S20dB urban: ratio 1.012 (1.010-1.015), moved 0%, cost +0.0 (max +0.0) <- analyse_probe7.txt
+tab_carry: relay W100k S0dB fs: ratio 1.567 (1.404-1.930), moved 39%, cost +3.4 (max +15.0) <- analyse_probe7.txt
+tab_carry: relay W100k S10dB fs: ratio 1.468 (1.183-1.894), moved 33%, cost +1.9 (max +9.3) <- analyse_probe7.txt
+tab_carry: relay W100k S20dB fs: ratio 1.310 (1.044-1.765), moved 28%, cost +1.1 (max +7.5) <- analyse_probe7.txt
+tab_breakdown: test 7 cluster_patrol Wt 200000: rule +2.24, f0.5 +9.55, f0.7 +5.20, TVT +21.93 (n 720) <- heldout7_delivery_score.txt
+tab_breakdown: test 7 cluster_patrol Wt 1000000: rule +1.04, f0.5 +1.85, f0.7 +1.09, TVT +8.81 (n 720) <- heldout7_delivery_score.txt
+tab_breakdown: test 7 cyc Wt 200000: rule +1.88, f0.5 +8.02, f0.7 +4.64, TVT +22.33 (n 720) <- heldout7_delivery_score.txt
+tab_breakdown: test 7 cyc Wt 1000000: rule +1.51, f0.5 +2.27, f0.7 +1.63, TVT +10.25 (n 720) <- heldout7_delivery_score.txt
+tab_breakdown: test 8 cluster_patrol Wt 200000: rule +1.84, f0.5 +2.97, f0.7 +6.06, TVT +34.70 (n 360) <- heldout8_delivery_score.txt
+tab_breakdown: test 8 cluster_patrol Wt 1000000: rule +0.41, f0.5 +1.71, f0.7 +1.17, TVT +7.37 (n 360) <- heldout8_delivery_score.txt
+tab_breakdown: test 8 cyc Wt 200000: rule +2.10, f0.5 +4.41, f0.7 +6.42, TVT +36.20 (n 360) <- heldout8_delivery_score.txt
+tab_breakdown: test 8 cyc Wt 1000000: rule +1.56, f0.5 +2.06, f0.7 +2.71, TVT +8.51 (n 360) <- heldout8_delivery_score.txt
+miss test 7: -2 steps: 40 (1%), mean +8.0%; -1 steps: 397 (14%), mean +6.6%; +0 steps: 1682 (58%), mean +0.1%; +1 steps: 660 (23%), mean +2.2%; +2 steps: 71 (2%), mean +2.6%; +3 steps: 24 (1%), mean +3.7%; +4 steps: 6 (0%), mean +2.7%
+miss test 8: -2 steps: 5 (0%), mean +10.2%; -1 steps: 166 (12%), mean +5.3%; +0 steps: 684 (48%), mean +0.1%; +1 steps: 503 (35%), mean +1.9%; +2 steps: 76 (5%), mean +2.5%; +3 steps: 6 (0%), mean +3.1%
+tab_rules: rule: test7 +1.67 (max +25.4, n 2880), test8 +1.48 (max +19.6, n 1440) <- heldout7/8 runs + score files
+tab_rules: f0.5: test7 +5.42 (max +65.3, n 2880), test8 +2.79 (max +29.2, n 1440) <- heldout7/8 runs + score files
+tab_rules: f0.7: test7 +3.14 (max +41.3, n 2880), test8 +4.09 (max +23.7, n 1440) <- heldout7/8 runs + score files
+tab_rules: f0.9: test7 +15.83 (max +64.9, n 2880), test8 +21.69 (max +68.5, n 1440) <- heldout7/8 runs + score files
+tab_rules: load_bal: test7 +40.65 (max +651.6, n 2880), test8 +11.15 (max +183.8, n 1440) <- heldout7/8 runs + score files
+tab_rules: rate_eq: test7 +40.94 (max +641.0, n 2880), test8 +18.07 (max +183.8, n 1440) <- heldout7/8 runs + score files
+tab_rules: thr_bal: test7 +111.20 (max +653.1, n 2880), test8 +40.37 (max +223.5, n 1440) <- heldout7/8 runs + score files

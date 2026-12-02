@@ -1,0 +1,5 @@
+test 7, 2848 instance-configs (32 skipped: fewer than two K values at beta*)
+separability regret mean 0.21%, max 16.6%
+bound holds in 100.0% of configurations
+bound < 1%: 67% of configurations, mean regret there 0.00%
+bound >= 5%: 21%, mean regret there 0.99%
