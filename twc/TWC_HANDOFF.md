@@ -19,6 +19,8 @@ handles the TWC/TCOM paper.
   limits). Not proved: convexity with the stochastic delay (landing cap).
 - Test 8 (Chicago measured layout; 11ddfb4): 10 of 12 pass; V2 fails for both planners (rule beats fixed 0.5 by
   1.2-1.4 points, bar 2.0); TVT-style +21-22%. First registered verdict failure on the delivery direction: report it.
+- Draft v0 in twc/paper/ (7 pages; Overleaf zip by make_overleaf.sh; NOTES_FOR_AUTHORS.md lists open items).
+  Test 9 (weak-backhaul branch of Corollary 1; registered 56d0739) running on the Ryzen.
 - My acceptance estimate given to Harshvir (judgement, not data): about 25-35% now; remaining gaps in
   TWC_PAPER_PLAN.md (model-justification paragraphs, figures, literature, the draft).
 
