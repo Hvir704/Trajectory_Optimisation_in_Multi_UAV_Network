@@ -1105,7 +1105,10 @@ P*_k = Pf + (Ph - Pf) H_k, instant swap):
   n >= 3 they can agree by coincidence). The budget branch at the switch is above the one-sortie branch in all but
   0.2-0.4% of territories, by a median of about 25% on clustered and core fields and about 50% on the ring (E1
   addendum: ring 1.52-1.53, clustered and core 1.23-1.26; own check, k-means, seeds 130-131: clustered 1.241,
-  core 1.265, ring 1.514).)*
+  core 1.265, ring 1.514). Cause (E4 addendum 2, E4-30; own check): at the switch the budget branch already counts
+  m = C P*/E_s > 1 sortie boundaries per cycle, each a commute at rbar in place of a mean hop, and flies Lambda (with
+  the closing edge) where the one-sortie branch flies D. Replacing r_e by rbar alone raises the one-sortie cycle by only
+  1.10 (clustered), 1.11 (core) and 1.005 (ring), against total jumps of 1.24, 1.27 and 1.51.)*
 - **Closed form and code (check E1-02, E1-08).** The cycle equation is linear in C_k:
   C_k = Lambda_k / (v (phi_k - H_k) + Lambda_k P*_k / (n_k E_s)). theory_v35.py (registered, unchanged) iterates
   m <- (m + max(C P*/E_s, 1))/2 from m = 2. The map has slope -(1 - b)/2 with b about the inverse of the hops per sortie,
@@ -1469,6 +1472,9 @@ Section 16.1's planner-noise explanation was rejected there. Steps:
    measured revisit interval (T_rev, the simulator's M * span / visits) over the surrogate's shows the same pattern
    (ring M = 50/100: 1.02-1.03 at K = 2-4, except 1.16 for M = 100 at K = 4; 1.13-1.63 at K = 5-7), so the error is
    in the cycle time. *(K = 4 qualifier added 2 Dec, E1 addendum A4; own recomputation of the cell medians.)*
+   *(E1 addendum 2, E1-B1, own check: on the seed-140 field the plan's revisit interval is within 3% of the measured
+   one at K = 2-10 but not at K = 11 (0.911) and 12 (1.475), where 37 and 93 sensors are beyond full-buffer reach in
+   the model while the planner still serves gray sensors.)*
 2. **Why.** On ring M = 100 at K = 5-7 the surrogate says one sortie covers each territory, so the cycle is a single
    tour. Gao's planner (`gzz_planner.build_plan`, dwell_mode "rev") does not do that. It packs each territory into round
    trips with a **planned** dwell:
