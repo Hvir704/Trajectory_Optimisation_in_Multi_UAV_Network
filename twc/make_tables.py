@@ -154,6 +154,22 @@ def miss_asymmetry():
         log.append(f"miss test {t}: " + "; ".join(f"{k:+d} steps: {len(v)} ({100 * len(v) / n:.0f}%), mean {np.mean(v):+.1f}%" for k, v in sorted(D.items())))
 
 
+def weak_table():
+    """Test 9 (weak backhaul): per (g_b, W_t) means of beta*, rule, TVT-style and separability regret, both planners
+    pooled with equal weight (score secondary lines; 30 configurations per planner and cell of the table)."""
+    R = defaultdict(list)
+    for l in open(os.path.join(HERE, "heldout9_delivery_score.txt")):
+        m = re.match(r"\s+g_b ([\de+.]+), W_t (\d+) kHz \((\d+)\): mean beta\* ([\d.]+), rule ([+-][\d.]+)%, TVT ([+-][\d.]+)%, sep ([+-][\d.]+)%", l)
+        if m: R[(float(m.group(1)), int(m.group(2)))].append([float(m.group(i)) for i in (4, 5, 6, 7)])
+    lines = [r"\begin{tabular}{rrrrrr}", r"\toprule", r"$g_b$ (Hz) & $W_t$ & mean $\beta^*$ & Rule & TVT-style & Separability \\", r"\midrule"]
+    for (g, w), v in sorted(R.items(), key=lambda x: (-x[0][0], x[0][1])):
+        a = np.mean(v, axis=0); e = int(round(math.log10(g)))
+        lines.append(f"$10^{{{e}}}$ & {w} kHz & {a[0]:.2f} & {a[1]:+.1f}\\% & {a[2]:+.1f}\\% & {a[3]:+.1f}\\% \\\\")
+        log.append(f"tab_weak: gb {g:.0e} Wt {w}: beta* {a[0]:.3f}, rule {a[1]:+.2f}, TVT {a[2]:+.2f}, sep {a[3]:+.2f} (mean of {len(v)} planners) <- heldout9_delivery_score.txt")
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    open(os.path.join(OUT, "tab_weak.tex"), "w").write("\n".join(lines) + "\n")
+
+
 if __name__ == "__main__":
-    tests_table(); carry_table(); breakdown_table(); miss_asymmetry(); rules_table()
+    weak_table(); tests_table(); carry_table(); breakdown_table(); miss_asymmetry(); rules_table()
     open(os.path.join(OUT, "numbers.txt"), "w").write("\n".join(log) + "\n"); print("\n".join(log))

@@ -1,0 +1,16 @@
+test9 cyc (n 240): v2 +3.60% (max +35), kdel +1.49% (max +18)
+   g_b 1e+04: v2 +5.38%, kdel +1.62%
+   g_b 1e+05: v2 +4.13%, kdel +1.73%
+   g_b 1e+06: v2 +2.95%, kdel +1.09%
+   g_b 1e+07: v2 +1.94%, kdel +1.55%
+test9 cluster_patrol (n 240): v2 +3.96% (max +28), kdel +0.78% (max +12)
+   g_b 1e+04: v2 +5.32%, kdel +0.31%
+   g_b 1e+05: v2 +4.68%, kdel +0.91%
+   g_b 1e+06: v2 +3.26%, kdel +0.63%
+   g_b 1e+07: v2 +2.60%, kdel +1.27%
+test7 cyc (n 360): v2 +1.44% (max +16), kdel +1.23% (max +16)
+   g_b 1e+07: v2 +1.71%, kdel +1.27%
+   g_b 1e+09: v2 +1.18%, kdel +1.18%
+test7 cluster_patrol (n 360): v2 +1.55% (max +20), kdel +1.27% (max +20)
+   g_b 1e+07: v2 +1.70%, kdel +1.16%
+   g_b 1e+09: v2 +1.40%, kdel +1.39%
