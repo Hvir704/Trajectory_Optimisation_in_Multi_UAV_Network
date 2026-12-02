@@ -57,9 +57,8 @@ F1 J(beta, K) surface for one instance with the TVT-style point and the optimum.
 simulated penalty. F5 separability: K by collection age vs delivered-age K*. F6 Chicago results.
 
 ## Remaining work
-2. Model justification paragraphs: equal-share FDMA, average path loss, fixed access rate, no MAC overhead,
-   backhaul-unaware planners (state as assumptions with the probes that bound their effect).
-3. Figures F1-F6 from committed CSVs (scripts in twc/, every number traceable).
+2. Model justification paragraphs: drafted in MODEL_ASSUMPTIONS.md (eight assumptions with evidence).
+3. Figures: F1-F5 done (make_figs.py; figs/); F3 includes Chicago (old F6).
 4. Literature pass for the related-work section (IAB band splitting, UAV relaying, destination AoI).
 5. Draft in Overleaf (separate project from the TVT paper); highlighted-PDF workflow as for TVT.
 6. Open theory items: convexity with the stochastic delay (landing cap), comparative statics in g_b.
