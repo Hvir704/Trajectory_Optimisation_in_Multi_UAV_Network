@@ -1098,8 +1098,33 @@ P*_k = Pf + (Ph - Pf) H_k, instant swap):
   cluster patrol (exact). C4 designs from a k-means and a sector start and deploys the better, so its surrogate takes
   the lower of the two per K (an approximation: C4's local search moves sensors and sets classes).
 - **Inputs.** No fitted constant and no commute estimate (r_c, P_bar). Scan K = 1-60.
-- **Derivation checks.** E_s = P* T_s follows from the two power levels. C_k is continuous at the switch between the
-  two cases (at m = 1 both give C = E_s / P*).
+- **Derivation checks.** E_s = P* T_s follows from the two power levels. *(Corrected 2 Dec, check E1-01 / E4-07: an
+  earlier line here said C_k is continuous at the switch between the two cases. It is not. At E_s = C_1 P* the
+  budget branch gives C (phi - H) v = Lambda (1 - m/n) with commute 2 rbar, the one-sortie branch C (1 - H) v = 2 r_e + D;
+  they agree only for n = 2. On real territories the budget branch at the switch is a median 26-30% above the
+  one-sortie branch: E1 1.259 over 17,173 territories, E4 1.30 on test 6, own check 1.297 on 119 k-means territories
+  of seeds 130-131.)*
+- **Closed form and code (check E1-02, E1-08).** The cycle equation is linear in C_k:
+  C_k = Lambda_k / (v (phi_k - H_k) + Lambda_k P*_k / (n_k E_s)). theory_v35.py (registered, unchanged) iterates
+  m <- (m + max(C P*/E_s, 1))/2 from m = 2. The map has slope -(1 - b)/2 with b about the inverse of the hops per sortie,
+  so it fails to converge when a sortie holds about 1.3 sensors or fewer (E1: 15 of 17,206 multi-branch evaluations
+  wrong by a factor 0-3.9; own check: ring M = 200 1.5 MJ s131 K = 5, a k-means territory of 39 sensors with m* = 32.7,
+  code / closed form 1.544). It also floors m at 1 (binding in 13 of 17,206, at most 2.1% on C). Neither changes any
+  registered prediction: the closed form reproduces tests 6-8 in 698 of 698 planner-instances (E1), and test 6 in
+  320 of 320 (E4).
+- **Quantities (check E1-09).** n_k, H_k, rbar_k, Lambda_k, D_k and r_e are taken over the reachable part of S_k, in
+  the order of the territory's depot tour with the stranded sensors deleted (not a re-optimised tour).
+- **Assumptions (check E1, A1-A8).**
+  - every sortie spends E_s (A1);
+  - hover is spread evenly over sorties (A2);
+  - runs start and end at random points of the loop and each boundary removes a mean hop (A3);
+  - no buffer saturation, lam C_k < B (A4): violated at the cluster patrol's predicted K in 3 of test 6's 160
+    instances (clustered M = 400 1.5 MJ: s131 K = 3, s135 K = 4, s136 K = 4; territory cycle 11,822 / 16,115 /
+    10,053 s against B/lam = 10,000 s; own check);
+  - equal inter-visit intervals (A5);
+  - each visit costs C/n under the square-root allocation (A6);
+  - one-sortie runs start at the first sensor of the depot tour (A7);
+  - the event term and variability factor are omitted, as in (Jtilde) (A8).
 
 **Result on tests 1-4 (seen; final rule including the gray exclusion of 15.7).** Within one UAV / mean / p90 (nearest rank) / worst regret; recomputed with separate
 code from the raw CSVs and theory_v35.py (`theory2/indep.py`):
@@ -1175,6 +1200,13 @@ The crowding correction is still needed on the ring, and its mechanism in the to
   (prediction 5, optimum 6). C4's measured J(K) is not smooth: the partition changes with K.
 - **Strand branch at 3 MJ (SA).** The measured optimum is 30-31 against the predicted 28. That optimum serves the
   second-farthest sensor with a part-full buffer (the gray bracket). The regret is at most 2.7%.
+- **Territorial cycle against the simulator (check E1-07, added 2 Dec).** For the cluster patrol, whose partition and
+  order the model uses exactly, the one-sortie branch matches the measured cycle (median measured/model 0.999 over 373
+  territories in E1; 0.999 over 15 in an own rerun on two fields). The budget branch is within about 1% near the switch
+  (m < 1.5) but spreads with the number of sorties per cycle. E1 found the measured cycle a median 13% below the model
+  at m >= 3 (26 territories, 12 fields); an own rerun on two fields (clustered and core, M = 200, 1.5 MJ, seed 140)
+  found it a median 5% above at m >= 3 (6 territories). The direction is not settled; the spread (about 10-20% at
+  m >= 3) is.
 
 ### 15.6 Registration
 
@@ -1454,11 +1486,17 @@ For `gzz_rev` only; every other planner is v3.6. Per fleet size K:
   planner-side information only;
 - UAV k's cycle is its planned trips (reachable sensors only) flown in sequence, T_k = F_k / (1 - H_k), where F_k is
   the planned flight time and H_k = n_k lam / R; served age sum_k W_k T_k / 2;
-- a reachable sensor the plan leaves out counts as stranded (did not occur in the instances checked).
+- a reachable sensor the plan leaves out counts as stranded. *(Corrected 2 Dec, check E1-12: this cannot occur. AOTPACO
+  admits a sensor if e_fly(2r) + e_hover(planned dwell) <= E_usable, and the planned dwell is at most B/R, so every
+  sensor within full-buffer reach is admitted and visited; gzz_planner.py l.107-108, 193-199.)*
 
 No fitted constant. The argmin over K = 1-60 is exact. The search skips plan building at sizes whose lower bound
 exceeds the best value found: T_k >= max(2 max r_i, MST(depot + S_k)) / (v (1 - H_k)) on the same CUKK territories.
-c2 is the best size whose stranded count differs by one, also exact. Cost: one ACO plan per evaluated size (3-15 s);
+c2 is the best size whose stranded count differs by one, also exact. Proof of the bound (check E1-13, E4): every trip
+that holds sensor i flies at least 2 r_i, and the trips together form a closed walk through the depot and the served
+part of S_k, so their total length is at least MST(depot + S_k); H_k and the stranded term are identical in the bound and
+in the value (by E1-12 the plan covers exactly the reachable sensors). So bound <= value at every K, and stopping when the
+bound exceeds the best value found is exact. E1 and E4 confirmed it against brute force in 3 and 4 instances. Cost: one ACO plan per evaluated size (3-15 s);
 30 s to 4.5 min per instance on one sandbox core (core 3 MJ with a stranding branch is the slow case).
 
 The first research version (`theory4/gplan.py`) bounded T_k by 2 max r_i only, and did not count plan-omitted sensors
@@ -1560,15 +1598,41 @@ predictions). Within one / mean / worst; p90 over all: v3.7 3.5%, v3.6 18.8%, ol
 - core M = 100 / 200 1.5 MJ s151 (10 and 9 vs 5). Here v3.7 strands the outlier (one sensor unserved at K = 9-10)
   where the optimum serves every sensor with 5 UAVs. The second candidate c2 = 4 (no stranding) puts 5 in the check
   set, so the check regret is 0. (Corrected 1 Dec: the first version of this line had the direction reversed.)
+  *(Mechanism corrected 2 Dec, check E1-04: K = 5 is a gray-excluded size in both fields (the outlier is beyond
+  full-buffer reach but within flight-only reach and is served with a partly full buffer), so no territorial rule can
+  return it. Among admissible sizes stranding does pay: J(10) = 214,700 < J(4) = 223,107 at M = 100, and
+  J(9) = 685,120 < J(4) = 759,241 at M = 200.)*
+- **Optima at gray-excluded sizes (check E1-05, added 2 Dec).** The measured optimum is a size the admissibility
+  condition excludes in 18 of 144 (Gao, test 7; all core), 23 of 144 (Liu, test 7; 19 core, 4 clustered) and 9 of 90
+  (Gao, test 8; all core). No territorial rule can return these; the local check partly recovers them. Own recount
+  from the CSVs gives the same numbers.
 
 **What it supports.**
 - The diagnosis of 17.1 holds on fresh fields: v3.6's over-prediction at 3 MJ on clustered and ring fields is gone.
 - With the local check, Gao's sizing is now as tight as the other planners' (0.01% mean, worst 1.2%).
-- The rule alone is weakest on the core (mean 3.3%, worst 20.6%): the strand-or-serve choice, here stranding where
-  serving pays, as for the other planners.
+- The rule alone is weakest on the core (mean 3.3%, worst 20.6%). The two core misses are optima at gray-excluded
+  sizes (see above), not wrong strand-or-serve judgements among admissible sizes. *(Corrected 2 Dec, E1-04.)*
 - **Limits:**
   - 90 instances and 5 seeds per cell;
   - Gao only;
   - Asghar is still not covered;
   - v3.7 uses Gao's own planning code, so it is a surrogate of that planner, not a closed form;
   - the 6 s registration margin.
+
+## 18. Check round E (2 Dec 2026): what changed
+
+Independent checks E1 (theory and code) and E4 (mathematics of v2) reported. Every finding was verified before any
+change (claude/checks/RESPONSE_CHECKS_E.md). In this file:
+- 15.2: the continuity claim is withdrawn (E1-01); the closed form, the code's iteration failure and floor (E1-02,
+  E1-08), the served-part definitions (E1-09) and the model's assumptions (A1-A8) are added.
+- 15.5: the territorial cycle against the simulator (E1-07), partly reproduced.
+- 17.2: plan-omitted sensors cannot occur (E1-12); the lower-bound proof (E1-13).
+- 17.5: the mechanism of test 8's two core misses (E1-04) and the gray-excluded optima (E1-05).
+- Registered files are not edited. Their docstrings contain two misstatements, recorded here instead:
+  - theory_v36.py l.6-7 says "one round trip per sortie" for Gao; that is v3.7's model, not v3.6's (E1-10);
+  - heldout8_v37.py l.10-11 says test 8 ran on the sandbox; it ran on the Ryzen (17.5) (E1-11).
+- 17.1 and the theory_v37.py docstring (registered) quote "46-63%" for test 7's ring fields one to three UAVs above
+  the optimum. E1 could not reproduce the aggregate from the repository (cell medians 1.22-1.57), and the research
+  script that produced it (sandbox `theory4/diag2.py`) is not committed. On the single field examined in 17.1
+  (ring M = 100, 3 MJ, seed 140) the measured / one-tour ratio is 1.03, 1.13, 1.49, 1.66, 1.65, 1.35 at K = 3-8
+  (own recomputation), so the paper now says "up to 66%" for that field (E1-03).
