@@ -1,0 +1,3 @@
+rows 47600 | seeds [201, 202, 203, 204, 205] registered only: True | non-finite 0 | repeated keys 0 | simulations 7480 | access rates 11
+cyc: n 240 excluded 0 | W1 +0.194 | W2 TVT +5.4% vs +19.8% | W3 sep +4.56% vs +0.50% | W4 rule +3.6% | rule minus sep (split error only) +1.30 pts; at 1e4 +0.81
+cluster_patrol: n 240 excluded 0 | W1 +0.233 | W2 TVT +5.5% vs +18.4% | W3 sep +5.40% vs +1.09% | W4 rule +4.0% | rule minus sep (split error only) +0.57 pts; at 1e4 -0.07
