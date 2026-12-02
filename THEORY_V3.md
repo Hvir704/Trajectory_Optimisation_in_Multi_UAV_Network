@@ -1101,17 +1101,19 @@ P*_k = Pf + (Ph - Pf) H_k, instant swap):
 - **Derivation checks.** E_s = P* T_s follows from the two power levels. *(Corrected 2 Dec, check E1-01 / E4-07: an
   earlier line here said C_k is continuous at the switch between the two cases. It is not. At E_s = C_1 P* the
   budget branch gives C (phi - H) v = Lambda (1 - m/n) with commute 2 rbar, the one-sortie branch C (1 - H) v = 2 r_e + D;
-  they agree only for n = 2. On real territories the budget branch at the switch is a median 26-30% above the
-  one-sortie branch: E1 1.259 over 17,173 territories, E4 1.30 on test 6, own check 1.297 on 119 k-means territories
-  of seeds 130-131.)*
+  they agree in general only for n = 2 (n = 1 is degenerate, Lambda = 0, and cannot reach the budget branch; for
+  n >= 3 they can agree by coincidence). The budget branch at the switch is above the one-sortie branch in all but
+  0.2-0.4% of territories, by a median of about 25% on clustered and core fields and about 50% on the ring (E1
+  addendum: ring 1.52-1.53, clustered and core 1.23-1.26; own check, k-means, seeds 130-131: clustered 1.241,
+  core 1.265, ring 1.514).)*
 - **Closed form and code (check E1-02, E1-08).** The cycle equation is linear in C_k:
   C_k = Lambda_k / (v (phi_k - H_k) + Lambda_k P*_k / (n_k E_s)). theory_v35.py (registered, unchanged) iterates
   m <- (m + max(C P*/E_s, 1))/2 from m = 2. The map has slope -(1 - b)/2 with b about the inverse of the hops per sortie,
   so it fails to converge when a sortie holds about 1.3 sensors or fewer (E1: 15 of 17,206 multi-branch evaluations
   wrong by a factor 0-3.9; own check: ring M = 200 1.5 MJ s131 K = 5, a k-means territory of 39 sensors with m* = 32.7,
   code / closed form 1.544). It also floors m at 1 (binding in 13 of 17,206, at most 2.1% on C). Neither changes any
-  registered prediction: the closed form reproduces tests 6-8 in 698 of 698 planner-instances (E1), and test 6 in
-  320 of 320 (E4).
+  registered prediction: the closed form, with or without the floor, reproduces tests 6-8 in 698 of 698
+  planner-instances (E1 and E1 addendum), and test 6 in 320 of 320 (E4).
 - **Quantities (check E1-09).** n_k, H_k, rbar_k, Lambda_k, D_k and r_e are taken over the reachable part of S_k, in
   the order of the territory's depot tour with the stranded sensors deleted (not a re-optimised tour).
 - **Assumptions (check E1, A1-A8).**
@@ -1203,10 +1205,10 @@ The crowding correction is still needed on the ring, and its mechanism in the to
 - **Territorial cycle against the simulator (check E1-07, added 2 Dec).** For the cluster patrol, whose partition and
   order the model uses exactly, the one-sortie branch matches the measured cycle (median measured/model 0.999 over 373
   territories in E1; 0.999 over 15 in an own rerun on two fields). The budget branch is within about 1% near the switch
-  (m < 1.5) but spreads with the number of sorties per cycle. E1 found the measured cycle a median 13% below the model
-  at m >= 3 (26 territories, 12 fields); an own rerun on two fields (clustered and core, M = 200, 1.5 MJ, seed 140)
-  found it a median 5% above at m >= 3 (6 territories). The direction is not settled; the spread (about 10-20% at
-  m >= 3) is.
+  (m < 1.5) but spreads with the number of sorties per cycle, and the sign depends on the layout (E1 addendum, per
+  field at m >= 3): on the ring the model's cycle is too long (measured / model 0.74-0.94), on clustered fields
+  slightly too short (1.05-1.20). E1's pooled 0.872 is dominated by ring territories. The own rerun on two fields
+  (1.053, 6 territories) is exactly E1's clustered M = 200 1.5 MJ cell; the core field had no territory with m >= 3.
 
 ### 15.6 Registration
 
@@ -1465,7 +1467,8 @@ Section 16.1's planner-noise explanation was rejected there. Steps:
 1. **Where the model goes wrong.** Measured J_age over the surrogate's served age, by fleet size: on those cells the
    ratio rises with K, from about 1.0-1.2 at small K to 1.4-1.6 one to three UAVs above the measured optimum. The
    measured revisit interval (T_rev, the simulator's M * span / visits) over the surrogate's shows the same pattern
-   (ring M = 50/100: 1.03 at K = 2-4, 1.13-1.63 at K = 5-7), so the error is in the cycle time.
+   (ring M = 50/100: 1.02-1.03 at K = 2-4, except 1.16 for M = 100 at K = 4; 1.13-1.63 at K = 5-7), so the error is
+   in the cycle time. *(K = 4 qualifier added 2 Dec, E1 addendum A4; own recomputation of the cell medians.)*
 2. **Why.** On ring M = 100 at K = 5-7 the surrogate says one sortie covers each territory, so the cycle is a single
    tour. Gao's planner (`gzz_planner.build_plan`, dwell_mode "rev") does not do that. It packs each territory into round
    trips with a **planned** dwell:
@@ -1631,8 +1634,10 @@ change (claude/checks/RESPONSE_CHECKS_E.md). In this file:
 - Registered files are not edited. Their docstrings contain two misstatements, recorded here instead:
   - theory_v36.py l.6-7 says "one round trip per sortie" for Gao; that is v3.7's model, not v3.6's (E1-10);
   - heldout8_v37.py l.10-11 says test 8 ran on the sandbox; it ran on the Ryzen (17.5) (E1-11).
-- 17.1 and the theory_v37.py docstring (registered) quote "46-63%" for test 7's ring fields one to three UAVs above
-  the optimum. E1 could not reproduce the aggregate from the repository (cell medians 1.22-1.57), and the research
-  script that produced it (sandbox `theory4/diag2.py`) is not committed. On the single field examined in 17.1
-  (ring M = 100, 3 MJ, seed 140) the measured / one-tour ratio is 1.03, 1.13, 1.49, 1.66, 1.65, 1.35 at K = 3-8
-  (own recomputation), so the paper now says "up to 66%" for that field (E1-03).
+- 17.1 and the theory_v37.py docstring (registered) quote "46-63%" for test 7's ring fields above the optimum. This
+  reproduces grouped by fleet size: ring M = 100, 3 MJ, medians of measured / v3.6 revisit interval 1.472, 1.518,
+  1.627 at K = 5, 6, 7 (E1 addendum; own recomputation gives the same three values). E1-03's first statement that it
+  does not reproduce grouped by offset from the optimum and was withdrawn by E1. The docstring's "25% at the optimum"
+  is the median at the measured optimum pooled over ring M = 50, 100, 200. On the single field examined in 17.1
+  (ring M = 100, 3 MJ, seed 140) the ratio is 1.03, 1.13, 1.49, 1.66, 1.65, 1.35 at K = 3-8, so the paper says
+  "up to 66%" for that field (E1-03).
