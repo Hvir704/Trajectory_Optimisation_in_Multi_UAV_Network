@@ -1,0 +1,3 @@
+rows 138060 | seeds [186, 187, 188, 189, 190] registered only: True | non-finite 0 | repeated keys 0 | simulations 12870 | access rates 33
+cyc: n 720 excluded 0 | V1 +1.8% | V2 +1.40 pts | V3 +2.73 pts | V4 max +19.6 vs +29.2 / +23.3 | V5 +22.4% | V6 +0.1% | paired: rule better than 0.7 in 33%, worse in 9%
+cluster_patrol: n 720 excluded 0 | V1 +1.1% | V2 +1.22 pts | V3 +2.49 pts | V4 max +18.9 vs +27.0 / +23.7 | V5 +21.0% | V6 +0.0% | paired: rule better than 0.7 in 34%, worse in 7%
