@@ -143,6 +143,12 @@ patrol), fixed 0.5 +5.1% / +5.7%, fixed 0.7 (best fixed in hindsight on probe 9)
 +15.4%; worst case rule 25% / 23% against 41% / 37% for fixed 0.7. All 12 verdicts pass; independent recompute
 agrees. The rule's gain over the best fixed split is modest on average (about 1.5 points) and comes mostly from
 avoiding large losses.
+Test 8 (Chicago measured layout, 93 nodes, 41.1 km; seeds 186-190; 1440 instance-configs; 11ddfb4): 10 of 12
+verdicts pass. Rule +1.8% / +1.1% (C4 / cluster patrol); here the best fixed split is 0.5 (+3.2% / +2.3%) and 0.7 is
+worse (+4.6% / +3.6%), the reverse of test 7. The rule beats both, but its margin over 0.5 (1.40 / 1.22 points) misses
+the registered 2.0-point bar (V2 FAIL). TVT-style design +22.4% / +21.0% (max +68.5%), larger than on the synthetic
+fields; separability +0.1% / +0.0%. Across tests 7-8 the best fixed split changes with the layout (0.7 vs 0.5),
+which is the case for a rule; the rule's average margin over the right fixed split is 1.2-1.5 points.
 
 ## 10c. Structure of the optimal split (derived; fluid backhaul)
 Model: J(beta) = J_c(beta) + R(beta), J_c(beta) = kappa / f(beta), f(beta) = 1 - a - (1 + b') h(beta),

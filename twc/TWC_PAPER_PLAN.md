@@ -30,10 +30,12 @@ the relay / IAB literature fail for age.
    regret <= L^2/(2 kappa) (DELIVERY_THEORY 9).
 7. Closed-form split rule (split_rule_v2.py): +1.6-1.7% (test 7, 2880 configurations across link budgets), beating
    the best fixed split (0.7, chosen in hindsight) by 1.4-1.5 points with a 40% smaller worst case; relay-literature
-   rules +38% to +128%.
+   rules +38% to +128%. Chicago (test 8): rule +1.1-1.8%; best fixed split there is 0.5, beaten by only 1.2-1.4
+   points (registered bar 2.0: FAIL, to be reported); the best fixed split changes with the layout.
 8. Channel randomness (Rician fading, log-normal shadowing on access and backhaul) changes the level, not the fleet
    size (probes 5, 8). Concurrent equal-share FDMA is not beaten by age-weighted or sum-rate share allocation.
-Pending: test 8 (Chicago measured layout; transfer test; registered a95ebb4).
+Test 8 (Chicago measured layout): 10 of 12 verdicts pass; V2 fails (margin over fixed 0.5 below 2 points); ignoring
+the backhaul costs +21-22% there (11ddfb4).
 
 ## Outline (13 pages)
 1. Introduction (1.25 p): destination age; why the backhaul binds in energy-limited fleets; contributions 1-4.
@@ -55,7 +57,6 @@ F1 J(beta, K) surface for one instance with the TVT-style point and the optimum.
 simulated penalty. F5 separability: K by collection age vs delivered-age K*. F6 Chicago results.
 
 ## Remaining work
-1. Test 8 results and recompute (Ryzen).
 2. Model justification paragraphs: equal-share FDMA, average path loss, fixed access rate, no MAC overhead,
    backhaul-unaware planners (state as assumptions with the probes that bound their effect).
 3. Figures F1-F6 from committed CSVs (scripts in twc/, every number traceable).
