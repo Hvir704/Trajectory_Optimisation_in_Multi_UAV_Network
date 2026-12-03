@@ -9,6 +9,7 @@ them (age-of-information objective, reach and commute caps, served-set rule).
 | simulator (version 2.2) | `dyn_env.py`, `run_grid.py` and the planner files they import |
 | fleet-sizing rule and served-set rule | `theory_v3.py`, `theory_v34.py`, `localcheck.py` |
 | recorded runs | release `paper-v3`, asset `results_v2.zip` (unpack in the repository root; it creates `results_v2/`) |
+| older runs (pre-v2.2 simulator; the TVT paper uses only the registered comparison of Sec. V-D, `results/stats_c4_vs_*.txt`) | `results/` |
 | rebuilding every report file from the runs | `python reproduce_v2.py results_v2` (see `REPRODUCE.md`) |
 | registered held-out tests | `registrations/` (hash manifests), `heldout*_v3.py`, `heldout*_predictions.csv`, `theory_v3_results/` |
 | registrations of the published-method ports | `registrations/baselines/` |

@@ -1,0 +1,3 @@
+test 7 gzz_rev: optimum at an excluded size in 18 of 144; by layout {'core': 18}
+test 7 liu_mpga: optimum at an excluded size in 23 of 144; by layout {'core': 19, 'paper': 4}
+test 8 gzz_rev: optimum at an excluded size in 9 of 90; by layout {'core': 9}

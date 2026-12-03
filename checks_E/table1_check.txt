@@ -1,0 +1,9 @@
+n=272 exact 0.559 within-one 0.798 (217)
+L=8000: mean argmin 7.25 mean ell 7.00 all within one True
+L=10000: mean argmin 5.88 mean ell 5.25 all within one True
+L=16000: mean argmin 3.88 mean ell 3.25 all within one True
+L=20000: mean argmin 3.00 mean ell 2.88 all within one True
+pass  n=73 median 0.0 p90 11.4 max 26.4 <5% 79
+flag  n=95 median 0.8 p90 80.2 max 167.8 <5% 57
+ring  n=72 median 0.4 p90 21.8 max 27.4 <5% 62
+flagged clustered 47 p90 5.4 flagged core 48 median 24.1

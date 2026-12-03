@@ -1,8 +1,15 @@
 # Reproducing the paper
 
 All commands run from the repository root with Python 3.11+ and the packages in `requirements.txt`
-(numpy, pandas, scipy, matplotlib, ortools). Section, table and figure numbers refer to `paper_v22/main.tex`
-as compiled (Table II = certification ... Table XVII = fitted exponent).
+(numpy, pandas, scipy, matplotlib, ortools). Sections 1-5 refer to the long report `paper_v22/main.tex` as compiled
+(Table II = certification ... Table XVII = fitted exponent). Section 6 maps the IEEE TVT paper (Writeup-v2) to its
+sources.
+
+**Bit-reproducibility.** The simulator is deterministic on one machine, but simulated-annealing runs are not
+bit-identical across numerical library versions: on another environment (Python 3.13, numpy 2.5) individual J values
+differ by up to about 8% and some optima in flat regions move by one. Every run in `results_v2/` and
+`theory_v3_results/` was made on one machine; `requirements_ryzen.txt` pins its environment. Every report file
+reproduces exactly from the recorded runs on any environment.
 
 ## 1. Everything in Sections VI-VII and the appendices, from the recorded runs (no simulation)
 
@@ -67,3 +74,44 @@ the committed files in `theory_v3_results/` after line endings are normalised.
 Every run file carries `sim_version = v2.2`, except `fixcheck.csv`, which also holds the legacy-mode reference runs
 (`sim_version = legacy`). The paper as of the theory-v3 draft is tag `paper-v3`; the earlier
 v2.2.1 paper is tag `paper-v2.2.1`.
+
+## 6. The IEEE TVT paper (Writeup-v2): element, source, command
+
+`R` = `report_v22/` (written by `python reproduce_v2.py results_v2` into `results_v2/report/`), `T` =
+`theory_v3_results/`, `X` = release file in `results_v2/`, `C` = `checks_E/` (each script takes the repository root as
+its argument and writes the `.txt` of the same name).
+
+| element | source | command |
+|---|---|---|
+| 272-instance rates (56%, 80%), regime counts, field-size sweep, Table I | `R/table4.txt`, `R/criterion.txt`, `R/paper_numbers.txt`, `R/verify_candidates.txt`; `C/table1_check.txt` | `reproduce_v2.py`; `python -I checks_E/table1_check.py .` |
+| Fig. 1 and its two J values (6 h warm-up, 3 h scored) | `X/fig1_reach.txt` | `python plot_snapshot_pair.py 100 1.5e6 4 5 1 6 fig1_reach.pdf` |
+| Figs. 2-3 | `R/fig_JvsK_regime.txt`, `R/verify_candidates.txt` | `reproduce_v2.py` step `fig_JvsK_regime` (`make_figures.py`) |
+| Fig. 4 (M = 40), CP-SAT proof shares | `R/fig_planners.txt`, `R/baseline_m40.txt`, `R/cpsat_proofs.txt` | `reproduce_v2.py` |
+| Fig. 5 | `R/fig_five.txt` | `reproduce_v2.py` step `fig_five` |
+| Sec. III-C/D model figures (empty sorties, overflow, episodes) | `R/paper_numbers.txt`, `R/verify_candidates.txt`, `R/reserve.txt` | `reproduce_v2.py` |
+| Sec. IV-A bracket, gray-set example | `R/reach_bracket.txt`; `X/diag_sec5.txt` | `reproduce_v2.py`; `run_all_ryzen.ps1` (diag_sec5) |
+| Sec. IV-B (P-bar, hop times, r_c, drift, CV, index ablation, Corollary 1) | `R/theory.txt`, `R/alpha.txt`, `R/relcost_drift.txt`, `R/regularity.txt`, `R/ablation.txt`, `R/commute_exact.txt` | `reproduce_v2.py` |
+| Sec. IV-C criterion, its error parts, variants, kappa | `R/criterion.txt`, `R/paper_numbers.txt`, `R/scale_lemma.txt`, `R/verdict_changes.txt` | `reproduce_v2.py` (`criterion_variants.py`, `scale_lemma.py`) |
+| Battery mass | `R/mass_static.txt` | `reproduce_v2.py` step `mass_static` |
+| Theorem 1 / Result 2 counts (912, 61) | `R/verify_candidates.txt` | `python verify_candidates.py results_v2` |
+| Remark 4 (1,518 of 4,019; 1 / 7 / 4 / 15 changed predictions; regrets at the fixed point and at 19 / 21 iterations) | `C/fixedpoint_check_out.csv`, `C/remark4_summary.txt` | `python checks_E/fixedpoint_check.py . checks_E/fixedpoint_check_out.csv`, then `python checks_E/remark4_summary.py .` |
+| Remark 5 jump at the one-sortie switch | `C/jump_stats.txt` | `python checks_E/jump_stats.py . checks_E/jump_stats.txt` |
+| Sec. IV-F eta | `R/eta_mc.txt`, `R/eta_mc_20000.txt` | `python eta_mc.py 2000`, `python eta_mc.py 20000` |
+| Sec. V-A event belief (incl. 5 and 15 min), coordination factor | `R/singlecell.txt` | `reproduce_v2.py` step `singlecell` |
+| Sec. V-B ex-ante inputs | `R/exante.txt`, `R/verdict_changes.txt` | `reproduce_v2.py` |
+| Table II, tests 3, 4, 6 text | `T/heldout3_v3.txt`, `T/heldout4_v3.txt`, `T/heldout6_v35.txt` | `python heldoutN_*.py evaluate T/heldoutN_*.csv`; independent: `verify_heldout3.py`, `verify_heldout4.py`, `verify_heldout56.py` |
+| Table III, test 5 | `T/heldout5_real.txt` | `python heldout5_real.py evaluate T/heldout5_real.csv`; `verify_heldout56.py` |
+| Table IV, tests 7-8 text | `T/heldout7_v36.txt`, `T/heldout8_v37.txt` | `heldout7_v36.py evaluate`, `heldout8_v37.py evaluate`; `verify_heldout7.py`, `verify_heldout8.py` |
+| Gao's plan cycle against the measured interval (3%, 17%, 66%) | `C/gao_plan_cycle.txt` | `python checks_E/gao_plan_cycle.py .` |
+| Optima at gray-excluded sizes (18, 23, 9) | `C/gray_excluded.txt` | `python checks_E/gray_excluded.py .` |
+| Registration of tests 2-8 (manifests, push times) | `registrations/heldout*_manifest.sha256`, `registrations/push_activity_2026-12-03/` | each runner's `manifest_sha()`; GitHub activity records exported 3 Dec 2026 |
+| Table V, Table VI, Sec. V-D text | `R/planners.txt`, `R/fig_five.txt`, `R/gao_sizing.txt` | `reproduce_v2.py` |
+| Registered (pre-v2.2) comparison quoted in Sec. V-D (-21.0 / -10.6 / -6.6%, -34.0%, -61.6%) | `results/stats_c4_vs_gzz.txt`, `results/stats_c4_vs_asghar_final.txt`, `registrations/baselines/freeze_2026-10-05/BASELINE_FREEZE_2026-10-05.md` | recorded at registration (older simulator) |
+| Algorithm 1 end to end for one field (rule, local-check candidates, the 3-6 simulated sizes, chosen K) | -- | `python size_fleet.py --layout paper --M 100 --Emax 1.5e6 --seed 1 --planner cyc` (`--no-sim` for the rule alone); it calls the registered rule code and reproduces the registered predictions and runs |
+| Discussion (overshoots, depot) | `R/paper_numbers.txt`, `R/depot.txt` | `reproduce_v2.py` |
+| Appendix B | `R/estimators.txt`, `R/paper_numbers.txt`, `R/alpha.txt`, `R/theory.txt` | `reproduce_v2.py` |
+
+Rule code: `theory_v3.py` (v3.3), `theory_v34.py`, `theory_v35.py` (territorial surrogate, fixed-point hop),
+`theory_v36.py` (Gao et al., Liu et al.), `theory_v37.py` (Gao et al. from its own plan), `localcheck.py`. All are
+registered files and are not edited; known defects are recorded in `THEORY_V3.md` sections 15.2 and 18.
+

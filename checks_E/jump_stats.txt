@@ -1,0 +1,19 @@
+sample: test-6 fields (160), k-means and sector partitions, K = 2..60; territories with n >= 2 and phi > H at the switch: 97347
+all: equal (|ratio-1| < 1e-9) 0.265  below 1 0.002  above 1 0.733
+all: up-share 0.841  down 15512  min 0.751  median 1.237
+paper  n= 34009 jump median 1.228 p10 1.000 p90 1.505 up-share 0.846 | commute radius alone median 1.077
+core   n= 59297 jump median 1.227 p10 1.000 p90 1.495 up-share 0.828 | commute radius alone median 1.072
+ring   n=  4041 jump median 1.535 p10 1.250 p90 1.673 up-share 0.977 | commute radius alone median 1.011
+territories with n_k >= 3 (for n_k = 2 the two cases coincide exactly):
+  paper  n= 25252 below 1: 0.0037 (min 0.751) equal: 0.0000 jump median 1.292 | commute radius alone median 1.118
+  core   n= 42433 below 1: 0.0023 (min 0.868) equal: 0.0000 jump median 1.305 | commute radius alone median 1.126
+  ring   n=  3890 below 1: 0.0013 (min 0.831) equal: 0.0000 jump median 1.544 | commute radius alone median 1.012
+  all    n=71575 below 1: 0.0028 (198); n_k = 2: 25772 territories, max |ratio - 1| 1.95e-13
+kmeans: n=43797 up-share 0.892 median 1.243
+sector: n=53550 up-share 0.799 median 1.226
+  n_k 2-4: equal 0.485 below 0.003 min 0.751
+n_k 2-4: territories 53099 up-share 0.708 median 1.028
+  n_k 5-9: equal 0.000 below 0.001 min 0.924
+n_k 5-9: territories 25030 up-share 0.999 median 1.381
+  n_k 10-1000000000: equal 0.000 below 0.000 min 1.014
+n_k 10-max: territories 19218 up-share 1.000 median 1.351

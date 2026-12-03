@@ -1102,13 +1102,18 @@ P*_k = Pf + (Ph - Pf) H_k, instant swap):
   earlier line here said C_k is continuous at the switch between the two cases. It is not. At E_s = C_1 P* the
   budget branch gives C (phi - H) v = Lambda (1 - m/n) with commute 2 rbar, the one-sortie branch C (1 - H) v = 2 r_e + D;
   they agree in general only for n = 2 (n = 1 is degenerate, Lambda = 0, and cannot reach the budget branch; for
-  n >= 3 they can agree by coincidence). The budget branch at the switch is above the one-sortie branch in all but
-  0.2-0.4% of territories, by a median of about 25% on clustered and core fields and about 50% on the ring (E1
-  addendum: ring 1.52-1.53, clustered and core 1.23-1.26; own check, k-means, seeds 130-131: clustered 1.241,
-  core 1.265, ring 1.514). Cause (E4 addendum 2, E4-30; own check): at the switch the budget branch already counts
-  m = C P*/E_s > 1 sortie boundaries per cycle, each a commute at rbar in place of a mean hop, and flies Lambda (with
-  the closing edge) where the one-sortie branch flies D. Replacing r_e by rbar alone raises the one-sortie cycle by only
-  1.10 (clustered), 1.11 (core) and 1.005 (ring), against total jumps of 1.24, 1.27 and 1.51.)*
+  n >= 3 they can agree by coincidence). Final numbers (3 Dec, E3-07; `checks_E/jump_stats.py`, output
+  `checks_E/jump_stats.txt`), on one named sample: every territory the surrogate evaluates on test 6's 160 fields,
+  k-means and sector partitions, K = 2..60, n >= 2 and phi > H at the switch (97,347 territories). For n = 2 the two
+  branches coincide exactly (25,772 territories, |ratio - 1| < 2e-13). For n >= 3 (71,575) the budget branch is below
+  the one-sortie branch in 0.28% (198; smallest ratio 0.751) and above it otherwise, by a median of 1.29 (clustered),
+  1.31 (core) and 1.54 (ring); with n >= 5 it is above in at least 99.9%. Earlier figures on narrower samples or counting
+  the n = 2 ties as "not upward" (E4's 5.6% down, the own 94% up on k-means seeds 130-131, the first "0.2-0.4%") are
+  superseded by these. Cause (E4 addendum 2, E4-30): at the switch the budget branch already counts m = C P*/E_s > 1
+  sortie boundaries per cycle, each a commute at rbar in place of a mean hop, and flies Lambda (with the closing edge)
+  where the one-sortie branch flies D. Replacing r_e by rbar alone raises the one-sortie cycle by a median of 1.12
+  (clustered), 1.13 (core) and 1.01 (ring) on the same n >= 3 sample (E4 found 1.12-1.13; E1's 1.06-1.07 and the own
+  1.10-1.11 were narrower samples), so it explains less than half of the jump.)*
 - **Closed form and code (check E1-02, E1-08).** The cycle equation is linear in C_k:
   C_k = Lambda_k / (v (phi_k - H_k) + Lambda_k P*_k / (n_k E_s)). theory_v35.py (registered, unchanged) iterates
   m <- (m + max(C P*/E_s, 1))/2 from m = 2. The map has slope -(1 - b)/2 with b about the inverse of the hops per sortie,
@@ -1474,7 +1479,9 @@ Section 16.1's planner-noise explanation was rejected there. Steps:
    in the cycle time. *(K = 4 qualifier added 2 Dec, E1 addendum A4; own recomputation of the cell medians.)*
    *(E1 addendum 2, E1-B1, own check: on the seed-140 field the plan's revisit interval is within 3% of the measured
    one at K = 2-10 but not at K = 11 (0.911) and 12 (1.475), where 37 and 93 sensors are beyond full-buffer reach in
-   the model while the planner still serves gray sensors.)*
+   the model while the planner still serves gray sensors. E1 addendum 3, E1-C2, own check (v5.py): those two ratios
+   use the rule's reach filter; with the plan's own trips the ratio is 1.000 at K = 10, 0.980 at 11 and 0.828 at 12
+   (plan covers 41 sensors, 67 never visited), so the plan matches the flight to within 3% from 2 to 11.)*
 2. **Why.** On ring M = 100 at K = 5-7 the surrogate says one sortie covers each territory, so the cycle is a single
    tour. Gao's planner (`gzz_planner.build_plan`, dwell_mode "rev") does not do that. It packs each territory into round
    trips with a **planned** dwell:
@@ -1647,3 +1654,66 @@ change (claude/checks/RESPONSE_CHECKS_E.md). In this file:
   is the median at the measured optimum pooled over ring M = 50, 100, 200. On the single field examined in 17.1
   (ring M = 100, 3 MJ, seed 140) the ratio is 1.03, 1.13, 1.49, 1.66, 1.65, 1.35 at K = 3-8, so the paper says
   "up to 66%" for that field (E1-03).
+
+### 18.1 Addendum 3 (E1-C1 to C5, E4-42 to E4-45)
+
+- E1-C1 (Fig. 1). The two J values (8.015e5 at K = 4, 1.162e6 at K = 5) are in release `results_v2/fig1_reach.txt`,
+  written by `plot_snapshot_pair.py 100 1.5e6 4 5 1 6` (run_all_ryzen.ps1 l.121): seed 1, 6 h warm-up, 3 h scored
+  window (T_burnin = 6 h, T_horizon = 9 h), annealer with 1,200 iterations. Rerun on the sandbox at 0bf0a51:
+  8.015e5 and 1.162e6, identical. E1's 7.840e5 / 1.176e6 are the 12 h main-grid settings. The paper now names the
+  window in the caption and the text.
+- E1-C2 (test 7, ring M = 100, 3 MJ, seed 140). Plan / measured revisit interval with the plan's own trips: 0.973-0.992
+  at K = 2-9, 1.000 at 10, 0.980 at 11, 0.828 at 12 (plan covers 41, 67 never visited). With the registered rule's
+  full-buffer reach filter: 1.030, 0.911, 1.475 at 10-12. So the paper now says "within 3% from 2 to 11"; the
+  earlier wording blamed the plan's served set, which matches the flight at 11.
+- E1-C3 / E4-42: see 15.2.
+- E1-C4: at 12.67 MJ the territorial surrogate gives 15 in two seeds for C4 (v35_cyc) and one for the cluster patrol.
+- E1-C5: `results/` holds the pre-v2.2 grid; README now says so. Corrected 3 Dec (E3-09): the paper also quotes the
+  registered pre-v2.2 comparison of Sec. V-D from `results/stats_c4_vs_gzz.txt`, `results/stats_c4_vs_asghar_final.txt`
+  and the baseline freeze file; every other paper number is from the release data or `checks_E/`.
+- E4-43: CP-SAT proves 97.1% on clustered instances at deterministic limit 5, 95.6% on the ring at 5 and 99.0% at 15
+  (report_v22/cpsat_proofs.txt); 97.6% was the pooled share of the runs Fig. 4 uses.
+- E4-44 (negative result, now in the paper): with mean event lifetimes 5 and 15 min (q = 1, K = 4, 12 seeds) the
+  kernel belief is worse than event-blind by 2.8% and 3.6%, 11 of 12 each, paired bootstrap 95% [+1.6, +3.9]% and
+  [+2.2, +4.9]%; prior rates worse by 1.1% and 2.1% (report_v22/singlecell.txt l.39-46).
+- E4-45: for territorial planners every served-set entry in the held-out tables is the registered v3.3 column (hop
+  d_S, x = 0); captions now say so.
+
+### 18.2 Checks E2 (part 1) and E3 (3 Dec 2026)
+
+- E3 recomputed about 230 paper numbers from the release, the report files and own scripts; none was wrong. Its four
+  scripts are committed unchanged in `checks_E/` (header line added); all four reproduce here (Remark 4: 4,019 / 1,518,
+  output CSV byte-identical; 18 / 23 / 9; Table I and the 272-instance figures).
+- Remark 5 jump (E3-07, E4-42, E1-C3): see 15.2; `checks_E/jump_stats.py`. Paper: "meet only for n_k = 2; ... jumps up
+  in all but 0.3% of cases, by a median of about 30% (clustered, core) and 54% (ring)".
+- E3-01 (error): the sentence on sufficient-type criterion variants described two different forms as one; 88% is the
+  gain at K_R only (not sufficient), 94% the largest gain over all larger fleets (criterion_variants.py). Rewritten.
+- E3-02: the worst held-out regret of the served-set rule is the registered solver's only in test 4; with the fixed
+  point (test 6) the worst is still 29.7% (annealer, core M = 50 1.5 MJ s130, 5 vs 6) and 33.8% (tour, clustered
+  M = 100 1.5 MJ s133, 5 vs 4), one-UAV misses where J is steep (own recomputation from heldout6_v35.csv).
+- E3-03: the cluster patrol's local check in test 4 (mean 1.01%, worst 23.3%, exact 0.875, 7 fields above 10%;
+  heldout4_v3.txt) is now a row of Table II.
+- E3-06: SA runs are not bit-identical across numerical library versions (E3: 1 of 5 grid runs identical on Python
+  3.13 / numpy 2.5, others -7.5% to +5.7%; Fig. 1 K = 4 7.694e5 against 8.015e5). Within one environment the runs are
+  deterministic, and every report file reproduces exactly from the recorded runs. REPRODUCE.md says so;
+  requirements_ryzen.txt pins the run machine's environment.
+- E2-01 (push times, from GitHub's activity records exported 3 Dec to registrations/push_activity_2026-12-03/):
+  test 2 abac195 pushed 2026-10-12 20:49:58 IST, run output created 20:50:01 (3 s); test 3 93a3f6e pushed 2026-10-13
+  11:07:22 IST, run start not recorded ("immediately after"); test 4 48c72ce pushed 2026-10-14 12:54:03 IST, run
+  started 12:54:09 (6 s); tests 5-8 as in 15.8, 16.1, 17.5 (29 s, 8 min 45 s, 15 s, 6 s). So the range over tests 2-8 is
+  3 s to 9 min, test 3 unrecorded.
+- E2-02: every registered runner checks the manifest hash and creates its output file before the first simulation
+  (`run()` in heldout2_v3.py ... heldout8_v37.py), so the file's creation time is the run's start to within the
+  hash check. The run machine's clock offset is not yet recorded (Ryzen time-change history requested).
+- E2-05: dyn_env.py changed between the test 5-6 registration (592743f) and the results commit (347c38f) only by the
+  measured-layout loader (a new `real:` branch); synthetic fields are unaffected, and test 5's manifest includes
+  dyn_env.py.
+- E2-07: one force push on sim-v2 (27 Nov, c75acb2 -> ab0ac3c, removing the accidental "some modified figures"
+  commit); the registration commits of tests 2-4 remain ancestors of sim-v2. No force push on tvt.
+- E2-13: the cluster patrol's worst check regret on the measured layout (8.3%) is the same instance as l's worst
+  (6.53 MJ, seed 105: optimum 6, l = 8, J(8) < J(7)), as the paper states.
+- Algorithm 1 as a tool (3 Dec): `size_fleet.py` runs the rule, the local check's candidates and the simulations of
+  the check sizes for one field. It only calls registered code. Checked here: c1 and c2 equal the registered
+  predictions in 24 of 24 test-6 (field, planner) pairs, 3 of 3 test-7 Liu fields and 2 of 2 test-8 Gao fields; the
+  simulated J of C4 on test 6's clustered M = 50, 1.5 MJ, seed 130 at K = 3, 4, 5 equals the registered runs
+  (2.4967e5, 2.0223e5, 1.8990e5).
