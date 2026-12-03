@@ -15,9 +15,9 @@ Open items before submission
    al. JSAC 2021; [10] Al-Hourani et al. WCL 2014; [11] Harrison 1985; [12] Gudmundson 1991. [6]-[8] are cited as
    arXiv preprints; replace with the journal versions where they exist. [4], [5] are 2026 arXiv preprints.
 4. Venue: TWC (wireless parameter optimised: the band split) or TCOM. Both 13 pages for new submissions; the draft is
-   7 pages, so there is room for test 9 and more analysis.
-5. Held-out test 9 (registered 56d0739; weak-backhaul branch of Corollary 1) is running; its result goes into
-   Section VII and possibly the abstract.
+   8 pages, so there is room for more analysis.
+5. Tests 9 and 10 are in Section VII (weak-backhaul limit; delivery-aware fleet size, two C4 verdicts failed).
+
 6. Stated limits a reviewer may push on: full-duplex across sub-bands (no half-duplex model), communication energy not
    charged, backhaul-unaware planners, one simulator, six-point split grid, private-repository registration.
 7. Test 8's V2 failure is reported in the text (Section VII-C); keep it.
