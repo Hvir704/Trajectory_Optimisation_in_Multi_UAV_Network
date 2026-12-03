@@ -1,0 +1,3 @@
+rows 95200 | seeds [206, 207, 208, 209, 210] registered only: True | non-finite 0 | repeated keys 0 | simulations 14960 | access rates 22
+cyc: n 480 excluded 0 | X1 v3 +2.10% | X2 v2-v3 weak +0.94 pts | X3 v2-v3 strong +0.03 pts | X4 max v3 +34.1% vs v2 +28.6%
+cluster_patrol: n 480 excluded 0 | X1 v3 +1.38% | X2 v2-v3 weak +1.40 pts | X3 v2-v3 strong +0.06 pts | X4 max v3 +25.2% vs v2 +30.8%
