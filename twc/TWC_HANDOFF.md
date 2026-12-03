@@ -21,7 +21,8 @@ handles the TWC/TCOM paper.
   1.2-1.4 points, bar 2.0); TVT-style +21-22%. First registered verdict failure on the delivery direction: report it.
 - Draft v0 in twc/paper/ (7 pages; Overleaf zip by make_overleaf.sh; NOTES_FOR_AUTHORS.md lists open items).
   Test 9: 6 of 8 pass (Corollary 1 weak branch and separability degradation confirmed; rule v2 fails 3% bar there).
-  Rule v3 (delivery-aware fleet size) registered as test 10 (dd899dd); running on the Ryzen.
+  Test 10 (rule v3, delivery-aware fleet size): 6 of 8 pass; C4 fails X2 and X4 (delay model overpredicts on core at
+  weak backhaul). v2 stays the paper's method. Draft at 8 pages (81 verdicts, 6 failed).
 - My acceptance estimate given to Harshvir (judgement, not data): about 25-35% now; remaining gaps in
   TWC_PAPER_PLAN.md (model-justification paragraphs, figures, literature, the draft).
 
