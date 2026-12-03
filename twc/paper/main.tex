@@ -317,6 +317,25 @@ Step~2 is the only input that needs simulation or the fleet-size law of \cite{tv
 its constant. With the fluid delay alone the rule is about one point worse than with \eqref{eq:dk} on development data.
 % src: dev_fluid_rule.txt: fluid +3.56/+2.71 vs RBM +2.23/+1.77 (tests 3-6 / probe 9)
 
+\subsection{Choosing by an imperfect model}
+Both steps of Algorithm~\ref{alg:rule} pick the minimiser of a modelled objective over a finite set. The following
+elementary bound says which model errors matter.
+\begin{proposition}\label{prop:osc}
+Let $\hat J=J+e$ on a finite set $X$, $\hat x=\arg\min\hat J$ and $x^*=\arg\min J$. Then
+$J(\hat x)-J(x^*)\le e(x^*)-e(\hat x)\le \max_Xe-\min_Xe$.
+\end{proposition}
+\begin{proof}
+$J(\hat x)-J(x^*)=[\hat J(\hat x)-\hat J(x^*)]+[e(x^*)-e(\hat x)]$, and the first bracket is not positive.
+\end{proof}
+Errors common to all candidates cost nothing. If the penalty model errs by a constant factor, $\hat R=(1+\delta)R$,
+the split step costs at most $|\delta|$ times the spread of $R$ over the splits at $K_0$, and a fleet-size step based
+on the model at most $|\delta|$ times the spread of $R$ over fleet sizes. As the backhaul weakens, the first spread
+vanishes (Corollary~\ref{cor:limits}) while the second tends to $\frac W2\frac U{\bar P}(1/K_{\min}-1/K_{\max})$ by
+the carry law: the same model error is harmless for the split and costly for the fleet size. On test-10 data the
+penalty's spread over fleet sizes is 48--121\% of the optimum at $g_b\le10^6$ against 3--33\% over splits, and the bound
+holds in every configuration checked (138 of 138).
+% src: check_osc_bound.txt
+
 \section{Validation Protocol}\label{sec:protocol}
 \emph{Simulator.} We use the event-driven simulator of \cite{tvt} with a recorded trace of every flight (waypoints,
 visits with upload end times, landings). Collection, carry and relay ages are computed from the same trace, so the

@@ -23,6 +23,8 @@ handles the TWC/TCOM paper.
   Test 9: 6 of 8 pass (Corollary 1 weak branch and separability degradation confirmed; rule v2 fails 3% bar there).
   Test 10 (rule v3, delivery-aware fleet size): 6 of 8 pass; C4 fails X2 and X4 (delay model overpredicts on core at
   weak backhaul). v2 stays the paper's method. Draft at 8 pages (81 verdicts, 6 failed).
+- 3 Dec: corrected delay model (delay_rbm2: upload time + tour-limited sortie; error halved), Proposition 6 (choice
+  under model error; in the draft), rule v4 registered as test 11 (1637cd2; 10-point grid, half duplex); running.
 - My acceptance estimate given to Harshvir (judgement, not data): about 25-35% now; remaining gaps in
   TWC_PAPER_PLAN.md (model-justification paragraphs, figures, literature, the draft).
 
