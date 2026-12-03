@@ -1,0 +1,4 @@
+test9 cluster_patrol (n 120): mean v2 +4.29  v3 +0.47  v2n +4.17  v4 +0.87 | max v2 +28 v3 +4 v2n +28 v4 +9 | weak v2-v4 +3.42 pts
+test9 cyc (n 120): mean v2 +4.16  v3 +1.35  v2n +4.56  v4 +1.72 | max v2 +35 v3 +11 v2n +38 v4 +16 | weak v2-v4 +2.44 pts
+test10 cluster_patrol (n 160): mean v2 +1.81  v3 +1.20  v2n +2.07  v4 +1.15 | max v2 +23 v3 +24 v2n +27 v4 +11 | weak v2-v4 +1.46 pts | strong v2-v4 -0.14 pts
+test10 cyc (n 160): mean v2 +2.50  v3 +1.86  v2n +2.23  v4 +1.62 | max v2 +29 v3 +32 v2n +17 v4 +17 | weak v2-v4 +1.61 pts | strong v2-v4 +0.15 pts
