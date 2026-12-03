@@ -1,0 +1,15 @@
+choice under model error, test 10 (every 7th configuration): regret and bound osc(e)/J*, and osc(R)/J*, as % of J*
+columns: split step [regret, bound osc_beta(e), osc_beta(R)] | fleet-size step [regret, bound osc_K(e), osc_K(R)] (means)
+g_b 1e+04 core  (n 11): split [0.55, 14.7, 10.2] | fleet [8.07, 135.8, 120.5]
+g_b 1e+04 paper (n 12): split [0.38, 2.9, 3.0] | fleet [0.00, 6.4, 57.7]
+g_b 1e+04 ring  (n 12): split [0.02, 3.8, 4.1] | fleet [0.55, 22.9, 82.7]
+g_b 1e+06 core  (n 11): split [0.63, 31.0, 32.8] | fleet [0.00, 50.3, 48.6]
+g_b 1e+06 paper (n 11): split [0.01, 3.3, 9.1] | fleet [0.00, 9.9, 48.2]
+g_b 1e+06 ring  (n 12): split [0.07, 3.9, 3.9] | fleet [0.06, 19.6, 83.7]
+g_b 1e+08 core  (n 12): split [0.00, 28.9, 27.0] | fleet [0.00, 12.4, 5.5]
+g_b 1e+08 paper (n 11): split [0.37, 8.3, 16.8] | fleet [0.00, 8.5, 5.5]
+g_b 1e+08 ring  (n 11): split [1.55, 8.4, 28.6] | fleet [0.00, 18.4, 27.9]
+g_b 1e+10 core  (n 12): split [0.48, 24.0, 20.2] | fleet [0.00, 9.3, 3.9]
+g_b 1e+10 paper (n 12): split [0.16, 9.0, 14.4] | fleet [0.00, 5.5, 2.2]
+g_b 1e+10 ring  (n 11): split [0.65, 9.8, 19.4] | fleet [0.00, 12.5, 9.4]
+bound holds: split 100%, fleet 100% (n 138)

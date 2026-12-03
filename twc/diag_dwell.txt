@@ -1,0 +1,15 @@
+model / simulated delivery penalty, test 10 (every STEP-th configuration, all simulated (beta, K) with penalty > 1% of J_del)
+cells: median ratio [p10, p90] | median slope error = ratio(largest K) / ratio(smallest K)
+g_b 1e+04 paper: harm 1.10 [1.02, 1.27] s1.29 | harm+dwell 1.14 [1.05, 1.54] s1.44 | split+dwell 1.14 [1.05, 1.54] s1.44
+g_b 1e+04 ring : harm 1.05 [1.01, 1.33] s1.15 | harm+dwell 1.08 [1.03, 1.42] s1.26 | split+dwell 1.08 [1.03, 1.42] s1.26
+g_b 1e+04 core : harm 1.48 [1.20, 2.13] s0.89 | harm+dwell 1.53 [1.25, 2.20] s1.00 | split+dwell 1.52 [1.25, 2.14] s1.01
+g_b 1e+06 paper: harm 1.24 [1.12, 2.05] s1.81 | harm+dwell 1.30 [1.14, 2.30] s2.04 | split+dwell 1.17 [0.63, 2.26] s2.32
+g_b 1e+06 ring : harm 1.10 [1.03, 1.33] s1.13 | harm+dwell 1.14 [1.06, 1.46] s1.19 | split+dwell 1.09 [0.82, 1.44] s1.28
+g_b 1e+06 core : harm 1.57 [0.84, 2.35] s1.11 | harm+dwell 1.70 [1.00, 2.44] s1.22 | split+dwell 1.25 [0.65, 1.95] s1.74
+g_b 1e+08 paper: harm 0.68 [0.32, 1.61] s1.56 | harm+dwell 1.11 [0.66, 2.04] s1.74 | split+dwell 0.93 [0.53, 1.83] s1.77
+g_b 1e+08 ring : harm 0.89 [0.36, 1.35] s1.04 | harm+dwell 0.98 [0.49, 1.78] s1.11 | split+dwell 0.84 [0.41, 1.23] s1.03
+g_b 1e+08 core : harm 0.34 [0.16, 1.81] s0.96 | harm+dwell 0.80 [0.43, 1.87] s1.01 | split+dwell 0.79 [0.40, 1.79] s1.01
+g_b 1e+10 paper: harm 0.35 [0.15, 1.37] s1.56 | harm+dwell 1.04 [0.57, 1.68] s1.64 | split+dwell 0.94 [0.51, 1.61] s1.65
+g_b 1e+10 ring : harm 0.28 [0.12, 1.08] s1.01 | harm+dwell 0.92 [0.24, 1.23] s1.08 | split+dwell 0.89 [0.24, 1.21] s1.08
+g_b 1e+10 core : harm 0.22 [0.08, 1.69] s0.94 | harm+dwell 0.76 [0.33, 1.90] s0.98 | split+dwell 0.76 [0.33, 1.86] s0.99
+overall: harm median 1.10, mean |log| 0.595, share within x1.5 50% | harm+dwell median 1.18, mean |log| 0.392, share within x1.5 60% | split+dwell median 1.11, mean |log| 0.379, share within x1.5 62%

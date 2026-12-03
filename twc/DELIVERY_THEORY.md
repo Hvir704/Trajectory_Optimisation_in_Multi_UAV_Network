@@ -190,6 +190,24 @@ Comparative statics (heuristic, not proved). Higher sensor link budget g_a lower
 SNR), so beta* falls; seen in probe 9 (beta* mostly 0.7-0.9 at g_a 1e7, 0.5-0.7 at 1e9). In g_b the two effects
 (larger |c_k'| on the saturated set, fewer saturated territories) oppose; over 1e7-1e10 the second wins in probe 9.
 
+## 10d. Choosing by an imperfect model: why the split tolerates model error and the fleet size does not
+Proposition 6. Let X be a finite set of candidates, J the true objective and J^ = J + e a model of it. If x^ minimises
+J^ and x* minimises J, then
+  J(x^) - J(x*) <= e(x*) - e(x^) <= osc_X(e) := max_X e - min_X e.
+Proof: J(x^) - J(x*) = [J^(x^) - J^(x*)] + [e(x*) - e(x^)] and the first bracket is <= 0. QED.
+Errors common to all candidates cost nothing; only their spread over the candidates matters.
+Corollary 6a (multiplicative error). If the delivery penalty is modelled as R^ = (1 + delta) R with a constant delta
+and the collection age is exact, the split step (X = beta grid at K0) costs at most |delta| osc_beta R(., K0) and the
+fleet-size step (X = K grid at beta_A) at most |delta| osc_K R(beta_A, .).
+Corollary 6b (weak backhaul). As g_b -> 0, osc_beta R -> 0 (Corollary 1: R' -> 0) while R -> (W/2) U/(K P_bar)
+(carry law), so osc_K R tends to (W/2)(U/P_bar)(1/K_min - 1/K_max) > 0. The same relative model error is harmless for
+the split and costly for the fleet size; at strong backhaul the roles are closer.
+Check on test 10 (seen; check_osc_bound.txt, every 7th configuration, model = simulated collection age + RBM
+penalty): the bound holds in 138 of 138 configurations for both steps (it is a proof; it is loose by about 10x).
+osc_K R / J* is 48-121% at g_b 1e4-1e6 against osc_beta R / J* of 3-33%; at 1e8-1e10 osc_K R is 2-28% and osc_beta R
+14-29%. Realised regret on core at 1e4: split 0.55%, fleet size 8.07%. This explains test 10: v3's fleet-size step
+inherited the model's error where the penalty varies most with K.
+
 ## 11. Limits
 C4 / cluster patrol only (both territorial); one simulator; synthetic layouts; free-space or Al-Hourani average excess loss on the backhaul (no fading) with a 10 m mast;
 equal-share FDMA scheduler (age-weighted concurrent shares under test, post hoc); backhaul-unaware planners; no buffer limit at the UAV; the
