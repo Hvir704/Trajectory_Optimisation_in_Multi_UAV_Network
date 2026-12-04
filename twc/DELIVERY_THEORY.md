@@ -221,8 +221,8 @@ Score (Ryzen) and independent recompute (verify_heldout11.txt) agree on every va
 | Y5 6-point grid within 2% | +0.98% PASS | +0.43% PASS |
 | Y6 HD: TVT >= 10%, v4 <= 3% | 13.7%, 2.99% PASS | 12.8%, 2.18% PASS |
 Secondary: v2 +3.28% / +2.87%; TVT-style (full duplex) +14.0% / +13.1%; share of configs with v4 regret <= 5%: 82% /
-88% (v2 77% / 80%). Half duplex never costs more than 0.15% less than full duplex in 2617 of 108800 run pairs (equal
-sharing gives the other UAVs more band while one is blocked), so it is not monotone; the averages move under 1 point.
+88% (v2 77% / 80%). Half duplex gives a lower age than full duplex in 2617 of 108800 run pairs, by at most 0.15%
+(equal sharing gives the other UAVs more band while one is blocked): not monotone; the averages move under 1 point.
 Post hoc diagnosis (diag_t11_strong.txt; no rule change on these seeds): at g_b >= 1e8 the v4 - v2 difference is all
 in the split step (+0.60 / +0.54 points; fleet step -0.05 / -0.04). Both rules over-allocate access there (mean
 beta - beta*: v2 +0.071, v4 +0.085); the upload-time term pushes v4 higher in 80 of the 88 configs where the splits
