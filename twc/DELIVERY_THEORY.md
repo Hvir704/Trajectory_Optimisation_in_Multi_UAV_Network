@@ -231,6 +231,18 @@ Reading: the corrected delay model fixed the fleet-size step (test 10's failure)
 collection-age scaling J_c ~ 1/f(beta), which is not derived. That is the next target (development on tests 9-11,
 then a new registered test).
 
+## 10f. Transmitter count seen while transmitting (rule v5; test 12 registered a46f49f)
+Diagnosis on test 11 (seen; diag_anchor.txt): at strong backhaul the penalty model underpredicts (median model/sim
+0.54-0.88 by split) and the anchor's collection age is close (within 6% at beta >= 0.35); substituting either
+simulated term cuts the split error from 2.92% to about 1.2%. Not the simulator's 2 s step (probe_dt.txt, < 0.1
+point from dt 2 -> 0.25 s). Cause: delay_rbm2 gives every territory the rate at n = sum_j min(1, rho_j), the
+time-average number of transmitters. A territory that is transmitting sees itself plus the others that transmit at
+that moment, n_k = 1 + sum_{j != k} min(1, rho_j) (independence assumed); n_k - n = 1 - min(1, rho_k) >= 0, zero at
+saturation. delay_rbm3(ncond=True): mean |log(model/sim)| at strong backhaul 0.539 -> 0.344; weak unchanged.
+Rule v5 = v4 with n_k. Seen data: test 11 C4 2.35 -> 1.77%, cluster patrol 2.08 -> 1.45% (half sample); dry run of
+the test-12 scorer on all of test 11 (dry_run_t11_score.txt, after the bars were written): v5 1.99% / 1.16%, strong
+backhaul gain over v4 1.39 / 1.26 points, over v2 0.84 / 0.76. Test 10 (seen): smaller gain for C4 (1.83 -> 1.76%).
+
 ## 11. Limits
 C4 / cluster patrol only (both territorial); one simulator; synthetic layouts; free-space or Al-Hourani average excess loss on the backhaul (no fading) with a 10 m mast;
 equal-share FDMA scheduler (age-weighted concurrent shares under test, post hoc); backhaul-unaware planners; no buffer limit at the UAV; the
