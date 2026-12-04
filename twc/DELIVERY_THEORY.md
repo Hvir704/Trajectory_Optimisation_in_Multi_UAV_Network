@@ -208,6 +208,29 @@ osc_K R / J* is 48-121% at g_b 1e4-1e6 against osc_beta R / J* of 3-33%; at 1e8-
 14-29%. Realised regret on core at 1e4: split 0.55%, fleet size 8.07%. This explains test 10: v3's fleet-size step
 inherited the model's error where the penalty varies most with K.
 
+## 10e. Test 11: the corrected model in both steps (registered 1637cd2; results 0d9f2cb)
+Rule v4 = closed-form split + delivery-aware fleet size, both with delay_rbm2 (upload time b/C1, tour-limited
+sortie, path-averaged drain rate). 10-point split grid; half-duplex relay rows alongside full duplex; 960 configs.
+Score (Ryzen) and independent recompute (verify_heldout11.txt) agree on every value.
+| verdict | C4 | cluster patrol |
+|---|---|---|
+| Y1 v4 mean regret <= 2.5% | +2.68% FAIL | +1.81% PASS |
+| Y2 v2 - v4 at g_b <= 1e6 >= 1.0 pt | +1.74 PASS | +2.61 PASS |
+| Y3 v2 - v4 at g_b >= 1e8 >= -0.3 pt | -0.55 FAIL | -0.50 FAIL |
+| Y4 max v4 < max v2 | 22.5 < 34.6 PASS | 25.2 < 33.8 PASS |
+| Y5 6-point grid within 2% | +0.98% PASS | +0.43% PASS |
+| Y6 HD: TVT >= 10%, v4 <= 3% | 13.7%, 2.99% PASS | 12.8%, 2.18% PASS |
+Secondary: v2 +3.28% / +2.87%; TVT-style (full duplex) +14.0% / +13.1%; share of configs with v4 regret <= 5%: 82% /
+88% (v2 77% / 80%). Half duplex never costs more than 0.15% less than full duplex in 2617 of 108800 run pairs (equal
+sharing gives the other UAVs more band while one is blocked), so it is not monotone; the averages move under 1 point.
+Post hoc diagnosis (diag_t11_strong.txt; no rule change on these seeds): at g_b >= 1e8 the v4 - v2 difference is all
+in the split step (+0.60 / +0.54 points; fleet step -0.05 / -0.04). Both rules over-allocate access there (mean
+beta - beta*: v2 +0.071, v4 +0.085); the upload-time term pushes v4 higher in 80 of the 88 configs where the splits
+differ; losses concentrate on paper and ring. At g_b <= 1e6 the fleet step gives 1.23 / 1.83 of the 1.74 / 2.61 points.
+Reading: the corrected delay model fixed the fleet-size step (test 10's failure); the remaining error is the shared
+collection-age scaling J_c ~ 1/f(beta), which is not derived. That is the next target (development on tests 9-11,
+then a new registered test).
+
 ## 11. Limits
 C4 / cluster patrol only (both territorial); one simulator; synthetic layouts; free-space or Al-Hourani average excess loss on the backhaul (no fading) with a 10 m mast;
 equal-share FDMA scheduler (age-weighted concurrent shares under test, post hoc); backhaul-unaware planners; no buffer limit at the UAV; the
