@@ -1,0 +1,16 @@
+== weak backhaul (240 configs, every 2th)
+  base         model/sim median 1.07 mean|log| 0.086 within x1.5 100% | split regret +0.81% (beta-beta* +0.106) | core +0.70 paper +1.21 ring +0.53
+  ncond        model/sim median 1.07 mean|log| 0.086 within x1.5 100% | split regret +0.81% (beta-beta* +0.106) | core +0.70 paper +1.21 ring +0.53
+  cv2=0.5      model/sim median 1.07 mean|log| 0.087 within x1.5 100% | split regret +0.82% (beta-beta* +0.110) | core +0.73 paper +1.21 ring +0.53
+  cv2=1        model/sim median 1.07 mean|log| 0.087 within x1.5 100% | split regret +0.85% (beta-beta* +0.114) | core +0.82 paper +1.21 ring +0.53
+  ncond+cv2=1  model/sim median 1.07 mean|log| 0.087 within x1.5 100% | split regret +0.85% (beta-beta* +0.114) | core +0.82 paper +1.21 ring +0.53
+== strong backhaul (240 configs, every 2th)
+  base         model/sim median 0.65 mean|log| 0.539 within x1.5 47% | split regret +3.58% (beta-beta* +0.069) | core +0.48 paper +3.93 ring +6.32
+  ncond        model/sim median 0.78 mean|log| 0.344 within x1.5 69% | split regret +2.22% (beta-beta* +0.026) | core +0.32 paper +2.42 ring +3.93
+  cv2=0.5      model/sim median 0.67 mean|log| 0.521 within x1.5 50% | split regret +3.62% (beta-beta* +0.069) | core +0.48 paper +4.07 ring +6.32
+  cv2=1        model/sim median 0.68 mean|log| 0.507 within x1.5 52% | split regret +3.69% (beta-beta* +0.069) | core +0.48 paper +4.35 ring +6.23
+  ncond+cv2=1  model/sim median 0.83 mean|log| 0.305 within x1.5 74% | split regret +2.38% (beta-beta* +0.021) | core +0.30 paper +2.91 ring +3.93
+
+real	10m36.670s
+user	10m28.707s
+sys	0m0.039s

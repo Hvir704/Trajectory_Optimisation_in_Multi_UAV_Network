@@ -1,0 +1,15 @@
+penalty (J_del - J_c) / J_c in %, by backhaul time step dt [2.0, 1.0, 0.5, 0.25]; J_del at dt=2 must match the runs CSV
+cyc ring M100 K3 s211 ga 1e+08 Wt 2e+05 gb 1e+08 beta 0.3: J_c 1265726.8 J_del(dt=2) 1326597.9 | dt 2.0: 4.81% dt 1.0: 4.78% dt 0.5: 4.77% dt 0.25: 4.76% | 2 s
+cyc ring M100 K3 s211 ga 1e+08 Wt 2e+05 gb 1e+10 beta 0.3: J_c 1265726.8 J_del(dt=2) 1294176.9 | dt 2.0: 2.25% dt 1.0: 2.23% dt 0.5: 2.21% dt 0.25: 2.21% | 2 s
+cyc ring M100 K3 s211 ga 1e+08 Wt 2e+05 gb 1e+08 beta 0.5: J_c 829399.5 J_del(dt=2) 916314.1 | dt 2.0: 10.48% dt 1.0: 10.44% dt 0.5: 10.42% dt 0.25: 10.41% | 2 s
+cyc ring M100 K3 s211 ga 1e+08 Wt 2e+05 gb 1e+10 beta 0.5: J_c 829399.5 J_del(dt=2) 848304.0 | dt 2.0: 2.28% dt 1.0: 2.24% dt 0.5: 2.22% dt 0.25: 2.21% | 3 s
+cyc ring M100 K3 s211 ga 1e+08 Wt 2e+05 gb 1e+08 beta 0.7: J_c 690472.9 J_del(dt=2) 850363.0 | dt 2.0: 23.16% dt 1.0: 23.12% dt 0.5: 23.11% dt 0.25: 23.10% | 3 s
+cyc ring M100 K3 s211 ga 1e+08 Wt 2e+05 gb 1e+10 beta 0.7: J_c 690472.9 J_del(dt=2) 722838.0 | dt 2.0: 4.69% dt 1.0: 4.62% dt 0.5: 4.59% dt 0.25: 4.57% | 4 s
+cyc ring M100 K3 s211 ga 1e+08 Wt 2e+05 gb 1e+08 beta 0.9: J_c 639463.6 J_del(dt=2) 903807.1 | dt 2.0: 41.34% dt 1.0: 41.33% dt 0.5: 41.32% dt 0.25: 41.32% | 3 s
+cyc ring M100 K3 s211 ga 1e+08 Wt 2e+05 gb 1e+10 beta 0.9: J_c 639463.6 J_del(dt=2) 849680.0 | dt 2.0: 32.87% dt 1.0: 32.85% dt 0.5: 32.84% dt 0.25: 32.83% | 3 s
+cyc paper M100 K4 s212 ga 1e+08 Wt 2e+05 gb 1e+08 beta 0.3: J_c 977900.6 J_del(dt=2) 1014298.7 | dt 2.0: 3.72% dt 1.0: 3.68% dt 0.5: 3.65% dt 0.25: 3.64% | 3 s
+cyc paper M100 K4 s212 ga 1e+08 Wt 2e+05 gb 1e+08 beta 0.5: J_c 656338.1 J_del(dt=2) 688555.1 | dt 2.0: 4.91% dt 1.0: 4.84% dt 0.5: 4.80% dt 0.25: 4.78% | 5 s
+cyc paper M100 K4 s212 ga 1e+08 Wt 2e+05 gb 1e+08 beta 0.7: J_c 618915.0 J_del(dt=2) 698525.3 | dt 2.0: 12.86% dt 1.0: 12.79% dt 0.5: 12.75% dt 0.25: 12.73% | 4 s
+cyc paper M100 K4 s212 ga 1e+08 Wt 2e+05 gb 1e+08 beta 0.9: J_c 548535.1 J_del(dt=2) 751960.4 | dt 2.0: 37.09% dt 1.0: 37.07% dt 0.5: 37.05% dt 0.25: 37.05% | 6 s
+cyc core M100 K6 s211 ga 1e+08 Wt 1e+06 gb 1e+04 beta 0.5: J_c 112675.6 J_del(dt=2) 210674.6 | dt 2.0: 86.97% dt 1.0: 86.93% dt 0.5: 86.91% dt 0.25: 86.90% | 15 s
+cyc core M100 K6 s211 ga 1e+08 Wt 1e+06 gb 1e+04 beta 0.9: J_c 112210.9 J_del(dt=2) 217739.8 | dt 2.0: 94.05% dt 1.0: 94.01% dt 0.5: 93.99% dt 0.25: 93.98% | 12 s

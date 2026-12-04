@@ -1,0 +1,18 @@
+== weak backhaul (480 configs, every 1th): split choice at K0, split-only regret (beta - beta*)
+  mJ+mR: +1.32% (+0.039) | core +0.75 paper +1.84 ring +1.36
+  sJ+mR: +0.75% (+0.018) | core +0.59 paper +0.77 ring +0.90
+  mJ+sR: +0.86% (+0.037) | core +0.41 paper +1.10 ring +1.08
+  sJ+sR: +0.40% (+0.024) | core +0.24 paper +0.40 ring +0.55
+  anchor model/sim J_c at K0 by beta (median): 0.1:0.994 0.2:0.941 0.3:0.954 0.35:0.977 0.4:0.998 0.5:0.998 0.6:1.002 0.7:1.002 0.8:1.002 0.9:1.000
+  penalty model/sim at K0 by beta (median, penalty > 1%): 0.1:1.11 0.2:1.06 0.3:1.03 0.35:1.03 0.4:1.03 0.5:1.03 0.6:1.03 0.7:1.03 0.8:1.04 0.9:1.05
+== strong backhaul (480 configs, every 1th): split choice at K0, split-only regret (beta - beta*)
+  mJ+mR: +2.92% (+0.085) | core +0.70 paper +2.93 ring +5.13
+  sJ+mR: +1.17% (+0.054) | core +0.44 paper +0.94 ring +2.13
+  mJ+sR: +1.25% (+0.030) | core +0.27 paper +1.51 ring +1.96
+  sJ+sR: +0.34% (+0.008) | core +0.02 paper +0.50 ring +0.51
+  anchor model/sim J_c at K0 by beta (median): 0.1:0.994 0.2:0.941 0.3:0.954 0.35:0.977 0.4:0.998 0.5:0.998 0.6:1.002 0.7:1.002 0.8:1.002 0.9:1.000
+  penalty model/sim at K0 by beta (median, penalty > 1%): 0.1:0.84 0.2:0.71 0.3:0.64 0.35:0.61 0.4:0.59 0.5:0.58 0.6:0.54 0.7:0.58 0.8:0.60 0.9:0.88
+
+real	4m18.072s
+user	4m15.356s
+sys	0m0.140s

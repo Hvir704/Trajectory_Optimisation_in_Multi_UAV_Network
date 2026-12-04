@@ -1,0 +1,17 @@
+test 9, every 2th (instance, g_a, W_t) with all its g_b; regret against the simulated grid optimum
+cluster_patrol: n 120 | v4 +1.04% (max 12.9) | v5 +0.85% (max 8.3)
+   g_b 1e+04 (30): v4 +0.22% v5 +0.22%
+   g_b 1e+05 (30): v4 +0.53% v5 +0.53%
+   g_b 1e+06 (30): v4 +0.82% v5 +0.82%
+   g_b 1e+07 (30): v4 +2.61% v5 +1.83%
+   core (40): v4 +0.95% v5 +0.69%
+   paper (40): v4 +0.97% v5 +0.97%
+   ring (40): v4 +1.21% v5 +0.88%
+cyc: n 120 | v4 +1.30% (max 13.6) | v5 +1.28% (max 13.6)
+   g_b 1e+04 (30): v4 +0.59% v5 +0.59%
+   g_b 1e+05 (30): v4 +0.36% v5 +0.36%
+   g_b 1e+06 (30): v4 +1.53% v5 +1.47%
+   g_b 1e+07 (30): v4 +2.71% v5 +2.71%
+   core (40): v4 +0.84% v5 +0.73%
+   paper (40): v4 +1.68% v5 +1.68%
+   ring (40): v4 +1.38% v5 +1.44%
