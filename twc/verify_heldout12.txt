@@ -1,0 +1,22 @@
+rows 269280 | seeds [216, 217, 218, 219, 220] registered only: True | non-finite 0 | repeated keys 0 | simulations 25840 | relay rows 108800 | relay_hd rows 108800 | access rates 38 | envs ['fs']
+relay/relay_hd pairs 108800 | half duplex below full duplex: 3114 (most -0.104%)
+cyc: n 480 excluded 0 | Z1 v5 +2.02% | Z2 v4-v5 strong +0.83 pts | Z3 v4-v5 weak -0.00 pts | Z4 v2-v5 strong +0.74 pts | Z5 max v5 +22.7% vs v2 +38.0% | Z6 HD v5 +2.18% | v4 +2.44% (max 17.0) v2 +3.01% TVT +13.6% HD TVT +13.3% 6-grid +1.13%
+   g_b 1e+04 (120): v5 +1.46% v4 +1.46% v2 +3.54% TVT +3.7% HD v5 +1.42%
+   g_b 1e+06 (120): v5 +2.87% v4 +2.86% v2 +3.23% TVT +14.0% HD v5 +3.03%
+   g_b 1e+08 (120): v5 +2.51% v4 +3.37% v2 +3.24% TVT +20.3% HD v5 +3.04%
+   g_b 1e+10 (120): v5 +1.26% v4 +2.06% v2 +2.01% TVT +16.3% HD v5 +1.25%
+   core (160): v5 +0.88% v4 +1.20% v2 +1.55%
+   paper+ring (320): v5 +2.59% v4 +3.06% v2 +3.73%
+   share of configs with regret <= 1% / <= 5%: v5 54% / 87%, v4 47% / 83%, v2 44% / 79%
+cluster_patrol: n 480 excluded 0 | Z1 v5 +1.19% | Z2 v4-v5 strong +1.20 pts | Z3 v4-v5 weak -0.00 pts | Z4 v2-v5 strong +0.77 pts | Z5 max v5 +22.8% vs v2 +25.2% | Z6 HD v5 +1.43% | v4 +1.79% (max 22.8) v2 +2.88% TVT +13.1% HD TVT +12.8% 6-grid +0.52%
+   g_b 1e+04 (120): v5 +0.41% v4 +0.41% v2 +4.14% TVT +4.1% HD v5 +0.40%
+   g_b 1e+06 (120): v5 +1.68% v4 +1.67% v2 +3.16% TVT +13.4% HD v5 +1.90%
+   g_b 1e+08 (120): v5 +2.03% v4 +3.02% v2 +2.28% TVT +19.5% HD v5 +2.60%
+   g_b 1e+10 (120): v5 +0.65% v4 +2.07% v2 +1.95% TVT +15.5% HD v5 +0.82%
+   core (160): v5 +0.30% v4 +0.53% v2 +2.16%
+   paper+ring (320): v5 +1.64% v4 +2.42% v2 +3.24%
+   share of configs with regret <= 1% / <= 5%: v5 69% / 94%, v4 62% / 89%, v2 51% / 82%
+
+real	23m15.490s
+user	23m2.884s
+sys	0m0.433s
