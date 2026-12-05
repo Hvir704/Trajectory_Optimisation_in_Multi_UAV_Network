@@ -38,3 +38,19 @@ Not found: fleet sizing under a shared energy inventory with age measured at a g
 uplink collection and their backhaul to one receiver share a band, with a closed-form split rule and a structural
 result (convexity, limits, separability). Our results that answer the IAB literature directly: throughput- and
 rate-balancing splits, the usual IAB criteria, cost +38% to +128% in delivered age (baseline_splits.txt, probe 9).
+
+## Pass 2 (5 Dec 2026): added to the paper (12 -> 28 references; each entry checked against arXiv, dblp, IEEE Xplore
+## listings, the publisher or a cited reference list)
+- Destination age with UAV forwarding: Long et al. (TVT 2024, arXiv 2404.19449; multi-UAV backscatter, age at a remote
+  BS via access control, beamforming, trajectories); Lang et al. (arXiv 2502.09038; distributed beamforming to avoid
+  flying back); Fu, Huang, Pan (Veh. Commun. 45, 100719, 2024; relaying via other UAVs vs returning to offload);
+  Lin, Guenzel, Chen (arXiv 2505.14968; store-carry-forward drones, age). None shares one band between collection and
+  forwarding or sizes the fleet.
+- Access + backhaul for UAVs: Yuan and Gao (arXiv 2606.06954, 2026; multi-UAV access with multi-hop aerial backhaul;
+  learned positions, next hop, power; throughput + coverage utility). Closest work on positioning for backhaul.
+- Classics added: Yates and Kaul (TIT 2019); Mozaffari et al. tutorial (COMST 2019); Zeng, Xu, Zhang rotary-wing
+  energy (TWC 2019); Liu et al. (INFOCOM WKSHPS 2018); Tong et al., Jia et al. (ICC WKSHPS 2019); Abd-Elmagid and Dhillon
+  (TVT 2019); Tripathi, Talak, Modiano (INFOCOM 2019); Eldeeb, Shehab, Alves (arXiv 2309.14757); Ghdiri et al.
+  (GLOBECOM 2020; minimal number of UAVs for deadlines); Abate and Whitt (Adv. Appl. Probab. 1987; transient RBM).
+- Still thin for TWC (target 35-45 references): IAB standard (3GPP) refs, recent TWC/TCOM AoI multi-hop papers,
+  processor-sharing/queueing refs for the transmitter count, measured A2G channel refs beyond Al-Hourani.
