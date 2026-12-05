@@ -36,12 +36,12 @@ the slope of the delivery penalty in the fleet size and $\kappa$ the curvature o
 registered held-out simulation tests (8860 instance-configurations, three planners, four backhaul path-loss models, a
 measured 93-node layout, full- and half-duplex relaying). Designing for collection age alone costs 14--22\% in mean GS-side age. A registered test of
 the weak-backhaul limit confirms that the optimal split returns toward the access-heavy end and that separability
-degrades there. A closed-form split
-rule costs 1.5--1.7\% on average against the simulated optimum, 1.3--1.5 points less than the best fixed split of each
+degrades there. A basic model-based split
+rule that sizes the fleet for collection age costs 1.5--1.7\% on average against the simulated optimum, 1.3--1.5 points less than the best fixed split of each
 test, while split rules from the access/backhaul literature cost 11--111\%. Correcting the delay model for upload time,
 sortie length and the number of UAVs a transmitting UAV shares the band with, and using it to size the fleet as well,
-gives a refined rule that costs 1.2--2.0\% on a 10-point split grid in its registered test (all 12 verdicts passed),
-against 2.9--3.0\% for the closed-form rule, and cuts the worst case from 25--38\% to 23\%. Nine of the 105 registered
+gives our rule, which costs 1.2--2.0\% on a 10-point split grid in its registered test (all 12 verdicts passed),
+against 2.9--3.0\% for the basic rule, and cuts the worst case from 25--38\% to 23\%. Nine of the 105 registered
 verdicts failed and are reported, together with their cause.
 \end{abstract}
 % src: 14-22%: tab_tests.tex (SA 14.4 ... Chicago C4 22.4); 1.5-1.7: tab_rules.tex; 1.3-1.5: rules.json (test 7:
@@ -85,7 +85,8 @@ concurrent transmitters) whose fluid and steady-state limits are recovered exact
 \item Structure of the split: strict convexity under a fluid backhaul, the limits in which an access-heavy split is
 optimal, why throughput-balancing rules err low, and a bound on the cost of sizing the fleet for collection age
 (separability) (Section~\ref{sec:split}).
-\item A closed-form split rule that needs only the collection-age optimum at one reference split (Algorithm~\ref{alg:rule}).
+\item A rule for the split and the fleet size that needs only the collection-age curve at one reference split and
+the delay model (Algorithm~\ref{alg:rule}), and a basic version that uses the collection-age optimum alone.
 \item Validation on registered held-out simulation tests, with predictions and code hashes committed before each
 run and independent recomputation of every verdict, including a measured sensor layout, a registered test of the weak-backhaul limit, a registered test of a
 refinement that did not hold up, a registered test of a corrected delay model, half-duplex relaying and a finer split
@@ -321,35 +322,37 @@ Proposition~\ref{prop:convex} does not cover the stochastic delay \eqref{eq:dk}:
 the landing cap in \eqref{eq:dk} leaves a boundary term of indefinite sign. In the fluid case it integrates to an
 affine function of $c_k$.
 
-\subsection{A closed-form split rule}\label{sec:rule}
+\subsection{A rule for the split and the fleet size}\label{sec:rule}
 The rule anchors the collection-age model at a reference split, where the fleet-size procedure of \cite{tvt} is run
-once, and adds the delay model.
+once, adds the delay model to choose the split, and then chooses the fleet size for delivery at that split.
 
 \begin{algorithm}[!t]
-\caption{Closed-form split rule}\label{alg:rule}
+\caption{Split and fleet-size rule}\label{alg:rule}
 \begin{algorithmic}[1]
 \Require field, airframe, $W_t$, $g_a$, $g_b$, path-loss model; candidate splits $\mathcal B$
 \State $K_0,J_0\gets$ collection-age optimum and its value at $\beta=0.9$ \cite{tvt}
 \State $t_c\gets 2\times$ mean depot distance of the $K_0$ $k$-means centroids $/\,v$
 \For{$\beta\in\mathcal B$}
 \State $h\gets\min\{\Lambda/(K_0C_1(\beta)),0.95\}$; $f(\beta)\gets\max\{1-h-t_cK_0(P_f+(P_h-P_f)h)/U,\,0.02\}$
-\State $\hat J_c(\beta)\gets J_0f(0.9)/f(\beta)$; $\hat R(\beta)\gets\sum_kW_k\E[D_k]$ by \eqref{eq:neff}, \eqref{eq:dk} at $K_0$
+\State $\hat J_c(\beta)\gets J_0f(0.9)/f(\beta)$; $\hat R(\beta,K_0)\gets\sum_kW_k\E[D_k]$ by the corrected model of Section~\ref{sec:delay}
 \EndFor
-\State $\beta_A\gets\arg\min_\beta\,\hat J_c(\beta)+\hat R(\beta)$; $K_A\gets$ collection-age optimum at $\beta_A$
+\State $\beta_A\gets\arg\min_\beta\,\hat J_c(\beta)+\hat R(\beta,K_0)$
+\State $K_A\gets\arg\min_K\,J_c(\beta_A,K)+\hat R(\beta_A,K)$, with $J_c(\beta_A,\cdot)$ from the source of line~1
 \State \Return $(\beta_A,K_A)$
 \end{algorithmic}
 \end{algorithm}
 
-Step~2 is the only input that needs simulation or the fleet-size law of \cite{tvt}; the last step uses separability
-(Proposition~\ref{prop:sep}). The scaling $J_c\propto1/f$ is a modelling assumption, not derived; anchoring removes
-its constant. With the fluid delay alone the rule is about one point worse than with \eqref{eq:dk} on development data.
-% src: dev_fluid_rule.txt: fluid +3.56/+2.71 vs RBM +2.23/+1.77 (tests 3-6 / probe 9)
+Lines~1 and~8 are the only inputs that need simulation or the collection-age law of \cite{tvt}. The scaling
+$J_c\propto1/f$ is a modelling assumption, not derived; anchoring removes its constant. The corrected model is
+\eqref{eq:neff}--\eqref{eq:dk} with the upload time, the tour-limited sortie and the transmitter count $n_k$.
 
-\emph{Refined rule.} Algorithm~\ref{alg:rule} as stated is the rule registered in tests 7--10. Its refined form, tested in
-tests 11--12 (Section~\ref{sec:weak}), changes two lines: $\hat R$ in line~5 is computed with the corrected model of
-Section~\ref{sec:delay} (upload time, tour-limited sortie, transmitter count $n_k$), and line~7 sizes the fleet for
-delivery, $K_A\gets\arg\min_K J_c(\beta_A,K)+\hat R(\beta_A,K)$, with $J_c(\beta_A,\cdot)$ from the same source as
-$K_0$. The second change does not need separability; at weak backhaul it is where most of the gain comes from.
+\emph{Basic rule.} Computing $\hat R$ with the uncorrected model (\eqref{eq:neff}, \eqref{eq:dk} as stated) and
+replacing line~8 by the collection-age optimum at $\beta_A$, which relies on separability
+(Proposition~\ref{prop:sep}), gives the basic rule. It is the version registered in tests 7--9, and it is the
+ablation against which the delivery-aware fleet size and the corrections are measured in tests 10--12. With the
+fluid delay alone the basic rule is about one point worse than with \eqref{eq:dk} on development data.
+% src: dev_fluid_rule.txt: fluid +3.56/+2.71 vs RBM +2.23/+1.77 (tests 3-6 / probe 9)
+% Algorithm 1 = split_rule_v5.py (delay_rbm3 ncond=True); basic rule = split_rule_v2.py
 
 \subsection{Choosing by an imperfect model}
 Both steps of Algorithm~\ref{alg:rule} pick the minimiser of a modelled objective over a finite set. The following
@@ -384,7 +387,7 @@ by a registered rule when an optimum falls on an edge. Every verdict was recompu
 own loader and scorer before it was accepted. Regret is measured against the best $(K,\beta)$ on the simulated grid
 $\beta\in\{0.1,0.2,0.35,0.5,0.7,0.9\}$ (tests 11--12: ten splits).
 
-\emph{Tests.} Test 12 tests the refined rule (Section~\ref{sec:rule}) on new seeds. Test 11 tests the corrected delay model of Section~\ref{sec:delay} in both steps of the rule, on a
+\emph{Tests.} Test 12 tests Algorithm~\ref{alg:rule} on new seeds. Test 11 tests the corrected delay model of Section~\ref{sec:delay} in both steps of the rule, on a
 finer split grid and with half-duplex relaying. Test 10 tests a refinement of the rule's fleet-size step (Section~\ref{sec:weak}). Test 9 lowers the backhaul budget to $g_b\in\{10^4,\dots,10^7\}$~Hz to test Corollary~\ref{cor:limits}
 (Section~\ref{sec:weak}). The tests are numbered as in the project record; tests 1--2 concerned an earlier model of the
 uplink and are not part of this paper. Tests 3--6 use $g_a=10^9$~Hz, $g_b\in\{10^7,10^8\}$~Hz, $W_t\in\{200\text{ kHz},1\text{ MHz}\}$ and
@@ -392,7 +395,8 @@ three synthetic layout families of \cite{tvt} with $M\in\{100,200\}$, and vary t
 Test 7 spans $g_a\in\{10^7,10^8,10^9\}$ and $g_b\in\{10^7,\dots,10^{10}\}$; test 8 repeats test 7 on a measured
 layout of 93 sensor nodes in Chicago over a 41~km field with three inventories. The design rule changed between tests
 as the work progressed (a surrogate split in tests 3--5, the closed-form rule with the piecewise delay in test 6,
-Algorithm~\ref{alg:rule} in tests 7--8); each test scores the rule frozen at its registration.
+the basic rule of Section~\ref{sec:rule} in tests 7--9, intermediate versions in tests 10--11, Algorithm~\ref{alg:rule}
+in test 12); each test scores the rule frozen at its registration.
 
 \begin{table}[!t]\centering\footnotesize
 \caption{Simulation parameters}\label{tab:params}
@@ -449,11 +453,12 @@ backhaul models).}
 \end{figure}
 
 \subsection{Split rules}
-Table~\ref{tab:rules} and Fig.~\ref{fig:cdf} compare Algorithm~\ref{alg:rule} with fixed splits and with three rules
+Table~\ref{tab:rules} and Fig.~\ref{fig:cdf} compare the basic rule (Section~\ref{sec:rule}; ``the rule'' in this
+subsection) with fixed splits and with three rules
 from the access/backhaul literature, all with the fleet sized for collection age at the chosen split. The
 literature rules size the backhaul for throughput: equal access and backhaul rates at the mean sensor distance, equal
 fleet access and backhaul throughput, or the largest split whose backhaul carries the offered load. All three choose
-too little access band and cost 11--111\% on average, as Corollary~\ref{cor:sat} predicts for the last. The closed-form
+too little access band and cost 11--111\% on average, as Corollary~\ref{cor:sat} predicts for the last. The basic
 rule costs 1.7\% and 1.5\%. Against the best fixed split it gains 1.4 points on the synthetic layouts and 1.3 on the
 measured one, with a worst case of 25\% and 20\% against 41\% and 29\%. Configuration by configuration the gain over
 $\beta=0.7$ on test 7 comes mostly from avoiding large losses: the rule is better in 27--29\% of configurations and
@@ -521,21 +526,21 @@ strong backhaul, and passed all four verdicts for the cluster patrol. For C4 it 
 on the core layout at $g_b=10^4$ the delay model overpredicts the penalty by a median factor 1.9 at small fleets and
 1.4 at large ones, so its penalty falls too steeply with $K$ and pushes the fleet past a size at which C4's collection
 age jumps (its reach limit). The fleet-size step is more sensitive to the delay model's errors than the split is; we
-keep the unrepaired rule (Algorithm~\ref{alg:rule}) as the method of this paper.
+did not adopt that version.
 
 \emph{The corrected model in both steps (test 11).} With the corrected delay model of Section~\ref{sec:delay} in the
 split step and in a delivery-aware fleet-size step (rule v4), test 11 (new seeds, the cells of test 10, half-duplex
 relaying alongside full duplex, and a 10-point split grid $\{0.1,0.2,0.3,0.35,0.4,0.5,\dots,0.9\}$ against which all
-regrets are measured) registered six verdicts per planner against Algorithm~\ref{alg:rule}. Four passed for both
+regrets are measured) registered six verdicts per planner against the basic rule. Four passed for both
 planners: the new rule gains 1.74 (C4) and 2.61 points (cluster patrol) at $g_b\le10^6$ (bar: 1.0) and lowers the worst
 case from 34.6\% to 22.5\% and from 33.8\% to 25.2\%; the 6-point grid's optimum is within 0.98\% and 0.43\% of the
 10-point optimum on average (bar: 2\%); and with a half-duplex relay (a UAV does not transmit while it receives an
 upload) the TVT-style design still costs 13.7\% and 12.8\% while the new rule, designed for full duplex, costs 2.99\%
 and 2.18\% (bars: $\ge$10\%, $\le$3\%). Three verdicts failed. The mean regret was 2.68\% for C4 (bar: 2.5\%; 1.81\% for the
-cluster patrol; Algorithm~\ref{alg:rule}: 3.28\% and 2.87\%), and at $g_b\ge10^8$ the new rule was 0.55 and 0.50
-points worse than Algorithm~\ref{alg:rule} (bar: no worse than 0.3). The loss at strong backhaul comes from the split
+cluster patrol; basic rule: 3.28\% and 2.87\%), and at $g_b\ge10^8$ the new rule was 0.55 and 0.50
+points worse than the basic rule (bar: no worse than 0.3). The loss at strong backhaul comes from the split
 step, not the fleet-size step (which contributes $-0.05$ and $-0.04$ points there): both rules give the access link
-too much of the band at strong backhaul (mean split 0.071 above the simulated optimum for Algorithm~\ref{alg:rule}),
+too much of the band at strong backhaul (mean split 0.071 above the simulated optimum for the basic rule),
 and the upload-time term pushes the new rule's split further up (0.085; in 80 of the 88 configurations where the two
 splits differ it is the higher one). The delivery-aware fleet size, the step that failed in test 10, is what the
 corrected model fixed: at $g_b\le10^6$ it accounts for 1.23 and 1.83 of the 1.74 and 2.61 points gained. A post hoc
@@ -545,14 +550,14 @@ predicted only 0.54--0.88 of the simulated penalty there (median by split), agai
 That led to the transmitter count $n_k$ of Section~\ref{sec:delay}.
 % src: diag_anchor.txt (split choice at K0: mJ+mR 2.92, sJ+mR 1.17, mJ+sR 1.25; penalty ratio medians)
 
-\emph{The refined rule on new seeds (test 12).} Test 12 repeats test 11 on new seeds with the refined rule (rule
-v5: the corrected model with $n_k$ in both steps), registered after development on the data of tests 9--11, so test
+\emph{Algorithm~\ref{alg:rule} on new seeds (test 12).} Test 12 repeats test 11 on new seeds with
+Algorithm~\ref{alg:rule} (rule v5: the corrected model with $n_k$ in both steps), registered after development on the data of tests 9--11, so test
 12 is its only held-out evidence. All twelve verdicts passed. The mean regret is 2.02\% for C4 and 1.19\% for the
-cluster patrol (bar: 2.5\%; rule v4 2.44\% and 1.79\%, Algorithm~\ref{alg:rule} 3.01\% and 2.88\%). At $g_b\ge10^8$ it
+cluster patrol (bar: 2.5\%; rule v4 2.44\% and 1.79\%, basic rule 3.01\% and 2.88\%). At $g_b\ge10^8$ it
 is 0.83 and 1.20 points better than rule v4 (bar: 0.3) and 0.74 and 0.77 points better than
-Algorithm~\ref{alg:rule} (bar: no worse than 0.3), which reverses test 11's failure there; at $g_b\le10^6$ it equals
+the basic rule (bar: no worse than 0.3), which reverses test 11's failure there; at $g_b\le10^6$ it equals
 rule v4 (difference under 0.01 point; bar: no loss over 0.2). Its worst case is 22.7\% and 22.8\% against
-Algorithm~\ref{alg:rule}'s 38.0\% and 25.2\%; rule v4's was lower for C4 (17.0\%) and the same for the cluster
+the basic rule's 38.0\% and 25.2\%; rule v4's was lower for C4 (17.0\%) and the same for the cluster
 patrol. The largest regrets come from a single grid step of the split at $W_t=200$~kHz and $g_b=10^8$~Hz, where
 the delivered age changes by up to 23\% between neighbouring splits (0.5 and 0.6 in the worst C4 case). With a half-duplex relay it costs 2.18\% and 1.43\% (bar: 3\%). The
 TVT-style design costs 13.6\% and 13.1\% (half duplex: 13.3\% and 12.8\%).
@@ -617,13 +622,13 @@ reported regrets include the grid's granularity. The registration timestamps are
 
 \section{Conclusion}
 When the sensor uploads and the UAV backhaul share one band, designing an energy-limited UAV fleet for age at
-collection leaves 14--22\% of GS-side age on the table. The fleet size can still be chosen for collection age; the
-split should be chosen for delivery, and a closed-form rule built on a stochastic delay model does so to within
-1.5--4.0\% of the simulated optimum on average across the registered tests (the larger values at weak backhaul or on
-a finer split grid), better than any fixed split and far better than throughput-based rules. When the backhaul is weak
-the fleet size should also be chosen for delivery; a delay model corrected for upload time and sortie length does this
-well enough to cut the worst case by a quarter to a third. With the transmitter count corrected as well, the refined
-rule stays within 1.2--2.0\% on average and below 23\% in the worst case on new seeds, at every backhaul strength.
+collection leaves 14--22\% of GS-side age on the table. The split should be chosen for delivery: a basic rule built on
+a stochastic delay model, with the fleet sized for collection age, is within 1.5--4.0\% of the simulated optimum on
+average across the registered tests (the larger values at weak backhaul or on a finer split grid), better than any
+fixed split and far better than throughput-based rules. When the backhaul is weak the fleet size should also be
+chosen for delivery, and that step needs a delay model that accounts for the upload time, the sortie length and the
+number of UAVs a transmitting UAV shares the band with. With these, Algorithm~\ref{alg:rule} stays within 1.2--2.0\%
+on average and below 23\% in the worst case on new seeds, at every backhaul strength tested.
 % src: tests 7-8 1.5-1.7 (tab_rules.tex); t9 3.6/4.0 (verify_heldout9.txt); t10 2.58/2.11; t11 3.28/2.87
 %      (verify_heldout10/11.txt); worst case 34.6->22.5 (-35%), 33.8->25.2 (-25%)
 
@@ -647,7 +652,7 @@ $\E[Q(s)]=\int_0^\infty\Pr[Q(s)>z]\,dz$ is evaluated from \eqref{eq:rbm} by the 
 $\mu^+s+12\sigma\sqrt s$ ($\mu\ge0$) or $\min\{12\sigma\sqrt s,\,20\sigma^2/|\mu|\}$ ($\mu<0$, where $Q(s)$ is
 stochastically below its exponential stationary law), using the log of the normal distribution function for the second
 term. \eqref{eq:dk} is averaged over 48 points in $s$. The fixed point \eqref{eq:neff} is solved by damped iteration
-from $n=1$. Evaluating Algorithm~\ref{alg:rule} over six splits takes a median 0.14~s (at most 0.46~s) per configuration in Python.
+from $n=1$. Evaluating the basic rule over six splits takes a median 0.14~s (at most 0.46~s) per configuration in Python.
 % src: rule_timing.txt
 
 \begin{thebibliography}{99}
