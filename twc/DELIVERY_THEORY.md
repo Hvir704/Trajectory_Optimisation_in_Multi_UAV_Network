@@ -243,6 +243,21 @@ Rule v5 = v4 with n_k. Seen data: test 11 C4 2.35 -> 1.77%, cluster patrol 2.08 
 the test-12 scorer on all of test 11 (dry_run_t11_score.txt, after the bars were written): v5 1.99% / 1.16%, strong
 backhaul gain over v4 1.39 / 1.26 points, over v2 0.84 / 0.76. Test 10 (seen): smaller gain for C4 (1.83 -> 1.76%).
 
+## 10g. Test 12 result (registered a46f49f; results ab0ce22): 12 of 12 pass
+Ryzen score and independent recompute (verify_heldout12.txt) agree on every value.
+| verdict | C4 | cluster patrol |
+|---|---|---|
+| Z1 v5 mean <= 2.5% | 2.02% | 1.19% |
+| Z2 v4 - v5 at g_b >= 1e8 >= 0.3 | +0.83 | +1.20 |
+| Z3 v4 - v5 at g_b <= 1e6 >= -0.2 | -0.00 | -0.00 |
+| Z4 v2 - v5 at g_b >= 1e8 >= -0.3 | +0.74 | +0.77 |
+| Z5 max v5 < max v2 | 22.7 < 38.0 | 22.8 < 25.2 |
+| Z6 half duplex v5 <= 3% | 2.18% | 1.43% |
+Secondary: v4 2.44% (max 17.0) / 1.79% (max 22.8); v2 3.01% / 2.88%; TVT-style 13.6% / 13.1% (HD 13.3 / 12.8);
+share of configs with regret <= 5%: v5 87% / 94%, v4 83% / 89%, v2 79% / 82%. C4's worst case is worse under v5
+(22.7%) than under v4 (17.0%): one grid step of the split (0.6 vs 0.5) at W_t = 200 kHz, g_b = 1e8, paper layout,
+where neighbouring splits differ by up to 23%. Test 12 is v5's only held-out evidence (developed on tests 9-11).
+
 ## 11. Limits
 C4 / cluster patrol only (both territorial); one simulator; synthetic layouts; free-space or Al-Hourani average excess loss on the backhaul (no fading) with a 10 m mast;
 equal-share FDMA scheduler (age-weighted concurrent shares under test, post hoc); backhaul-unaware planners; no buffer limit at the UAV; the
