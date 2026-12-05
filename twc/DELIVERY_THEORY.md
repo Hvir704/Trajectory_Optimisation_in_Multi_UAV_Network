@@ -258,6 +258,13 @@ share of configs with regret <= 5%: v5 87% / 94%, v4 83% / 89%, v2 79% / 82%. C4
 (22.7%) than under v4 (17.0%): one grid step of the split (0.6 vs 0.5) at W_t = 200 kHz, g_b = 1e8, paper layout,
 where neighbouring splits differ by up to 23%. Test 12 is v5's only held-out evidence (developed on tests 9-11).
 
+## 10h. Positioning bound (probe_position.txt; seen seed 216, development only)
+Oracle: a UAV farther from the GS than its territory's nearest visited sensor transmits at that sensor's distance,
+at no cost in time, energy or collection. Gain at the best split, fleet at the test-12 optimum, C4, M = 100,
+g_a = 1e8, 3 layouts x 2 W_t x g_b {1e4, 1e6, 1e8}: median 1.4%, range 0-35% (core 1 MHz g_b 1e4: 34.6%; paper
+15-16% at g_b 1e6; ring <= 0.4%). Upper bound only: real repositioning costs time and energy. Decision: limitation
+and future work in this paper, with the bound; a backhaul-aware planner is a separate project.
+
 ## 11. Limits
 C4 / cluster patrol only (both territorial); one simulator; synthetic layouts; free-space or Al-Hourani average excess loss on the backhaul (no fading) with a 10 m mast;
 equal-share FDMA scheduler (age-weighted concurrent shares under test, post hoc); backhaul-unaware planners; no buffer limit at the UAV; the
