@@ -58,7 +58,7 @@ Age of information, UAV data collection, integrated access and backhaul, bandwid
 
 \section{Introduction}
 UAVs that collect data from ground sensors are usually evaluated by the age of information (AoI)
-\cite{kaul2012,yates2021} at the UAV: a sample counts as fresh the moment it is collected. In practice the data is
+\cite{kaul2012,yateskaul2019,yates2021} at the UAV: a sample counts as fresh the moment it is collected. In practice the data is
 needed at a ground station, and a UAV that has collected a sample must still deliver it, either by carrying it to the
 depot or by relaying it over a wireless backhaul while it keeps flying. When the sensors' uploads and the backhaul
 share one band, the band split becomes a design variable that trades collection speed against delivery speed.
@@ -95,22 +95,33 @@ grid, and every failed verdict
 \end{enumerate}
 
 \section{Related Work}\label{sec:related}
-\emph{AoI in UAV-assisted collection.} Most multi-UAV collection work measures age at the UAV or at the moment of
-collection and optimises trajectories and scheduling for a given fleet \cite{yates2021}. Fleet size enters as a
-parameter or is chosen by sweeping a policy; the companion paper \cite{tvt} derives it from a shared energy inventory.
-In all of these the delivery of the collected data to its user is outside the model.
+\emph{AoI in UAV-assisted collection.} UAVs are an established tool for collecting data from ground sensors
+\cite{mozaffari2019}. Age-optimal collection was first posed for a single UAV as trajectory or visiting-order design
+\cite{liu2018,tong2019,jia2019}, with peak age \cite{abdelmagid2019} and on general graphs \cite{tripathi2019}; most
+multi-UAV work, often with reinforcement learning, measures age at the UAV or at the moment of collection and
+optimises trajectories and scheduling for a given fleet \cite{yates2021,eldeeb2023}. Fleet size enters as a
+parameter, is chosen by sweeping a policy, or is minimised for deadlines rather than age by vehicle routing
+\cite{ghdiri2020}; the companion paper \cite{tvt} derives it from a shared energy inventory. In all of these the
+delivery of the collected data to its user is outside the model.
 
 \emph{Destination age.} For a relay the age at the UAV and at the destination are different quantities: collection
 refreshes the UAV's copy, but the destination's age keeps growing until the update is forwarded \cite{gao2026}. Gao
 \emph{et al.} \cite{gao2026} minimise GS-side age plus energy for one half-duplex UAV that decides when to collect
 and when to forward, using hierarchical reinforcement learning. Bafarassat and Coleri \cite{bafarassat2026} optimise
 the sensing and forwarding durations of a fixed-size swarm under reliability and connectivity constraints. Neither
-sizes the fleet, and both split time rather than bandwidth.
+sizes the fleet, and both split time rather than bandwidth. Long \emph{et al.} \cite{long2024} minimise the age at a
+remote base station for a multi-UAV backscatter network by access control, beamforming and trajectories; Lang
+\emph{et al.} \cite{lang2025} let UAVs forward cooperatively by distributed beamforming to avoid flying back; Fu
+\emph{et al.} \cite{fu2024} compare relaying through other UAVs with returning to offload; and Lin \emph{et al.}
+\cite{lin2025} study age when drones store, carry and forward data. None of these shares one band between collection
+and forwarding or chooses the fleet size, and none gives a delay model that a design rule can use.
 
 \emph{Access/backhaul splitting.} In integrated access and backhaul, the split of one band between access and
 backhaul links is a standard design variable. For UAV base stations it has been studied with throughput objectives
 \cite{fouda2018}, together with placement for profit \cite{cicek2020}, for low-altitude platforms with sum-rate and
-energy-efficiency objectives \cite{alavicheh2024}, and for millimetre-wave IAB coverage \cite{saha2019}. These works
+energy-efficiency objectives \cite{alavicheh2024}, for millimetre-wave IAB coverage \cite{saha2019}, and, for
+multi-UAV access with multi-hop aerial backhaul, through learned positions, next hops and powers with a throughput
+and coverage utility \cite{yuan2026}. These works
 balance rates or throughputs across the two hops. With age as the objective such balancing is the wrong criterion:
 it ignores how much hover time a slower access link costs an energy-limited fleet, and we find it costs 11--111\%.
 
@@ -119,7 +130,7 @@ it ignores how much hover time a slower access link costs an energy-limited flee
 $M$ sensors at positions $x_i$ in a square field with a depot and GS at a known point generate data at
 $\lambda$~b/s each into buffers of $B$~bits; sensor $i$ has priority weight $w_i$. A fleet keeps $K$ rotary-wing UAVs
 airborne from a shared energy inventory $E_{\max}$, of which $U=(1-\rho)E_{\max}$ is usable. A UAV flies at speed $v$
-with power $P_f$ and hovers with power $P_h$ while a sensor uploads its buffer; its mean power $\bar P$ depends on the
+with power $P_f$ and hovers with power $P_h$ (rotary-wing propulsion model \cite{zeng2019}) while a sensor uploads its buffer; its mean power $\bar P$ depends on the
 hover fraction $h$, $\bar P = P_f + (P_h-P_f)h$, and a sortie lasts $T_s=U/(K\bar P)$ \cite{tvt}. A planner assigns
 sensors to UAVs and orders visits; we use three: C4, a territorial cyclic scheduler from \cite{tvt}; a cluster patrol in
 which each UAV patrols one $k$-means cluster; and a simulated-annealing planner over the shared field (SA) \cite{tvt}.
@@ -205,7 +216,7 @@ $\rho_k\le1$ gives no delay and $\rho_k\to\infty$ gives the carry law.
 
 \emph{Stochastic model.} Data arrives in chunks of one visit's backlog $b$, so below saturation a queue still forms.
 We model territory $k$'s backlog $Q(s)$ as a reflected Brownian motion started empty at launch, with drift $\mu=a_k-c_k$
-and variance rate $\sigma^2=a_kb$ (Poisson chunks of $b$ bits). Its law is \cite{harrison1985}
+and variance rate $\sigma^2=a_kb$ (Poisson chunks of $b$ bits). Its law is \cite{harrison1985,abate1987}
 \begin{equation}\label{eq:rbm}
 \Pr[Q(s)>z]=1-\Phi\!\Bigl(\tfrac{z-\mu s}{\sigma\sqrt s}\Bigr)+e^{2\mu z/\sigma^2}\,\Phi\!\Bigl(\tfrac{-z-\mu s}{\sigma\sqrt s}\Bigr),
 \end{equation}
@@ -658,6 +669,8 @@ from $n=1$. Evaluating the basic rule over six splits takes a median 0.14~s (at 
 \begin{thebibliography}{99}
 \bibitem{kaul2012} S. Kaul, R. Yates, and M. Gruteser, ``Real-time status: How often should one update?'' in
 \emph{Proc. IEEE INFOCOM}, 2012, pp. 2731--2735.
+\bibitem{yateskaul2019} R. D. Yates and S. K. Kaul, ``The age of information: Real-time status updating by multiple
+sources,'' \emph{IEEE Trans. Inf. Theory}, vol. 65, no. 3, pp. 1807--1827, 2019.
 \bibitem{yates2021} R. D. Yates, Y. Sun, D. R. Brown, S. K. Kaul, E. Modiano, and S. Ulukus, ``Age of information: An
 introduction and survey,'' \emph{IEEE J. Sel. Areas Commun.}, vol. 39, no. 5, pp. 1183--1210, 2021.
 \bibitem{tvt} H. Singh, Y. Savalia, and M. Kumar, ``[Title of the TVT paper],'' submitted to \emph{IEEE Trans. Veh.
@@ -675,9 +688,42 @@ analysis and design insights,'' arXiv:1902.06300, 2019.
 \bibitem{cicek2020} C. T. Cicek, H. Gultekin, B. Tavli, and H. Yanikomeroglu, ``Backhaul-aware optimization of UAV
 base station location and bandwidth allocation for profit maximization,'' \emph{IEEE Access}, 2020,
 doi:10.1109/ACCESS.2020.3018861.
+\bibitem{mozaffari2019} M. Mozaffari, W. Saad, M. Bennis, Y.-H. Nam, and M. Debbah, ``A tutorial on UAVs for wireless
+networks: Applications, challenges, and open problems,'' \emph{IEEE Commun. Surveys Tuts.}, vol. 21, no. 3,
+pp. 2334--2360, 2019.
+\bibitem{liu2018} J. Liu, X. Wang, B. Bai, and H. Dai, ``Age-optimal trajectory planning for UAV-assisted data
+collection,'' in \emph{Proc. IEEE INFOCOM Workshops}, 2018, pp. 553--558.
+\bibitem{tong2019} P. Tong, J. Liu, X. Wang, B. Bai, and H. Dai, ``UAV-enabled age-optimal data collection in wireless
+sensor networks,'' in \emph{Proc. IEEE ICC Workshops}, 2019, pp. 1--6.
+\bibitem{jia2019} Z. Jia, X. Qin, Z. Wang, and B. Liu, ``Age-based path planning and data acquisition in UAV-assisted
+IoT networks,'' in \emph{Proc. IEEE ICC Workshops}, 2019, pp. 1--6.
+\bibitem{abdelmagid2019} M. A. Abd-Elmagid and H. S. Dhillon, ``Average peak age-of-information minimization in
+UAV-assisted IoT networks,'' \emph{IEEE Trans. Veh. Technol.}, vol. 68, no. 2, pp. 2003--2008, 2019.
+\bibitem{tripathi2019} V. Tripathi, R. Talak, and E. Modiano, ``Age optimal information gathering and dissemination on
+graphs,'' in \emph{Proc. IEEE INFOCOM}, 2019, pp. 2422--2430.
+\bibitem{eldeeb2023} E. Eldeeb, M. Shehab, and H. Alves, ``Age minimization in massive IoT via UAV swarm: A multi-agent
+reinforcement learning approach,'' arXiv:2309.14757, 2023.
+\bibitem{ghdiri2020} O. Ghdiri, W. Jaafar, S. Alfattani, J. Ben Abderrazak, and H. Yanikomeroglu, ``Energy-efficient
+multi-UAV data collection for IoT networks with time deadlines,'' in \emph{Proc. IEEE GLOBECOM}, 2020,
+doi:10.1109/GLOBECOM42002.2020.9322626.
+\bibitem{long2024} Y. Long, S. Zhao, S. Gong, B. Gu, D. Niyato, and X. Shen, ``AoI-aware sensing scheduling and
+trajectory optimization for multi-UAV-assisted wireless backscatter networks,'' \emph{IEEE Trans. Veh. Technol.},
+2024 (arXiv:2404.19449).
+\bibitem{lang2025} Z. Lang, G. Liu, G. Sun, J. Li, Z. Sun, J. Wang, and V. C. M. Leung, ``AoI-sensitive data
+forwarding with distributed beamforming in UAV-assisted IoT,'' arXiv:2502.09038, 2025.
+\bibitem{fu2024} X. Fu, X. Huang, and Q. Pan, ``Collaborative relay for achieving long-term and low-AoI data collection
+in UAV-aided IoT systems,'' \emph{Veh. Commun.}, vol. 45, Art. no. 100719, 2024.
+\bibitem{lin2025} C.-C. Lin, M. G\"unzel, and J.-J. Chen, ``Optimizing age-of-information in piggyback networks with
+recurrent data generation,'' arXiv:2505.14968, 2025.
+\bibitem{yuan2026} Y. Yuan and S. Gao, ``Learn to access and backhaul the sky: Multi-scale radio map guided multi-UAV
+cooperation,'' arXiv:2606.06954, 2026.
+\bibitem{zeng2019} Y. Zeng, J. Xu, and R. Zhang, ``Energy minimization for wireless communication with rotary-wing
+UAV,'' \emph{IEEE Trans. Wireless Commun.}, vol. 18, no. 4, pp. 2329--2345, 2019.
 \bibitem{alhourani2014} A. Al-Hourani, S. Kandeepan, and S. Lardner, ``Optimal LAP altitude for maximum coverage,''
 \emph{IEEE Wireless Commun. Lett.}, vol. 3, no. 6, pp. 569--572, 2014.
 \bibitem{harrison1985} J. M. Harrison, \emph{Brownian Motion and Stochastic Flow Systems}. New York: Wiley, 1985.
+\bibitem{abate1987} J. Abate and W. Whitt, ``Transient behavior of regulated Brownian motion, I: Starting at the
+origin,'' \emph{Adv. Appl. Probab.}, vol. 19, no. 3, pp. 560--598, 1987.
 \bibitem{gudmundson1991} M. Gudmundson, ``Correlation model for shadow fading in mobile radio systems,''
 \emph{Electron. Lett.}, vol. 27, no. 23, pp. 2145--2146, 1991.
 \end{thebibliography}
