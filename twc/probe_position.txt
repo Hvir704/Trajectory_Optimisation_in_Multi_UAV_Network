@@ -1,0 +1,19 @@
+J_del real / oracle by split; gain = 1 - min_beta J_oracle / min_beta J_real (fleet fixed at the test-12 optimum)
+core Wt 2e+05 K 5 gb 1e+04: best real beta 0.7 J 257123 | best oracle beta 0.7 J 226926 | gain 11.74% | oracle gain at real best split 11.74% | 84 s
+core Wt 2e+05 K 5 gb 1e+06: best real beta 0.3 J 174375 | best oracle beta 0.7 J 152411 | gain 12.60% | oracle gain at real best split 7.93% | 84 s
+core Wt 2e+05 K 5 gb 1e+08: best real beta 0.7 J 144806 | best oracle beta 0.7 J 142245 | gain 1.77% | oracle gain at real best split 1.77% | 84 s
+core Wt 1e+06 K 5 gb 1e+04: best real beta 0.7 J 240886 | best oracle beta 0.3 J 157643 | gain 34.56% | oracle gain at real best split 30.31% | 110 s
+core Wt 1e+06 K 5 gb 1e+06: best real beta 0.5 J 137773 | best oracle beta 0.7 J 132428 | gain 3.88% | oracle gain at real best split 3.39% | 110 s
+core Wt 1e+06 K 5 gb 1e+08: best real beta 0.7 J 132131 | best oracle beta 0.8 J 131742 | gain 0.29% | oracle gain at real best split 0.25% | 110 s
+paper Wt 2e+05 K 4 gb 1e+04: best real beta 0.9 J 706607 | best oracle beta 0.9 J 699311 | gain 1.03% | oracle gain at real best split 1.03% | 29 s
+paper Wt 2e+05 K 4 gb 1e+06: best real beta 0.9 J 684233 | best oracle beta 0.6 J 573306 | gain 16.21% | oracle gain at real best split 4.41% | 29 s
+paper Wt 2e+05 K 4 gb 1e+08: best real beta 0.6 J 551882 | best oracle beta 0.7 J 521942 | gain 5.43% | oracle gain at real best split 3.13% | 29 s
+paper Wt 1e+06 K 5 gb 1e+04: best real beta 0.8 J 599271 | best oracle beta 0.8 J 587071 | gain 2.04% | oracle gain at real best split 2.04% | 39 s
+paper Wt 1e+06 K 5 gb 1e+06: best real beta 0.8 J 530889 | best oracle beta 0.8 J 449077 | gain 15.41% | oracle gain at real best split 15.41% | 39 s
+paper Wt 1e+06 K 5 gb 1e+08: best real beta 0.8 J 429312 | best oracle beta 0.8 J 426889 | gain 0.56% | oracle gain at real best split 0.56% | 39 s
+ring Wt 2e+05 K 3 gb 1e+04: best real beta 0.9 J 1002489 | best oracle beta 0.9 J 1002489 | gain 0.00% | oracle gain at real best split 0.00% | 18 s
+ring Wt 2e+05 K 3 gb 1e+06: best real beta 0.9 J 994735 | best oracle beta 0.9 J 993533 | gain 0.12% | oracle gain at real best split 0.12% | 18 s
+ring Wt 2e+05 K 3 gb 1e+08: best real beta 0.8 J 934273 | best oracle beta 0.8 J 930422 | gain 0.41% | oracle gain at real best split 0.41% | 18 s
+ring Wt 1e+06 K 4 gb 1e+04: best real beta 0.7 J 875794 | best oracle beta 0.7 J 875794 | gain 0.00% | oracle gain at real best split 0.00% | 23 s
+ring Wt 1e+06 K 4 gb 1e+06: best real beta 0.7 J 848031 | best oracle beta 0.7 J 845754 | gain 0.27% | oracle gain at real best split 0.27% | 23 s
+ring Wt 1e+06 K 4 gb 1e+08: best real beta 0.7 J 623665 | best oracle beta 0.7 J 622748 | gain 0.15% | oracle gain at real best split 0.15% | 23 s

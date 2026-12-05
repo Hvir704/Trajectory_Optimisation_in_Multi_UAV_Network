@@ -622,13 +622,18 @@ about 30~dB below the signal and reuse is within 0.4\% of the interference-free 
 transmits at once on disjoint sub-bands in the model; a half-duplex relay (no transmission during an upload), tested in
 test 11, changes the costs by under one point on average but is not part of the rule.
 Communication energy is not charged to the inventory (transmit power of order 1~W against 300--400~W propulsion). The
-planners ignore the backhaul; a backhaul-aware planner could do better. Proposition~\ref{prop:convex} assumes a fluid
+planners ignore the backhaul. In an optimistic bound on repositioning, a UAV farther from the GS than its territory's
+nearest sensor transmits at that sensor's distance, and moving there costs nothing. This lowers the delivered age by a
+median 1.4\% (0--35\%) over 18 configurations: most where the backhaul binds on the core and paper layouts, almost
+nothing on the ring. A backhaul-aware planner is the natural next step; the bound says where it can pay.
+% src: probe_position.txt (test-12 seed 216, C4, M=100, g_a=1e8; gains sorted, median of 18 = 1.40) Proposition~\ref{prop:convex} assumes a fluid
 backhaul with fixed sortie length and number of transmitters. The delay model is accurate to about a factor 1.1--1.3
 where delivery is mostly carried on the clustered and ring layouts, but it overpredicts by up to about 2 on the core
-layout at weak backhaul and underpredicts by 2--5 where the penalty is small (Fig.~\ref{fig:model}); the split rule
-tolerates this, a fleet-size step based on it does not (test 10).
-% src: diag_v3_penalty.txt All results are from one simulator; the split grid has six values, so the
-reported regrets include the grid's granularity. The registration timestamps are in a private repository.
+layout at weak backhaul and underpredicts by 2--5 where the penalty is small (Fig.~\ref{fig:model}); the split step
+tolerates this; the fleet-size step needed the corrected model (tests 10--12).
+% src: diag_v3_penalty.txt All results are from one simulator; the split grid has six values up to test 10 and ten
+from test 11 on, so the reported regrets include the grid's granularity (the six-point optimum is within 1\% of the
+ten-point one in test 11). The registration timestamps are in a private repository.
 % src: MODEL_ASSUMPTIONS.md items 1-7 (analyse_probe6.txt: 1.004 at 20 dB; altitude map)
 
 \section{Conclusion}
