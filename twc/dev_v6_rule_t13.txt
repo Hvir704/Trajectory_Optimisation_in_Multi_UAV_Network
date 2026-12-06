@@ -1,0 +1,13 @@
+test 13, every 2th case with all its g_b; regret against the 10-point grid optimum
+cluster_patrol: n 360 | v5 +1.43% (max 10.1) | v6 +0.35% (max 8.1) | beta-beta* v5 +0.050 v6 -0.002 | v6 better in 49%, worse in 11%
+   g_b 1e+06 (90): v5 +1.14% v6 +0.11%
+   g_b 1e+07 (90): v5 +2.25% v6 +0.92%
+   g_b 1e+08 (90): v5 +1.63% v6 +0.33%
+   g_b 1e+10 (90): v5 +0.72% v6 +0.03%
+   real:chicago_aot (360): v5 +1.43% v6 +0.35%
+cyc: n 360 | v5 +3.18% (max 16.1) | v6 +0.87% (max 8.2) | beta-beta* v5 +0.002 v6 -0.016 | v6 better in 55%, worse in 9%
+   g_b 1e+06 (90): v5 +3.01% v6 +1.62%
+   g_b 1e+07 (90): v5 +5.63% v6 +1.30%
+   g_b 1e+08 (90): v5 +2.20% v6 +0.43%
+   g_b 1e+10 (90): v5 +1.89% v6 +0.13%
+   real:chicago_aot (360): v5 +3.18% v6 +0.87%
