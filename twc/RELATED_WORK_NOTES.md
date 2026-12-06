@@ -54,3 +54,10 @@ rate-balancing splits, the usual IAB criteria, cost +38% to +128% in delivered a
   (GLOBECOM 2020; minimal number of UAVs for deadlines); Abate and Whitt (Adv. Appl. Probab. 1987; transient RBM).
 - Still thin for TWC (target 35-45 references): IAB standard (3GPP) refs, recent TWC/TCOM AoI multi-hop papers,
   processor-sharing/queueing refs for the transmitter count, measured A2G channel refs beyond Al-Hourani.
+
+## Pass 3 (6 Dec 2026): 28 -> 34 references (each checked: dblp, IEEE Xplore, publisher or institutional record)
+- Zeng, Zhang, Lim (Commun. Mag. 54(5) 2016); Wu, Zeng, Zhang (TWC 17(3) 2018); Samir et al. (TWC 19(1) 2020,
+  deadline-constrained collection); Bedewy, Sun, Shroff (ToN 27(3) 2019, multihop age); Madapatha et al. (OJ-COMS 1,
+  2020, IAB status incl. 3GPP Rel-16/17); Harchol-Balter (CUP 2013, for the count seen by a transmitter).
+- Not added (could not verify volume/pages): Polese et al. IAB magazine paper (arXiv 1906.01099); Matolak and Sun
+  A2G Part III (TVT 2017).
