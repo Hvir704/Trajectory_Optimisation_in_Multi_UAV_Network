@@ -1,0 +1,18 @@
+cyc (720 configs)
+  g_b <= 1e7: v5 3.94% v2 3.95% | optimal split chosen 19%, mean beta - beta* -0.018 | optimal K chosen 74%
+     E 3.46 MJ: v5 5.71% v2 6.26%
+     E 6.53 MJ: v5 5.13% v2 4.33%
+     E 12.67 MJ: v5 0.98% v2 1.26%
+  g_b >= 1e8: v5 2.13% v2 3.16% | optimal split chosen 24%, mean beta - beta* +0.085 | optimal K chosen 78%
+     E 3.46 MJ: v5 4.03% v2 5.74%
+     E 6.53 MJ: v5 1.77% v2 2.66%
+     E 12.67 MJ: v5 0.59% v2 1.08%
+cluster_patrol (720 configs)
+  g_b <= 1e7: v5 1.57% v2 2.14% | optimal split chosen 23%, mean beta - beta* +0.018 | optimal K chosen 87%
+     E 3.46 MJ: v5 2.42% v2 3.46%
+     E 6.53 MJ: v5 1.88% v2 2.48%
+     E 12.67 MJ: v5 0.40% v2 0.48%
+  g_b >= 1e8: v5 0.81% v2 2.06% | optimal split chosen 36%, mean beta - beta* +0.079 | optimal K chosen 96%
+     E 3.46 MJ: v5 0.96% v2 3.06%
+     E 6.53 MJ: v5 1.00% v2 2.14%
+     E 12.67 MJ: v5 0.47% v2 0.97%
