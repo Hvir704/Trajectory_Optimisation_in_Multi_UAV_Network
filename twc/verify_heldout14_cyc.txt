@@ -1,0 +1,12 @@
+rows 269280 | seeds [226, 227, 228, 229, 230] registered only: True | non-finite 0 | repeated keys 0 | simulations 25840 | relay rows 108800 | relay_hd rows 108800 | access rates 38 | envs ['fs']
+relay/relay_hd pairs 108800 | half duplex below full duplex: 2748 (most -0.065%)
+cyc: n 480 excluded 0 | U1 v6 +0.54% | U2 v5-v6 +1.54 pts | U3 v5-v6 weak +1.36 pts | U4 max v6 +8.7% vs v5 +20.7% | U5 HD v6 +0.70% | U6 TVT +12.9% | v5 +2.08% v2 +2.79% (max 33.5) HD TVT +12.6% 6-grid +1.17%
+   g_b 1e+04 (120): v6 +0.50% v5 +1.24% v2 +2.51% TVT +2.5% HD v6 +0.49%
+   g_b 1e+06 (120): v6 +0.96% v5 +2.94% v2 +2.93% TVT +13.6% HD v6 +1.19%
+   g_b 1e+08 (120): v6 +0.56% v5 +2.69% v2 +3.14% TVT +20.0% HD v6 +0.88%
+   g_b 1e+10 (120): v6 +0.14% v5 +1.46% v2 +2.59% TVT +15.4% HD v6 +0.25%
+   share with regret <= 1% / <= 5%: v6 85% / 96%, v5 56% / 84%; v6 better than v5 in 49%, worse in 6%
+
+real	30m46.812s
+user	30m33.684s
+sys	0m0.634s
