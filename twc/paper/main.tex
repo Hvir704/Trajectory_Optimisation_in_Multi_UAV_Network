@@ -34,7 +34,7 @@ access-heavy split is optimal only when the backhaul is useless or abundant. The
 separate: sizing the fleet for collection age at the right split costs at most $L^2/(2\kappa)$, where $L$ bounds
 the slope of the delivery penalty in the fleet size and $\kappa$ the curvature of collection age. We validate on eleven
 registered held-out simulation tests (10300 instance-configurations, three planners, four backhaul path-loss models, a
-measured 93-node layout, full- and half-duplex relaying). Designing for collection age alone costs 14--22\% in mean GS-side age. A registered test of
+measured 93-node layout, full- and half-duplex relaying). Designing for collection age alone costs 11--22\% in mean GS-side age across the registered tests. A registered test of
 the weak-backhaul limit confirms that the optimal split returns toward the access-heavy end and that separability
 degrades there. A basic model-based split
 rule that sizes the fleet for collection age costs 1.5--1.7\% on average against the simulated optimum, 1.3--1.5 points less than the best fixed split of each
@@ -44,7 +44,7 @@ gives our rule, which costs 1.19--3.04\% on a 10-point split grid in its two reg
 passed), against 2.10--3.56\% for the basic rule, and cuts the worst case from 17--38\% to 10--23\%. Ten of the 117 registered
 verdicts failed and are reported, together with their cause.
 \end{abstract}
-% src: 14-22%: tab_tests.tex (SA 14.4 ... Chicago C4 22.4); 1.5-1.7: tab_rules.tex; 1.3-1.5: rules.json (test 7:
+% src: 11-22%: tab_tests.tex (tests 3-8: SA 14.4 ... Chicago C4 22.4) and tab_main.tex (tests 9-13: min 11.4, test 9 cluster patrol); 1.5-1.7: tab_rules.tex; 1.3-1.5: rules.json (test 7:
 % fixed 0.7 3.14 - rule 1.67 = 1.47; test 8: fixed 0.5 2.79 - rule 1.48 = 1.31); 11-111: tab_rules.tex;
 % 10300 = 120 (t3) + 240 (t4) + 340 (t5) + 480 (t6) + 2880 (t7) + 1440 (t8) + 480 (t9) + 960 (t10) + 960 (t11) + 960 (t12)
 %   + 1440 (t13); t13: v5 3.04/1.19, v2 3.56/2.10, worst v2 24.1/17.4 -> v5 16.1/10.1. Ranges over t12-t13:
@@ -678,7 +678,7 @@ ten-point one in test 11). The registration timestamps are in a private reposito
 
 \section{Conclusion}
 When the sensor uploads and the UAV backhaul share one band, designing an energy-limited UAV fleet for age at
-collection leaves 14--22\% of GS-side age on the table. The split should be chosen for delivery: a basic rule built on
+collection leaves 11--22\% of GS-side age on the table across the registered tests (Table~\ref{tab:main}). The split should be chosen for delivery: a basic rule built on
 a stochastic delay model, with the fleet sized for collection age, is within 1.5--4.0\% of the simulated optimum on
 average across the registered tests (the larger values at weak backhaul or on a finer split grid), better than any
 fixed split and far better than throughput-based rules. When the backhaul is weak the fleet size should also be
