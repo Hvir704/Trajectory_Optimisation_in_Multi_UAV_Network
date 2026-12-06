@@ -1,0 +1,32 @@
+per case: rho range | n_bar (time average) | E_seen (count seen by a transmitter) | independence prediction | ratio seen/pred
+core Wt 1e+06 K 5 beta 0.3 gb 1e+06: rho 0.25-0.35 | n_bar 1.53 | E_seen 2.33 | pred 2.22 | seen/pred 1.048 | seen/n_bar 1.52
+core Wt 1e+06 K 5 beta 0.3 gb 1e+08: rho 0.06-0.12 | n_bar 0.45 | E_seen 1.37 | pred 1.36 | seen/pred 1.003 | seen/n_bar 3.00
+core Wt 1e+06 K 5 beta 0.6 gb 1e+06: rho 0.31-0.43 | n_bar 1.86 | E_seen 2.61 | pred 2.49 | seen/pred 1.050 | seen/n_bar 1.41
+core Wt 1e+06 K 5 beta 0.6 gb 1e+08: rho 0.05-0.12 | n_bar 0.48 | E_seen 1.39 | pred 1.37 | seen/pred 1.012 | seen/n_bar 2.93
+core Wt 1e+06 K 5 beta 0.9 gb 1e+06: rho 0.57-0.94 | n_bar 4.16 | E_seen 4.34 | pred 4.32 | seen/pred 1.004 | seen/n_bar 1.04
+core Wt 1e+06 K 5 beta 0.9 gb 1e+08: rho 0.11-0.28 | n_bar 1.09 | E_seen 2.04 | pred 1.86 | seen/pred 1.100 | seen/n_bar 1.88
+paper Wt 2e+05 K 4 beta 0.3 gb 1e+06: rho 0.65-0.78 | n_bar 2.85 | E_seen 3.21 | pred 3.15 | seen/pred 1.022 | seen/n_bar 1.13
+paper Wt 2e+05 K 4 beta 0.3 gb 1e+08: rho 0.20-0.25 | n_bar 0.91 | E_seen 1.99 | pred 1.68 | seen/pred 1.182 | seen/n_bar 2.20
+paper Wt 2e+05 K 4 beta 0.6 gb 1e+06: rho 0.73-0.92 | n_bar 3.12 | E_seen 3.38 | pred 3.35 | seen/pred 1.009 | seen/n_bar 1.08
+paper Wt 2e+05 K 4 beta 0.6 gb 1e+08: rho 0.37-0.48 | n_bar 1.73 | E_seen 2.64 | pred 2.30 | seen/pred 1.148 | seen/n_bar 1.53
+paper Wt 2e+05 K 4 beta 0.9 gb 1e+06: rho 0.77-0.96 | n_bar 3.27 | E_seen 3.47 | pred 3.47 | seen/pred 1.001 | seen/n_bar 1.06
+paper Wt 2e+05 K 4 beta 0.9 gb 1e+08: rho 0.74-0.95 | n_bar 3.20 | E_seen 3.43 | pred 3.41 | seen/pred 1.007 | seen/n_bar 1.07
+ring Wt 1e+06 K 4 beta 0.3 gb 1e+06: rho 0.59-0.65 | n_bar 2.45 | E_seen 2.73 | pred 2.85 | seen/pred 0.960 | seen/n_bar 1.12
+ring Wt 1e+06 K 4 beta 0.3 gb 1e+08: rho 0.09-0.12 | n_bar 0.41 | E_seen 1.30 | pred 1.31 | seen/pred 0.990 | seen/n_bar 3.17
+ring Wt 1e+06 K 4 beta 0.6 gb 1e+06: rho 0.60-0.64 | n_bar 2.49 | E_seen 2.95 | pred 2.87 | seen/pred 1.027 | seen/n_bar 1.19
+ring Wt 1e+06 K 4 beta 0.6 gb 1e+08: rho 0.14-0.17 | n_bar 0.60 | E_seen 1.73 | pred 1.45 | seen/pred 1.193 | seen/n_bar 2.88
+ring Wt 1e+06 K 4 beta 0.9 gb 1e+06: rho 0.60-0.65 | n_bar 2.49 | E_seen 2.89 | pred 2.88 | seen/pred 1.002 | seen/n_bar 1.16
+ring Wt 1e+06 K 4 beta 0.9 gb 1e+08: rho 0.41-0.49 | n_bar 1.73 | E_seen 2.50 | pred 2.32 | seen/pred 1.080 | seen/n_bar 1.44
+core Wt 2e+05 K 8 beta 0.3 gb 1e+06: rho 0.31-0.59 | n_bar 3.90 | E_seen 4.61 | pred 4.41 | seen/pred 1.044 | seen/n_bar 1.18
+core Wt 2e+05 K 8 beta 0.3 gb 1e+08: rho 0.09-0.14 | n_bar 0.95 | E_seen 1.98 | pred 1.83 | seen/pred 1.080 | seen/n_bar 2.08
+core Wt 2e+05 K 8 beta 0.6 gb 1e+06: rho 0.61-0.92 | n_bar 6.52 | E_seen 6.77 | pred 6.73 | seen/pred 1.006 | seen/n_bar 1.04
+core Wt 2e+05 K 8 beta 0.6 gb 1e+08: rho 0.15-0.25 | n_bar 1.61 | E_seen 2.74 | pred 2.42 | seen/pred 1.136 | seen/n_bar 1.70
+core Wt 2e+05 K 8 beta 0.9 gb 1e+06: rho 0.91-0.95 | n_bar 7.39 | E_seen 7.51 | pred 7.50 | seen/pred 1.001 | seen/n_bar 1.02
+core Wt 2e+05 K 8 beta 0.9 gb 1e+08: rho 0.85-0.94 | n_bar 7.27 | E_seen 7.41 | pred 7.39 | seen/pred 1.002 | seen/n_bar 1.02
+paper Wt 1e+06 K 7 beta 0.3 gb 1e+06: rho 0.34-0.46 | n_bar 2.81 | E_seen 3.37 | pred 3.42 | seen/pred 0.986 | seen/n_bar 1.20
+paper Wt 1e+06 K 7 beta 0.3 gb 1e+08: rho 0.03-0.05 | n_bar 0.24 | E_seen 1.24 | pred 1.20 | seen/pred 1.032 | seen/n_bar 5.21
+paper Wt 1e+06 K 7 beta 0.6 gb 1e+06: rho 0.43-0.63 | n_bar 3.44 | E_seen 4.02 | pred 3.97 | seen/pred 1.012 | seen/n_bar 1.17
+paper Wt 1e+06 K 7 beta 0.6 gb 1e+08: rho 0.04-0.07 | n_bar 0.34 | E_seen 1.38 | pred 1.29 | seen/pred 1.065 | seen/n_bar 4.04
+paper Wt 1e+06 K 7 beta 0.9 gb 1e+06: rho 0.46-0.78 | n_bar 3.96 | E_seen 4.59 | pred 4.39 | seen/pred 1.044 | seen/n_bar 1.16
+paper Wt 1e+06 K 7 beta 0.9 gb 1e+08: rho 0.10-0.25 | n_bar 1.14 | E_seen 2.38 | pred 1.98 | seen/pred 1.205 | seen/n_bar 2.08
+seen/pred over 30 cases: median 1.025, range 0.960-1.205

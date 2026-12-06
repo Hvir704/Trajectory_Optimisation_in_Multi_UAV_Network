@@ -1,0 +1,10 @@
+D''/(|D'|/c) < -1e-06: 41 cases; with rho < 1: 0; b/(cT) range 0.000-0.489
+D''/(|D'|/c) < -0.05: 16 cases; with rho < 1: 0; b/(cT) range 0.170-0.489
+D''/(|D'|/c) < -0.3: 9 cases; with rho < 1: 0; b/(cT) range 0.246-0.489
+concave cases: b/(cT) from 0.000 to 0.489, rho 1.09-9.85; convex cases with b/(cT) >= that minimum: 255
+300 random (rho, b/(cT), T): D'' < 0 (beyond numerical noise) in 41
+   most negative D''/(|D'|/c) -1.215e+00 at rho 2.28, b/(cT) 4.89e-01, T 2425
+   most negative D''/(|D'|/c) -1.204e+00 at rho 6.08, b/(cT) 4.68e-01, T 2754
+   most negative D''/(|D'|/c) -1.187e+00 at rho 3.32, b/(cT) 4.72e-01, T 463
+   most negative D''/(|D'|/c) -1.175e+00 at rho 6.76, b/(cT) 4.60e-01, T 3141
+   most negative D''/(|D'|/c) -9.269e-01 at rho 1.62, b/(cT) 4.63e-01, T 698

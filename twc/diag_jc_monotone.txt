@@ -1,0 +1,12 @@
+tol 0%: simulated J unimodal at K0 457/960 (48%), at best K 488/960 (51%)
+tol 1%: simulated J unimodal at K0 633/960 (66%), at best K 697/960 (73%)
+tol 2%: simulated J unimodal at K0 718/960 (75%), at best K 788/960 (82%)
+tol 2%: not unimodal 242; of these, simulated collection age not decreasing in beta 194; collection age decreasing but penalty not increasing 23
+   cluster_patrol core: unimodal 100% of 160
+   cluster_patrol paper: unimodal 86% of 160
+   cluster_patrol ring: unimodal 81% of 160
+   cyc core: unimodal 94% of 160
+   cyc paper: unimodal 34% of 160
+   cyc ring: unimodal 54% of 160
+configs with simulated collection age decreasing (tol 2%): 705; rule v4 regret 1.83%, basic rule 2.83%
+configs with simulated collection age NOT decreasing (tol 2%): 255; rule v4 regret 3.39%, basic rule 3.75%

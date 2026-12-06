@@ -1,0 +1,5 @@
+configurations 960 (splits 0.2-0.9; 0.1 dropped: the productive fraction hits its floor there in some configs)
+modelled J unimodal on the grid: 958 (100%); simulated J at K0 unimodal: 457 (48%); simulated J at best K unimodal: 488 (51%)
+modelled Jc strictly decreasing on the grid: 960; discrete single-crossing condition holds: 860 (90%); condition holds and J unimodal: 860; condition holds but J not unimodal (would contradict the proposition): 0
+  weak backhaul: 480 configs, modelled J unimodal 100%, condition holds 88%, simulated J (best K) unimodal 48%
+  strong backhaul: 480 configs, modelled J unimodal 100%, condition holds 91%, simulated J (best K) unimodal 54%

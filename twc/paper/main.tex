@@ -84,9 +84,10 @@ Contributions:
 \item An exact decomposition of GS-side age into collection age and mean delivery delay, a carry law (half a sortie),
 and a backhaul delay model per UAV territory (finite-horizon reflected Brownian motion with an effective number of
 concurrent transmitters) whose fluid and steady-state limits are recovered exactly (Section~\ref{sec:delay}).
-\item Structure of the split: strict convexity under a fluid backhaul, the limits in which an access-heavy split is
-optimal, why throughput-balancing rules err low, and a bound on the cost of sizing the fleet for collection age
-(separability) (Section~\ref{sec:split}).
+\item Structure of the split: strict convexity under a fluid backhaul; under the stochastic delay, the exact
+curvature of the delay with the landing cap and a single-crossing condition for a unique optimal split; the limits in
+which an access-heavy split is optimal; why throughput-balancing rules err low; and a bound on the cost of sizing
+the fleet for collection age (separability) (Section~\ref{sec:split}).
 \item A rule for the split and the fleet size that needs only the collection-age curve at one reference split and
 the delay model (Algorithm~\ref{alg:rule}), and a basic version that uses the collection-age optimum alone.
 \item Validation on registered held-out simulation tests, with predictions and code hashes committed before each
@@ -256,14 +257,17 @@ raises the share of penalties within a factor 1.5 from 50\% to 74\%; changing on
 \emph{Transmitter count.} The fixed point \eqref{eq:neff} gives every territory the rate at
 $n=\sum_j\min\{1,\rho_j\}$, the time-average number of UAVs transmitting. A territory that is transmitting shares the
 band with itself and with the others that transmit at that moment, on average
-$n_k=1+\sum_{j\ne k}\min\{1,\rho_j\}=n+1-\min\{1,\rho_k\}$ if the territories transmit independently (the count seen by a transmitter, not the time average
-\cite{harcholbalter2013}). So $n_k\ge n$,
+$n_k=1+\sum_{j\ne k}\min\{1,\rho_j\}=n+1-\min\{1,\rho_k\}$ if the territories transmit independently: the expected
+count seen by a transmitter is $1+\sum_{j\ne k}\Pr[j\text{ transmits}\mid k\text{ transmits}]$, which is the time average
+only when no territory is idle \cite{harcholbalter2013}. So $n_k\ge n$,
 with equality when territory $k$ is saturated; below saturation $n$ overstates the rate a transmitting territory
 gets. We compute each territory's rate at $n_k$ (a per-territory fixed point). At strong backhaul, where most
 territories are below saturation, this cuts the error from 0.54 to 0.34 on test-11 data (seen) and leaves weak
-backhaul unchanged. The simulator's 2~s backhaul step is not a cause of the remaining error: a 0.25~s step changes
+backhaul unchanged. The independence assumption holds closely in the simulator's backhaul: over 30 cases the count a
+transmitting UAV sees is 0.96--1.21 times $n_k$ (median 1.03; correlated activity raises it at strong backhaul), while
+it is up to 5 times the time average. The simulator's 2~s backhaul step is not a cause of the remaining error: a 0.25~s step changes
 the penalty by less than 0.1 point.
-% src: dev_v5_model.txt (base vs ncond, strong); probe_dt.txt; delay_rbm3.py (ncond=True; ncond=False == delay_rbm2)
+% src: dev_v5_model.txt (base vs ncond, strong); probe_ncount.txt (seen/pred median 1.025, 0.960-1.205; seen/n_bar up to 5.21); probe_dt.txt; delay_rbm3.py (ncond=True; ncond=False == delay_rbm2)
 
 \begin{figure}[!t]\centering
 \includegraphics[width=0.8\columnwidth]{F4_delay_model}
@@ -332,10 +336,54 @@ $R=0$ until the first territory saturates at $\beta_1$, and $J_c$ is decreasing,
 optimum the backhaul is at least just saturated. A rule that picks the largest split whose backhaul carries the
 offered load returns $\beta_1$, a lower bound.
 \end{corollary}
-Proposition~\ref{prop:convex} does not cover the stochastic delay \eqref{eq:dk}: $\E[Q(s)]$ is convex in the drift
-($Q(s)$ is a maximum of functions affine in the drift, path by path), so the uncapped delay is convex in $c_k$, but
-the landing cap in \eqref{eq:dk} leaves a boundary term of indefinite sign. In the fluid case it integrates to an
-affine function of $c_k$.
+Proposition~\ref{prop:convex} does not cover the stochastic delay \eqref{eq:dk}. Its uncapped part is convex in the
+service rate (Appendix~A), and the next lemma isolates what the landing cap adds. Fix $a$, $b$, $T$ and write
+$g(s,c)=(\E[Q(s)]+b)/c$ for the uncapped delay of a bit collected at $s$, so that $\E[D]=\frac1T\int_0^T\min\{g(s,c),T-s\}\,ds$.
+\begin{lemma}\label{lem:cap}
+$\E[D]$ is nonincreasing in $c$. If $g(0,c)<T$, let $s^*\in(0,T)$ solve $g(s^*,c)=T-s^*$; then
+\begin{equation}\label{eq:capcurv}
+\frac{d^2\E[D]}{dc^2}=\frac1T\Bigl[\int_0^{s^*}g_{cc}(s,c)\,ds-\frac{g_c(s^*,c)^2}{1+g_s(s^*,c)}\Bigr].
+\end{equation}
+The integral is nonnegative; the second term, from the landing cap, is the only source of concavity.
+\end{lemma}
+\begin{proof}
+$\E[Q(s)]$ is nondecreasing in $s$ (an RBM started empty) and nonincreasing in $c$ (Appendix~A), so $g$ is
+nondecreasing in $s$, $T-s$ is decreasing, and they cross once, at $s^*$. Hence
+$T\,\E[D]=\int_0^{s^*}g\,ds+(T-s^*)^2/2$. Differentiating, the boundary terms cancel because $g(s^*)=T-s^*$, which
+leaves $T\,d\E[D]/dc=\int_0^{s^*}g_c\,ds\le0$. Differentiating again and using $ds^*/dc=-g_c/(1+g_s)$ from the
+definition of $s^*$ gives \eqref{eq:capcurv}; $g_{cc}\ge0$ by Appendix~A.
+\end{proof}
+In the fluid limit ($b\to0$, $\rho>1$) the two terms of \eqref{eq:capcurv} cancel exactly, which is the affine fluid
+delay of Proposition~\ref{prop:convex}. We checked \eqref{eq:capcurv} against finite differences of \eqref{eq:dk} (relative
+gap below $4\times10^{-4}$ in eight cases) and scanned 300 random $(\rho,\,b/(cT),\,T)$: the delay was concave in $c$ only
+above saturation ($\rho>1$), and materially so (curvature below $-0.05|\E[D]'|/c$) only when sending one chunk takes
+at least 17\% of the sortie ($b/(cT)\ge0.17$). Concavity of the delay does not by itself break uniqueness of the split:
+\begin{proposition}\label{prop:unimodal}
+Let $J=J_c+R$ on an interval, with $J_c$ strictly decreasing and convex (as in Proposition~\ref{prop:convex}) and $R$
+twice differentiable with $R'$ changing sign at most once, from negative to positive. If wherever $R'>0$
+\begin{equation}\label{eq:single}
+R''(\beta)\ \ge\ -\,\frac{J_c''(\beta)}{|J_c'(\beta)|}\,R'(\beta),
+\end{equation}
+then $J'$ changes sign at most once, from negative to positive: the minimisers of $J$ form an interval and every local
+minimum is global.
+\end{proposition}
+\begin{proof}
+Where $R'\le0$, $J'<0$. Elsewhere write $J'=|J_c'|(\phi-1)$ with $\phi=R'/|J_c'|$; since $|J_c'|'=-J_c''$,
+$\phi'=(R''|J_c'|+R'J_c'')/|J_c'|^2$, which is nonnegative under \eqref{eq:single}. So the sign of $J'$ is
+nondecreasing in $\beta$.
+\end{proof}
+A convex $R$ satisfies \eqref{eq:single}, which recovers the uniqueness in Proposition~\ref{prop:convex}; the condition
+allows the penalty to be concave as long as its curvature is small next to its slope times the relative curvature of
+collection age. The upload-time term $b/C_1$ falls with $\beta$, which is why $R'$ may start negative. On the test-11
+configurations (seen data) the modelled $J$ is unimodal on the ten-point grid in 958 of 960, and the discrete form of
+\eqref{eq:single} holds in 860, with no case where it holds and $J$ is not unimodal. The simulated $J$ is less regular:
+it is unimodal to within 2\% in 75\% of configurations at $K_0$ (82\% at the best fleet size per split). Of the 242
+exceptions, 194 come from the collection age itself, which the C4 planner does not reduce monotonically as $\beta$ grows
+on the paper and ring layouts (it re-plans as hovers shorten); no model of the form $J_c\propto1/f$ captures that, and
+in those configurations the corrected-model rule of test 11 costs 3.4\% against 1.8\% elsewhere.
+% src: check_cap_identity.txt (8 cases, max relative gap 3.8e-4); scan_cap_convexity.txt (300 draws; 41 concave, all
+%      rho>1; 16 below -0.05, b/(cT) 0.170-0.489); check_unimodal.txt (958/960, 860, 0 violations);
+%      diag_jc_monotone.txt (75%/82% at 2%; 242 exceptions, 194 from collection age; v4 3.39 vs 1.83)
 
 \subsection{A rule for the split and the fleet size}\label{sec:rule}
 The rule anchors the collection-age model at a reference split, where the fleet-size procedure of \cite{tvt} is run

@@ -282,6 +282,21 @@ v2 (3.94 vs 3.95 at g_b <= 1e7); optimal split chosen in only 19-36% of configs 
 backhaul the access bias persists (+0.085 / +0.079) at lower cost (2.1% / 0.8%). Open: the weak-backhaul,
 small-fleet regime on the measured layout, and the residual access bias.
 
+## 10j. Theory added 6 Dec (paper: Lemma lem:cap, Proposition prop:unimodal, transmitter-count check)
+- Capped delay: E[D] = (1/T) int min{g(s,c), T-s} ds, g = (E[Q(s)]+b)/c. E[D] nonincreasing in c; with s* the single
+  crossing g(s*) = T - s*, E[D]'' = (1/T)[int_0^{s*} g_cc ds - g_c(s*)^2/(1+g_s(s*))]. Exact (check_cap_identity.txt:
+  max relative gap 3.8e-4 vs finite differences). Fluid limit: the two terms cancel (affine delay). Scan of 300
+  random (rho, b/(cT), T) (scan_cap_convexity.txt): concave only for rho > 1; materially (< -0.05 |D'|/c) only for
+  b/(cT) >= 0.17.
+- Single crossing: J = J_c + R, J_c strictly decreasing convex, R' changes sign at most once (- to +); if
+  R'' >= -(J_c''/|J_c'|) R' wherever R' > 0, J' changes sign once -> unimodal. Convex R is a special case.
+  check_unimodal.txt (test-11 curves, v4 model): modelled J unimodal 958/960; discrete condition 860/960; 0 violations.
+- Simulated J (diag_jc_monotone.txt): unimodal within 2% in 75% at K0 (82% best K); 194 of 242 exceptions are
+  non-monotone simulated collection age (C4 on paper/ring re-plans); rule v4 regret there 3.39% vs 1.83% elsewhere.
+  This is the main residual error source the model cannot capture.
+- Transmitter count (probe_ncount.txt, seed 216): seen/independence prediction median 1.025 (0.960-1.205, 30 cases);
+  seen/time average up to 5.2.
+
 ## 11. Limits
 C4 / cluster patrol only (both territorial); one simulator; synthetic layouts; free-space or Al-Hourani average excess loss on the backhaul (no fading) with a 10 m mast;
 equal-share FDMA scheduler (age-weighted concurrent shares under test, post hoc); backhaul-unaware planners; no buffer limit at the UAV; the
