@@ -297,6 +297,15 @@ small-fleet regime on the measured layout, and the residual access bias.
 - Transmitter count (probe_ncount.txt, seed 216): seen/independence prediction median 1.025 (0.960-1.205, 30 cases);
   seen/time average up to 5.2.
 
+## 10k. Rule v6: joint (split, fleet) from collection age + delay model (tests 14-15 registered d72b641)
+(beta_A, K_A) = argmin J_c(beta, K) + R_hat(beta, K) over candidates; J_c from the collection-age procedure at every
+split; R_hat = Algorithm 1's corrected model (n_k). Motivation: diag_jc_monotone (planner's collection age not
+monotone in beta). Seen data: split-step-only version (dev_v6_rule_t12/t13) 0.51/0.66% (t12), 0.87/0.35% (t13), but
+its dry run on seed 216 failed U2-U4 for the cluster patrol (weak backhaul); joint version (dev_v6j_rule_*):
+0.40/0.19% (t12), 0.87/0.37% (t13); dry runs on seeds 216, 221 pass all bars (bars written for the first version,
+kept). Test 14 = test 12's design, seeds 226-230, verdicts U1-U6; test 15 = test 13's design, seeds 231-235, V1-V6.
+Cost: collection age needed at every candidate split; |B| x |K| model evaluations.
+
 ## 11. Limits
 C4 / cluster patrol only (both territorial); one simulator; synthetic layouts; free-space or Al-Hourani average excess loss on the backhaul (no fading) with a 10 m mast;
 equal-share FDMA scheduler (age-weighted concurrent shares under test, post hoc); backhaul-unaware planners; no buffer limit at the UAV; the
