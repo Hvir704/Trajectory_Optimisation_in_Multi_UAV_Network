@@ -98,7 +98,8 @@ grid, and every failed verdict
 
 \section{Related Work}\label{sec:related}
 \emph{AoI in UAV-assisted collection.} UAVs are an established tool for collecting data from ground sensors
-\cite{mozaffari2019}. Age-optimal collection was first posed for a single UAV as trajectory or visiting-order design
+\cite{zeng2016,mozaffari2019}; joint trajectory and communication design \cite{wu2018} and collection under
+per-device deadlines \cite{samir2020} are the throughput and deadline versions of the problem. Age-optimal collection was first posed for a single UAV as trajectory or visiting-order design
 \cite{liu2018,tong2019,jia2019}, with peak age \cite{abdelmagid2019} and on general graphs \cite{tripathi2019}; most
 multi-UAV work, often with reinforcement learning, measures age at the UAV or at the moment of collection and
 optimises trajectories and scheduling for a given fleet \cite{yates2021,eldeeb2023}. Fleet size enters as a
@@ -107,7 +108,7 @@ parameter, is chosen by sweeping a policy, or is minimised for deadlines rather 
 delivery of the collected data to its user is outside the model.
 
 \emph{Destination age.} For a relay the age at the UAV and at the destination are different quantities: collection
-refreshes the UAV's copy, but the destination's age keeps growing until the update is forwarded \cite{gao2026}. Gao
+refreshes the UAV's copy, but the destination's age keeps growing until the update is forwarded \cite{bedewy2019,gao2026}. Gao
 \emph{et al.} \cite{gao2026} minimise GS-side age plus energy for one half-duplex UAV that decides when to collect
 and when to forward, using hierarchical reinforcement learning. Bafarassat and Coleri \cite{bafarassat2026} optimise
 the sensing and forwarding durations of a fixed-size swarm under reliability and connectivity constraints. Neither
@@ -118,8 +119,8 @@ remote base station for a multi-UAV backscatter network by access control, beamf
 \cite{lin2025} study age when drones store, carry and forward data. None of these shares one band between collection
 and forwarding or chooses the fleet size, and none gives a delay model that a design rule can use.
 
-\emph{Access/backhaul splitting.} In integrated access and backhaul, the split of one band between access and
-backhaul links is a standard design variable. For UAV base stations it has been studied with throughput objectives
+\emph{Access/backhaul splitting.} In integrated access and backhaul, standardised for 5G \cite{madapatha2020}, the
+split of one band between access and backhaul links is a standard design variable. For UAV base stations it has been studied with throughput objectives
 \cite{fouda2018}, together with placement for profit \cite{cicek2020}, for low-altitude platforms with sum-rate and
 energy-efficiency objectives \cite{alavicheh2024}, for millimetre-wave IAB coverage \cite{saha2019}, and, for
 multi-UAV access with multi-hop aerial backhaul, through learned positions, next hops and powers with a throughput
@@ -255,7 +256,8 @@ raises the share of penalties within a factor 1.5 from 50\% to 74\%; changing on
 \emph{Transmitter count.} The fixed point \eqref{eq:neff} gives every territory the rate at
 $n=\sum_j\min\{1,\rho_j\}$, the time-average number of UAVs transmitting. A territory that is transmitting shares the
 band with itself and with the others that transmit at that moment, on average
-$n_k=1+\sum_{j\ne k}\min\{1,\rho_j\}=n+1-\min\{1,\rho_k\}$ if the territories transmit independently. So $n_k\ge n$,
+$n_k=1+\sum_{j\ne k}\min\{1,\rho_j\}=n+1-\min\{1,\rho_k\}$ if the territories transmit independently (the count seen by a transmitter, not the time average
+\cite{harcholbalter2013}). So $n_k\ge n$,
 with equality when territory $k$ is saturated; below saturation $n$ overstates the rate a transmitting territory
 gets. We compute each territory's rate at $n_k$ (a per-territory fixed point). At strong backhaul, where most
 territories are below saturation, this cuts the error from 0.54 to 0.34 on test-11 data (seen) and leaves weak
@@ -430,6 +432,24 @@ Horizon & 3 h burn-in + 12 h\\\bottomrule
 %      heldout8_delivery.py (inventories, L from layouts/chicago_aot.json); heldout*_delivery.py grids.
 
 \section{Results}\label{sec:results}
+\subsection{Summary of the registered tests}\label{sec:summary}
+Table~\ref{tab:main} gives the mean regret of Algorithm~\ref{alg:rule}, the basic rule and the TVT-style design in every
+registered test that scored a split rule. Three results hold throughout. The TVT-style design costs 11--22\% on
+average, more where the backhaul is strong. The basic rule costs 1.1--4.0\%. Algorithm~\ref{alg:rule}, scored only in
+tests 12 and 13 because it was developed on the data of tests 9--11, costs 1.2--3.0\% and beats the basic rule for
+both planners in both tests, by 0.5--1.7 points. The rest of this section takes these in turn: the cost of ignoring
+the backhaul (tests 3--8), where the optimal split lies, the basic rule against fixed and literature splits (tests
+7--8), the weak-backhaul limit and the steps from the basic rule to Algorithm~\ref{alg:rule} with their registered
+failures (tests 9--11), Algorithm~\ref{alg:rule} on new data (tests 12--13), and the fleet size.
+% src: tab_main.tex / numbers_main.txt (make_main_table.py, from the score files). TVT 11.4-22.4; basic 1.1-4.0;
+%      Alg. 1 1.19-3.04; gains 0.99, 1.69 (t12), 0.52, 0.91 (t13)
+\begin{table*}[!t]\centering\footnotesize
+\caption{Mean regret (\%) against each test's grid optimum ($|\beta|$ splits; $n$ instance-configurations per
+planner) in the registered tests that scored a split rule. Alg.~1 was developed on the data of tests 9--11 and is
+scored in tests 12--13 only. TVT: $\beta=0.9$ with the fleet sized for collection age.}\label{tab:main}
+\input{tab_main.tex}
+\end{table*}
+
 \subsection{Ignoring the backhaul is costly}
 Table~\ref{tab:tests} reports, for tests 3--8 and each planner, the cost of the split that a collection-age design would
 use ($\beta=0.9$, fleet size for collection age), how often the optimal split is interior, and the cost of sizing the
@@ -518,7 +538,7 @@ all verdicts of tests 3--7 passed; test 9's rule-accuracy verdict also failed (S
 split matters little there; it was too narrow, and the test showed the opposite (TVT-style cost 21--22\%).
 % src: heldout8_delivery_score.txt V2 lines; verify_heldout8.txt; HELDOUT8_DELIVERY.md (pilot)
 
-\subsection{The weak-backhaul limit}\label{sec:weak}
+\subsection{The weak-backhaul limit and the development of Algorithm~\ref{alg:rule}}\label{sec:weak}
 Corollary~\ref{cor:limits} predicts that as the backhaul becomes useless the optimal split returns to the access-heavy
 end, and the carry law \eqref{eq:carry} that the delivered-age optimum then needs more UAVs than collection age
 suggests. Before test 9 the model predicted a mean split of 0.86 at $g_b=10^4$ against 0.53 at $10^7$ (200~kHz). Test 9
@@ -563,32 +583,6 @@ predicted only 0.54--0.88 of the simulated penalty there (median by split), agai
 That led to the transmitter count $n_k$ of Section~\ref{sec:delay}.
 % src: diag_anchor.txt (split choice at K0: mJ+mR 2.92, sJ+mR 1.17, mJ+sR 1.25; penalty ratio medians)
 
-\emph{Algorithm~\ref{alg:rule} on new seeds (test 12).} Test 12 repeats test 11 on new seeds with
-Algorithm~\ref{alg:rule} (rule v5: the corrected model with $n_k$ in both steps), registered after development on the data of tests 9--11, so test
-12 is its only held-out evidence. All twelve verdicts passed. The mean regret is 2.02\% for C4 and 1.19\% for the
-cluster patrol (bar: 2.5\%; rule v4 2.44\% and 1.79\%, basic rule 3.01\% and 2.88\%). At $g_b\ge10^8$ it
-is 0.83 and 1.20 points better than rule v4 (bar: 0.3) and 0.74 and 0.77 points better than
-the basic rule (bar: no worse than 0.3), which reverses test 11's failure there; at $g_b\le10^6$ it equals
-rule v4 (difference under 0.01 point; bar: no loss over 0.2). Its worst case is 22.7\% and 22.8\% against
-the basic rule's 38.0\% and 25.2\%; rule v4's was lower for C4 (17.0\%) and the same for the cluster
-patrol. The largest regrets come from a single grid step of the split at $W_t=200$~kHz and $g_b=10^8$~Hz, where
-the delivered age changes by up to 23\% between neighbouring splits (0.5 and 0.6 in the worst C4 case). With a half-duplex relay it costs 2.18\% and 1.43\% (bar: 3\%). The
-TVT-style design costs 13.6\% and 13.1\% (half duplex: 13.3\% and 12.8\%).
-% src: heldout12_delivery_score.txt; verify_heldout12.txt (independent recompute); HELDOUT12_DELIVERY.md (registered a46f49f)
-
-\emph{Algorithm~\ref{alg:rule} on the measured layout (test 13).} Test 13 runs Algorithm~\ref{alg:rule}, unchanged, on
-the Chicago layout of test 8, which played no part in its development, with free-space and urban backhaul, $g_b$
-from $10^6$ to $10^{10}$~Hz and the 10-point grid (720 instance-configurations per planner). Eleven of its twelve
-verdicts passed. The mean regret is 1.19\% for the cluster patrol and 3.04\% for C4, which misses the 3\% bar.
-Algorithm~\ref{alg:rule} is 0.52 and 0.91 points better than the basic rule overall (0.51 and 0.91 with urban backhaul;
-bar: no worse than 0.3) and 0.60 and 0.91 points better than rule v4 (bar: no worse than 0.2); its worst case is
-16.1\% and 10.1\% against the basic rule's 24.1\% and 17.4\%; the best fixed split (0.6) costs 3.68\% and 2.54\%; and the
-TVT-style design costs 19.1\% and 17.1\% (bar: at least 10\%). C4's shortfall sits at $g_b\le10^7$~Hz with the two
-smaller inventories (5.7\% and 5.1\%), where Algorithm~\ref{alg:rule} is no better than the basic rule (3.94\% against
-3.95\% at $g_b\le10^7$). At $g_b\ge10^8$ both planners still over-allocate access, by 0.085 and 0.079 in the split on
-average, as in test 11; its cost there is now 2.1\% and 0.8\%.
-% src: heldout13_delivery_score.txt; verify_heldout13.txt (independent recompute); diag_t13.txt (post hoc breakdown);
-%      HELDOUT13_DELIVERY.md (registered be994ab) and HELDOUT13_ERRATUM.md (the protocol text miscounted configs as 1440)
 % src: heldout11_delivery_score.txt; verify_heldout11.txt (independent recompute: all values match);
 %      diag_t11_strong.txt (post hoc decomposition and split bias); HELDOUT11_DELIVERY.md (bars, registered 1637cd2)
 % src: heldout10_delivery_score.txt; verify_heldout10.txt; diag_v3_penalty.txt (core 1e4: 1.93 K<=K_A, 1.43 K>K_A);
@@ -603,6 +597,34 @@ separability, by backhaul budget and band (C4 and cluster patrol averaged)}
 \setlength{\tabcolsep}{3pt}
 \input{tab_weak.tex}
 \end{table}
+
+\subsection{Algorithm~\ref{alg:rule} on new data}\label{sec:alg1tests}
+\emph{New seeds (test 12).} Test 12 repeats test 11 on new seeds with
+Algorithm~\ref{alg:rule} (rule v5: the corrected model with $n_k$ in both steps), registered after development on the data of tests 9--11, so test
+12 is its only held-out evidence. All twelve verdicts passed. The mean regret is 2.02\% for C4 and 1.19\% for the
+cluster patrol (bar: 2.5\%; rule v4 2.44\% and 1.79\%, basic rule 3.01\% and 2.88\%). At $g_b\ge10^8$ it
+is 0.83 and 1.20 points better than rule v4 (bar: 0.3) and 0.74 and 0.77 points better than
+the basic rule (bar: no worse than 0.3), which reverses test 11's failure there; at $g_b\le10^6$ it equals
+rule v4 (difference under 0.01 point; bar: no loss over 0.2). Its worst case is 22.7\% and 22.8\% against
+the basic rule's 38.0\% and 25.2\%; rule v4's was lower for C4 (17.0\%) and the same for the cluster
+patrol. The largest regrets come from a single grid step of the split at $W_t=200$~kHz and $g_b=10^8$~Hz, where
+the delivered age changes by up to 23\% between neighbouring splits (0.5 and 0.6 in the worst C4 case). With a half-duplex relay it costs 2.18\% and 1.43\% (bar: 3\%). The
+TVT-style design costs 13.6\% and 13.1\% (half duplex: 13.3\% and 12.8\%).
+% src: heldout12_delivery_score.txt; verify_heldout12.txt (independent recompute); HELDOUT12_DELIVERY.md (registered a46f49f)
+
+\emph{A measured layout and urban backhaul (test 13).} Test 13 runs Algorithm~\ref{alg:rule}, unchanged, on
+the Chicago layout of test 8, which played no part in its development, with free-space and urban backhaul, $g_b$
+from $10^6$ to $10^{10}$~Hz and the 10-point grid (720 instance-configurations per planner). Eleven of its twelve
+verdicts passed. The mean regret is 1.19\% for the cluster patrol and 3.04\% for C4, which misses the 3\% bar.
+Algorithm~\ref{alg:rule} is 0.52 and 0.91 points better than the basic rule overall (0.51 and 0.91 with urban backhaul;
+bar: no worse than 0.3) and 0.60 and 0.91 points better than rule v4 (bar: no worse than 0.2); its worst case is
+16.1\% and 10.1\% against the basic rule's 24.1\% and 17.4\%; the best fixed split (0.6) costs 3.68\% and 2.54\%; and the
+TVT-style design costs 19.1\% and 17.1\% (bar: at least 10\%). C4's shortfall sits at $g_b\le10^7$~Hz with the two
+smaller inventories (5.7\% and 5.1\%), where Algorithm~\ref{alg:rule} is no better than the basic rule (3.94\% against
+3.95\% at $g_b\le10^7$). At $g_b\ge10^8$ both planners still over-allocate access, by 0.085 and 0.079 in the split on
+average, as in test 11; its cost there is now 2.1\% and 0.8\%.
+% src: heldout13_delivery_score.txt; verify_heldout13.txt (independent recompute); diag_t13.txt (post hoc breakdown);
+%      HELDOUT13_DELIVERY.md (registered be994ab) and HELDOUT13_ERRATUM.md (the protocol text miscounted configs as 1440)
 
 \subsection{When the backhaul moves the fleet size}
 Separability holds at the optimal split, but the fleet size does depend on the delivery channel when delivery is slow.
@@ -712,9 +734,15 @@ analysis and design insights,'' arXiv:1902.06300, 2019.
 \bibitem{cicek2020} C. T. Cicek, H. Gultekin, B. Tavli, and H. Yanikomeroglu, ``Backhaul-aware optimization of UAV
 base station location and bandwidth allocation for profit maximization,'' \emph{IEEE Access}, 2020,
 doi:10.1109/ACCESS.2020.3018861.
+\bibitem{zeng2016} Y. Zeng, R. Zhang, and T. J. Lim, ``Wireless communications with unmanned aerial vehicles:
+Opportunities and challenges,'' \emph{IEEE Commun. Mag.}, vol. 54, no. 5, pp. 36--42, 2016.
 \bibitem{mozaffari2019} M. Mozaffari, W. Saad, M. Bennis, Y.-H. Nam, and M. Debbah, ``A tutorial on UAVs for wireless
 networks: Applications, challenges, and open problems,'' \emph{IEEE Commun. Surveys Tuts.}, vol. 21, no. 3,
 pp. 2334--2360, 2019.
+\bibitem{wu2018} Q. Wu, Y. Zeng, and R. Zhang, ``Joint trajectory and communication design for multi-UAV enabled wireless
+networks,'' \emph{IEEE Trans. Wireless Commun.}, vol. 17, no. 3, pp. 2109--2121, 2018.
+\bibitem{samir2020} M. Samir, S. Sharafeddine, C. M. Assi, T. M. Nguyen, and A. Ghrayeb, ``UAV trajectory planning for
+data collection from time-constrained IoT devices,'' \emph{IEEE Trans. Wireless Commun.}, vol. 19, no. 1, pp. 34--46, 2020.
 \bibitem{liu2018} J. Liu, X. Wang, B. Bai, and H. Dai, ``Age-optimal trajectory planning for UAV-assisted data
 collection,'' in \emph{Proc. IEEE INFOCOM Workshops}, 2018, pp. 553--558.
 \bibitem{tong2019} P. Tong, J. Liu, X. Wang, B. Bai, and H. Dai, ``UAV-enabled age-optimal data collection in wireless
@@ -730,6 +758,8 @@ reinforcement learning approach,'' arXiv:2309.14757, 2023.
 \bibitem{ghdiri2020} O. Ghdiri, W. Jaafar, S. Alfattani, J. Ben Abderrazak, and H. Yanikomeroglu, ``Energy-efficient
 multi-UAV data collection for IoT networks with time deadlines,'' in \emph{Proc. IEEE GLOBECOM}, 2020,
 doi:10.1109/GLOBECOM42002.2020.9322626.
+\bibitem{bedewy2019} A. M. Bedewy, Y. Sun, and N. B. Shroff, ``The age of information in multihop networks,''
+\emph{IEEE/ACM Trans. Netw.}, vol. 27, no. 3, pp. 1248--1257, 2019.
 \bibitem{long2024} Y. Long, S. Zhao, S. Gong, B. Gu, D. Niyato, and X. Shen, ``AoI-aware sensing scheduling and
 trajectory optimization for multi-UAV-assisted wireless backscatter networks,'' \emph{IEEE Trans. Veh. Technol.},
 2024 (arXiv:2404.19449).
@@ -739,6 +769,9 @@ forwarding with distributed beamforming in UAV-assisted IoT,'' arXiv:2502.09038,
 in UAV-aided IoT systems,'' \emph{Veh. Commun.}, vol. 45, Art. no. 100719, 2024.
 \bibitem{lin2025} C.-C. Lin, M. G\"unzel, and J.-J. Chen, ``Optimizing age-of-information in piggyback networks with
 recurrent data generation,'' arXiv:2505.14968, 2025.
+\bibitem{madapatha2020} C. Madapatha, B. Makki, C. Fang, O. Teyeb, E. Dahlman, M.-S. Alouini, and T. Svensson, ``On
+integrated access and backhaul networks: Current status and potentials,'' \emph{IEEE Open J. Commun. Soc.}, vol. 1,
+pp. 1374--1389, 2020.
 \bibitem{yuan2026} Y. Yuan and S. Gao, ``Learn to access and backhaul the sky: Multi-scale radio map guided multi-UAV
 cooperation,'' arXiv:2606.06954, 2026.
 \bibitem{zeng2019} Y. Zeng, J. Xu, and R. Zhang, ``Energy minimization for wireless communication with rotary-wing
@@ -748,6 +781,8 @@ UAV,'' \emph{IEEE Trans. Wireless Commun.}, vol. 18, no. 4, pp. 2329--2345, 2019
 \bibitem{harrison1985} J. M. Harrison, \emph{Brownian Motion and Stochastic Flow Systems}. New York: Wiley, 1985.
 \bibitem{abate1987} J. Abate and W. Whitt, ``Transient behavior of regulated Brownian motion, I: Starting at the
 origin,'' \emph{Adv. Appl. Probab.}, vol. 19, no. 3, pp. 560--598, 1987.
+\bibitem{harcholbalter2013} M. Harchol-Balter, \emph{Performance Modeling and Design of Computer Systems: Queueing
+Theory in Action}. Cambridge, U.K.: Cambridge Univ. Press, 2013.
 \bibitem{gudmundson1991} M. Gudmundson, ``Correlation model for shadow fading in mobile radio systems,''
 \emph{Electron. Lett.}, vol. 27, no. 23, pp. 2145--2146, 1991.
 \end{thebibliography}
