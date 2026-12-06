@@ -265,6 +265,23 @@ g_a = 1e8, 3 layouts x 2 W_t x g_b {1e4, 1e6, 1e8}: median 1.4%, range 0-35% (co
 15-16% at g_b 1e6; ring <= 0.4%). Upper bound only: real repositioning costs time and energy. Decision: limitation
 and future work in this paper, with the bound; a backhaul-aware planner is a separate project.
 
+## 10i. Test 13 result (Chicago, fs + urban; registered be994ab; results 2c8b8ac): 11 of 12 pass
+Ryzen score and independent recompute (verify_heldout13.txt) agree on every value. 720 configs per planner (the
+protocol text said 1440: miscount, HELDOUT13_ERRATUM.md; design as registered; no edge extension).
+| verdict | C4 | cluster patrol |
+|---|---|---|
+| W1 v5 mean <= 3% | 3.04% FAIL | 1.19% |
+| W2 v2 - v5 >= -0.3 | +0.52 | +0.91 |
+| W3 same, urban | +0.51 | +0.91 |
+| W4 v4 - v5 >= -0.2 | +0.60 | +0.91 |
+| W5 max v5 < max v2 | 16.1 < 24.1 | 10.1 < 17.4 |
+| W6 TVT-style >= 10% | 19.1% | 17.1% |
+Best fixed split 0.6: 3.68% / 2.54%. Paired: v5 better than v2 in 35% / 37% of configs, worse in 30% / 28%.
+Post hoc (diag_t13.txt): C4's loss is at g_b <= 1e7 with the 3.46 and 6.53 MJ inventories (5.7%, 5.1%), where v5 equals
+v2 (3.94 vs 3.95 at g_b <= 1e7); optimal split chosen in only 19-36% of configs on the 10-point grid; at strong
+backhaul the access bias persists (+0.085 / +0.079) at lower cost (2.1% / 0.8%). Open: the weak-backhaul,
+small-fleet regime on the measured layout, and the residual access bias.
+
 ## 11. Limits
 C4 / cluster patrol only (both territorial); one simulator; synthetic layouts; free-space or Al-Hourani average excess loss on the backhaul (no fading) with a 10 m mast;
 equal-share FDMA scheduler (age-weighted concurrent shares under test, post hoc); backhaul-unaware planners; no buffer limit at the UAV; the
