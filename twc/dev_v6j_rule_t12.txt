@@ -1,0 +1,19 @@
+test 12, every 4th case with all its g_b; regret against the 10-point grid optimum
+cluster_patrol: n 120 | v5 +1.14% (max 22.8) | v6 +0.58% (max 13.9) | beta-beta* v5 -0.004 v6 -0.018 | v6 better in 22%, worse in 13%
+   v6j (joint beta, K): +0.19% (max 3.9)
+   g_b 1e+04 (30): v5 +0.40% v6 +0.86% v6j +0.19%
+   g_b 1e+06 (30): v5 +0.68% v6 +0.88% v6j +0.27%
+   g_b 1e+08 (30): v5 +2.77% v6 +0.39% v6j +0.11%
+   g_b 1e+10 (30): v5 +0.69% v6 +0.18% v6j +0.18%
+   core (40): v5 +0.23% v6 +0.34%
+   paper (40): v5 +1.13% v6 +0.12%
+   ring (40): v5 +2.04% v6 +1.26%
+cyc: n 120 | v5 +1.86% (max 16.1) | v6 +0.49% (max 7.0) | beta-beta* v5 -0.002 v6 -0.009 | v6 better in 36%, worse in 8%
+   v6j (joint beta, K): +0.40% (max 5.2)
+   g_b 1e+04 (30): v5 +1.21% v6 +0.53% v6j +0.50%
+   g_b 1e+06 (30): v5 +1.50% v6 +0.50% v6j +0.50%
+   g_b 1e+08 (30): v5 +3.58% v6 +0.79% v6j +0.43%
+   g_b 1e+10 (30): v5 +1.13% v6 +0.16% v6j +0.16%
+   core (40): v5 +1.04% v6 +0.50%
+   paper (40): v5 +2.09% v6 +0.21%
+   ring (40): v5 +2.44% v6 +0.77%
