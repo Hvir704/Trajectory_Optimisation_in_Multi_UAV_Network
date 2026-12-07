@@ -613,38 +613,26 @@ separability cost 4.6--5.4\% at $10^4$ against 0.5--1.1\% at $10^7$. All six dir
 failed its accuracy bar of 3\% (3.6\% and 4.0\%), and the failure is where the theory says it should be: its fleet-size
 step assumes separability, and the split itself adds only 1.3 and 0.6 points on average.
 
-\emph{A delivery-aware fleet size (test 10).} The obvious repair keeps the rule's split and chooses the fleet size
-that minimises the simulated collection age plus the modelled delivery penalty. On the data of test 9 (seen) it cut
-the rule's regret from 3.6\% and 4.0\% to 1.5\% and 0.8\%. Test 10 (new seeds, $g_a\in\{10^8,10^9\}$,
-$g_b\in\{10^4,\dots,10^{10}\}$, 960 configurations) registered four verdicts against the unrepaired rule. The repair
-lowered the mean regret for both planners (C4 2.58\% to 2.10\%, cluster patrol 2.11\% to 1.38\%), lost nothing at
-strong backhaul, and passed all four verdicts for the cluster patrol. For C4 it gained 0.94 points at weak backhaul
-(bar: 1.0) and raised the worst case from 28.6\% to 34.1\%, so two verdicts failed. The large misses share one cause:
-on the core layout at $g_b=10^4$ the delay model overpredicts the penalty by a median factor 1.9 at small fleets and
-1.4 at large ones, so its penalty falls too steeply with $K$ and pushes the fleet past a size at which C4's collection
-age jumps (its reach limit). The fleet-size step is more sensitive to the delay model's errors than the split is; we
-did not adopt that version.
-
-\emph{The corrected model in both steps (test 11).} With the corrected delay model of Section~\ref{sec:delay} in the
-split step and in a delivery-aware fleet-size step (rule v4), test 11 (new seeds, the cells of test 10, half-duplex
-relaying alongside full duplex, and a 10-point split grid $\{0.1,0.2,0.3,0.35,0.4,0.5,\dots,0.9\}$ against which all
-regrets are measured) registered six verdicts per planner against the basic rule. Four passed for both
-planners: the new rule gains 1.74 (C4) and 2.61 points (cluster patrol) at $g_b\le10^6$ (bar: 1.0) and lowers the worst
-case from 34.6\% to 22.5\% and from 33.8\% to 25.2\%; the 6-point grid's optimum is within 0.98\% and 0.43\% of the
-10-point optimum on average (bar: 2\%); and with a half-duplex relay (a UAV does not transmit while it receives an
-upload) the TVT-style design still costs 13.7\% and 12.8\% while the new rule, designed for full duplex, costs 2.99\%
-and 2.18\% (bars: $\ge$10\%, $\le$3\%). Three verdicts failed. The mean regret was 2.68\% for C4 (bar: 2.5\%; 1.81\% for the
-cluster patrol; basic rule: 3.28\% and 2.87\%), and at $g_b\ge10^8$ the new rule was 0.55 and 0.50
-points worse than the basic rule (bar: no worse than 0.3). The loss at strong backhaul comes from the split
-step, not the fleet-size step (which contributes $-0.05$ and $-0.04$ points there): both rules give the access link
-too much of the band at strong backhaul (mean split 0.071 above the simulated optimum for the basic rule),
-and the upload-time term pushes the new rule's split further up (0.085; in 80 of the 88 configurations where the two
-splits differ it is the higher one). The delivery-aware fleet size, the step that failed in test 10, is what the
-corrected model fixed: at $g_b\le10^6$ it accounts for 1.23 and 1.83 of the 1.74 and 2.61 points gained. A post hoc
-analysis at $K_0$ located the split bias: replacing either the modelled collection age or the modelled penalty by
-its simulated value cuts the split error at strong backhaul from 2.9\% to about 1.2\%, and the penalty model
-predicted only 0.54--0.88 of the simulated penalty there (median by split), against 1.03--1.11 at weak backhaul.
-That led to the transmitter count $n_k$ of Section~\ref{sec:delay}.
+\emph{Development record (tests 10 and 11).} Two intermediate rules were registered and partly failed; their failures
+located the errors that Algorithm~\ref{alg:rule} removes. Test 10 (new seeds, $g_a\in\{10^8,10^9\}$,
+$g_b\in\{10^4,\dots,10^{10}\}$, 960 configurations) kept the basic rule's split and sized the fleet for delivery with the
+uncorrected delay model. It lowered the mean regret (C4 2.58\% to 2.10\%, cluster patrol 2.11\% to 1.38\%) and passed all
+four verdicts for the cluster patrol, but two failed for C4: it gained 0.94 points at weak backhaul (bar: 1.0) and raised
+the worst case from 28.6\% to 34.1\%. On the core layout at $g_b=10^4$ the uncorrected model overpredicts the penalty (by
+a median factor 1.9 at small fleets and 1.4 at large ones), so it pushed the fleet past C4's reach limit. Test 11 (new
+seeds, the cells of test 10, half-duplex relaying, the ten-point grid) used the model corrected for upload time and
+sortie length in both steps (rule v4). Nine of its twelve verdicts passed: it gained 1.74 and 2.61 points at
+$g_b\le10^6$ (bar: 1.0) and cut the worst case from 34.6\% and 33.8\% to 22.5\% and 25.2\%; the six-point grid's optimum was
+within 1\% of the ten-point one (0.98\% and 0.43\%; bar: 2\%); and with a half-duplex relay (no transmission while
+receiving an upload) the TVT-style design still cost 13.7\% and 12.8\% while rule v4, designed for full duplex, cost
+2.99\% and 2.18\%. It failed C4's mean-regret bar (2.68\% against 2.5\%; 1.81\% for the cluster patrol) and, for both
+planners, the bar at $g_b\ge10^8$, where it was 0.55 and 0.50 points worse than the basic rule (bar: 0.3). That loss
+was all in the split step: both rules gave the access link too much of the band at strong backhaul (split 0.071 and
+0.085 above the optimum on average). A post hoc analysis at $K_0$ traced it to the penalty model, which predicted
+0.54--0.88 of the simulated penalty there against 1.03--1.11 at weak backhaul; replacing either modelled term by its
+simulated value cut the split error from 2.9\% to about 1.2\%. The first finding led to the transmitter count $n_k$;
+the second, with the planner's non-monotone collection age (Section~\ref{sec:split}), to Algorithm~\ref{alg:rule}'s use
+of the collection age at every split.
 % src: diag_anchor.txt (split choice at K0: mJ+mR 2.92, sJ+mR 1.17, mJ+sR 1.25; penalty ratio medians)
 
 % src: heldout11_delivery_score.txt; verify_heldout11.txt (independent recompute: all values match);
@@ -663,35 +651,9 @@ separability, by backhaul budget and band (C4 and cluster patrol averaged)}
 \end{table}
 
 \subsection{The rules on new data}\label{sec:alg1tests}
-\emph{New seeds (test 12).} Test 12 repeats test 11 on new seeds with
-the anchored variant (rule v5: the corrected model with $n_k$ in both steps), registered after development on the data of tests 9--11, so test
-12 is its only held-out evidence. All twelve verdicts passed. The mean regret is 2.02\% for C4 and 1.19\% for the
-cluster patrol (bar: 2.5\%; rule v4 2.44\% and 1.79\%, basic rule 3.01\% and 2.88\%). At $g_b\ge10^8$ it
-is 0.83 and 1.20 points better than rule v4 (bar: 0.3) and 0.74 and 0.77 points better than
-the basic rule (bar: no worse than 0.3), which reverses test 11's failure there; at $g_b\le10^6$ it equals
-rule v4 (difference under 0.01 point; bar: no loss over 0.2). Its worst case is 22.7\% and 22.8\% against
-the basic rule's 38.0\% and 25.2\%; rule v4's was lower for C4 (17.0\%) and the same for the cluster
-patrol. The largest regrets come from a single grid step of the split at $W_t=200$~kHz and $g_b=10^8$~Hz, where
-the delivered age changes by up to 23\% between neighbouring splits (0.5 and 0.6 in the worst C4 case). With a half-duplex relay it costs 2.18\% and 1.43\% (bar: 3\%). The
-TVT-style design costs 13.6\% and 13.1\% (half duplex: 13.3\% and 12.8\%).
-% src: heldout12_delivery_score.txt; verify_heldout12.txt (independent recompute); HELDOUT12_DELIVERY.md (registered a46f49f)
-
-\emph{A measured layout and urban backhaul (test 13).} Test 13 runs the anchored variant, unchanged, on
-the Chicago layout of test 8, which played no part in its development, with free-space and urban backhaul, $g_b$
-from $10^6$ to $10^{10}$~Hz and the 10-point grid (720 instance-configurations per planner). Eleven of its twelve
-verdicts passed. The mean regret is 1.19\% for the cluster patrol and 3.04\% for C4, which misses the 3\% bar.
-The anchored variant is 0.52 and 0.91 points better than the basic rule overall (0.51 and 0.91 with urban backhaul;
-bar: no worse than 0.3) and 0.60 and 0.91 points better than rule v4 (bar: no worse than 0.2); its worst case is
-16.1\% and 10.1\% against the basic rule's 24.1\% and 17.4\%; the best fixed split (0.6) costs 3.68\% and 2.54\%; and the
-TVT-style design costs 19.1\% and 17.1\% (bar: at least 10\%). C4's shortfall sits at $g_b\le10^7$~Hz with the two
-smaller inventories (5.7\% and 5.1\%), where the anchored variant is no better than the basic rule (3.94\% against
-3.95\% at $g_b\le10^7$). At $g_b\ge10^8$ both planners still over-allocate access, by 0.085 and 0.079 in the split on
-average, as in test 11; its cost there is now 2.1\% and 0.8\%.
-% src: heldout13_delivery_score.txt; verify_heldout13.txt (independent recompute); diag_t13.txt (post hoc breakdown);
-%      HELDOUT13_DELIVERY.md (registered be994ab) and HELDOUT13_ERRATUM.md (the protocol text miscounted configs as 1440)
-
-\emph{Algorithm~\ref{alg:rule} (tests 14 and 15).} Tests 14 and 15 repeat tests 12 and 13 on new seeds with
-Algorithm~\ref{alg:rule}, registered after development on the data of tests 9--13 (a first version that chose the split
+\emph{Algorithm~\ref{alg:rule} (tests 14 and 15).} Tests 14 and 15 run Algorithm~\ref{alg:rule} on new seeds in the designs
+of tests 12 (synthetic layouts, as test 11) and 13 (the Chicago layout of test 8 with free-space and urban backhaul,
+$g_b$ from $10^6$ to $10^{10}$~Hz, 720 configurations per planner). It was registered after development on the data of tests 9--13 (a first version that chose the split
 at the collection-optimal fleet size and then sized the fleet failed three bars for the cluster patrol in a code check
 on seen data, at weak backhaul, so the registered rule searches split and fleet size jointly; the bars were kept).
 All 24 verdicts passed. On the synthetic layouts (test 14) Algorithm~\ref{alg:rule} costs 0.54\% for C4 and 0.27\% for the
@@ -706,6 +668,21 @@ planner's own optimum C4's delivered age is a median 11.7\% (test 14) and 13.9\%
 lower in 479 of 480 and 720 of 720 configurations, as in the collection-age comparison of \cite{tvt}.
 % src: heldout14/15_delivery_score.txt; verify_heldout14_cyc/cp.txt, verify_heldout15_cyc/cp.txt (independent recompute);
 %      HELDOUT14/15_DELIVERY.md (registered d72b641); dry_run_t12s216_v6split.txt; compare_planners_t14/t15.txt
+
+\emph{The anchored variant (tests 12 and 13).} Tests 12 and 13 ran the anchored variant (rule v5), registered after
+development on the data of tests 9--11, in the same two designs. Test 12 passed all twelve verdicts: 2.02\% and 1.19\%
+(bar: 2.5\%; basic rule 3.01\% and 2.88\%), 0.74 and 0.77 points better than the basic rule at $g_b\ge10^8$, which
+reverses test 11's failure there, a worst case of 22.7\% and 22.8\% against 38.0\% and 25.2\%, and 2.18\% and 1.43\% with
+a half-duplex relay; its largest regrets come from one grid step of the split at $W_t=200$~kHz and $g_b=10^8$~Hz, where
+neighbouring splits differ by up to 23\% in delivered age. Test 13, on the Chicago layout, passed eleven of twelve: 1.19\% for the cluster patrol and 3.04\%
+for C4, which misses the 3\% bar; 0.52 and 0.91 points better than the basic rule (0.51 and 0.91 with urban backhaul);
+a worst case of 16.1\% and 10.1\% against 24.1\% and 17.4\%. C4's shortfall sits at $g_b\le10^7$~Hz with the two smaller
+inventories (5.7\% and 5.1\%), where the anchored variant is no better than the basic rule; at $g_b\ge10^8$ the access
+bias of test 11 remains (0.085 and 0.079 in the split) at a cost of 2.1\% and 0.8\%. The per-test numbers, including the
+TVT-style design, are in Table~\ref{tab:main}.
+% src: heldout12_delivery_score.txt; verify_heldout12.txt; HELDOUT12_DELIVERY.md (registered a46f49f);
+%      heldout13_delivery_score.txt; verify_heldout13.txt; diag_t13.txt; HELDOUT13_DELIVERY.md (be994ab) and
+%      HELDOUT13_ERRATUM.md (the protocol text miscounted configs as 1440)
 
 \subsection{When the backhaul moves the fleet size}
 Separability holds at the optimal split, but the fleet size does depend on the delivery channel when delivery is slow.
