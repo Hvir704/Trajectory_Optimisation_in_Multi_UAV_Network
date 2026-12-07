@@ -1,14 +1,18 @@
-test 7 cyc: n 1440 alg1 None basic 1.7 tvt 16.3
-test 7 cluster_patrol: n 1440 alg1 None basic 1.6 tvt 15.4
-test 8 cyc: n 720 alg1 None basic 1.8 tvt 22.4
-test 8 cluster_patrol: n 720 alg1 None basic 1.1 tvt 21.0
-test 9 cyc: n 240 alg1 None basic 3.6 tvt 12.1625
-test 9 cluster_patrol: n 240 alg1 None basic 3.9749999999999996 tvt 11.4
-test 10 cyc: n 480 alg1 None basic 2.58 tvt 12.5
-test 10 cluster_patrol: n 480 alg1 None basic 2.11 tvt 12.1
-test 11 cyc: n 480 alg1 None basic 3.28 tvt 14.0
-test 11 cluster_patrol: n 480 alg1 None basic 2.87 tvt 13.1
-test 12 cyc: n 480 alg1 2.02 basic 3.01 tvt 13.6
-test 12 cluster_patrol: n 480 alg1 1.19 basic 2.88 tvt 13.1
-test 13 cyc: n 720 alg1 3.04 basic 3.56 tvt 19.1
-test 13 cluster_patrol: n 720 alg1 1.19 basic 2.1 tvt 17.1
+test 7 cyc: n 1440 alg1 None anchored None basic 1.7 tvt 16.3
+test 7 cluster_patrol: n 1440 alg1 None anchored None basic 1.6 tvt 15.4
+test 8 cyc: n 720 alg1 None anchored None basic 1.8 tvt 22.4
+test 8 cluster_patrol: n 720 alg1 None anchored None basic 1.1 tvt 21.0
+test 9 cyc: n 240 alg1 None anchored None basic 3.6 tvt 12.1625
+test 9 cluster_patrol: n 240 alg1 None anchored None basic 3.9749999999999996 tvt 11.4
+test 10 cyc: n 480 alg1 None anchored None basic 2.58 tvt 12.5
+test 10 cluster_patrol: n 480 alg1 None anchored None basic 2.11 tvt 12.1
+test 11 cyc: n 480 alg1 None anchored None basic 3.28 tvt 14.0
+test 11 cluster_patrol: n 480 alg1 None anchored None basic 2.87 tvt 13.1
+test 12 cyc: n 480 alg1 None anchored 2.02 basic 3.01 tvt 13.6
+test 12 cluster_patrol: n 480 alg1 None anchored 1.19 basic 2.88 tvt 13.1
+test 13 cyc: n 720 alg1 None anchored 3.04 basic 3.56 tvt 19.1
+test 13 cluster_patrol: n 720 alg1 None anchored 1.19 basic 2.1 tvt 17.1
+test 14 cyc: n 480 alg1 0.54 anchored 2.08 basic 2.79 tvt 12.9
+test 14 cluster_patrol: n 480 alg1 0.27 anchored 1.2 basic 2.51 tvt 12.5
+test 15 cyc: n 720 alg1 0.58 anchored 2.44 basic 3.07 tvt 19.8
+test 15 cluster_patrol: n 720 alg1 0.36 anchored 1.25 basic 2.1 tvt 17.3

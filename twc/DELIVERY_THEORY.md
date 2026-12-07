@@ -306,6 +306,15 @@ its dry run on seed 216 failed U2-U4 for the cluster patrol (weak backhaul); joi
 kept). Test 14 = test 12's design, seeds 226-230, verdicts U1-U6; test 15 = test 13's design, seeds 231-235, V1-V6.
 Cost: collection age needed at every candidate split; |B| x |K| model evaluations.
 
+## 10l. Tests 14-15 results (rule v6): 24 of 24 pass
+Test 14 (synthetic; recompute matches): v6 0.54% / 0.27% (v5 2.08 / 1.20, v2 2.79 / 2.51); max 8.7 / 4.5 (v5 20.7 / 16.0);
+HD 0.70 / 0.40; TVT 12.9 / 12.5; within 1%: 85% / 91% of configs. Test 15 (Chicago, fs + urban): v6 0.58% / 0.36%
+(v5 2.44 / 1.25, v2 3.07 / 2.10); g_b <= 1e7 gain over v5 2.01 / 0.97; max 10.1 / 8.5 (v5 21.7 / 8.9); TVT 19.8 / 17.3.
+v6 below 1.2% in every backhaul band of both tests. Planner comparison (compare_planners_t14/t15.txt): C4's delivered
+age at its own optimum is a median 11.7% / 13.9% below the cluster patrol's (479/480, 720/720 configs).
+Paper: v6 is now Algorithm 1; v5 = anchored variant; v2 = basic rule. Totals: 13 tests, 12700 configs, 141 verdicts,
+10 failed.
+
 ## 11. Limits
 C4 / cluster patrol only (both territorial); one simulator; synthetic layouts; free-space or Al-Hourani average excess loss on the backhaul (no fading) with a 10 m mast;
 equal-share FDMA scheduler (age-weighted concurrent shares under test, post hoc); backhaul-unaware planners; no buffer limit at the UAV; the
