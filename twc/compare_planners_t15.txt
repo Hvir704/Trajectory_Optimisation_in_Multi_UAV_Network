@@ -1,0 +1,6 @@
+C4 vs cluster patrol at each planner's own optimum: median -13.9% (C4 lower in 720 of 720)
+   real:chicago_aot: median -13.9%, C4 lower in 720 of 720, range -27.4 to -3.6%
+C4 vs cluster patrol at each planner's design chosen by rule v6: median -13.5% (C4 lower in 720 of 720)
+   real:chicago_aot: median -13.5%, C4 lower in 720 of 720, range -29.1 to -3.1%
+C4 vs cluster patrol at each planner's design chosen by rule v5: median -12.7% (C4 lower in 716 of 720)
+   real:chicago_aot: median -12.7%, C4 lower in 716 of 720, range -31.7 to +3.5%

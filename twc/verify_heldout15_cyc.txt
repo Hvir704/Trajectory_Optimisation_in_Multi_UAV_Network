@@ -1,0 +1,15 @@
+rows 231660 | seeds [231, 232, 233, 234, 235] registered only: True | non-finite 0 | repeated keys 0 | simulations 22230 | access rates 57
+cyc: n 720 excluded 0 | V1 v6 +0.58% | V2 v5-v6 +1.86 pts | V3 urban +1.86 pts | V4 g_b<=1e7 +2.01 pts | V5 max v6 +10.1% vs v5 +21.7% | V6 TVT +19.8% | v5 +2.44% v2 +3.07% (max 22.4) best fixed 0.6 +4.09%
+   fs g_b 1e+06 (90): v5 +2.80% v6 +0.91% v2 +3.65% TVT +6.9%
+   fs g_b 1e+07 (90): v5 +3.17% v6 +1.01% v2 +2.35% TVT +23.2%
+   fs g_b 1e+08 (90): v5 +2.25% v6 +0.29% v2 +2.63% TVT +27.3%
+   fs g_b 1e+10 (90): v5 +1.44% v6 +0.00% v2 +3.44% TVT +22.3%
+   urban g_b 1e+06 (90): v5 +2.89% v6 +0.97% v2 +3.58% TVT +6.6%
+   urban g_b 1e+07 (90): v5 +3.21% v6 +1.14% v2 +2.72% TVT +22.3%
+   urban g_b 1e+08 (90): v5 +2.32% v6 +0.30% v2 +2.61% TVT +27.4%
+   urban g_b 1e+10 (90): v5 +1.44% v6 +0.01% v2 +3.55% TVT +22.4%
+   share with regret <= 1% / <= 5%: v6 82% / 98%, v5 48% / 84%; v6 better than v5 in 58%, worse in 8%
+
+real	82m34.030s
+user	81m41.123s
+sys	0m0.638s
