@@ -315,6 +315,42 @@ age at its own optimum is a median 11.7% / 13.9% below the cluster patrol's (479
 Paper: v6 is now Algorithm 1; v5 = anchored variant; v2 = basic rule. Totals: 13 tests, 12700 configs, 141 verdicts,
 10 failed.
 
+## 10m. When the backhaul moves the fleet size (8 Dec; paper Proposition prop:fleet; check_fleet_backhaul.py)
+Symmetric fluid model at a fixed split: K equal territories (load Lam/K, weight W/K), one backhaul SNR S = gam g_b/W_b
+at a representative distance, sortie T(K) = U/(K Pbar) = U/(Pf K + H0) with H0 = (Ph - Pf) Lam/C1 (Pbar with the
+uncapped hover share h = Lam/(K C1)). If every territory is saturated, n = n_k = K and rho = Lam/(W_b log2(1 + K S)),
+so the saturated branch is self-consistent exactly when W_b log2(1 + K S) <= Lam; otherwise the fluid delay is zero:
+    R(K) = (W/2) T(K) (1 - (W_b/Lam) log2(1 + K S))^+ .
+(1) R nonincreasing in K, so every minimiser of J = J_c + R is >= K_c (K_c unique). General form, any R >= 0:
+    J(K_c) - J(K*) <= R(K_c) - R(K*) <= R(K_c).
+(2) K_c minimises J if W_b log2(1 + K_c S) >= Lam, i.e. g_b >= g_b^sep = (W_b/(gam K_c)) (2^(Lam/W_b) - 1); only then
+    for continuous K and J_c differentiable at K_c (R'(K_c) < 0 otherwise).
+(3) d2R/dK dg_b = (W gam U/(2 Lam ln2)) (Pf K^2 S - H0)/((Pf K + H0)^2 (1 + K S)^2) where saturated; with the kink
+    cases (only one g_b saturated: difference = -R(K, g_b), nondecreasing by (1)), J has increasing differences in
+    (K, g_b) if K^2 S >= H0/Pf at every saturated pair, so the smallest minimiser is nonincreasing in g_b (Topkis).
+    Where K S is small (power-limited backhaul) each added UAV adds transmit power and a stronger backhaul can favour
+    a larger fleet; H0/(Pf K) = (Ph - Pf) h/Pf <= h/3 for Pf = 300 W, Ph = 400 W.
+(4) J = J_c + (W/2) T + G, G = -(W/2) T min{1, (W_b/Lam) log2(1 + K S)}; G nondecreasing in K iff, where saturated,
+    d/dK [T ln(1 + K S)] <= 0, i.e. (1 + x) ln(1 + x)/x >= 1 + H0/(Pf K), x = K S. Then the smallest minimiser is
+    <= K_carry.
+Model check (check_fleet_backhaul_A.txt; 2625 random parameter sets, K 1..80, 37 values of g_b): (1), (4) and the
+sufficient part of (2) hold in every case; saturated at K_c -> K* > K_c in 64.7% on the integer grid; the condition
+of (3) fails somewhere in 2622 sets yet the integer K* never rises with g_b; continuous K rises by at most 0.0066 UAV
+(14 of 693 sets above 1e-3). (4) also never failed where its condition fails.
+Data check, post hoc on scored tests 14 and 15 (check_fleet_backhaul_t14/t15.txt; relay mode, every split; 9600 +
+14400 configurations; K_c, K*, K_carry = simulated collection, GS-side and carry optima):
+  | test, planner | K* >= K_c | K* <= K_carry | P2 unsat: K_c costs >1% (mean, max) | P2 sat: >1% (mean, max) | K* rises with g_b |
+  |---|---|---|---|---|---|
+  | 14 cluster | 99.5% | 99.8% | 0.1% (0.01, 4.1) | 29.2% (1.88, 40.7) | 0.3% |
+  | 14 C4 | 99.5% | 99.5% | 0.2% (0.01, 4.6) | 22.4% (1.22, 37.9) | 0.4% |
+  | 15 cluster | 99.7% | 99.9% | 0.1% (0.00, 2.0) | 15.9% (0.82, 11.4) | 0.1% |
+  | 15 C4 | 97.4% | 96.3% | 0.6% (0.02, 2.4) | 15.9% (0.79, 18.2) | 3.6% |
+  P2 = corrected-model per-territory rates (mean over the territory's sensors) at n_k, saturated if any rho_k > 1.
+  P1 = closed form of (2) with S at the median sensor distance: unsaturated >1% in 0.2/0.3% (test 14), 1.6/2.7%
+  (test 15, Chicago: unequal territories); saturated 30.1/23.0% and 17.7/16.8%.
+  Reading: the proposition's sharp prediction (no saturated territory at K_c -> collection sizing is optimal) holds
+  in the simulator; saturation is necessary but not sufficient for the integer optimum to move (16-29%).
+
 ## 11. Limits
 C4 / cluster patrol only (both territorial); one simulator; synthetic layouts; free-space or Al-Hourani average excess loss on the backhaul (no fading) with a 10 m mast;
 equal-share FDMA scheduler (age-weighted concurrent shares under test, post hoc); backhaul-unaware planners; no buffer limit at the UAV; the

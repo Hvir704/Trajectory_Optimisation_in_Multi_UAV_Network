@@ -1,0 +1,10 @@
+Part A: symmetric fluid model, brute force over K = 1..80 and 37 values of g_b (1e2-1e11 Hz)
+  draws 2625 (unique collection optimum), cases 97125
+  (a) a minimiser below K_c: 0 of 97125
+  (b) backhaul unsaturated at K_c (W_b log2(1+K_c S) >= Lam): 35988 cases, K* != K_c in 0
+      saturated at K_c: 61137 cases, K* > K_c in 39582 (64.7%; integer grid)
+  (c) condition K^2 S >= H0/Pf at every saturated pair: 3 draws, K*(g_b) ever increases in 0
+      condition fails somewhere: 2622 draws, K*(g_b) ever increases in 0
+  (d) condition holds: 54184 cases, K* > K_carry in 0; fails: 42941 cases, K* > K_carry in 0
+  (c) continuous K (resolution 1e-4), condition not imposed: 693 draws x 73 values of g_b; continuous
+      minimiser rises with g_b by more than 1e-3 in 14 draws; largest rise 0.0066 UAV

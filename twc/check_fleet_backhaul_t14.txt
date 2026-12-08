@@ -1,0 +1,17 @@
+Part B (heldout14_delivery_runs.csv; post hoc on scored data): 9600 relay configurations (planner, instance, access rate, backhaul share, g_b, environment)
+  cluster_patrol: (a) K* >= K_c in 4778/4800 (99.5%); K* < K_c with K_c costing > 1%: 0
+      (d) K* <= K_carry in 4790/4800 (99.8%)
+      (b) P1 closed form, median distance: unsaturated at K_c: 2282 configs; K* != K_c in 34 (1.5%), K_c costs > 1% in 4 (0.2%); cost of K_c mean 0.01%, max 4.1%
+      (b) P1 closed form, median distance: saturated at K_c: 2518 configs; K* != K_c in 876 (34.8%), K_c costs > 1% in 757 (30.1%); cost of K_c mean 1.94%, max 40.7%
+      (b) P2 per-territory model, n_k: unsaturated at K_c: 2207 configs; K* != K_c in 32 (1.4%), K_c costs > 1% in 3 (0.1%); cost of K_c mean 0.01%, max 4.1%
+      (b) P2 per-territory model, n_k: saturated at K_c: 2593 configs; K* != K_c in 878 (33.9%), K_c costs > 1% in 758 (29.2%); cost of K_c mean 1.88%, max 40.7%
+      (c) adjacent g_b steps: 3600; K* rises with g_b in 11 (0.3%), by more than one UAV in 7
+      shift K* - K_c where P2 saturated: median 0, mean 1.13, max 19, < 0 in 2
+  cyc: (a) K* >= K_c in 4776/4800 (99.5%); K* < K_c with K_c costing > 1%: 9
+      (d) K* <= K_carry in 4776/4800 (99.5%)
+      (b) P1 closed form, median distance: unsaturated at K_c: 2280 configs; K* != K_c in 16 (0.7%), K_c costs > 1% in 6 (0.3%); cost of K_c mean 0.01%, max 4.6%
+      (b) P1 closed form, median distance: saturated at K_c: 2520 configs; K* != K_c in 709 (28.1%), K_c costs > 1% in 580 (23.0%); cost of K_c mean 1.25%, max 37.9%
+      (b) P2 per-territory model, n_k: unsaturated at K_c: 2209 configs; K* != K_c in 14 (0.6%), K_c costs > 1% in 5 (0.2%); cost of K_c mean 0.01%, max 4.6%
+      (b) P2 per-territory model, n_k: saturated at K_c: 2591 configs; K* != K_c in 711 (27.4%), K_c costs > 1% in 581 (22.4%); cost of K_c mean 1.22%, max 37.9%
+      (c) adjacent g_b steps: 3600; K* rises with g_b in 15 (0.4%), by more than one UAV in 6
+      shift K* - K_c where P2 saturated: median 0, mean 0.85, max 19, < 0 in 19

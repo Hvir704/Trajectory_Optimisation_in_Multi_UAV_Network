@@ -1,0 +1,17 @@
+Part B (heldout15_delivery_runs.csv; post hoc on scored data): 14400 relay configurations (planner, instance, access rate, backhaul share, g_b, environment)
+  cluster_patrol: (a) K* >= K_c in 7181/7200 (99.7%); K* < K_c with K_c costing > 1%: 2
+      (d) K* <= K_carry in 7192/7200 (99.9%)
+      (b) P1 closed form, median distance: unsaturated at K_c: 4225 configs; K* != K_c in 136 (3.2%), K_c costs > 1% in 68 (1.6%); cost of K_c mean 0.04%, max 6.1%
+      (b) P1 closed form, median distance: saturated at K_c: 2975 configs; K* != K_c in 587 (19.7%), K_c costs > 1% in 527 (17.7%); cost of K_c mean 0.97%, max 11.4%
+      (b) P2 per-territory model, n_k: unsaturated at K_c: 3465 configs; K* != K_c in 33 (1.0%), K_c costs > 1% in 3 (0.1%); cost of K_c mean 0.00%, max 2.0%
+      (b) P2 per-territory model, n_k: saturated at K_c: 3735 configs; K* != K_c in 690 (18.5%), K_c costs > 1% in 592 (15.9%); cost of K_c mean 0.82%, max 11.4%
+      (c) adjacent g_b steps: 5400; K* rises with g_b in 8 (0.1%), by more than one UAV in 0
+      shift K* - K_c where P2 saturated: median 0, mean 0.19, max 2, < 0 in 2
+  cyc: (a) K* >= K_c in 7010/7200 (97.4%); K* < K_c with K_c costing > 1%: 63
+      (d) K* <= K_carry in 6935/7200 (96.3%)
+      (b) P1 closed form, median distance: unsaturated at K_c: 4225 configs; K* != K_c in 273 (6.5%), K_c costs > 1% in 115 (2.7%); cost of K_c mean 0.08%, max 6.1%
+      (b) P1 closed form, median distance: saturated at K_c: 2975 configs; K* != K_c in 675 (22.7%), K_c costs > 1% in 500 (16.8%); cost of K_c mean 0.90%, max 18.2%
+      (b) P2 per-territory model, n_k: unsaturated at K_c: 3463 configs; K* != K_c in 124 (3.6%), K_c costs > 1% in 21 (0.6%); cost of K_c mean 0.02%, max 2.4%
+      (b) P2 per-territory model, n_k: saturated at K_c: 3737 configs; K* != K_c in 824 (22.0%), K_c costs > 1% in 594 (15.9%); cost of K_c mean 0.79%, max 18.2%
+      (c) adjacent g_b steps: 5400; K* rises with g_b in 196 (3.6%), by more than one UAV in 5
+      shift K* - K_c where P2 saturated: median 0, mean 0.16, max 2, < 0 in 123
