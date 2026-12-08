@@ -32,7 +32,9 @@ finite-horizon reflected Brownian motion per UAV territory, with no fitted const
 delivered age is strictly convex in the split, the optimum keeps the backhaul at least just saturated, and an
 access-heavy split is optimal only when the backhaul is useless or abundant. The fleet size and the split nearly
 separate: sizing the fleet for collection age at the right split costs at most $L^2/(2\kappa)$, where $L$ bounds
-the slope of the delivery penalty in the fleet size and $\kappa$ the curvature of collection age. We validate on thirteen
+the slope of the delivery penalty in the fleet size and $\kappa$ the curvature of collection age; with equal
+territories and a fluid backhaul, the fleet sized for collection age is optimal if (and, for a continuous fleet size,
+only if) the backhaul carries the collected load with that fleet, and it is always a lower bound on the optimal fleet. We validate on thirteen
 registered held-out simulation tests (12700 instance-configurations, three planners, four backhaul path-loss models, a
 measured 93-node layout, full- and half-duplex relaying). Designing for collection age alone costs 11--22\% in mean GS-side age across the registered tests. A registered test of
 the weak-backhaul limit confirms that the optimal split returns toward the access-heavy end and that separability
@@ -89,8 +91,10 @@ and a backhaul delay model per UAV territory (finite-horizon reflected Brownian 
 concurrent transmitters) whose fluid and steady-state limits are recovered exactly (Section~\ref{sec:delay}).
 \item Structure of the split: strict convexity under a fluid backhaul; under the stochastic delay, the exact
 curvature of the delay with the landing cap and a single-crossing condition for a unique optimal split; the limits in
-which an access-heavy split is optimal; why throughput-balancing rules err low; and a bound on the cost of sizing
-the fleet for collection age (separability) (Section~\ref{sec:split}).
+which an access-heavy split is optimal; why throughput-balancing rules err low; a bound on the cost of sizing
+the fleet for collection age (separability); and a closed-form condition on the backhaul budget under which that
+fleet is optimal, with conditions under which the optimal fleet lies below the carry-only optimum and shrinks as the
+backhaul improves (Section~\ref{sec:split}).
 \item A rule that chooses the split and the fleet size together from the collection age at each candidate split
 and the corrected delay model (Algorithm~\ref{alg:rule}); an anchored variant that needs the collection age at one
 split only; and a basic version that sizes the fleet for collection age.
@@ -297,6 +301,55 @@ bound, evaluated with discrete $L$ and $\kappa$, holds in every configuration; i
 regret 0.00\% there) and is loose (at least 5\%) in 21\% (mean regret 0.99\%). Fig.~\ref{fig:sep} shows that sizing
 the fleet for collection age at the optimal split gives the delivered-age optimum in 94\% of 2880 configurations.
 % src: sep_bound.txt; F5 text (make_figs.py f5_separability)
+
+Proposition~\ref{prop:sep} bounds the cost of separability but does not say when the fleet moves. Since $R\ge0$,
+$J(K_c)-J(K^*)\le R(K_c)-R(K^*)\le R(K_c)$ for any penalty, so the fleet can move only where the penalty at the
+collection optimum is material. With equal territories the fluid model makes this exact. Write the backhaul SNR
+\eqref{eq:rb} at a representative distance as $S=\gamma g_b/W_b$, and note that $K\bar P=P_fK+H_0$ with
+$H_0=(P_h-P_f)\Lambda/C_1$, so $T_s(K)=U/(P_fK+H_0)$.
+\begin{proposition}\label{prop:fleet}
+Fix $\beta$. Let the $K$ territories have equal load $\Lambda/K$ and weight $W/K$, one backhaul SNR $S$ and the sortie
+$T_s(K)$, with the fluid delay \eqref{eq:fluid}. Then
+\begin{equation}\label{eq:Rsym}
+R(K)=\frac W2\,T_s(K)\Bigl(1-\frac{W_b}{\Lambda}\log_2(1+KS)\Bigr)^+ .
+\end{equation}
+Let $K_c$ be the unique minimiser of $J_c$ and $K_{\mathrm{carry}}$ the smallest minimiser of $J_c+\frac W2T_s$.
+\begin{enumerate}
+\item Every minimiser of $J=J_c+R$ is at least $K_c$.
+\item $K_c$ minimises $J$ if $W_b\log_2(1+K_cS)\ge\Lambda$, that is, if
+$g_b\ge g_b^{\mathrm{sep}}=\frac{W_b}{\gamma K_c}\bigl(2^{\Lambda/W_b}-1\bigr)$; with $K$ continuous and $J_c$
+differentiable at $K_c$, only then.
+\item If $K^2S\ge H_0/P_f$ at every $(K,g_b)$ where the backhaul is saturated, the smallest minimiser is nonincreasing
+in $g_b$.
+\item If $(1+x)\ln(1+x)/x\ge1+H_0/(P_fK)$, $x=KS$, at every $K$ where the backhaul is saturated, the smallest
+minimiser is at most $K_{\mathrm{carry}}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+If every territory is saturated, all $K$ transmit, $n=n_k=K$, each drains at $(W_b/K)\log_2(1+KS)$ and
+$\rho=\Lambda/(W_b\log_2(1+KS))$, which is at least one exactly when $W_b\log_2(1+KS)\le\Lambda$; otherwise no
+territory is saturated and the fluid delay is zero. Summing \eqref{eq:fluid} over territories gives \eqref{eq:Rsym}.
+(1) $T_s$ is positive and decreasing and the bracket is nonincreasing in $K$, so $R$ is nonincreasing; for $K<K_c$,
+$J(K)>J_c(K_c)+R(K)\ge J(K_c)$. (2) If the condition holds, $R(K_c)=0$ and $J(K)\ge J_c(K)\ge J_c(K_c)=J(K_c)$. If it
+fails, $R'(K_c)<0$ because $T_s'<0$, the bracket is positive and its derivative negative; with $J_c'(K_c)=0$,
+$J'(K_c)<0$. (3) Where the backhaul is saturated at both $g_b<g_b'$,
+$\partial^2R/\partial K\partial g_b=\frac{W\gamma U}{2\Lambda\ln2}\,\frac{P_fK^2S-H_0}{(P_fK+H_0)^2(1+KS)^2}\ge0$; where
+it is saturated only at $g_b$, $R(K,g_b')-R(K,g_b)=-R(K,g_b)$, nondecreasing in $K$ by (1); elsewhere the difference
+is zero, and it is continuous in $K$. So $J$ has increasing differences in $(K,g_b)$, and the smallest minimiser is
+nonincreasing \cite{topkis1998}. (4) $J=J_c+\frac W2T_s+G$ with
+$G=-\frac W2T_s\min\{1,\frac{W_b}\Lambda\log_2(1+KS)\}$, which is nondecreasing in $K$ under the condition
+($\frac{d}{dK}[T_s\ln(1+KS)]\le0$ is that condition); for $K>K_{\mathrm{carry}}$ both parts are at least their values
+at $K_{\mathrm{carry}}$.
+\end{proof}
+Statement 2 is the closed form of the separability condition: the fleet sized for collection age is optimal for
+GS-side age whenever the backhaul can carry the collected load with that fleet transmitting together. Statements 1
+and 4 bracket the optimal fleet between the collection and carry optima, and statement 3 says it shrinks as the backhaul
+improves. The conditions of 3 and 4 fail only where $KS$ is small next to $H_0/(P_fK)=(P_h-P_f)h/P_f$ (at most $h/3$
+for our airframe), where each added UAV adds transmit power to a power-limited backhaul; there a stronger backhaul can
+favour a larger fleet. The effect is small: by brute force over 2625 random parameter sets, 80 fleet sizes and 37
+values of $g_b$, statements 1 and 4 and the first part of 2 hold in every case and the integer optimum never rises with $g_b$, although the
+condition of 3 fails somewhere in 2622 of the sets; with $K$ continuous it rises by at most 0.007 UAV.
+% src: check_fleet_backhaul_A.txt (check_fleet_backhaul.py A)
 
 \begin{figure}[!t]\centering
 \includegraphics[width=0.72\columnwidth]{F5_separability}
@@ -694,6 +747,20 @@ collection age costs 4.2\% on average and up to 19\%, as the carry law \eqref{eq
 improves the effect fades, and at 1~MHz with 20~dB at 1~km it is gone.
 % src: tab_carry.tex <- analyse_probe7.txt (probe7_runs.csv, 291 runs, seeds 1-3)
 
+Proposition~\ref{prop:fleet} predicts where it moves. We checked it, post hoc, on the scored data of tests 14 and 15:
+24,000 relay configurations over every split, access rate and backhaul budget, with $K_c$, $K^*$ and
+$K_{\mathrm{carry}}$ the simulated optima of collection, GS-side and carry-only age. The optimal fleet is at least $K_c$
+in 97.4--99.7\% of configurations per test and planner and at most $K_{\mathrm{carry}}$ in 96.3--99.9\%. Where the
+corrected model (per-territory rates at the transmitter count $n_k$) finds no saturated territory at $K_c$, sizing the
+fleet for collection age costs more than 1\% in 0.1--0.6\% of configurations (mean 0.00--0.02\%, at most 4.6\%);
+where it finds one, in 15.9--29.2\% (mean 0.79--1.88\%, up to 41\%). The closed-form threshold of statement 2, with
+$S$ at the median sensor distance, separates the two groups almost as well on the synthetic layouts (0.2--0.3\% against
+23.0--30.1\%) and less well on the Chicago layout (1.6--2.7\% against 16.8--17.7\%), whose territories are unequal. Between
+adjacent backhaul budgets the optimal fleet rises with $g_b$ in 0.1--3.6\% of steps, by more than one UAV in at most 7
+of 3600--5400 steps.
+% src: check_fleet_backhaul_t14.txt, check_fleet_backhaul_t15.txt (check_fleet_backhaul.py B; relay mode only,
+%      9600 + 14400 configurations; K_c costs > 1%: P2 unsaturated 3/5/3/21, saturated 758/581/592/594)
+
 \begin{table}[!t]\centering\footnotesize
 \caption{GS-side vs collection-age optimum at a fixed access rate (development data): median ratio of optima (range),
 share of instances whose optimal fleet size moves, and mean (max) cost of using the collection-age fleet size}
@@ -842,6 +909,8 @@ UAV,'' \emph{IEEE Trans. Wireless Commun.}, vol. 18, no. 4, pp. 2329--2345, 2019
 origin,'' \emph{Adv. Appl. Probab.}, vol. 19, no. 3, pp. 560--598, 1987.
 \bibitem{harcholbalter2013} M. Harchol-Balter, \emph{Performance Modeling and Design of Computer Systems: Queueing
 Theory in Action}. Cambridge, U.K.: Cambridge Univ. Press, 2013.
+\bibitem{topkis1998} D. M. Topkis, \emph{Supermodularity and Complementarity}. Princeton, NJ, USA: Princeton Univ.
+Press, 1998.
 \bibitem{gudmundson1991} M. Gudmundson, ``Correlation model for shadow fading in mobile radio systems,''
 \emph{Electron. Lett.}, vol. 27, no. 23, pp. 2145--2146, 1991.
 \end{thebibliography}
