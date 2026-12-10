@@ -351,6 +351,28 @@ Data check, post hoc on scored tests 14 and 15 (check_fleet_backhaul_t14/t15.txt
   Reading: the proposition's sharp prediction (no saturated territory at K_c -> collection sizing is optimal) holds
   in the simulator; saturation is necessary but not sufficient for the integer optimum to move (16-29%).
 
+## 10n. Corollary cor:sat fails at strong backhaul; the stochastic delay explains it (10 Dec; Proposition prop:below)
+Finding (post hoc, tests 14-15; check_beta1.py, check_joint_optimum.py): with beta_1 = first grid split with
+max_k rho_k > 1 at K_c(beta) (corrected-model per-territory rates at n_k), beta* >= beta_1 in 63-66% per test and
+planner: 77-100% at g_b <= 1e7, 0-41% at g_b >= 1e8 (1e10: 0-5%). The same holds with n = K (all transmitting):
+at g_b 1e8 / 1e10, beta* < beta_1 in 46/41 (cluster) and 49/40 (C4) of the configurations where beta_1 exists
+(inline check, 10 Dec, not saved as a file). Where no territory saturates up to 0.9 (21-25%), beta = 0.9 costs
+3.4-6.1% and beta* averages 0.61-0.69. Example (test 14, C4, ring M200 s227, W_t 200 kHz, g_b 1e10): rho 0.81 at
+beta 0.6 (beta*, J/J_c 1.15), 1.32 at 0.7 (J/J_c 1.38).
+Cause: the stochastic backhaul delay below saturation is positive and rises with beta (Lemma lem:cap: E[D]
+nonincreasing in c; c_k decreasing in beta), while the fluid delay is zero there.
+Proposition (paper prop:below), under (A1)-(A3), J = J_c + R_b quasiconvex, J_c = kappa_0/f:
+  -J_c'/J_c = (1 + b') h eps / f,  eps = d ln C1/d beta = (1/beta)(1 - x/((1 + x) ln(1 + x))), x = g_a/(beta W_t);
+  beta* < beta_1 if R_b'(beta_1-) > -J_c'(beta_1); beta* >= beta_1 if <.
+  Below saturation R_b' >= sum_k W_k (s_k*/T) b |c_k'|/c_k^2 > 0 (from dE[D]/dc = (1/T) int_0^{s*} g_c ds and
+  g_c <= -b/c^2). Upload term b/C1 counted with J_c.
+Check (check_below.txt): eps vs differences max gap 3.6e-7; bound holds in 150 random cases, slope/bound median 23.
+Data: ordered by the hover share h = Lam/(K_c C1(beta_1)), beta* >= beta_1 in 6-15% of the lowest quarter and 100% of
+the highest (check_beta1_t14/t15.txt). Reading: Corollary cor:sat is the weak-backhaul (large-hover-share) regime and
+the limit b -> 0; at strong backhaul the optimum stops short of saturation.
+Joint optimum (check_joint_optimum_t14/t15.txt): K* = K_c(beta*) in 80-96%; K* > K_c almost only where the model
+finds a saturated territory at (beta*, K_c(beta*)) (93/94, 55/56, 29/29, 45/49 of the moves).
+
 ## 11. Limits
 C4 / cluster patrol only (both territorial); one simulator; synthetic layouts; free-space or Al-Hourani average excess loss on the backhaul (no fading) with a 10 m mast;
 equal-share FDMA scheduler (age-weighted concurrent shares under test, post hoc); backhaul-unaware planners; no buffer limit at the UAV; the

@@ -1,0 +1,19 @@
+Joint optimum of test 14 (post hoc): K* against K_c(beta*), model saturation at the optimum
+== cluster_patrol: 480 configurations; K* = K_c(beta*) 385 (80.2%), above 94, below 1
+   saturated at (beta*, K_c(beta*)) (max rho_k > 1): 250 (52.1%); of these K* > K_c in 93; unsaturated: 230, K* > K_c in 1
+   max rho_k at (beta*, K_c(beta*)): median 1.30, quartiles 0.27 / 18.20, 90th pct 280.77
+   saturated at (beta*, K*): 250 (52.1%)
+   cost of K_c(beta*) at beta*: mean 1.16%, > 1% in 88, max 19.8%
+   g_b 1e+04 (120): K* = K_c 57%, saturated 100%, median max rho_k 181.67, mean beta* 0.78
+   g_b 1e+06 (120): K* = K_c 68%, saturated 78%, median max rho_k 3.89, mean beta* 0.60
+   g_b 1e+08 (120): K* = K_c 96%, saturated 28%, median max rho_k 0.31, mean beta* 0.63
+   g_b 1e+10 (120): K* = K_c 99%, saturated 2%, median max rho_k 0.19, mean beta* 0.69
+== cyc: 480 configurations; K* = K_c(beta*) 423 (88.1%), above 56, below 1
+   saturated at (beta*, K_c(beta*)) (max rho_k > 1): 241 (50.2%); of these K* > K_c in 55; unsaturated: 239, K* > K_c in 1
+   max rho_k at (beta*, K_c(beta*)): median 1.02, quartiles 0.24 / 18.09, 90th pct 268.15
+   saturated at (beta*, K*): 241 (50.2%)
+   cost of K_c(beta*) at beta*: mean 0.68%, > 1% in 48, max 37.9%
+   g_b 1e+04 (120): K* = K_c 78%, saturated 100%, median max rho_k 183.75, mean beta* 0.78
+   g_b 1e+06 (120): K* = K_c 80%, saturated 77%, median max rho_k 3.84, mean beta* 0.61
+   g_b 1e+08 (120): K* = K_c 96%, saturated 23%, median max rho_k 0.31, mean beta* 0.60
+   g_b 1e+10 (120): K* = K_c 98%, saturated 1%, median max rho_k 0.17, mean beta* 0.67

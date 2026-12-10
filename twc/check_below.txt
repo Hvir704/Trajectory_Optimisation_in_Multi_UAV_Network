@@ -1,0 +1,2 @@
+(i) eps = d ln C1/d beta: 2000 random (W_t, g_a, beta), largest relative gap to central differences 3.6e-07
+(ii) dE[D]/dc <= -(s*/T) b/c^2: 150 random (a, b, T, c) with a/c in 0.2-1.6; violations 0; slope/bound median 22.58, 10th pct 2.14, max 11481.5

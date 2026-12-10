@@ -1,0 +1,29 @@
+Test 15 (post hoc): simulated optimal split beta* against the model's first-saturation split beta_1
+== cluster_patrol: 720 configurations; beta_1 on the grid in 540, backhaul never saturated up to 0.9 in 180
+   offset of beta* from beta_1 in grid steps: -7: 6, -6: 16, -5: 14, -4: 35, -3: 73, -2: 37, -1: 17, +0: 4, +1: 21, +2: 40, +3: 24, +4: 49, +5: 71, +6: 58, +7: 33, +8: 22, +9: 20
+   beta* >= beta_1 (Corollary cor:sat) in 342 (63.3%); beta* = step below beta_1 in 17 (3.1%)
+   rho at beta* (beta_1 on grid): median 1.52, quartiles 0.49 / 7.94
+   simulated cost (best fleet at that split): split just below beta_1 mean 6.34% (max 15.0%, n 210); beta_1 itself mean 42.64% (max 178.5%)
+   never saturated: split 0.9 costs mean 4.90% (max 14.0%); beta* mean 0.61
+   hover share h at (beta_1, K_c) in [0.003, 0.036]: 136 configs, beta* >= beta_1 15%
+   hover share h at (beta_1, K_c) in [0.036, 0.099]: 144 configs, beta* >= beta_1 49%
+   hover share h at (beta_1, K_c) in [0.099, 0.213]: 142 configs, beta* >= beta_1 87%
+   hover share h at (beta_1, K_c) in [0.213, 0.864]: 148 configs, beta* >= beta_1 100%
+   g_b 1e+06: beta_1 on grid 180, beta* >= beta_1 100%, one step below 0%, mean beta_1 0.10
+   g_b 1e+07: beta_1 on grid 180, beta* >= beta_1 83%, one step below 0%, mean beta_1 0.23
+   g_b 1e+08: beta_1 on grid 90, beta* >= beta_1 13%, one step below 14%, mean beta_1 0.67
+   g_b 1e+10: beta_1 on grid 90, beta* >= beta_1 0%, one step below 4%, mean beta_1 0.90
+== cyc: 720 configurations; beta_1 on the grid in 540, backhaul never saturated up to 0.9 in 180
+   offset of beta* from beta_1 in grid steps: -8: 4, -7: 7, -6: 10, -5: 13, -4: 31, -3: 60, -2: 42, -1: 26, +0: 6, +1: 37, +2: 25, +3: 47, +4: 37, +5: 52, +6: 45, +7: 42, +8: 32, +9: 24
+   beta* >= beta_1 (Corollary cor:sat) in 347 (64.3%); beta* = step below beta_1 in 26 (4.8%)
+   rho at beta* (beta_1 on grid): median 1.51, quartiles 0.64 / 7.89
+   simulated cost (best fleet at that split): split just below beta_1 mean 6.68% (max 21.6%, n 210); beta_1 itself mean 45.28% (max 192.4%)
+   never saturated: split 0.9 costs mean 6.09% (max 23.5%); beta* mean 0.63
+   hover share h at (beta_1, K_c) in [0.003, 0.037]: 136 configs, beta* >= beta_1 15%
+   hover share h at (beta_1, K_c) in [0.037, 0.099]: 146 configs, beta* >= beta_1 56%
+   hover share h at (beta_1, K_c) in [0.099, 0.185]: 150 configs, beta* >= beta_1 90%
+   hover share h at (beta_1, K_c) in [0.185, 0.648]: 142 configs, beta* >= beta_1 100%
+   g_b 1e+06: beta_1 on grid 180, beta* >= beta_1 100%, one step below 0%, mean beta_1 0.10
+   g_b 1e+07: beta_1 on grid 180, beta* >= beta_1 83%, one step below 0%, mean beta_1 0.23
+   g_b 1e+08: beta_1 on grid 90, beta* >= beta_1 19%, one step below 16%, mean beta_1 0.66
+   g_b 1e+10: beta_1 on grid 90, beta* >= beta_1 0%, one step below 13%, mean beta_1 0.90
