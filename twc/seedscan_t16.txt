@@ -1,0 +1,14 @@
+Seed scan for test 16, 2026-12-10T13:57Z, git for-each-ref over all local and remote refs and tags after git fetch --all --tags:
+9 refs, 263 CSV blobs, 184 with a seed column; seeds used: 1-9944578, 163 distinct; largest five [8372552, 9535879, 9758090, 9925823, 9944578]
+236 free
+237 free
+238 free
+239 free
+240 free
+241 free
+242 free
+243 free
+244 free
+245 free
+
+Release paper-v3 asset results_v2.zip (sha256 67d65714e4230f21...): 88 CSV files, 88 with a seed column; seeds 236-245: none.

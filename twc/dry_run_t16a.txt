@@ -1,0 +1,45 @@
+TWC held-out test 16a (seeds [236, 237, 238, 239, 240]; g_a [100000000.0, 1000000000.0]; g_b [10000.0, 1000000.0, 100000000.0, 10000000000.0]; W_t [200000.0, 1000000.0]; backhaul ['fs']; beta grid [0.1, 0.2, 0.3, 0.35, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]). Regret against the grid optimum; runs = distinct grid points simulated per design question.
+== planner cyc: 6 design questions; grid points per question 146.7
+S1 screen-10 mean regret 0.27% (pass <= 0.30%): PASS
+S2 screen-10 mean 0.27% <= coordinate descent mean 0.00%: FAIL
+S3 screen-10 max 1.6% < coordinate descent max 0.0%: FAIL
+S4 screen-10 runs 24.7 <= 0.8 x coordinate descent runs 32.3: PASS
+S5 coordinate descent mean 0.00% < Algorithm 1 mean 0.86%: PASS
+S6 screen-10 mean 0.27% < Bayesian optimisation (20 runs) mean 2.86%: PASS
+   method         mean %   max %  >2% (%)    runs
+   exhaustive       0.00     0.0      0.0   146.7
+   alg1             0.86     2.3     16.7   146.7
+   anchored         0.39     1.7      0.0    24.7
+   tvt             14.14    46.4     66.7    14.7
+   screen5          0.27     1.6      0.0    19.7
+   screen10         0.27     1.6      0.0    24.7
+   coord            0.00     0.0      0.0    32.3
+   random40         3.30     9.4     33.3    40.0
+   bo20             2.86     5.5     66.7    20.0
+   bo40             0.25     1.5      0.0    40.0
+   g_b 1e+04 (3): alg1 1.72%, screen5 0.54%, screen10 0.54%, coord 0.00%, bo40 0.50%
+   g_b 1e+06 (1): alg1 0.00%, screen5 0.00%, screen10 0.00%, coord 0.00%, bo40 0.00%
+   g_b 1e+08 (1): alg1 0.00%, screen5 0.00%, screen10 0.00%, coord 0.00%, bo40 0.00%
+   g_b 1e+10 (1): alg1 0.00%, screen5 0.00%, screen10 0.00%, coord 0.00%, bo40 0.00%
+== planner cluster_patrol: 4 design questions; grid points per question 125.0
+S1 screen-10 mean regret 0.00% (pass <= 0.30%): PASS
+S2 screen-10 mean 0.00% <= coordinate descent mean 0.00%: PASS
+S3 screen-10 max 0.0% < coordinate descent max 0.0%: FAIL
+S4 screen-10 runs 22.5 <= 0.8 x coordinate descent runs 33.0: PASS
+S5 coordinate descent mean 0.00% < Algorithm 1 mean 0.00%: FAIL
+S6 screen-10 mean 0.00% < Bayesian optimisation (20 runs) mean 1.45%: PASS
+   method         mean %   max %  >2% (%)    runs
+   exhaustive       0.00     0.0      0.0   125.0
+   alg1             0.00     0.0      0.0   125.0
+   anchored         2.63     7.7     50.0    25.0
+   tvt             10.08    22.2     50.0    12.5
+   screen5          0.00     0.0      0.0    17.5
+   screen10         0.00     0.0      0.0    22.5
+   coord            0.00     0.0      0.0    33.0
+   random40         3.28     5.2     75.0    40.0
+   bo20             1.45     3.5     50.0    20.0
+   bo40             0.16     0.6      0.0    40.0
+   g_b 1e+04 (1): alg1 0.00%, screen5 0.00%, screen10 0.00%, coord 0.00%, bo40 0.01%
+   g_b 1e+06 (2): alg1 0.00%, screen5 0.00%, screen10 0.00%, coord 0.00%, bo40 0.31%
+   g_b 1e+08 (1): alg1 0.00%, screen5 0.00%, screen10 0.00%, coord 0.00%, bo40 0.00%
+
