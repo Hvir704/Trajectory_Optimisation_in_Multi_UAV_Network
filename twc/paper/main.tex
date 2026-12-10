@@ -30,7 +30,8 @@ inventory. The age at the GS decomposes exactly into the age at collection and a
 to the depot adds half a sortie to the delay; relaying it over the shared backhaul adds a delay that we model as a
 finite-horizon reflected Brownian motion per UAV territory, with no fitted constant. Under a fluid backhaul the
 delivered age is strictly convex in the split, the optimum keeps the backhaul at least just saturated, and an
-access-heavy split is optimal only when the backhaul is useless or abundant. The fleet size and the split nearly
+access-heavy split is optimal only when the backhaul is useless or abundant; with the stochastic delay the optimum
+stops short of saturation when hovers are short, as the simulator shows at strong backhaul. The fleet size and the split nearly
 separate: sizing the fleet for collection age at the right split costs at most $L^2/(2\kappa)$, where $L$ bounds
 the slope of the delivery penalty in the fleet size and $\kappa$ the curvature of collection age; with equal
 territories and a fluid backhaul, the fleet sized for collection age is optimal if (and, for a continuous fleet size,
@@ -443,6 +444,44 @@ a continuous split.
 % src: check_cap_identity.txt (8 cases, max relative gap 3.8e-4); scan_cap_convexity.txt (300 draws; 41 concave, all
 %      rho>1; 16 below -0.05, b/(cT) 0.170-0.489); check_unimodal.txt (958/960, 860, 0 violations);
 %      diag_jc_monotone.txt (75%/82% at 2%; 242 exceptions, 194 from collection age; v4 3.39 vs 1.83)
+
+Corollary~\ref{cor:sat} rests on the fluid delay being zero below saturation. The stochastic delay is not: by
+Lemma~\ref{lem:cap} each territory's delay is nonincreasing in its drain rate, and the drain rate falls as $\beta$
+grows, so the backhaul part $R_b$ of the penalty rises with $\beta$ before any territory saturates. (The upload term
+$b/C_1$ falls with $\beta$; we count it with $J_c$.) The collection model gives the opposing slope in closed form.
+\begin{proposition}\label{prop:below}
+Under (A1)--(A3), let $J=J_c+R_b$ be quasiconvex in $\beta$ (for instance under \eqref{eq:single}), with
+$J_c=\kappa_0/f$ as in Proposition~\ref{prop:convex}, and let $\beta_1$ be the split at which the first territory
+saturates. Then
+\begin{equation}\label{eq:jcslope}
+-\frac{J_c'(\beta)}{J_c(\beta)}=\frac{(1+b')\,h(\beta)\,\epsilon(\beta)}{f(\beta)},
+\end{equation}
+where $\epsilon=d\ln C_1/d\beta=\beta^{-1}\bigl(1-x/((1+x)\ln(1+x))\bigr)$ with $x=g_a/(\beta W_t)$, and $\beta^*<\beta_1$ if $R_b'(\beta_1^-)>-J_c'(\beta_1)$, $\beta^*\ge\beta_1$ if $R_b'(\beta_1^-)<-J_c'(\beta_1)$.
+Below saturation $R_b'(\beta)\ge\sum_kW_k\,(s_k^*/T)\,b\,|c_k'(\beta)|/c_k(\beta)^2>0$ for $b>0$, with $s_k^*$ the
+crossing point of Lemma~\ref{lem:cap} ($s_k^*=T$ if the cap does not bind).
+\end{proposition}
+\begin{proof}
+$J_c'/J_c=-f'/f$ and $f'=-(1+b')h'=(1+b')h\epsilon$ because $h=\Lambda/(KC_1)$; differentiating
+$C_1=\beta W_t\log_2(1+x)$ gives $\epsilon$. For a quasiconvex $J$, $J'(\beta_1^-)>0$ puts every minimiser below
+$\beta_1$ and $J'(\beta_1^-)<0$ makes $J$ decreasing on $(0,\beta_1)$. For the bound, the proof of
+Lemma~\ref{lem:cap} gives $d\E[D]/dc=\frac1T\int_0^{s^*}g_c\,ds$, and $g_c=-(\E[Q]+b)/c^2+\partial_c\E[Q]/c\le-b/c^2$
+because $\E[Q]\ge0$ and is nonincreasing in $c$; with $a_k$ and $T$ fixed, $c_k$ depends on $\beta$ only through
+$W_b=(1-\beta)W_t$ and is decreasing in $\beta$.
+\end{proof}
+The bound counts only the chunk; over 150 random $(a,b,T,c)$ the slope of the capped RBM delay is a median 23 times
+the bound (never below it).
+% src: check_below.txt (eps vs differences, max gap 3.6e-7; bound: 0 violations, ratio median 22.58, 10th pct 2.14)
+The right side of \eqref{eq:jcslope} vanishes with the hover share, while for $b>0$ the delay slope below
+saturation does not. So the optimal split stops short of saturation when the access link is strong enough that hovers
+are short at $\beta_1$; Corollary~\ref{cor:sat} is the limit $b\to0$, and it describes the weak-backhaul regime, where
+$\beta_1$ is small and the hover share large. In tests 14 and 15 (post hoc; $\beta_1$ from the corrected model at the
+collection-optimal fleet of each split), $\beta^*\ge\beta_1$ holds in 63--66\% of configurations per test and planner:
+in 77--100\% at $g_b\le10^7$~Hz and in 0--41\% at $g_b\ge10^8$~Hz. Ordered by the hover share at $\beta_1$, it holds in
+6--15\% of the lowest quarter and in all of the highest. Where no territory saturates up to $\beta=0.9$ (21--25\% of
+configurations), the fluid model would put the optimum at the access-heavy end; the simulated optimum averages
+0.61--0.69, and $\beta=0.9$ costs 3.4--6.1\% on average.
+% src: check_beta1_t14.txt, check_beta1_t15.txt (check_beta1.py; beta_1 = first grid split with max_k rho_k > 1 at
+%      K_c(beta), rates as in check_fleet_backhaul.py P2; quartile bins of h = Lambda/(K_c C1(beta_1)))
 
 \subsection{A rule for the split and the fleet size}\label{sec:rule}
 Given the collection age at every candidate split and fleet size, the rule adds the modelled delivery penalty and
