@@ -137,6 +137,7 @@ multi-UAV access with multi-hop aerial backhaul, through learned positions, next
 and coverage utility \cite{yuan2026}. These works
 balance rates or throughputs across the two hops. With age as the objective such balancing is the wrong criterion:
 it ignores how much hover time a slower access link costs an energy-limited fleet, and we find it costs 11--111\%.
+% src: tab_rules.tex (literature rules on tests 7-8, post hoc: load balance 11.1 on test 8 ... throughput balance 111.2 on test 7)
 
 \section{System Model}\label{sec:model}
 \subsection{Fleet, sensors and collection}
@@ -704,6 +705,8 @@ $g_b=10^7$ to $10^4$ (bar: 0.10); the cost of the access-heavy split fell from 1
 separability cost 4.6--5.4\% at $10^4$ against 0.5--1.1\% at $10^7$. All six directional verdicts passed. The rule
 failed its accuracy bar of 3\% (3.6\% and 4.0\%), and the failure is where the theory says it should be: its fleet-size
 step assumes separability, and the split itself adds only 1.3 and 0.6 points on average.
+% src: HELDOUT9_DELIVERY.md (model prediction 0.86 / 0.53, registered before the runs); verify_heldout9.txt (W1 +0.194 /
+%      +0.233; W2 5.4/5.5 vs 19.8/18.4; W3 4.56/5.40 vs 0.50/1.09; W4 3.6/4.0; rule minus sep +1.30/+0.57)
 
 \emph{Development record (tests 10 and 11).} Two intermediate rules were registered and partly failed; their failures
 located the errors that Algorithm~\ref{alg:rule} removes. Test 10 (new seeds, $g_a\in\{10^8,10^9\}$,
