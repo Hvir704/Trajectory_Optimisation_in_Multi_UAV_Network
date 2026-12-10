@@ -1,0 +1,5 @@
+Part A: 284 random symmetric cases with an interior optimum and Gamma > 1
+  stationary delay: |predicted - observed| / observed (1 - rho*) max 1.3e-03
+  finite-horizon capped RBM delay: (1 - rho) at its optimum / stationary prediction median 1.00, quartiles 1.00 / 1.00 (grid 0.0025 in beta)
+
+[exited with code 0]

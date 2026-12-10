@@ -1,0 +1,7 @@
+Part B, test 14 (post hoc): interior beta*, no saturated territory at (beta*, K*)
+== cluster_patrol: 228 configurations; Gamma median 3.25 (<= 1 in 3)
+   1 - rho observed median 0.76, predicted median 0.43; Spearman 0.06; observed/predicted median 1.58, quartiles 1.18 / 2.34
+   predicted 1 - rho* inside the bracket of the two neighbouring grid splits: 54 (24%); predicts a lighter load than both: 28; heavier than both: 146
+== cyc: 231 configurations; Gamma median 4.87 (<= 1 in 13)
+   1 - rho observed median 0.76, predicted median 0.34; Spearman -0.07; observed/predicted median 1.79, quartiles 1.10 / 3.17
+   predicted 1 - rho* inside the bracket of the two neighbouring grid splits: 54 (23%); predicts a lighter load than both: 30; heavier than both: 147

@@ -1,0 +1,8 @@
+(J_c' from the simulated collection curve at K*, central difference over the neighbouring splits)
+Part B, test 15 (post hoc): interior beta*, no saturated territory at (beta*, K*)
+== cluster_patrol: 340 configurations; Gamma median 2.52 (<= 1 in 33)
+   1 - rho observed median 0.78, predicted median 0.50; Spearman 0.29; observed/predicted median 1.36, quartiles 0.97 / 2.17
+   predicted 1 - rho* inside the bracket of the two neighbouring grid splits: 63 (19%); predicts a lighter load than both: 68; heavier than both: 209
+== cyc: 276 configurations; Gamma median 3.50 (<= 1 in 34)
+   1 - rho observed median 0.76, predicted median 0.41; Spearman 0.07; observed/predicted median 1.44, quartiles 0.89 / 2.98
+   predicted 1 - rho* inside the bracket of the two neighbouring grid splits: 54 (20%); predicts a lighter load than both: 67; heavier than both: 155

@@ -373,6 +373,26 @@ the limit b -> 0; at strong backhaul the optimum stops short of saturation.
 Joint optimum (check_joint_optimum_t14/t15.txt): K* = K_c(beta*) in 80-96%; K* > K_c almost only where the model
 finds a saturated territory at (beta*, K_c(beta*)) (93/94, 55/56, 29/29, 45/49 of the moves).
 
+## 10o. Square-root margin of the backhaul load at the optimal split: exact in its model, NEGATIVE in the simulator
+(10 Dec; check_sqrt_margin.py; not in the paper)
+Symmetric territories, stationary RBM backlog (variance rate a b), no landing cap, a, b, T fixed in beta:
+    R_b = (W b/c)(2 - rho)/(2(1 - rho)),  R_b' = (W b/c) eps_c [1/2 + 1/(2(1 - rho)^2)],  eps_c = |d ln c/d beta|;
+FOC R_b' = -J_c' gives  1 - rho* = (2 Gamma - 1)^(-1/2),  Gamma = c |J_c'|/(W b eps_c)  (Gamma > 1).
+Gamma -> infinity (large hover-share slope or small chunk) gives rho* -> 1, the fluid Corollary cor:sat.
+Model check (check_sqrt_margin_A.txt): 284 random symmetric cases, identity holds to 1.3e-3 (grid); with the
+finite-horizon capped RBM delay the optimum's margin equals the stationary prediction (median ratio 1.00).
+Simulator check (post hoc, tests 14-15; interior beta*, no saturated territory at (beta*, K*); Gamma from the binding
+territory, chunk as in delay_rbm3):
+  J_c' from (14) of the paper (check_sqrt_margin_t14/t15.txt): Spearman(predicted, observed 1 - rho) -0.07 to 0.08;
+  observed/predicted margin median 1.58-1.79; predicted value inside the bracket of the two neighbouring grid splits in
+  11-24%; mostly predicts a heavier load than the simulator's optimum uses.
+  J_c' from the simulated collection curve (..._sim.txt): Spearman 0.45 / 0.29 (cluster patrol), -0.01 / 0.07 (C4);
+  ratio median 1.36-1.90; inside the bracket 19-30%.
+Reading: the law describes the model, not the simulator: the simulator's optimum keeps 1.4-1.9 times more headroom
+than the stationary chunk model implies, so the sub-saturation delay in the simulator is larger than that model's
+(unequal territories, rates that vary along the path, chunk variability are candidate causes; not separated).
+Algorithm 1 uses the full corrected model and is unaffected. Not put in the paper.
+
 ## 11. Limits
 C4 / cluster patrol only (both territorial); one simulator; synthetic layouts; free-space or Al-Hourani average excess loss on the backhaul (no fading) with a 10 m mast;
 equal-share FDMA scheduler (age-weighted concurrent shares under test, post hoc); backhaul-unaware planners; no buffer limit at the UAV; the
