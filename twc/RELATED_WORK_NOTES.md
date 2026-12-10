@@ -61,3 +61,17 @@ rate-balancing splits, the usual IAB criteria, cost +38% to +128% in delivered a
   2020, IAB status incl. 3GPP Rel-16/17); Harchol-Balter (CUP 2013, for the count seen by a transmitter).
 - Not added (could not verify volume/pages): Polese et al. IAB magazine paper (arXiv 1906.01099); Matolak and Sun
   A2G Part III (TVT 2017).
+
+## Pass 4 (10 Dec 2026; searches: UAV AoI access/backhaul split number of UAVs; multi-UAV data collection AoI relay
+backhaul fleet size, recent arXiv)
+- NEW, cited: Choi and Li, arXiv 2610.30323 (Oct 2026; Univ. Michigan), "Dynamic active fleet sizing of heterogeneous
+  UAV relays for post-disaster communication networks": number of active Mobile UAVs per zone and step (continuous),
+  fleet-level shared energy state (drain by flight, recharge from the inactive pool), backlog + deployment cost,
+  backhaul capacity per zone (fibre / microwave / gateway / satellite), no access/backhaul band split, no AoI;
+  receding-horizon MPC as a convex QP. Closest prior on "fleet sizing under a shared energy state with a backhaul";
+  differs in objective (backlog, not GS-side age), in the decision (active count over time, not fleet size with a
+  band split) and in method (MPC, no closed-form structure). Added to the related-work paragraph.
+- Not relevant: arXiv 2611.17492 (PF-Exec, relay load balancing; fleet size is a scenario scale; separate 28 GHz
+  backhaul, no AoI); arXiv 2611.34818 (DRL data harvesting with variable team sizes and agent loss; team size not
+  optimised).
+- Criterion 4 still holds: no paper found that sizes a fleet with destination age over a shared-band backhaul.
