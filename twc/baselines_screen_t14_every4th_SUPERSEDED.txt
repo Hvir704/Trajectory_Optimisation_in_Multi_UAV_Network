@@ -1,0 +1,25 @@
+SUPERSEDED (selection bug, not a result to use): this first run took every fourth design question in sorted key order,
+which picks a single backhaul budget (g_b = 1e4) because g_b cycles fastest in the key. Kept for the record; see
+baselines_screen_t14.txt (random quarter, seed 16) for the valid run.
+
+Test 14 (post hoc, every 4th design question): model-screened simulation
+== cluster_patrol: 120 design questions
+   alg1         mean   0.14%  max    2.4%  >2%   1.7%  runs  113.3
+   anchored     mean   0.31%  max    2.4%  >2%   2.5%  runs   11.3
+   model-only   mean   0.33%  max    2.4%  >2%   2.5%  runs   11.3
+   coord        mean   0.03%  max    2.4%  >2%   0.8%  runs   30.4
+   screen-1     mean   0.18%  max    2.0%  >2%   0.8%  runs   12.3
+   screen-3     mean   0.05%  max    1.4%  >2%   0.0%  runs   14.3
+   screen-5     mean   0.02%  max    1.0%  >2%   0.0%  runs   16.3
+   screen-10    mean   0.00%  max    0.2%  >2%   0.0%  runs   21.3
+   screen-20    mean   0.00%  max    0.0%  >2%   0.0%  runs   31.3
+== cyc: 120 design questions
+   alg1         mean   0.50%  max    6.8%  >2%   5.8%  runs  113.3
+   anchored     mean   1.24%  max    8.5%  >2%  19.2%  runs   11.3
+   model-only   mean   1.25%  max    8.5%  >2%  19.2%  runs   11.3
+   coord        mean   0.30%  max    9.7%  >2%   5.0%  runs   29.7
+   screen-1     mean   0.54%  max    7.0%  >2%  10.0%  runs   12.3
+   screen-3     mean   0.23%  max    5.7%  >2%   5.0%  runs   14.3
+   screen-5     mean   0.17%  max    5.4%  >2%   4.2%  runs   16.3
+   screen-10    mean   0.08%  max    5.4%  >2%   1.7%  runs   21.3
+   screen-20    mean   0.08%  max    5.4%  >2%   1.7%  runs   31.3

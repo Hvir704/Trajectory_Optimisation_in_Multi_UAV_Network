@@ -393,6 +393,41 @@ than the stationary chunk model implies, so the sub-saturation delay in the simu
 (unequal territories, rates that vary along the path, chunk variability are candidate causes; not separated).
 Algorithm 1 uses the full corrected model and is unaffected. Not put in the paper.
 
+## 10p. Baselines at a matched simulation budget (10 Dec; post hoc on scored tests 14-15; baselines_budget.py,
+baselines_screen.py)
+Cost of a method = distinct (split, fleet size) grid points it simulates for one design question; one simulator run
+gives collection age and, by trace replay through the backhaul model, GS-side age. Values looked up in the runs files.
+Full sets (baselines_budget_t14/t15.txt; coordinate-descent variants in *_coord.txt). Mean regret % (max), runs:
+  | method | t14 cluster | t14 C4 | t15 cluster | t15 C4 | runs t14 / t15 |
+  |---|---|---|---|---|---|
+  | Algorithm 1 | 0.27 (4.5) | 0.54 (8.7) | 0.36 (8.5) | 0.58 (10.1) | 113 / 130 |
+  | anchored | 1.20 | 2.08 | 1.25 | 2.44 | 20 / 25 |
+  | coordinate descent from 0.7 | 0.12 (10.2) | 0.30 (11.0) | 0.11 (12.4) | 0.29 (13.1) | 29 / 33 |
+  | hill climbing (4-neighbourhood) | 18.3 | 22.4 | 0.27 | 0.69 | 13 / 11 |
+  | random 20 / 40 | 5.94 / 2.09 | 6.19 / 2.43 | 4.30 / 1.54 | 4.86 / 2.02 | 20 / 40 |
+  | Bayesian opt. 20 / 40 | 1.98 / 0.11 | 2.25 / 0.25 | 0.93 / 0.08 | 1.20 / 0.16 | 20 / 40 |
+  | fixed 0.7 + simulated fleet | 3.19 | 4.32 | 3.87 | 5.33 | 11 / 13 |
+  Coordinate descent from other starts (0.5, 0.9, the anchored or basic rule's split): 0.08-0.67% mean, 29-43 runs.
+FINDING (against the paper's current framing): with the simulator in hand, plain coordinate descent on simulated
+GS-side age beats Algorithm 1 in mean regret with about a quarter of its runs; Bayesian optimisation with 40 runs also
+beats it. Algorithm 1 keeps a smaller worst case (4.5-10.1% vs 10.2-13.1%).
+Model-screened simulation (baselines_screen_t14/t15.txt; a random quarter of the design questions, seed 16; a first
+run that took every fourth question in sorted order picked only g_b = 1e4 and is kept as
+baselines_screen_t14_every4th_SUPERSEDED.txt): simulate the collection curve at 0.9, rank every grid point by the
+anchored surface J_c(0.9, K) f_K(0.9)/f_K(beta) + R_hat (corrected model, n_k), simulate the m best, keep the best.
+  | method (runs t14 / t15) | t14 cluster | t14 C4 | t15 cluster | t15 C4 |
+  |---|---|---|---|---|
+  | Algorithm 1 (114 / 127) | 0.21 (4.0) | 0.56 (8.7) | 0.43 (8.1) | 0.48 (5.4) |
+  | coordinate descent (29 / 33) | 0.11 (4.8) | 0.18 (11.0) | 0.12 (12.1) | 0.26 (9.7) |
+  | model surface alone (11 / 13) | 1.36 | 2.49 | 1.96 | 4.98 |
+  | screen-5 (16 / 18) | 0.18 (4.5) | 0.29 (8.3) | 0.13 (2.5) | 1.05 (18.9) |
+  | screen-10 (21 / 23) | 0.04 (2.1) | 0.11 (7.1) | 0.02 (1.9) | 0.12 (5.1) |
+  | screen-20 (31 / 33) | 0.00 (0.1) | 0.00 (0.0) | 0.00 (0.0) | 0.00 (0.8) |
+Reading: the model's value is in ranking, not in choosing: alone it costs 1.4-5.0%, but its ten best points plus the
+anchor curve (about a fifth of the grid) contain the optimum or a point within 0.12% on average, with a smaller worst
+case than coordinate descent at about 70% of its runs. The screening procedure was defined after seeing the
+coordinate-descent result and is post hoc; it needs a registered held-out test before it can be claimed.
+
 ## 11. Limits
 C4 / cluster patrol only (both territorial); one simulator; synthetic layouts; free-space or Al-Hourani average excess loss on the backhaul (no fading) with a 10 m mast;
 equal-share FDMA scheduler (age-weighted concurrent shares under test, post hoc); backhaul-unaware planners; no buffer limit at the UAV; the

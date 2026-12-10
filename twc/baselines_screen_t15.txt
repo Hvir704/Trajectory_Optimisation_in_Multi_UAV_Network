@@ -1,0 +1,21 @@
+Test 15 (post hoc, random quarter of the design questions, seed 16): model-screened simulation
+== cluster_patrol: 191 design questions
+   alg1         mean   0.43%  max    8.1%  >2%   5.8%  runs  127.4
+   anchored     mean   1.32%  max    8.6%  >2%  25.1%  runs   12.7
+   model-only   mean   1.96%  max   21.2%  >2%  31.9%  runs   12.7
+   coord        mean   0.12%  max   12.1%  >2%   1.6%  runs   32.7
+   screen-1     mean   1.51%  max   15.6%  >2%  24.6%  runs   13.7
+   screen-3     mean   0.54%  max   14.5%  >2%   6.8%  runs   15.7
+   screen-5     mean   0.13%  max    2.5%  >2%   2.1%  runs   17.7
+   screen-10    mean   0.02%  max    1.9%  >2%   0.0%  runs   22.7
+   screen-20    mean   0.00%  max    0.0%  >2%   0.0%  runs   32.7
+== cyc: 169 design questions
+   alg1         mean   0.48%  max    5.4%  >2%   8.9%  runs  126.2
+   anchored     mean   2.82%  max   21.4%  >2%  41.4%  runs   12.6
+   model-only   mean   4.98%  max   28.7%  >2%  57.4%  runs   12.6
+   coord        mean   0.26%  max    9.7%  >2%   4.1%  runs   32.3
+   screen-1     mean   3.77%  max   22.9%  >2%  49.7%  runs   13.6
+   screen-3     mean   1.51%  max   18.9%  >2%  20.1%  runs   15.6
+   screen-5     mean   1.05%  max   18.9%  >2%  14.8%  runs   17.6
+   screen-10    mean   0.12%  max    5.1%  >2%   1.8%  runs   22.6
+   screen-20    mean   0.00%  max    0.8%  >2%   0.0%  runs   32.6

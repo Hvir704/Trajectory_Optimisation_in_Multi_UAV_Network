@@ -1,0 +1,22 @@
+Test 14 (post hoc): regret against the grid optimum vs simulator runs per design question
+method                                 cluster_patrol |                                cyc
+                     mean %   max %    runs  >2% (%) |   mean %   max %    runs  >2% (%)
+exhaustive             0.00     0.0   113.3      0.0 |     0.00     0.0   113.3      0.0
+alg1                   0.27     4.5   113.3      5.2 |     0.54     8.7   113.3      9.4
+anchored               1.20    16.0    19.9     18.8 |     2.08    20.7    20.0     34.4
+basic                  2.51    24.4    19.9     36.0 |     2.79    33.5    20.0     42.7
+tvt                   12.49    65.4    11.3     65.8 |    12.88    60.7    11.3     67.1
+fixed0.5+simK          4.96    29.7    11.3     46.9 |     5.85    29.3    11.3     66.9
+fixed0.7+simK          3.19    28.7    11.3     41.0 |     4.32    26.5    11.3     56.5
+basic-b+simK           1.36    18.0    19.9     20.2 |     2.14    20.7    20.0     34.8
+anchored-b+simK        1.13    16.0    19.9     17.7 |     1.97    20.7    20.0     33.1
+coord                  0.12    10.2    29.0      2.1 |     0.30    11.0    29.3      4.8
+hill                  18.29   134.7    13.3     38.1 |    22.40   153.3    13.1     34.6
+random-10             13.39    57.5    10.0     96.2 |    13.82    55.5    10.0     99.6
+random-20              5.94    31.9    20.0     79.0 |     6.19    27.0    20.0     91.2
+random-40              2.09    15.0    40.0     36.5 |     2.43    14.2    40.0     47.9
+bo-10                  8.49    74.6    10.0     70.2 |     9.39    74.1    10.0     81.9
+bo-20                  1.98    35.1    20.0     21.5 |     2.25    30.7    20.0     29.0
+bo-40                  0.11     4.8    40.0      1.5 |     0.25     5.9    40.0      3.5
+cluster_patrol: 480 design questions; grid points per question mean 113.3
+cyc: 480 design questions; grid points per question mean 113.3
