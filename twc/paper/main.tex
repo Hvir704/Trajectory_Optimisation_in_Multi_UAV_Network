@@ -114,7 +114,9 @@ per-device deadlines \cite{samir2020} are the throughput and deadline versions o
 multi-UAV work, often with reinforcement learning, measures age at the UAV or at the moment of collection and
 optimises trajectories and scheduling for a given fleet \cite{yates2021,eldeeb2023}. Fleet size enters as a
 parameter, is chosen by sweeping a policy, or is minimised for deadlines rather than age by vehicle routing
-\cite{ghdiri2020}; the companion paper \cite{tvt} derives it from a shared energy inventory. In all of these the
+\cite{ghdiri2020}; the companion paper \cite{tvt} derives it from a shared energy inventory. Choi and Li \cite{choi2026}
+choose the number of active relay UAVs over time from a fleet-level energy state by model-predictive control, with a
+backlog cost and a backhaul capacity per zone; age does not enter, and access and backhaul do not share a band. In all of these the
 delivery of the collected data to its user is outside the model.
 
 \emph{Destination age.} For a relay the age at the UAV and at the destination are different quantities: collection
@@ -926,6 +928,8 @@ reinforcement learning approach,'' arXiv:2309.14757, 2023.
 \bibitem{ghdiri2020} O. Ghdiri, W. Jaafar, S. Alfattani, J. Ben Abderrazak, and H. Yanikomeroglu, ``Energy-efficient
 multi-UAV data collection for IoT networks with time deadlines,'' in \emph{Proc. IEEE GLOBECOM}, 2020,
 doi:10.1109/GLOBECOM42002.2020.9322626.
+\bibitem{choi2026} J. Choi and M. Z. Li, ``Dynamic active fleet sizing of heterogeneous UAV relays for post-disaster
+communication networks,'' arXiv:2610.30323, 2026.
 \bibitem{bedewy2019} A. M. Bedewy, Y. Sun, and N. B. Shroff, ``The age of information in multihop networks,''
 \emph{IEEE/ACM Trans. Netw.}, vol. 27, no. 3, pp. 1248--1257, 2019.
 \bibitem{long2024} Y. Long, S. Zhao, S. Gong, B. Gu, D. Niyato, and X. Shen, ``AoI-aware sensing scheduling and
