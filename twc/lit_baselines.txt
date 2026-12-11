@@ -1,0 +1,81 @@
+Literature split rules (fleet by collection age at the chosen split), post hoc. Mean regret % (max); last line per block: mean chosen split (optimal split beta* for reference).
+== test14 cluster_patrol: 480 configurations; mean beta* 0.67
+   aoi_line  mean   44.26%  max  411.6%  >2%  90.4%  mean split 0.23  below beta*  99.2%
+   aoi_line1 mean   20.75%  max  377.8%  >2%  61.7%  mean split 0.37  below beta*  87.9%
+   iab_load  mean    6.08%  max   29.7%  >2%  54.8%  mean split 0.50  below beta*  77.5%
+   rate_eq   mean   76.57%  max  554.8%  >2%  78.5%  mean split 0.26  below beta*  93.3%
+   thr_bal   mean  117.36%  max  566.3%  >2%  99.6%  mean split 0.13  below beta*  99.8%
+   load_bal  mean   77.72%  max  566.3%  >2%  77.7%  mean split 0.47  below beta*  49.6%
+   tvt       mean   12.49%  max   65.4%  >2%  65.8%  mean split 0.90  below beta*   0.0%
+   alg1      mean    0.27%  max    4.5%  >2%   5.2%  mean split 0.68  below beta*  11.5%
+== test14 cyc: 480 configurations; mean beta* 0.67
+   aoi_line  mean   45.70%  max  392.6%  >2%  93.8%  mean split 0.23  below beta*  98.3%
+   aoi_line1 mean   21.47%  max  392.6%  >2%  74.4%  mean split 0.37  below beta*  84.4%
+   iab_load  mean    6.55%  max   30.4%  >2%  68.5%  mean split 0.50  below beta*  75.2%
+   rate_eq   mean   77.12%  max  553.1%  >2%  82.5%  mean split 0.26  below beta*  90.6%
+   thr_bal   mean  118.79%  max  565.1%  >2%  99.4%  mean split 0.13  below beta*  99.6%
+   load_bal  mean   77.45%  max  565.1%  >2%  79.6%  mean split 0.47  below beta*  47.7%
+   tvt       mean   12.88%  max   60.7%  >2%  67.1%  mean split 0.90  below beta*   0.0%
+   alg1      mean    0.54%  max    8.7%  >2%   9.4%  mean split 0.66  below beta*  12.7%
+== test15 cluster_patrol: 720 configurations; mean beta* 0.54
+   aoi_line  mean   17.40%  max  100.1%  >2%  83.8%  mean split 0.21  below beta*  99.0%
+   aoi_line1 mean    7.20%  max   65.6%  >2%  50.1%  mean split 0.37  below beta*  76.7%
+   iab_load  mean    3.08%  max   28.9%  >2%  39.2%  mean split 0.50  below beta*  47.4%
+   rate_eq   mean   29.99%  max  178.5%  >2%  79.9%  mean split 0.23  below beta*  93.6%
+   thr_bal   mean   45.58%  max  224.0%  >2%  98.2%  mean split 0.12  below beta* 100.0%
+   load_bal  mean   24.11%  max  178.5%  >2%  80.0%  mean split 0.58  below beta*  32.5%
+   tvt       mean   17.29%  max   70.6%  >2%  81.4%  mean split 0.90  below beta*   0.0%
+   alg1      mean    0.36%  max    8.5%  >2%   5.0%  mean split 0.54  below beta*  16.4%
+== test15 cyc: 720 configurations; mean beta* 0.55
+   aoi_line  mean   17.91%  max  114.9%  >2%  84.2%  mean split 0.22  below beta*  97.2%
+   aoi_line1 mean    8.67%  max   67.5%  >2%  57.2%  mean split 0.37  below beta*  76.0%
+   iab_load  mean    4.62%  max   31.6%  >2%  51.9%  mean split 0.50  below beta*  50.7%
+   rate_eq   mean   32.86%  max  192.4%  >2%  80.6%  mean split 0.23  below beta*  93.3%
+   thr_bal   mean   48.22%  max  243.5%  >2%  97.4%  mean split 0.12  below beta* 100.0%
+   load_bal  mean   26.11%  max  192.4%  >2%  84.2%  mean split 0.58  below beta*  33.1%
+   tvt       mean   19.80%  max   70.5%  >2%  86.9%  mean split 0.90  below beta*   0.0%
+   alg1      mean    0.58%  max   10.1%  >2%  10.0%  mean split 0.55  below beta*  16.7%
+== test16a cluster_patrol: 480 configurations; mean beta* 0.66
+   aoi_line  mean   44.15%  max  377.0%  >2%  89.6%  mean split 0.22  below beta*  98.8%
+   aoi_line1 mean   19.36%  max  377.0%  >2%  62.9%  mean split 0.37  below beta*  83.3%
+   iab_load  mean    6.21%  max   40.0%  >2%  57.3%  mean split 0.50  below beta*  72.5%
+   rate_eq   mean   76.31%  max  596.7%  >2%  77.3%  mean split 0.26  below beta*  90.6%
+   thr_bal   mean  115.52%  max  611.6%  >2%  98.3%  mean split 0.13  below beta*  99.6%
+   load_bal  mean   75.97%  max  596.7%  >2%  75.2%  mean split 0.47  below beta*  47.5%
+   tvt       mean   12.45%  max   66.5%  >2%  65.0%  mean split 0.90  below beta*   0.0%
+   alg1      mean    0.33%  max    7.8%  >2%   5.2%  mean split 0.67  below beta*  11.5%
+   screen10  mean    0.05%  max    4.6%  >2%   0.6%  mean split 0.67  below beta*   1.7%
+   coord     mean    0.19%  max   16.1%  >2%   2.5%  mean split 0.66  below beta*   2.7%
+== test16a cyc: 480 configurations; mean beta* 0.65
+   aoi_line  mean   42.71%  max  396.9%  >2%  90.6%  mean split 0.22  below beta*  99.2%
+   aoi_line1 mean   19.55%  max  396.9%  >2%  67.9%  mean split 0.37  below beta*  83.3%
+   iab_load  mean    6.56%  max   34.6%  >2%  60.4%  mean split 0.50  below beta*  71.9%
+   rate_eq   mean   74.29%  max  559.4%  >2%  79.0%  mean split 0.26  below beta*  91.2%
+   thr_bal   mean  112.42%  max  570.5%  >2%  98.1%  mean split 0.13  below beta*  99.8%
+   load_bal  mean   74.41%  max  559.4%  >2%  75.8%  mean split 0.47  below beta*  47.7%
+   tvt       mean   13.55%  max   73.1%  >2%  69.8%  mean split 0.90  below beta*   0.0%
+   alg1      mean    0.49%  max   15.1%  >2%   8.1%  mean split 0.66  below beta*  13.5%
+   screen10  mean    0.11%  max    7.9%  >2%   1.7%  mean split 0.66  below beta*   2.3%
+   coord     mean    0.15%  max    7.3%  >2%   2.7%  mean split 0.65  below beta*   4.8%
+== test16b cluster_patrol: 720 configurations; mean beta* 0.54
+   aoi_line  mean   17.87%  max   97.1%  >2%  87.1%  mean split 0.21  below beta*  99.6%
+   aoi_line1 mean    7.21%  max   64.2%  >2%  51.1%  mean split 0.37  below beta*  78.8%
+   iab_load  mean    3.20%  max   30.0%  >2%  40.0%  mean split 0.50  below beta*  46.5%
+   rate_eq   mean   29.87%  max  182.6%  >2%  80.3%  mean split 0.23  below beta*  94.4%
+   thr_bal   mean   46.00%  max  220.4%  >2%  98.2%  mean split 0.12  below beta* 100.0%
+   load_bal  mean   24.12%  max  182.6%  >2%  78.5%  mean split 0.58  below beta*  33.1%
+   tvt       mean   17.22%  max   68.7%  >2%  80.1%  mean split 0.90  below beta*   0.0%
+   alg1      mean    0.34%  max    6.8%  >2%   4.3%  mean split 0.54  below beta*  16.1%
+   screen10  mean    0.01%  max    2.6%  >2%   0.4%  mean split 0.54  below beta*   0.4%
+   coord     mean    0.10%  max   12.2%  >2%   1.2%  mean split 0.54  below beta*   2.9%
+== test16b cyc: 720 configurations; mean beta* 0.55
+   aoi_line  mean   17.43%  max  105.7%  >2%  87.5%  mean split 0.21  below beta*  97.2%
+   aoi_line1 mean    8.23%  max   71.1%  >2%  59.2%  mean split 0.37  below beta*  73.5%
+   iab_load  mean    4.38%  max   34.4%  >2%  51.9%  mean split 0.50  below beta*  47.6%
+   rate_eq   mean   31.86%  max  192.4%  >2%  83.6%  mean split 0.23  below beta*  91.4%
+   thr_bal   mean   46.19%  max  224.1%  >2%  98.6%  mean split 0.12  below beta* 100.0%
+   load_bal  mean   25.34%  max  192.4%  >2%  81.0%  mean split 0.58  below beta*  33.3%
+   tvt       mean   19.23%  max   72.7%  >2%  86.9%  mean split 0.90  below beta*   0.0%
+   alg1      mean    0.71%  max   12.2%  >2%  11.7%  mean split 0.54  below beta*  17.4%
+   screen10  mean    0.13%  max    4.3%  >2%   2.4%  mean split 0.55  below beta*   3.2%
+   coord     mean    0.29%  max   14.9%  >2%   5.1%  mean split 0.55  below beta*   4.9%
