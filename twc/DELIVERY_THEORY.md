@@ -447,6 +447,23 @@ Independent recompute, part a (verify_heldout16a_cyc/cp.txt, sandbox): 480 + 480
 alg1, anchored, screen-5, screen-10, coordinate descent and the optimum; every verdict and every method mean equal to
 the Ryzen score (BO and random search too). Part b: to be run on the Ryzen with --procs 22 (52915f2).
 
+## 10r. Literature split rules from IEEE journals; screening proposition (12 Dec; lit_baselines.py)
+Rules (fleet by collection age at the chosen split; post hoc on tests 14, 15, 16a, 16b; no fitted parameter):
+- aoi_line: two-hop line network of preemptive memoryless servers, average age 1/lambda + 1/mu_1 + 1/mu_2 (Yates,
+  IEEE TIT 66(9) 2020); peak age through a UAV relay set by the per-update service times (Abd-Elmagid and Dhillon, IEEE
+  TVT 2019): argmin_beta 1/C_1 + 1/c, c = per-UAV backhaul rate with K0 equal shares averaged over sensor positions.
+  17.4-45.7% mean; split below beta* in 97-100%. Variant with one UAV taking the whole backhaul: 7.2-21.5%.
+- iab_load: load-based integrated partition of mmWave IAB (Saha, Afshang, Dhillon, IEEE TWC 17(12) 2018; Saha and
+  Dhillon, IEEE JSAC 37(12) 2019): share proportional to load; each collected bit crosses both links -> beta = 0.5:
+  3.1-6.6%.
+- rate_eq / thr_bal / load_bal (tests 7-8 rules): 24.1-118.8%. Algorithm 1 0.27-0.71%; screen-10 (test 16) 0.01-0.13%.
+Cause: line-network age prices the access link by service time only; in an energy-limited fleet a slower upload also
+costs hover energy and flight time ((1+b') h eps / f in the collection slope), which pulls the split towards access.
+Proposition prop:screen (paper): with e = J_hat - J, A simulated anyway, S_m = A + m best of X\A by J_hat: if x* not in
+S_m, regret <= e(x*) - max_{S_m\A} e <= Prop. osc bound for the model's own choice, nonincreasing in m; x* in S_m unless m
+points have J <= J* + osc(e). Test 16: screen-10 finds the exact grid optimum in 90.1-98.5% of questions, coordinate
+descent 87.4-94.9%, Algorithm 1 62.6-68.8%.
+
 ## 11. Limits
 C4 / cluster patrol only (both territorial); one simulator; synthetic layouts; free-space or Al-Hourani average excess loss on the backhaul (no fading) with a 10 m mast;
 equal-share FDMA scheduler (age-weighted concurrent shares under test, post hoc); backhaul-unaware planners; no buffer limit at the UAV; the

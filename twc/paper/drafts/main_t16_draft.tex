@@ -553,9 +553,7 @@ at that $K$), simulates the $m$ best, and returns the best simulated point. It c
 \State \Return $\arg\min J$ over $\mathcal S\cup\{(0.9,K):K\in\mathcal K\}$
 \end{algorithmic}
 \end{algorithm}
-By the argument of Proposition~\ref{prop:osc} below, a point that $\hat J_s$ ranks above the optimum $x^*$ lies
-within $\max e-\min e$ of it in $J$, with $e=\hat J_s-J$; so $x^*$ is screened in unless more than $m$ grid points lie
-that close to the optimum. Ranking needs a weaker model than choosing.
+Proposition~\ref{prop:screen} below says why ranking needs a weaker model than choosing.
 
 \subsection{Choosing by an imperfect model}
 Algorithm~\ref{alg:rule} and both steps of its anchored variant pick the minimiser of a modelled objective over a finite set. The following
@@ -575,6 +573,23 @@ the carry law: the same model error is harmless for the split and costly for the
 penalty's spread over fleet sizes is 48--121\% of the optimum at $g_b\le10^6$ against 3--33\% over splits, and the bound
 holds in every configuration checked (138 of 138).
 % src: check_osc_bound.txt
+
+The same argument bounds the screened search. With $e=\hat J_s-J$, $A$ the points simulated anyway (the line
+$\beta=0.9$) and $S_m$ the union of $A$ with the $m$ best points of $X\setminus A$ by $\hat J_s$:
+\begin{proposition}\label{prop:screen}
+Let $x^*$ minimise $J$ and $\hat x_m=\arg\min_{S_m}J$. If $x^*\notin S_m$, then
+$J(\hat x_m)-J(x^*)\le e(x^*)-\max_{x\in S_m\setminus A}e(x)$. This bound does not increase with $m$ and is at most the
+bound of Proposition~\ref{prop:osc} for $\arg\min_{X\setminus A}\hat J_s$. Moreover $x^*\in S_m$ unless at least $m$
+points of $X\setminus A$ have $J(x)\le J(x^*)+\max_Xe-\min_Xe$.
+\end{proposition}
+\begin{proof}
+If $x^*\notin S_m$, every $x\in S_m\setminus A$ has $\hat J_s(x)\le\hat J_s(x^*)$, that is,
+$J(x)-J(x^*)\le e(x^*)-e(x)\le\max_Xe-\min_Xe$. The minimum over these $x$ gives the first claim; the set grows with
+$m$ and contains $\arg\min_{X\setminus A}\hat J_s$; and there are $m$ such points.
+\end{proof}
+A model that chooses must place the optimum first; a model that screens only has to keep it among its $m$ best, which
+fails only if $m$ other points lie within the model's error spread of the optimum, and even then the loss is bounded
+by the error of the best of them.
 
 \section{Validation Protocol}\label{sec:protocol}
 \emph{Simulator.} We use the event-driven simulator of \cite{tvt} with a recorded trace of every flight (waypoints,
@@ -688,6 +703,20 @@ measured one, with a worst case of 25\% and 20\% against 41\% and 29\%. Configur
 $\beta=0.7$ on test 7 comes mostly from avoiding large losses: the rule is better in 27--29\% of configurations and
 worse in 22--23\%.
 % src: tab_rules.tex; paired counts: verify_heldout7.txt (better 27-29%, worse 22-23%)
+
+Two further rules come from the age and IAB literature. In a two-hop line network of preemptive memoryless servers the
+average age is the inverse update rate plus the mean service times of the hops \cite{yates2020}, and the peak age through a
+UAV relay is likewise set by the per-update service times of its two hops \cite{abdelmagid2019}. Minimising them over
+the split, with the UAVs sharing the backhaul equally, this gives $\arg\min_\beta 1/C_1+1/c$. The load-based
+integrated partition of mmWave IAB gives each link a share proportional to its load \cite{saha2018,saha2019}; every
+collected bit crosses each link once, so here it is the equal split. Post hoc on tests 14--16, with the fleet sized for
+collection age and no parameter fitted, the age rule costs 17--46\% on average (7--22\% if one UAV gets the whole
+backhaul) and chooses a split below the optimum in 97--100\% of configurations; the equal split costs 3.1--6.6\%; the
+three rules of Table~\ref{tab:rules} cost 24--119\%; Algorithm~\ref{alg:rule} costs 0.3--0.7\%. The age rule prices the
+access link by its service time only; in an energy-limited fleet a slower upload also costs hover energy and hence
+flight time, the term $(1+b')h\epsilon/f$ of \eqref{eq:jcslope}, which pulls the split towards access.
+% src: lit_baselines.txt (lit_baselines.py; aoi_line 17.40-45.70, aoi_line1 7.20-21.47, below beta* 97.2-99.6,
+%      iab_load 3.08-6.56, rate_eq/thr_bal/load_bal 24.11-118.79, alg1 0.27-0.71; tests 14, 15, 16a, 16b)
 
 \begin{table}[!t]\centering\footnotesize
 \caption{Split rules on tests 7 and 8: mean regret (maximum). Rows 1--3 are registered verdicts; rows 4--7 were
@@ -831,7 +860,8 @@ computed, not when GS-side age can be simulated. The failed verdict is the worst
 7.9\% for the screened search against 7.3\% for coordinate descent. That case and four of the next five are on the
 clustered (paper) layout, where C4's collection age does not follow the $1/f$ scaling in the split
 (Section~\ref{sec:split}), so the ranking leaves out the optimal split. Elsewhere the screened search has the smaller
-worst case (2.6--4.6\% against 12.2--16.1\%). The anchored variant, which chooses from essentially the same model
+worst case (2.6--4.6\% against 12.2--16.1\%). It finds the exact grid optimum in 90--99\% of the design questions,
+coordinate descent in 87--95\% and Algorithm~\ref{alg:rule} in 63--69\%. The anchored variant, which chooses from essentially the same model
 instead of simulating its best points, costs 1.2--2.7\% in this test: the model ranks well but does not choose well.
 \input{tab_budget.tex}
 % src: heldout16a/b_score.txt (Ryzen; registered a994adb, HELDOUT16_BASELINES.md); verify_heldout16a/b_*.txt
@@ -962,7 +992,7 @@ backhaul for 5G communications,'' arXiv:1807.07230, 2018.
 \bibitem{alavicheh2024} R. G. Alavicheh, S. M. Razavizadeh, and H. Yanikomeroglu, ``Integrated access and backhaul
 (IAB) in low altitude platforms,'' arXiv:2407.15463, 2024.
 \bibitem{saha2019} C. Saha and H. S. Dhillon, ``Millimeter wave integrated access and backhaul in 5G: Performance
-analysis and design insights,'' arXiv:1902.06300, 2019.
+analysis and design insights,'' \emph{IEEE J. Sel. Areas Commun.}, vol. 37, no. 12, pp. 2669--2684, 2019.
 \bibitem{cicek2020} C. T. Cicek, H. Gultekin, B. Tavli, and H. Yanikomeroglu, ``Backhaul-aware optimization of UAV
 base station location and bandwidth allocation for profit maximization,'' \emph{IEEE Access}, 2020,
 doi:10.1109/ACCESS.2020.3018861.
@@ -1019,6 +1049,10 @@ origin,'' \emph{Adv. Appl. Probab.}, vol. 19, no. 3, pp. 560--598, 1987.
 Theory in Action}. Cambridge, U.K.: Cambridge Univ. Press, 2013.
 \bibitem{topkis1998} D. M. Topkis, \emph{Supermodularity and Complementarity}. Princeton, NJ, USA: Princeton Univ.
 Press, 1998.
+\bibitem{yates2020} R. D. Yates, ``The age of information in networks: Moments, distributions, and sampling,''
+\emph{IEEE Trans. Inf. Theory}, vol. 66, no. 9, pp. 5712--5728, 2020.
+\bibitem{saha2018} C. Saha, M. Afshang, and H. S. Dhillon, ``Bandwidth partitioning and downlink analysis in millimeter
+wave integrated access and backhaul for 5G,'' \emph{IEEE Trans. Wireless Commun.}, vol. 17, no. 12, pp. 8195--8210, 2018.
 \bibitem{gudmundson1991} M. Gudmundson, ``Correlation model for shadow fading in mobile radio systems,''
 \emph{Electron. Lett.}, vol. 27, no. 23, pp. 2145--2146, 1991.
 \end{thebibliography}
