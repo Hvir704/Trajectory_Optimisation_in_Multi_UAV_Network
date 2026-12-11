@@ -22,7 +22,7 @@ def main():
             g = np.array([float(r[f"reg_{m}"]) for r in R]); u = np.array([float(r[f"runs_{m}"]) for r in R])
             stat[(part, pl, m)] = (100 * g.mean(), 100 * g.max(), u.mean(), len(R))
             ledger.append(f"{part} {pl} {m}: mean {100 * g.mean():.3f}% max {100 * g.max():.2f}% runs {u.mean():.2f} n {len(R)}")
-    L = [r"\begin{table}[t]", r"\centering", r"\caption{Test 16: mean regret in \% (maximum) and simulator runs per design question.}",
+    L = [r"\begin{table*}[!t]", r"\centering", r"\caption{Test 16: mean regret (\%) against the grid optimum, with the maximum in parentheses, and simulator runs per design question (one run gives the collection and the GS-side age at one grid point). Synthetic: the design of test 14; Chicago: that of test 15; 480 and 720 design questions per planner. Random search and Bayesian optimisation: mean over 20 and 5 draws.}",
          r"\label{tab:budget}", r"\footnotesize", r"\setlength{\tabcolsep}{2.5pt}", r"\begin{tabular}{l" + "rr" * len(COLS) + "}", r"\hline",
          "Method & " + " & ".join(r"\multicolumn{2}{c}{" + h + "}" for _, _, h in COLS) + r" \\",
          " & " + " & ".join(["regret & runs"] * len(COLS)) + r" \\", r"\hline"]
@@ -32,7 +32,7 @@ def main():
             mean, mx, runs, n = stat[(part, pl, m)]
             cells.append(f"{mean:.2f} ({mx:.1f}) & {runs:.0f}")
         L.append(name + " & " + " & ".join(cells) + r" \\")
-    L += [r"\hline", r"\end{tabular}", r"\end{table}"]
+    L += [r"\hline", r"\end{tabular}", r"\end{table*}"]
     open(os.path.join(HERE, "tab_budget.tex"), "w").write("\n".join(L) + "\n")
     open(os.path.join(HERE, "numbers_budget.txt"), "w").write("\n".join(ledger) + "\n")
     print("\n".join(L))
