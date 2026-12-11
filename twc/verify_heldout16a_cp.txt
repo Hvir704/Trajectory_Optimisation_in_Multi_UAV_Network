@@ -1,0 +1,18 @@
+verify test 16a cluster_patrol: runs file heldout16a_runs.csv, seeds [236, 237, 238, 239, 240], 480 design questions
+  questions compared with the Ryzen choices file: 480; mismatched choices: {'alg1': 0, 'anchored': 0, 'screen5': 0, 'screen10': 0, 'coord': 0, 'opt': 0}
+== cluster_patrol: 480 questions
+  S1 screen-10 mean 0.05% <= 0.30%: PASS
+  S2 screen-10 mean 0.05% <= coord 0.19%: PASS
+  S3 screen-10 max 4.6% < coord max 16.1%: PASS
+  S4 screen-10 runs 21.3 <= 0.8 x coord runs 29.2: PASS
+  S5 coord mean 0.19% < alg1 mean 0.33%: PASS
+  S6 screen-10 mean 0.05% < bo20 mean 1.34% (own BO draws): PASS
+    alg1      mean   0.332%  max   7.76%  runs  113.3
+    anchored  mean   1.369%  max  26.02%  runs   19.7
+    tvt       mean  12.452%  max  66.52%  runs   11.3
+    screen5   mean   0.202%  max  10.66%  runs   16.3
+    screen10  mean   0.051%  max   4.58%  runs   21.3
+    coord     mean   0.189%  max  16.14%  runs   29.2
+    random40  mean   1.938%  max  13.31%  runs   40.0
+    bo20      mean   1.339%  max  33.56%  runs   20.0
+    bo40      mean   0.087%  max   5.61%  runs   40.0

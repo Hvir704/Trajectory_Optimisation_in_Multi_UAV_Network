@@ -1,0 +1,18 @@
+verify test 16a cyc: runs file heldout16a_runs.csv, seeds [236, 237, 238, 239, 240], 480 design questions
+  questions compared with the Ryzen choices file: 480; mismatched choices: {'alg1': 0, 'anchored': 0, 'screen5': 0, 'screen10': 0, 'coord': 0, 'opt': 0}
+== cyc: 480 questions
+  S1 screen-10 mean 0.11% <= 0.30%: PASS
+  S2 screen-10 mean 0.11% <= coord 0.15%: PASS
+  S3 screen-10 max 7.9% < coord max 7.3%: FAIL
+  S4 screen-10 runs 21.3 <= 0.8 x coord runs 29.5: PASS
+  S5 coord mean 0.15% < alg1 mean 0.49%: PASS
+  S6 screen-10 mean 0.11% < bo20 mean 1.92% (own BO draws): PASS
+    alg1      mean   0.486%  max  15.06%  runs  113.3
+    anchored  mean   1.874%  max  14.56%  runs   19.8
+    tvt       mean  13.553%  max  73.12%  runs   11.3
+    screen5   mean   0.277%  max  10.06%  runs   16.3
+    screen10  mean   0.109%  max   7.88%  runs   21.3
+    coord     mean   0.149%  max   7.28%  runs   29.5
+    random40  mean   2.076%  max  12.59%  runs   40.0
+    bo20      mean   1.919%  max  35.12%  runs   20.0
+    bo40      mean   0.254%  max   3.80%  runs   40.0

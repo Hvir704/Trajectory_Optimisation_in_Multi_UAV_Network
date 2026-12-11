@@ -428,6 +428,25 @@ anchor curve (about a fifth of the grid) contain the optimum or a point within 0
 case than coordinate descent at about 70% of its runs. The screening procedure was defined after seeing the
 coordinate-descent result and is post hoc; it needs a registered held-out test before it can be claimed.
 
+## 10q. Test 16 (registered a994adb, 10 Dec 19:41:42 IST; results b345e32, 11 Dec)
+Ryzen score: 23 of 24 verdicts pass. Mean regret (max), runs per design question:
+  | method | 16a cluster | 16a C4 | 16b cluster | 16b C4 |
+  |---|---|---|---|---|
+  | screen-10 | 0.05 (4.6), 21 | 0.11 (7.9), 21 | 0.01 (2.6), 23 | 0.13 (4.3), 23 |
+  | coordinate descent | 0.19 (16.1), 29 | 0.15 (7.3), 29 | 0.10 (12.2), 33 | 0.29 (14.9), 34 |
+  | Algorithm 1 | 0.33 (7.8), 113 | 0.49 (15.1), 113 | 0.34 (6.8), 130 | 0.71 (12.2), 130 |
+  | BO-20 / BO-40 | 1.34 / 0.09 | 1.92 / 0.25 | 0.97 / 0.07 | 1.11 / 0.17 |
+  | screen-5 | 0.20 | 0.28 | 0.20 | 0.54 |
+FAIL: S3 for C4 part a (screen-10 worst 7.9% vs coordinate descent 7.3%): paper M200 s238 g_a 1e9 W_t 200k g_b 1e8,
+optimum (0.6, 8), screen picks (0.5, 8); four of the next five worst are also on the paper layout (C4's collection
+age not following 1/f in beta; known since diag_jc_monotone). S5 (coordinate descent beats Algorithm 1) passes in all
+four: registered negative. BO-40 has a smaller worst case than screen-10 for C4 (3.8 / 4.1 vs 7.9 / 4.3) at ~2x runs.
+Algorithm 1's worst case for C4 on synthetic layouts is 15.1% (test 14: 8.7%).
+Integrity: seeds 236-245 only, no non-finite J_del, no repeated keys, 25840 + 22230 simulations, edge extension empty.
+Independent recompute, part a (verify_heldout16a_cyc/cp.txt, sandbox): 480 + 480 questions, 0 mismatched choices for
+alg1, anchored, screen-5, screen-10, coordinate descent and the optimum; every verdict and every method mean equal to
+the Ryzen score (BO and random search too). Part b: to be run on the Ryzen with --procs 22 (52915f2).
+
 ## 11. Limits
 C4 / cluster patrol only (both territorial); one simulator; synthetic layouts; free-space or Al-Hourani average excess loss on the backhaul (no fading) with a 10 m mast;
 equal-share FDMA scheduler (age-weighted concurrent shares under test, post hoc); backhaul-unaware planners; no buffer limit at the UAV; the
