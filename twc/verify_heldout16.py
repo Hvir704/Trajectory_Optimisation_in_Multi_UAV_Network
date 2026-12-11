@@ -4,7 +4,7 @@ split_rule_v5.rule_v5 and penalty, theory_v35.partition, theory_v3.field). The s
 the protocol text. Deterministic methods (alg1, anchored, tvt, screen-5/10, coordinate descent) are compared with the
 Ryzen choices file question by question; random search and Bayesian optimisation are re-implemented with their own
 random streams (seeded as the protocol says), so their means are compared, not each draw.
-Usage: python twc/verify_heldout16.py a|b [planner] [--runs PATH --choices PATH --every N]"""
+Usage: python twc/verify_heldout16.py a|b [planner] [--runs PATH --choices PATH --every N --procs P]"""
 import csv, json, math, os, sys, zlib
 from collections import defaultdict
 import numpy as np
@@ -89,6 +89,63 @@ def bo(pts, val, N, rng):
     return pts[min(S, key=lambda i: Y[i])], len(S)
 
 
+_G = {}
+
+
+def _init():
+    _G['rel'], _G['col'], _ = load(); _G['fields'] = {}
+
+
+def one(key):
+    rel, col, fields = _G['rel'], _G['col'], _G['fields']
+    res = defaultdict(list); got = {}
+    cu = rel[key]
+    if {b for b, _ in cu} != set(B): return key, None, None
+    pl, lay, M, E, s, ga, Wt, gb, env = key; c = col[key[:7]]
+    if (lay, M, E, s) not in fields: fields[(lay, M, E, s)] = field(lay, M, E, L_of(lay), s)
+    p, F = fields[(lay, M, E, s)]
+    J = lambda q: cu[q]; best = min(cu.values()); rg = lambda q: cu[q] / best - 1
+    pts = sorted(cu); n = len(pts)
+    Kat = lambda b: sorted(k for bb, k in cu if bb == b); Bat = lambda k: sorted(b for b, kk in cu if kk == k)
+    got = {}
+    got["alg1"] = split_rule_v6.rule_v6(p, F, Wt, ga, gb, env, B, lambda b: {k: c[(b, k)] for k in Kat(b)})
+    K0 = min(Kat(0.9), key=lambda k: (c[(0.9, k)], k))
+    got["anchored"] = split_rule_v5.rule_v5(p, F, Wt, ga, gb, env, K0, c[(0.9, K0)], B, lambda b: {k: c[(b, k)] for k in Kat(b)})
+    res["alg1"].append((rg(got["alg1"]), n)); res["tvt"].append((rg((0.9, K0)), len(Kat(0.9))))
+    res["anchored"].append((rg(got["anchored"]), len(Kat(0.9)) + (len(Kat(got["anchored"][0])) if got["anchored"][0] != 0.9 else 0)))
+    # screening
+    U = (1 - p.rho) * p.Emax; Lam = len(F.wi_base) * p.lam_bits; sur = {}
+    for K in Kat(0.9):
+        terr = [o for o in v35.partition(F.pos, p.home, K, "kmeans") if len(o)]
+        tc = 2 * np.mean([np.linalg.norm(F.pos[o].mean(axis=0) - p.home) for o in terr]) / p.v
+        for b in B:
+            if (b, K) not in cu: continue
+            hb = min(Lam / (K * C1(Wt, b, ga)), 0.95); h9 = min(Lam / (K * C1(Wt, 0.9, ga)), 0.95)
+            fb = max(1 - hb - tc * K * (p.Pf + (p.Ph - p.Pf) * hb) / U, 0.02)
+            f9 = max(1 - h9 - tc * K * (p.Pf + (p.Ph - p.Pf) * h9) / U, 0.02)
+            jc = c[(0.9, K)] * f9 / fb
+            sur[(b, K)] = jc + split_rule_v5.penalty(p, F, K, C1(Wt, b, ga), jc, (1 - b) * Wt, gb, env)
+    line = {(0.9, k) for k in Kat(0.9)}; order = sorted((q for q in sur if q not in line), key=lambda q: (sur[q], q))
+    for m in (5, 10):
+        S = line | set(order[:m]); got[f"screen{m}"] = min(S, key=lambda q: (cu[q], q))
+        res[f"screen{m}"].append((rg(got[f"screen{m}"]), len(S)))
+    # coordinate descent
+    seen = set(); cur = (0.7, None)
+    while True:
+        b = cur[0]; ks = Kat(b); seen |= {(b, k) for k in ks}; k1 = min(ks, key=lambda k: (cu[(b, k)], k))
+        bs = Bat(k1); seen |= {(x, k1) for x in bs}; b1 = min(bs, key=lambda x: (cu[(x, k1)], x))
+        if (b1, k1) == cur: break
+        cur = (b1, k1)
+    got["coord"] = cur; res["coord"].append((rg(cur), len(seen)))
+    rng = np.random.default_rng(zlib.crc32(repr(key).encode()))
+    rr = [rg(min((pts[i] for i in rng.choice(n, size=min(40, n), replace=False)), key=J)) for _ in range(20)]
+    res["random40"].append((float(np.mean(rr)), min(40, n)))
+    for N in (20, 40):
+        out = [bo(pts, cu, N, rng) for _ in range(5)]
+        res[f"bo{N}"].append((float(np.mean([rg(q) for q, _ in out])), float(np.mean([u for _, u in out]))))
+    return key, dict(res), got
+
+
 def main():
     rel, col, seeds = load()
     keys = sorted(rel)
@@ -103,52 +160,17 @@ def main():
           f"{len(keys)} design questions")
     bad_seed = sorted(set(seeds) - set(D["seeds"]))
     if bad_seed: print("  SEEDS OUTSIDE THE PROTOCOL:", bad_seed)
-    res = defaultdict(lambda: defaultdict(list)); mism = defaultdict(int); fields = {}; ndone = 0
-    for key in keys:
-        cu = rel[key]
-        if {b for b, _ in cu} != set(B): print("  incomplete", key); continue
-        pl, lay, M, E, s, ga, Wt, gb, env = key; c = col[key[:7]]
-        if (lay, M, E, s) not in fields: fields[(lay, M, E, s)] = field(lay, M, E, L_of(lay), s)
-        p, F = fields[(lay, M, E, s)]
-        J = lambda q: cu[q]; best = min(cu.values()); rg = lambda q: cu[q] / best - 1
-        pts = sorted(cu); n = len(pts)
-        Kat = lambda b: sorted(k for bb, k in cu if bb == b); Bat = lambda k: sorted(b for b, kk in cu if kk == k)
-        got = {}
-        got["alg1"] = split_rule_v6.rule_v6(p, F, Wt, ga, gb, env, B, lambda b: {k: c[(b, k)] for k in Kat(b)})
-        K0 = min(Kat(0.9), key=lambda k: (c[(0.9, k)], k))
-        got["anchored"] = split_rule_v5.rule_v5(p, F, Wt, ga, gb, env, K0, c[(0.9, K0)], B, lambda b: {k: c[(b, k)] for k in Kat(b)})
-        res[pl]["alg1"].append((rg(got["alg1"]), n)); res[pl]["tvt"].append((rg((0.9, K0)), len(Kat(0.9))))
-        res[pl]["anchored"].append((rg(got["anchored"]), len(Kat(0.9)) + (len(Kat(got["anchored"][0])) if got["anchored"][0] != 0.9 else 0)))
-        # screening
-        U = (1 - p.rho) * p.Emax; Lam = len(F.wi_base) * p.lam_bits; sur = {}
-        for K in Kat(0.9):
-            terr = [o for o in v35.partition(F.pos, p.home, K, "kmeans") if len(o)]
-            tc = 2 * np.mean([np.linalg.norm(F.pos[o].mean(axis=0) - p.home) for o in terr]) / p.v
-            for b in B:
-                if (b, K) not in cu: continue
-                hb = min(Lam / (K * C1(Wt, b, ga)), 0.95); h9 = min(Lam / (K * C1(Wt, 0.9, ga)), 0.95)
-                fb = max(1 - hb - tc * K * (p.Pf + (p.Ph - p.Pf) * hb) / U, 0.02)
-                f9 = max(1 - h9 - tc * K * (p.Pf + (p.Ph - p.Pf) * h9) / U, 0.02)
-                jc = c[(0.9, K)] * f9 / fb
-                sur[(b, K)] = jc + split_rule_v5.penalty(p, F, K, C1(Wt, b, ga), jc, (1 - b) * Wt, gb, env)
-        line = {(0.9, k) for k in Kat(0.9)}; order = sorted((q for q in sur if q not in line), key=lambda q: (sur[q], q))
-        for m in (5, 10):
-            S = line | set(order[:m]); got[f"screen{m}"] = min(S, key=lambda q: (cu[q], q))
-            res[pl][f"screen{m}"].append((rg(got[f"screen{m}"]), len(S)))
-        # coordinate descent
-        seen = set(); cur = (0.7, None)
-        while True:
-            b = cur[0]; ks = Kat(b); seen |= {(b, k) for k in ks}; k1 = min(ks, key=lambda k: (cu[(b, k)], k))
-            bs = Bat(k1); seen |= {(x, k1) for x in bs}; b1 = min(bs, key=lambda x: (cu[(x, k1)], x))
-            if (b1, k1) == cur: break
-            cur = (b1, k1)
-        got["coord"] = cur; res[pl]["coord"].append((rg(cur), len(seen)))
-        rng = np.random.default_rng(zlib.crc32(repr(key).encode()))
-        rr = [rg(min((pts[i] for i in rng.choice(n, size=min(40, n), replace=False)), key=J)) for _ in range(20)]
-        res[pl]["random40"].append((float(np.mean(rr)), min(40, n)))
-        for N in (20, 40):
-            out = [bo(pts, cu, N, rng) for _ in range(5)]
-            res[pl][f"bo{N}"].append((float(np.mean([rg(q) for q, _ in out])), float(np.mean([u for _, u in out]))))
+    res = defaultdict(lambda: defaultdict(list)); mism = defaultdict(int); ndone = 0
+    procs = int(opt("--procs", 1))
+    if procs > 1:
+        from multiprocessing import Pool
+        pool = Pool(procs, initializer=_init); it = pool.imap_unordered(one, keys, chunksize=2)
+    else:
+        _init(); it = map(one, keys)
+    for key, r1, got in it:
+        if r1 is None: print("  incomplete", key); continue
+        pl = key[0]; cu = rel[key]
+        for m, v in r1.items(): res[pl][m] += v
         if key in cho:
             r = cho[key]
             for m in ("alg1", "anchored", "screen5", "screen10", "coord"):
