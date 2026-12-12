@@ -493,6 +493,23 @@ Random quarter (seed 16) of test 16 questions (a: 123 + 117; b: 191 + 169):
   c = 2 -> 48.1-61.5 runs, exact 100%. c chosen after seeing these data: not a result, a candidate for a registered test.
 osc_L is unknown before the runs, so the local bound explains why screening works; it is not a stopping rule.
 
+## 10u. Why the line-network age rule gives too little access band (12 Dec; paper prop:line; check_line_rule.py)
+Line rule: beta_L = argmin 1/C_1 + 1/c (Yates TIT 2020; Abd-Elmagid-Dhillon TVT 2019). Equal territories, (A1)-(A3),
+J_c = kappa_0/f, chunk b fixed: J_c' = W b A (1/C_1)', R' = W b q (1/c)', with
+  A = (1 + b') a Abar / (f b)   (access amplification; Abar = J_c/W, a = Lambda/K)
+  q = (c^2/b) |dE[D]/dc|          (delivery amplification)
+At beta_L (1/C_1)' = -(1/c)', so J'(beta_L) = W b (q - A)(1/c)': for quasiconvex J, beta* > beta_L iff q < A
+(beta* < beta_L iff q > A). A >= (1 + b') M/(2Kf) >= M/(2K) when each visit drains the backlog since the previous one
+(equality for periodic visits; the model's chunk b = 2 lambda J_c/W gives equality). M/D/1 long sortie:
+q = 1 + rho(2 - rho)/(2(1 - rho)^2) = (1 + u^2)/(2u^2), u = 1 - rho, so q < A iff rho < 1 - (2A - 1)^(-1/2). Fluid:
+q = 0 below saturation, T a/(2 b rho^2) above. Chunk varying with beta only strengthens beta* > beta_L for these delays.
+Post hoc, tests 14-16 (4800 configurations, K0, q from the capped RBM delay eq. dk by central difference, checked
+against both closed forms in their limits): A median 14.1-32.0, min 6.5; q/A max 0.54 -> beta* > beta_L predicted
+everywhere; simulated best split at K0: above 4732, equal 59, below 9. Closed-form q (M/D/1 / fluid) predicts below
+in 283 configurations, all with rho 0.82-0.99 and b/(cT) 0.054-0.904, and in 280 of them the best split is above:
+the long-sortie M/D/1 overstates q near saturation when a chunk is a sizeable part of a sortie's backhaul. The
+capped delay is needed there (the same lesson as the failure of Corollary cor:sat).
+
 ## 11. Limits
 C4 / cluster patrol only (both territorial); one simulator; synthetic layouts; free-space or Al-Hourani average excess loss on the backhaul (no fading) with a 10 m mast;
 equal-share FDMA scheduler (age-weighted concurrent shares under test, post hoc); backhaul-unaware planners; no buffer limit at the UAV; the
