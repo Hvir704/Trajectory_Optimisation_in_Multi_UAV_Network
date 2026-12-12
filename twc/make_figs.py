@@ -137,6 +137,64 @@ def f4_delay_model():
     save(fig, "F4_delay_model")
 
 
+def f4_delay_model_sim2():
+    """Fig. F4 with both implementations of the delivery layer: the same 748 test-4 collection runs (C4, seed 115),
+    re-run with the trace on (twc/sim2/fig4_sim2.py); simulated penalty J_relay - J_collect from SIM2 (filled) and
+    from simulator 1 with its 2 s step (open); model = delay_rbm.relay_term_rbm at the simulated collection age, as in
+    f4_delay_model. Points with a SIM2 penalty below 1% of the largest are left out."""
+    import heldout3_delivery as h3
+    from delay_rbm import relay_term_rbm
+    from theory_v3 import field
+    path = os.path.join(HERE, "sim2", "fig4_sim2_runs.csv")
+    EM = {(l, M): e for l, M, e in h3.CELLS}; rows = list(csv.DictReader(open(path, newline=""))); fc = {}
+    col = {(r["sim"], r["layout"], r["M"], r["K"], r["C1"]): float(r["J_del"]) for r in rows if r["mode"] == "collect"}
+    pen = {}
+    for r in rows:
+        if r["mode"] != "relay": continue
+        k = (r["layout"], r["M"], r["K"], r["C1"], r["Wb"], r["snr1km_db"])
+        pen.setdefault(k, {})[r["sim"]] = float(r["J_del"]) - col[(r["sim"], r["layout"], r["M"], r["K"], r["C1"])]
+    P1, P2, Q = [], [], []
+    for (lay, M, K, c1s, Wb, snr), d in sorted(pen.items()):
+        if "sim1" not in d or "sim2" not in d: continue
+        M, K, cap1, Wb, snr = int(M), int(K), float(c1s), float(Wb), float(snr)
+        Wt = beta = None
+        for w in h3.WTS:
+            for b in h3.BETAS:
+                if abs(h3.c1_of(w, b) - cap1) / cap1 <= 1e-6: Wt, beta = w, b
+        if (lay, M) not in fc: fc[(lay, M)] = field(lay, M, EM[(lay, M)], 12600.0, 115)
+        p, F = fc[(lay, M)]; gb = min(h3.GBS, key=lambda g: abs(math.log10(g) - math.log10(10 ** (snr / 10) * Wb)))
+        Jc = col.get(("sim2", lay, str(M), str(K), c1s))
+        if Jc is None: continue
+        P1.append(d["sim1"]); P2.append(d["sim2"])
+        Q.append(relay_term_rbm(p, F, K, cap1, 1.0, Jc, Wb, gb, "fs"))
+    P1, P2, Q = np.array(P1), np.array(P2), np.array(Q); m = P2 > 0.01 * P2.max()
+    r2 = np.corrcoef(np.log(Q[m]), np.log(P2[m]))[0, 1]; big = P2 > 0.1 * P2.max()
+    rb = np.corrcoef(np.log(Q[big]), np.log(P2[big]))[0, 1]
+    m1 = m & (P1 > 0); r1 = np.corrcoef(np.log(Q[m1]), np.log(P1[m1]))[0, 1]
+    fig, ax = plt.subplots(figsize=(W1 * 0.8, 2.4)); style(ax)
+    ax.scatter(P1[m1], Q[m1], s=7, facecolors="none", edgecolors="#8a8a8a", linewidth=0.4, alpha=0.6, label="2 s step")
+    ax.scatter(P2[m], Q[m], s=6, color=C1, alpha=0.55, edgecolor="none", label="event-driven")
+    lo = min(P2[m].min(), P1[m1].min(), Q[m].min()) * 0.7; hi = max(P2[m].max(), P1[m1].max(), Q[m].max()) * 1.3
+    ax.plot([lo, hi], [lo, hi], color=INK2, lw=0.8, ls=":"); ax.set_xscale("log"); ax.set_yscale("log")
+    ax.set_xlim(lo, hi); ax.set_ylim(lo, hi)
+    ax.text(0.97, 0.04, f"event-driven, all {m.sum()}: r = {r2:.2f}, ratio {np.median(Q[m] / P2[m]):.2f}\n"
+            f"largest {big.sum()}: r = {rb:.2f}, ratio {np.median(Q[big] / P2[big]):.2f}\n"
+            f"2 s step, all {m1.sum()}: r = {r1:.2f}, ratio {np.median(Q[m1] / P1[m1]):.2f}",
+            transform=ax.transAxes, ha="right", va="bottom", fontsize=6.0)
+    ax.legend(loc="upper left", fontsize=6.0, frameon=False)
+    ax.set_xlabel("simulated delivery penalty"); ax.set_ylabel("RBM model")
+    save(fig, "F4_delay_model")
+    small = m & (P2 < 0.1 * P2.max())
+    out = [f"F4 (SIM2): points {m.sum()} (penalty >= 1% of max), r {r2:.3f}, median model/sim {np.median(Q[m] / P2[m]):.3f}",
+           f"largest (>= 10% of max) {big.sum()}: r {rb:.3f}, median ratio {np.median(Q[big] / P2[big]):.3f}",
+           f"small (1-10% of max) {small.sum()}: median ratio {np.median(Q[small] / P2[small]):.3f}, 90th pct {np.quantile(Q[small] / P2[small], .9):.2f}",
+           f"simulator 1 (2 s step), same points with positive penalty {m1.sum()}: r {r1:.3f}, median ratio {np.median(Q[m1] / P1[m1]):.3f}",
+           f"simulator 1 / SIM2 penalty: median {np.median(P1[m1] / P2[m1]):.3f}, max {np.max(P1[m1] / P2[m1]):.2f}",
+           f"small: model/sim < 0.5 in {100 * np.mean(Q[small] / P2[small] < 0.5):.1f}%, > 2 in {100 * np.mean(Q[small] / P2[small] > 2):.1f}%, "
+           f"min {np.min(Q[small] / P2[small]):.3f}, max {np.max(Q[small] / P2[small]):.2f}"]
+    open(os.path.join(HERE, "paper", "F4_numbers.txt"), "w").write("\n".join(out) + "\n"); print("\n".join(out))
+
+
 def f5_separability():
     """Fleet size by collection age at beta* vs the delivered-age optimum K* (test 7, twc/heldout7_delivery_runs.csv,
     both planners); point area = number of configurations."""
@@ -159,6 +217,6 @@ def f5_separability():
 
 if __name__ == "__main__":
     only = sys.argv[1:]
-    for f in (f1_surface, f2_beta_star, f3_regret_cdf, f4_delay_model, f5_separability):
+    for f in (f1_surface, f2_beta_star, f3_regret_cdf, f4_delay_model, f4_delay_model_sim2, f5_separability):
         if only and f.__name__ not in only: continue
         f(); print("done", f.__name__, flush=True)

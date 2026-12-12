@@ -1,0 +1,6 @@
+F4 (SIM2): points 781 (penalty >= 1% of max), r 0.843, median model/sim 1.118
+largest (>= 10% of max) 370: r 0.756, median ratio 1.113
+small (1-10% of max) 411: median ratio 1.157, 90th pct 4.84
+simulator 1 (2 s step), same points with positive penalty 781: r 0.839, median ratio 1.110
+simulator 1 / SIM2 penalty: median 1.008, max 1.38
+small: model/sim < 0.5 in 19.7%, > 2 in 33.3%, min 0.168, max 20.27
