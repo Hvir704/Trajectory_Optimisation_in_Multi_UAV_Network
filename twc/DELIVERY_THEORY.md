@@ -477,6 +477,21 @@ immediate (W. Xu et al., IEEE/ACM ToN 30(2):812-825, 2022, 4-approximation; INFO
 multi-UAV AoI collection with offloading time in the age but no shared backhaul (X. Gao, X. Zhu, L. Zhai, IEEE TWC
 22(8):5185-5197, 2023). Neither has a fleet rule that can be run on our grid without inventing a delay bound, so they
 enter related work, not the baseline table; K_c is their closest runnable analogue and is what the rows above use.
+Direction of the fleet error: in the 198 configurations where best+Kc costs > 2%, the collection fleet is at or below
+the best fleet at that split in every one (below in 0-79% by block, above in 0%), as K* >= K_c predicts.
+
+## 10t. Screening is certified by the model's local error, not its global error (12 Dec; certified_screen.py; post hoc)
+With x_hat = argmin_X J_hat and L = {x: J(x) <= J(x_hat)} (contains x*): J_hat(x*) = J(x*) + e(x*) <= J(x_hat) + e(x*)
+= min J_hat + e(x*) - e(x_hat) <= min J_hat + osc_L(e). So simulating {J_hat <= min J_hat + osc_L(e)} finds x* exactly.
+Random quarter (seed 16) of test 16 questions (a: 123 + 117; b: 191 + 169):
+- global osc(e)/J*: median 6.7-27.9 (90th pct 55-84); the model is far off at the poor corners of the grid. The
+  certificate with the global spread is vacuous: 104-112 of 113-127 grid points.
+- local osc_L(e)/J*: median 0.011-0.049 (90th pct 0.096-0.194); certified set with the line beta = 0.9: 16.2-22.2
+  points (screen-10: 21.3-22.7 runs). Regret 0 in every question, as the bound requires.
+- anchor-line estimate osc_A (spread of e on beta = 0.9): median 0.17-0.26 of J*; never >= the global spread.
+  Adaptive threshold min J_hat + c osc_A: c = 1 -> 32.7-46.0 runs, exact optimum 98.4-100%, max regret 7.88% (16a cyc);
+  c = 2 -> 48.1-61.5 runs, exact 100%. c chosen after seeing these data: not a result, a candidate for a registered test.
+osc_L is unknown before the runs, so the local bound explains why screening works; it is not a stopping rule.
 
 ## 11. Limits
 C4 / cluster patrol only (both territorial); one simulator; synthetic layouts; free-space or Al-Hourani average excess loss on the backhaul (no fading) with a 10 m mast;

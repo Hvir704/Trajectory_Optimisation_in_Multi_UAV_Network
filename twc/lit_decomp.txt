@@ -9,6 +9,7 @@ Literature split rules: split error against fleet error, post hoc. Mean regret %
    tvt       +Kc mean   12.49% max   65.4% >2%  65.8% | +K* mean   10.96% max   65.4% >2%  52.1%
    best+Kc       mean    0.72% max   12.5% >2%  11.7%
    b*+Kc         mean    1.16% max   19.8% >2%  16.5%
+   best+Kc > 2% in 56 configurations: collection fleet below the best fleet at that split in 78.6%, above in 0.0%
 == test14 cyc: 480 configurations; collection fleet below the optimal fleet at beta* in 11.7%
    aoi_line  +Kc mean   45.70% max  392.6% >2%  93.8% | +K* mean   44.83% max  392.6% >2%  93.1%
    aoi_line1 +Kc mean   21.47% max  392.6% >2%  74.4% | +K* mean   20.75% max  392.6% >2%  74.0%
@@ -19,6 +20,7 @@ Literature split rules: split error against fleet error, post hoc. Mean regret %
    tvt       +Kc mean   12.88% max   60.7% >2%  67.1% | +K* mean   12.18% max   60.5% >2%  60.6%
    best+Kc       mean    0.34% max   10.7% >2%   6.0%
    b*+Kc         mean    0.68% max   37.9% >2%   8.1%
+   best+Kc > 2% in 29 configurations: collection fleet below the best fleet at that split in 51.7%, above in 0.0%
 == test15 cluster_patrol: 720 configurations; collection fleet below the optimal fleet at beta* in 4.0%
    aoi_line  +Kc mean   17.40% max  100.1% >2%  83.8% | +K* mean   17.06% max  100.1% >2%  83.8%
    aoi_line1 +Kc mean    7.20% max   65.6% >2%  50.1% | +K* mean    6.73% max   61.5% >2%  49.9%
@@ -29,6 +31,7 @@ Literature split rules: split error against fleet error, post hoc. Mean regret %
    tvt       +Kc mean   17.29% max   70.6% >2%  81.4% | +K* mean   16.33% max   70.6% >2%  80.3%
    best+Kc       mean    0.09% max    7.0% >2%   1.8%
    b*+Kc         mean    0.22% max   10.8% >2%   3.3%
+   best+Kc > 2% in 13 configurations: collection fleet below the best fleet at that split in 61.5%, above in 0.0%
 == test15 cyc: 720 configurations; collection fleet below the optimal fleet at beta* in 6.8%
    aoi_line  +Kc mean   17.91% max  114.9% >2%  84.2% | +K* mean   17.40% max  106.0% >2%  83.2%
    aoi_line1 +Kc mean    8.67% max   67.5% >2%  57.2% | +K* mean    8.19% max   64.6% >2%  56.2%
@@ -39,6 +42,7 @@ Literature split rules: split error against fleet error, post hoc. Mean regret %
    tvt       +Kc mean   19.80% max   70.5% >2%  86.9% | +K* mean   19.15% max   69.3% >2%  85.8%
    best+Kc       mean    0.11% max   10.1% >2%   1.2%
    b*+Kc         mean    0.25% max   11.2% >2%   4.7%
+   best+Kc > 2% in 9 configurations: collection fleet below the best fleet at that split in 22.2%, above in 0.0%
 == test16a cluster_patrol: 480 configurations; collection fleet below the optimal fleet at beta* in 17.7%
    aoi_line  +Kc mean   44.15% max  377.0% >2%  89.6% | +K* mean   43.20% max  376.4% >2%  89.2%
    aoi_line1 +Kc mean   19.36% max  377.0% >2%  62.9% | +K* mean   18.44% max  376.4% >2%  60.8%
@@ -49,6 +53,7 @@ Literature split rules: split error against fleet error, post hoc. Mean regret %
    tvt       +Kc mean   12.45% max   66.5% >2%  65.0% | +K* mean   10.41% max   50.9% >2%  52.9%
    best+Kc       mean    0.68% max   19.4% >2%   9.6%
    b*+Kc         mean    0.98% max   20.0% >2%  11.9%
+   best+Kc > 2% in 46 configurations: collection fleet below the best fleet at that split in 71.7%, above in 0.0%
 == test16a cyc: 480 configurations; collection fleet below the optimal fleet at beta* in 13.8%
    aoi_line  +Kc mean   42.71% max  396.9% >2%  90.6% | +K* mean   41.89% max  395.5% >2%  90.4%
    aoi_line1 +Kc mean   19.55% max  396.9% >2%  67.9% | +K* mean   18.56% max  395.5% >2%  66.2%
@@ -59,6 +64,7 @@ Literature split rules: split error against fleet error, post hoc. Mean regret %
    tvt       +Kc mean   13.55% max   73.1% >2%  69.8% | +K* mean   11.66% max   54.2% >2%  63.1%
    best+Kc       mean    0.49% max   22.0% >2%   6.2%
    b*+Kc         mean    1.00% max   27.9% >2%  11.0%
+   best+Kc > 2% in 30 configurations: collection fleet below the best fleet at that split in 73.3%, above in 0.0%
 == test16b cluster_patrol: 720 configurations; collection fleet below the optimal fleet at beta* in 2.8%
    aoi_line  +Kc mean   17.87% max   97.1% >2%  87.1% | +K* mean   17.66% max   97.1% >2%  86.9%
    aoi_line1 +Kc mean    7.21% max   64.2% >2%  51.1% | +K* mean    6.80% max   58.7% >2%  50.8%
@@ -69,6 +75,7 @@ Literature split rules: split error against fleet error, post hoc. Mean regret %
    tvt       +Kc mean   17.22% max   68.7% >2%  80.1% | +K* mean   16.38% max   68.7% >2%  79.4%
    best+Kc       mean    0.03% max    3.0% >2%   0.3%
    b*+Kc         mean    0.15% max    9.7% >2%   1.7%
+   best+Kc > 2% in 2 configurations: collection fleet below the best fleet at that split in 0.0%, above in 0.0%
 == test16b cyc: 720 configurations; collection fleet below the optimal fleet at beta* in 5.6%
    aoi_line  +Kc mean   17.43% max  105.7% >2%  87.5% | +K* mean   17.07% max  105.7% >2%  86.9%
    aoi_line1 +Kc mean    8.23% max   71.1% >2%  59.2% | +K* mean    7.74% max   71.1% >2%  57.8%
@@ -79,3 +86,4 @@ Literature split rules: split error against fleet error, post hoc. Mean regret %
    tvt       +Kc mean   19.23% max   72.7% >2%  86.9% | +K* mean   18.41% max   70.4% >2%  85.7%
    best+Kc       mean    0.11% max    5.4% >2%   1.8%
    b*+Kc         mean    0.32% max   17.5% >2%   4.2%
+   best+Kc > 2% in 13 configurations: collection fleet below the best fleet at that split in 23.1%, above in 0.0%

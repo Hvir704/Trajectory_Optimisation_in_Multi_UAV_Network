@@ -1,0 +1,17 @@
+Certified screening, test 16b, random quarter of the design questions (seed 16), post hoc
+== cluster_patrol: 191 questions, grid 127.4 points
+   osc(e)/J*: median 6.745, 90th pct 73.240; anchor-line estimate osc_A/J*: median 0.253; osc_A >= osc in 0.0%
+   oracle set (J_hat <= min + osc): runs 111.8 (median 98), regret max 0.000% (theorem: 0)
+   local oscillation osc_L(e)/J* over {J <= J(x_hat)}: median 0.026, 90th pct 0.124; local oracle set (J_hat <= min + osc_L, plus A): runs 20.8 (median 19), regret max 0.000% (theorem: 0)
+   adaptive c=1: runs 44.8 (median 32, max 123); regret mean 0.000%, max 0.00%, exact optimum 100.0%
+   adaptive c=2: runs 58.7 (median 43, max 141); regret mean 0.000%, max 0.00%, exact optimum 100.0%
+   adaptive c=3: runs 69.3 (median 53, max 153); regret mean 0.000%, max 0.00%, exact optimum 100.0%
+   screen-10: runs 22.7; regret mean 0.012%, max 2.23%, exact optimum 99.0%
+== cyc: 169 questions, grid 126.2 points
+   osc(e)/J*: median 7.548, 90th pct 84.332; anchor-line estimate osc_A/J*: median 0.256; osc_A >= osc in 0.0%
+   oracle set (J_hat <= min + osc): runs 112.1 (median 89), regret max 0.000% (theorem: 0)
+   local oscillation osc_L(e)/J* over {J <= J(x_hat)}: median 0.049, 90th pct 0.194; local oracle set (J_hat <= min + osc_L, plus A): runs 22.2 (median 21), regret max 0.000% (theorem: 0)
+   adaptive c=1: runs 46.0 (median 39, max 135); regret mean 0.000%, max 0.00%, exact optimum 100.0%
+   adaptive c=2: runs 61.5 (median 59, max 151); regret mean 0.000%, max 0.00%, exact optimum 100.0%
+   adaptive c=3: runs 70.8 (median 74, max 153); regret mean 0.000%, max 0.00%, exact optimum 100.0%
+   screen-10: runs 22.6; regret mean 0.084%, max 4.17%, exact optimum 93.5%

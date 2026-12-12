@@ -44,6 +44,8 @@ def main():
                 R[r + "+Kc"].append(cu[(b, kc(b))] / best - 1); R[r + "+K*"].append(cu[(b, ks(b))] / best - 1)
             fl = {b: cu[(b, kc(b))] for b in B}
             R["best+Kc"].append(min(fl.values()) / best - 1)
+            bh = min(B, key=lambda b: (fl[b], b))
+            R["fail_small"].append((fl[bh] / best - 1 > .02, kc(bh) < ks(bh), kc(bh) > ks(bh)))
             bstar = min(cu, key=cu.get)[0]; R["b*+Kc"].append(fl[bstar] / best - 1)
             R["Kc<K*"].append(float(kc(bstar) < min(cu, key=cu.get)[1]))
     L = ["Literature split rules: split error against fleet error, post hoc. Mean regret % (max, share > 2%)."]
@@ -56,6 +58,9 @@ def main():
                      f"+K* mean {100*o.mean():7.2f}% max {100*o.max():6.1f}% >2% {100*np.mean(o > .02):5.1f}%")
         for r in ("best+Kc", "b*+Kc"):
             a = np.array(R[r]); L.append(f"   {r:9s}     mean {100*a.mean():7.2f}% max {100*a.max():6.1f}% >2% {100*np.mean(a > .02):5.1f}%")
+        fs = np.array(R["fail_small"], dtype=bool); nf = int(fs[:, 0].sum())
+        if nf: L.append(f"   best+Kc > 2% in {nf} configurations: collection fleet below the best fleet at that split in "
+                        f"{100*fs[fs[:, 0], 1].mean():.1f}%, above in {100*fs[fs[:, 0], 2].mean():.1f}%")
     open(os.path.join(HERE, "lit_decomp.txt"), "w").write("\n".join(L) + "\n"); print("\n".join(L))
 
 
