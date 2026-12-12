@@ -24,7 +24,8 @@ def export(outdir, pl, lay, M, E, K, seed, C1, cfgs):
         box["sim"] = sim
     run_grid._SIM_HOOK = hook
     t0 = time.time()
-    row = run_grid.one((lay, M, E, K, seed, "exclude", "launch", 0, 0.0, "prior", 0.0, pl, 12600.0, 43200.0, 1200))
+    from delivery_runner_real import side
+    row = run_grid.one((lay, M, E, K, seed, "exclude", "launch", 0, 0.0, "prior", 0.0, pl, side(lay), 43200.0, 1200))
     sim = box["sim"]; p = sim.p; F = sim.field; tr, recs = sim.trace, sim.records
     w, Tb, T = F.wi_base, p.T_burnin, p.T_horizon
     tag = tag_of(pl, lay, M, E, K, seed, C1); os.makedirs(outdir, exist_ok=True)

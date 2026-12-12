@@ -1,0 +1,15 @@
+cluster_patrol_core_200_3e+06_32_1_5482892.4: J_c = 775322; penalty = J - J_c; busy = backhaul busy fraction
+cfg Wb=500000 snr1km=3.01 dB fs: SIM2 penalty 8533.98 busy 0.9387
+   sim1 dt=2     penalty 10801.1 (x1.266 of SIM2) busy 0.9839  J diff +0.289%
+   sim1 dt=1     penalty 9669.93 (x1.133 of SIM2) busy 0.9674  J diff +0.145%
+   sim1 dt=0.5   penalty 9107.11 (x1.067 of SIM2) busy 0.9544  J diff +0.073%
+   sim1 dt=0.25  penalty 8819.49 (x1.033 of SIM2) busy 0.9460  J diff +0.036%
+   sim1 dt=0.1   penalty 8649.2 (x1.014 of SIM2) busy 0.9406  J diff +0.015%
+   sim1 dt=0.05  penalty 8590.76 (x1.007 of SIM2) busy 0.9386  J diff +0.007%
+cfg Wb=500000 snr1km=43.01 dB fs: SIM2 penalty 554.247 busy 0.1451
+   sim1 dt=2     penalty 2038.5 (x3.678 of SIM2) busy 0.8692  J diff +0.191%
+   sim1 dt=1     penalty 1280.27 (x2.310 of SIM2) busy 0.6413  J diff +0.094%
+   sim1 dt=0.5   penalty 899.949 (x1.624 of SIM2) busy 0.4123  J diff +0.045%
+   sim1 dt=0.25  penalty 715.391 (x1.291 of SIM2) busy 0.2613  J diff +0.021%
+   sim1 dt=0.1   penalty 617.402 (x1.114 of SIM2) busy 0.1863  J diff +0.008%
+   sim1 dt=0.05  penalty 585.231 (x1.056 of SIM2) busy 0.1660  J diff +0.004%

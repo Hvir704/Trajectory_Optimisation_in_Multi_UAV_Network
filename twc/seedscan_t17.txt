@@ -1,0 +1,4 @@
+Seed scan for held-out test 17 (12 Dec 2026): python twc/seedscan.py 246-255 after git fetch
+9 refs, 271 CSV blobs, 192 with a seed column; 246-255 all free.
+Release paper-v3 asset results_v2.zip (sha256 67d65714e4230f21...): 88 CSV files with a seed column; seeds 246-255: none.
+Test 17 uses 246 (part a) and 247 (part b).
