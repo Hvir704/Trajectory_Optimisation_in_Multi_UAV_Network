@@ -1,0 +1,76 @@
+Line-network split rule against the optimal split (prop:line), post hoc. A = access amplification at beta_L, q = delivery amplification; predicted beta* > beta_L when q < A.
+== test14 cluster_patrol: 480 configurations; mean beta_L 0.23
+   A: median 32.0 (min 11.6); rho at beta_L: median 0.65, saturated (rho >= 1) 43.8%
+   predicted beta* > beta_L (q < A): 98.8%; simple sufficient condition rho < 1 - (M/K0 - 1)^(-1/2): 53.8%
+   simulated: beta* > beta_L 99.2%, = 0.6%, < 0.2%
+   predicted up: beta* > beta_L in 99.2% of 474, beta* < beta_L in 0.2%; predicted down (6): beta* < beta_L in 0.0%, > in 100.0%
+   stochastic delay (eq. dk) for q: predicted up 480: beta*(K0) > beta_L 479, < 0; predicted down 0: beta*(K0) < beta_L 0, > 0; q_rbm / A median 0.037, max 0.48
+   closed-form q > A (M/D/1 below saturation, fluid above) (6): rho median 0.94 (range 0.87-0.99); b/(cT) median 0.126 (range 0.105-0.146); q_closed/A median 6.74, q_rbm/A median 0.08
+   b/(cT) at beta_L: median 0.061, 90th pct 18.103
+   at the fixed fleet K0 (480 configurations with the full split line at K0): predicted up 474: beta*(K0) > beta_L 473, < 0; predicted down 6: beta*(K0) < beta_L 0, > 6
+== test14 cyc: 480 configurations; mean beta_L 0.23
+   A: median 31.6 (min 12.5); rho at beta_L: median 0.65, saturated (rho >= 1) 42.7%
+   predicted beta* > beta_L (q < A): 98.3%; simple sufficient condition rho < 1 - (M/K0 - 1)^(-1/2): 54.0%
+   simulated: beta* > beta_L 98.3%, = 0.8%, < 0.8%
+   predicted up: beta* > beta_L in 98.3% of 472, beta* < beta_L in 0.8%; predicted down (8): beta* < beta_L in 0.0%, > in 100.0%
+   stochastic delay (eq. dk) for q: predicted up 480: beta*(K0) > beta_L 472, < 4; predicted down 0: beta*(K0) < beta_L 0, > 0; q_rbm / A median 0.038, max 0.53
+   closed-form q > A (M/D/1 below saturation, fluid above) (8): rho median 0.98 (range 0.84-0.99); b/(cT) median 0.108 (range 0.054-0.242); q_closed/A median 22.11, q_rbm/A median 0.07
+   b/(cT) at beta_L: median 0.055, 90th pct 18.422
+   at the fixed fleet K0 (480 configurations with the full split line at K0): predicted up 472: beta*(K0) > beta_L 464, < 4; predicted down 8: beta*(K0) < beta_L 0, > 8
+== test15 cluster_patrol: 720 configurations; mean beta_L 0.21
+   A: median 14.3 (min 6.6); rho at beta_L: median 0.42, saturated (rho >= 1) 25.0%
+   predicted beta* > beta_L (q < A): 91.7%; simple sufficient condition rho < 1 - (M/K0 - 1)^(-1/2): 62.5%
+   simulated: beta* > beta_L 99.0%, = 1.0%, < 0.0%
+   predicted up: beta* > beta_L in 98.9% of 660, beta* < beta_L in 0.0%; predicted down (60): beta* < beta_L in 0.0%, > in 100.0%
+   stochastic delay (eq. dk) for q: predicted up 720: beta*(K0) > beta_L 713, < 0; predicted down 0: beta*(K0) < beta_L 0, > 0; q_rbm / A median 0.097, max 0.44
+   closed-form q > A (M/D/1 below saturation, fluid above) (60): rho median 0.90 (range 0.86-0.95); b/(cT) median 0.105 (range 0.068-0.131); q_closed/A median 3.56, q_rbm/A median 0.28
+   b/(cT) at beta_L: median 0.045, 90th pct 0.305
+   at the fixed fleet K0 (720 configurations with the full split line at K0): predicted up 660: beta*(K0) > beta_L 653, < 0; predicted down 60: beta*(K0) < beta_L 0, > 60
+== test15 cyc: 720 configurations; mean beta_L 0.22
+   A: median 14.1 (min 6.6); rho at beta_L: median 0.42, saturated (rho >= 1) 25.0%
+   predicted beta* > beta_L (q < A): 91.7%; simple sufficient condition rho < 1 - (M/K0 - 1)^(-1/2): 62.5%
+   simulated: beta* > beta_L 97.2%, = 2.8%, < 0.0%
+   predicted up: beta* > beta_L in 97.0% of 660, beta* < beta_L in 0.0%; predicted down (60): beta* < beta_L in 0.0%, > in 100.0%
+   stochastic delay (eq. dk) for q: predicted up 720: beta*(K0) > beta_L 700, < 0; predicted down 0: beta*(K0) < beta_L 0, > 0; q_rbm / A median 0.102, max 0.47
+   closed-form q > A (M/D/1 below saturation, fluid above) (60): rho median 0.89 (range 0.86-0.95); b/(cT) median 0.091 (range 0.068-0.141); q_closed/A median 3.44, q_rbm/A median 0.31
+   b/(cT) at beta_L: median 0.038, 90th pct 0.240
+   at the fixed fleet K0 (720 configurations with the full split line at K0): predicted up 660: beta*(K0) > beta_L 643, < 0; predicted down 60: beta*(K0) < beta_L 0, > 57
+== test16a cluster_patrol: 480 configurations; mean beta_L 0.22
+   A: median 31.1 (min 10.6); rho at beta_L: median 0.64, saturated (rho >= 1) 41.2%
+   predicted beta* > beta_L (q < A): 96.7%; simple sufficient condition rho < 1 - (M/K0 - 1)^(-1/2): 54.8%
+   simulated: beta* > beta_L 98.8%, = 0.2%, < 1.0%
+   predicted up: beta* > beta_L in 98.7% of 464, beta* < beta_L in 1.1%; predicted down (16): beta* < beta_L in 0.0%, > in 100.0%
+   stochastic delay (eq. dk) for q: predicted up 480: beta*(K0) > beta_L 472, < 5; predicted down 0: beta*(K0) < beta_L 0, > 0; q_rbm / A median 0.036, max 0.46
+   closed-form q > A (M/D/1 below saturation, fluid above) (16): rho median 0.88 (range 0.82-0.99); b/(cT) median 0.138 (range 0.079-0.273); q_closed/A median 1.94, q_rbm/A median 0.09
+   b/(cT) at beta_L: median 0.067, 90th pct 18.163
+   at the fixed fleet K0 (480 configurations with the full split line at K0): predicted up 464: beta*(K0) > beta_L 456, < 5; predicted down 16: beta*(K0) < beta_L 0, > 16
+== test16a cyc: 480 configurations; mean beta_L 0.22
+   A: median 31.0 (min 11.3); rho at beta_L: median 0.64, saturated (rho >= 1) 41.7%
+   predicted beta* > beta_L (q < A): 97.3%; simple sufficient condition rho < 1 - (M/K0 - 1)^(-1/2): 54.6%
+   simulated: beta* > beta_L 99.2%, = 0.6%, < 0.2%
+   predicted up: beta* > beta_L in 99.1% of 467, beta* < beta_L in 0.2%; predicted down (13): beta* < beta_L in 0.0%, > in 100.0%
+   stochastic delay (eq. dk) for q: predicted up 480: beta*(K0) > beta_L 477, < 0; predicted down 0: beta*(K0) < beta_L 0, > 0; q_rbm / A median 0.037, max 0.54
+   closed-form q > A (M/D/1 below saturation, fluid above) (13): rho median 0.95 (range 0.83-0.99); b/(cT) median 0.109 (range 0.064-0.904); q_closed/A median 7.96, q_rbm/A median 0.09
+   b/(cT) at beta_L: median 0.063, 90th pct 17.770
+   at the fixed fleet K0 (480 configurations with the full split line at K0): predicted up 467: beta*(K0) > beta_L 464, < 0; predicted down 13: beta*(K0) < beta_L 0, > 13
+== test16b cluster_patrol: 720 configurations; mean beta_L 0.21
+   A: median 14.2 (min 6.5); rho at beta_L: median 0.42, saturated (rho >= 1) 25.0%
+   predicted beta* > beta_L (q < A): 91.7%; simple sufficient condition rho < 1 - (M/K0 - 1)^(-1/2): 62.5%
+   simulated: beta* > beta_L 99.6%, = 0.4%, < 0.0%
+   predicted up: beta* > beta_L in 99.5% of 660, beta* < beta_L in 0.0%; predicted down (60): beta* < beta_L in 0.0%, > in 100.0%
+   stochastic delay (eq. dk) for q: predicted up 720: beta*(K0) > beta_L 715, < 0; predicted down 0: beta*(K0) < beta_L 0, > 0; q_rbm / A median 0.095, max 0.49
+   closed-form q > A (M/D/1 below saturation, fluid above) (60): rho median 0.89 (range 0.86-0.95); b/(cT) median 0.104 (range 0.067-0.183); q_closed/A median 3.56, q_rbm/A median 0.29
+   b/(cT) at beta_L: median 0.044, 90th pct 0.279
+   at the fixed fleet K0 (720 configurations with the full split line at K0): predicted up 660: beta*(K0) > beta_L 655, < 0; predicted down 60: beta*(K0) < beta_L 0, > 60
+== test16b cyc: 720 configurations; mean beta_L 0.21
+   A: median 14.4 (min 6.5); rho at beta_L: median 0.42, saturated (rho >= 1) 25.0%
+   predicted beta* > beta_L (q < A): 91.7%; simple sufficient condition rho < 1 - (M/K0 - 1)^(-1/2): 62.5%
+   simulated: beta* > beta_L 97.2%, = 2.8%, < 0.0%
+   predicted up: beta* > beta_L in 97.0% of 660, beta* < beta_L in 0.0%; predicted down (60): beta* < beta_L in 0.0%, > in 100.0%
+   stochastic delay (eq. dk) for q: predicted up 720: beta*(K0) > beta_L 704, < 0; predicted down 0: beta*(K0) < beta_L 0, > 0; q_rbm / A median 0.102, max 0.51
+   closed-form q > A (M/D/1 below saturation, fluid above) (60): rho median 0.89 (range 0.86-0.95); b/(cT) median 0.090 (range 0.060-0.157); q_closed/A median 3.56, q_rbm/A median 0.33
+   b/(cT) at beta_L: median 0.038, 90th pct 0.227
+   at the fixed fleet K0 (720 configurations with the full split line at K0): predicted up 660: beta*(K0) > beta_L 644, < 0; predicted down 60: beta*(K0) < beta_L 0, > 60
+== all: 4800 configurations; predicted up 4517 (beta* > beta_L in 4445, < in 11); predicted down 283 (beta* < beta_L in 0); simple condition holds in 2842 (beta* > beta_L in 2796, < in 11)
+== all, fixed fleet K0: 4800 configurations; predicted up 4517 (beta*(K0) > beta_L in 4452, < in 9); predicted down 283 (beta*(K0) < beta_L in 0, > in 280)
+== all, stochastic q, fixed fleet K0: predicted up 4800 (beta*(K0) > beta_L in 4732, < in 9); predicted down 0 (beta*(K0) < beta_L in 0, > in 0)
