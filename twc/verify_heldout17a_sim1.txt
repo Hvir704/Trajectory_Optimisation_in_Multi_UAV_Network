@@ -1,0 +1,35 @@
+verify test 16a: runs file heldout17a_runs_sim1.csv, seeds [246], 96 design questions
+  SEEDS OUTSIDE THE PROTOCOL: [246]
+  questions compared with the Ryzen choices file: 96; mismatched choices: {'alg1': 0, 'anchored': 0, 'screen5': 0, 'screen10': 0, 'coord': 0, 'opt': 0}
+== cluster_patrol: 48 questions
+  S1 screen-10 mean 0.10% <= 0.30%: PASS
+  S2 screen-10 mean 0.10% <= coord 0.03%: FAIL
+  S3 screen-10 max 2.7% < coord max 1.0%: FAIL
+  S4 screen-10 runs 20.7 <= 0.8 x coord runs 26.8: PASS
+  S5 coord mean 0.03% < alg1 mean 0.07%: PASS
+  S6 screen-10 mean 0.10% < bo20 mean 1.04% (own BO draws): PASS
+    alg1      mean   0.072%  max   1.84%  runs  106.7
+    anchored  mean   1.883%  max  27.26%  runs   18.8
+    tvt       mean  11.417%  max  51.87%  runs   10.7
+    screen5   mean   0.339%  max   3.36%  runs   15.7
+    screen10  mean   0.102%  max   2.69%  runs   20.7
+    coord     mean   0.035%  max   0.98%  runs   26.8
+    random40  mean   1.912%  max  11.58%  runs   40.0
+    bo20      mean   1.043%  max  10.85%  runs   20.0
+    bo40      mean   0.228%  max  10.36%  runs   40.0
+== cyc: 48 questions
+  S1 screen-10 mean 0.00% <= 0.30%: PASS
+  S2 screen-10 mean 0.00% <= coord 0.29%: PASS
+  S3 screen-10 max 0.0% < coord max 5.1%: PASS
+  S4 screen-10 runs 20.7 <= 0.8 x coord runs 26.6: PASS
+  S5 coord mean 0.29% < alg1 mean 0.18%: FAIL
+  S6 screen-10 mean 0.00% < bo20 mean 1.50% (own BO draws): PASS
+    alg1      mean   0.180%  max   3.45%  runs  106.7
+    anchored  mean   2.587%  max  20.88%  runs   18.9
+    tvt       mean  10.342%  max  51.46%  runs   10.7
+    screen5   mean   0.048%  max   1.12%  runs   15.7
+    screen10  mean   0.000%  max   0.00%  runs   20.7
+    coord     mean   0.289%  max   5.12%  runs   26.6
+    random40  mean   2.509%  max  10.56%  runs   40.0
+    bo20      mean   1.499%  max  13.11%  runs   20.0
+    bo40      mean   0.071%  max   1.45%  runs   40.0
