@@ -1,0 +1,49 @@
+Additive separability of 1/J_c in (split, fleet), post hoc on the simulated collection ages.
+== test14 cluster_patrol: 120 instances
+   K_c over the splits: constant in 41.7%; spread median 1, 90th 5, max 13
+   cost of K_c(0.9) at every split (collection age): mean over splits 2.28%; worst split per instance median 2.70%, 90th 45.69%, max 223.5%
+   cross prediction 1/J_c additive: all points median 7.24%, 90th nan%, max inf%; near-optimal median 4.16%, 90th 82.90%, max inf%
+   ratio prediction (multiplicative): all points median 3.57%, 90th 27.68%, max 826.3%; near-optimal median 3.31%, 90th 25.51%, max 337.0%
+   fleet picked from the additive prediction at each split: cost median 0.00%, 90th 6.47%, max 223.5%
+== test14 cyc: 120 instances
+   K_c over the splits: constant in 38.3%; spread median 1, 90th 2, max 15
+   cost of K_c(0.9) at every split (collection age): mean over splits 2.45%; worst split per instance median 3.91%, 90th 31.13%, max 366.6%
+   cross prediction 1/J_c additive: all points median 10.07%, 90th nan%, max inf%; near-optimal median 6.68%, 90th 67.47%, max inf%
+   ratio prediction (multiplicative): all points median 4.76%, 90th 26.65%, max 752.6%; near-optimal median 4.95%, 90th 22.21%, max 434.6%
+   fleet picked from the additive prediction at each split: cost median 0.00%, 90th 7.77%, max 366.6%
+== test15 cluster_patrol: 90 instances
+   K_c over the splits: constant in 11.1%; spread median 1, 90th 2, max 3
+   cost of K_c(0.9) at every split (collection age): mean over splits 2.05%; worst split per instance median 5.26%, 90th 28.11%, max 113.9%
+   cross prediction 1/J_c additive: all points median 4.33%, 90th 138.36%, max inf%; near-optimal median 0.68%, 90th 12.11%, max inf%
+   ratio prediction (multiplicative): all points median 2.47%, 90th 17.21%, max 170.3%; near-optimal median 0.89%, 90th 10.75%, max 139.4%
+   fleet picked from the additive prediction at each split: cost median 0.00%, 90th 6.46%, max 113.9%
+== test15 cyc: 90 instances
+   K_c over the splits: constant in 6.7%; spread median 1, 90th 2, max 3
+   cost of K_c(0.9) at every split (collection age): mean over splits 2.50%; worst split per instance median 9.10%, 90th 22.99%, max 92.4%
+   cross prediction 1/J_c additive: all points median 5.32%, 90th 298.32%, max inf%; near-optimal median 1.34%, 90th 17.02%, max inf%
+   ratio prediction (multiplicative): all points median 2.55%, 90th 20.02%, max 254.7%; near-optimal median 1.28%, 90th 14.11%, max 103.9%
+   fleet picked from the additive prediction at each split: cost median 0.00%, 90th 9.43%, max 92.4%
+== test16a cluster_patrol: 120 instances
+   K_c over the splits: constant in 37.5%; spread median 1, 90th 5, max 15
+   cost of K_c(0.9) at every split (collection age): mean over splits 1.90%; worst split per instance median 1.22%, 90th 31.85%, max 212.2%
+   cross prediction 1/J_c additive: all points median 5.92%, 90th nan%, max inf%; near-optimal median 2.13%, 90th 25.58%, max inf%
+   ratio prediction (multiplicative): all points median 3.24%, 90th 25.60%, max 983.9%; near-optimal median 1.84%, 90th 14.23%, max 400.9%
+   fleet picked from the additive prediction at each split: cost median 0.00%, 90th 5.49%, max 212.2%
+== test16a cyc: 120 instances
+   K_c over the splits: constant in 30.8%; spread median 1, 90th 8, max 19
+   cost of K_c(0.9) at every split (collection age): mean over splits 3.10%; worst split per instance median 7.40%, 90th 38.08%, max 408.1%
+   cross prediction 1/J_c additive: all points median 7.80%, 90th nan%, max inf%; near-optimal median 3.28%, 90th 34.13%, max inf%
+   ratio prediction (multiplicative): all points median 4.16%, 90th 26.96%, max 800.4%; near-optimal median 2.76%, 90th 18.79%, max 471.6%
+   fleet picked from the additive prediction at each split: cost median 0.00%, 90th 9.75%, max 408.1%
+== test16b cluster_patrol: 90 instances
+   K_c over the splits: constant in 5.6%; spread median 1, 90th 2, max 3
+   cost of K_c(0.9) at every split (collection age): mean over splits 2.38%; worst split per instance median 5.06%, 90th 26.53%, max 40.0%
+   cross prediction 1/J_c additive: all points median 4.36%, 90th 145.65%, max inf%; near-optimal median 0.91%, 90th 13.12%, max inf%
+   ratio prediction (multiplicative): all points median 2.42%, 90th 17.57%, max 182.5%; near-optimal median 1.04%, 90th 11.02%, max 73.5%
+   fleet picked from the additive prediction at each split: cost median 0.00%, 90th 8.81%, max 40.0%
+== test16b cyc: 90 instances
+   K_c over the splits: constant in 11.1%; spread median 1, 90th 2, max 2
+   cost of K_c(0.9) at every split (collection age): mean over splits 2.33%; worst split per instance median 6.67%, 90th 20.42%, max 105.7%
+   cross prediction 1/J_c additive: all points median 5.36%, 90th 210.38%, max inf%; near-optimal median 1.54%, 90th 15.36%, max inf%
+   ratio prediction (multiplicative): all points median 2.53%, 90th 18.23%, max 232.3%; near-optimal median 1.41%, 90th 12.07%, max 109.6%
+   fleet picked from the additive prediction at each split: cost median 0.00%, 90th 8.79%, max 105.7%

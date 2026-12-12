@@ -510,6 +510,25 @@ in 283 configurations, all with rho 0.82-0.99 and b/(cT) 0.054-0.904, and in 280
 the long-sortie M/D/1 overstates q near saturation when a chunk is a sizeable part of a sortie's backhaul. The
 capped delay is needed there (the same lesson as the failure of Corollary cor:sat).
 
+## 10v. Additive separability of 1/J_c: NEGATIVE (12 Dec; check_additive.py; post hoc)
+The companion paper's collection law J_c = kappa/(Phi(K) - Lambda/C_1(beta)) (theory_v3.surrogate_rule, stranding-free)
+makes 1/J_c additive in (K, beta): K_c independent of the split, whole grid from one row and one column. On the
+simulated collection ages of tests 14-16: K_c constant over the ten splits in only 5.6-41.7% of instances (spread median
+1 UAV, max 19); using K_c(0.9) at every split costs 1.9-3.1% collection age on average (worst split median 1.2-9.1%,
+tails to 408%); the additive cross prediction breaks down (1/J_c predicted negative on the hover-dominated low-split
+side; median error 4.3-10.1%). A multiplicative cross prediction fits better (median 2.4-4.8%, near-optimal 0.9-5.0%)
+but with tails to 984%. Not used in the paper. Cause (not tested further): stranding and planner re-planning at long
+hovers, which the stranding-free law leaves out.
+
+## 10w. The optimal split falls then rises with the backhaul budget (12 Dec; paper prop:gb; check_beta_gb.py)
+Fluid, equal territories, (A1)-(A3): beta* = max(beta_1(g_b), beta_F(g_b)); beta_1 (saturation boundary) increasing in
+g_b; beta_F (minimiser of the saturated branch J_c + T W (1 - c/a)/2) nonincreasing in g_b because |dc/dbeta| =
+W_t psi(x)/n with psi(x) = log2(1+x) - x/((1+x) ln 2) increasing (increasing differences, Topkis). So beta* is
+quasiconvex in g_b with its minimum where beta_F = beta_1; the limits are Corollary cor:limits.
+Simulator, tests 14-16 (1200 series, each with all else fixed): quasiconvex in 1198 (shuffled-order null 54.3%),
+strict V in 702 = 58.5% (null 22.9%), minimum at 1e6-1e8 Hz. Mean beta*: 0.74-0.79 at 1e4 (0.56-0.59 at 1e6 in the
+test-15 design) -> 0.44-0.60 -> 0.63-0.69 at 1e10. The rising branch is mostly below beta_1 (prop:below), but rises.
+
 ## 11. Limits
 C4 / cluster patrol only (both territorial); one simulator; synthetic layouts; free-space or Al-Hourani average excess loss on the backhaul (no fading) with a 10 m mast;
 equal-share FDMA scheduler (age-weighted concurrent shares under test, post hoc); backhaul-unaware planners; no buffer limit at the UAV; the

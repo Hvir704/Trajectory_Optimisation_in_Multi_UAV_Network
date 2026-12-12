@@ -1,0 +1,18 @@
+Optimal split against the backhaul budget, post hoc (simulated joint optimum).
+== test14 cluster_patrol: 120 series; mean beta* by g_b: 1e+04 0.78 1e+06 0.60 1e+08 0.63 1e+10 0.69
+   quasiconvex 120 (100.0%; shuffled 51.2%), strict V 68 (56.7%; shuffled 25.0%), nonincreasing 42, nondecreasing 17, constant 7; V minimum at 1e+06: 54, 1e+08: 14
+== test14 cyc: 120 series; mean beta* by g_b: 1e+04 0.78 1e+06 0.61 1e+08 0.60 1e+10 0.67
+   quasiconvex 120 (100.0%; shuffled 57.1%), strict V 65 (54.2%; shuffled 24.0%), nonincreasing 47, nondecreasing 16, constant 8; V minimum at 1e+06: 42, 1e+08: 23
+== test15 cluster_patrol: 180 series; mean beta* by g_b: 1e+06 0.56 1e+07 0.45 1e+08 0.50 1e+10 0.64
+   quasiconvex 180 (100.0%; shuffled 54.2%), strict V 110 (61.1%; shuffled 20.7%), nonincreasing 33, nondecreasing 60, constant 23; V minimum at 1e+07: 90, 1e+08: 20
+== test15 cyc: 180 series; mean beta* by g_b: 1e+06 0.57 1e+07 0.44 1e+08 0.53 1e+10 0.65
+   quasiconvex 178 (98.9%; shuffled 56.5%), strict V 120 (66.7%; shuffled 25.1%), nonincreasing 28, nondecreasing 46, constant 16; V minimum at 1e+07: 101, 1e+08: 19
+== test16a cluster_patrol: 120 series; mean beta* by g_b: 1e+04 0.79 1e+06 0.60 1e+08 0.59 1e+10 0.66
+   quasiconvex 120 (100.0%; shuffled 50.3%), strict V 70 (58.3%; shuffled 24.0%), nonincreasing 42, nondecreasing 17, constant 9; V minimum at 1e+06: 50, 1e+08: 20
+== test16a cyc: 120 series; mean beta* by g_b: 1e+04 0.74 1e+06 0.60 1e+08 0.60 1e+10 0.67
+   quasiconvex 120 (100.0%; shuffled 56.8%), strict V 63 (52.5%; shuffled 25.4%), nonincreasing 38, nondecreasing 26, constant 7; V minimum at 1e+06: 40, 1e+08: 23
+== test16b cluster_patrol: 180 series; mean beta* by g_b: 1e+06 0.56 1e+07 0.45 1e+08 0.51 1e+10 0.65
+   quasiconvex 180 (100.0%; shuffled 52.4%), strict V 98 (54.4%; shuffled 18.4%), nonincreasing 38, nondecreasing 74, constant 30; V minimum at 1e+07: 85, 1e+08: 13
+== test16b cyc: 180 series; mean beta* by g_b: 1e+06 0.59 1e+07 0.45 1e+08 0.52 1e+10 0.63
+   quasiconvex 180 (100.0%; shuffled 55.7%), strict V 108 (60.0%; shuffled 22.6%), nonincreasing 35, nondecreasing 56, constant 19; V minimum at 1e+07: 96, 1e+08: 12
+== all: 1200 series; quasiconvex 1198 (99.8%; shuffled 54.3%); strict V 702 (58.5%; shuffled 22.9%); constant 119
