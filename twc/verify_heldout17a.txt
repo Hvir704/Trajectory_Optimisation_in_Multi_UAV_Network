@@ -1,0 +1,5 @@
+verify test 17a: rows sim1 15104, SIM2 15104, same keys True
+A1 collect/carry max |diff| 0.00e+00: PASS
+A2 relay max 1.3479%, median 0.0434%: FAIL
+V3 cyc: 48 questions; sim1 optimum under SIM2 mean 0.0004% max 0.021% exact 97.9%; sim1 screen-10 under SIM2 mean 0.0004% max 0.021%: PASS
+V3 cluster_patrol: 48 questions; sim1 optimum under SIM2 mean 0.0000% max 0.000% exact 100.0%; sim1 screen-10 under SIM2 mean 0.1024% max 2.687%: PASS

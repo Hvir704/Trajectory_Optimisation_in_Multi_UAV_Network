@@ -1,0 +1,26 @@
+TWC held-out test 17a: seeds [246], cells [('paper', 100, 1500000.0), ('ring', 100, 1500000.0), ('core', 100, 1500000.0)]; g_a [100000000.0, 1000000000.0]; g_b [10000.0, 1000000.0, 100000000.0, 10000000000.0]; backhaul ['fs']; W_t [200000.0, 1000000.0]; beta grid [0.1, 0.2, 0.3, 0.35, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]. Simulator 1 = delivery.py (dt 2 s); SIM2 = sim2.cpp.
+
+-- agreement on identical traces
+rows: simulator 1 15104, SIM2 15104, matched 15104
+collect: 2432 rows; J1/J2 - 1: median +0.0000%, median |.| 0.0000%, 95th |.| 0.0000%, max |.| 0.0000%, simulator 1 higher in 0.0%
+carry: 2432 rows; J1/J2 - 1: median +0.0000%, median |.| 0.0000%, 95th |.| 0.0000%, max |.| 0.0000%, simulator 1 higher in 0.0%
+relay: 10240 rows; J1/J2 - 1: median +0.0434%, median |.| 0.0434%, 95th |.| 0.5150%, max |.| 1.3479%, simulator 1 higher in 88.2%
+relay busy fraction: simulator 1 mean 0.6830, SIM2 mean 0.6097
+A1 collect and carry agree to 1e-9 in every run, every row matched: PASS
+A2 relay: max |J1/J2 - 1| 1.348% <= 1% and median 0.0434% <= 0.1%: FAIL
+
+== planner cyc
+test-16 verdicts S1-S6, simulator 1: ['PASS', 'PASS', 'PASS', 'PASS', 'FAIL', 'PASS']
+test-16 verdicts S1-S6, SIM2:        ['PASS', 'PASS', 'PASS', 'PASS', 'FAIL', 'PASS']
+V1 same S1-S6 pattern under both simulators: PASS
+V2 S1, S2, S5, S6 pass under SIM2: FAIL
+V3 under SIM2, regret of simulator 1's optimum: mean 0.000% (<= 0.10%), max 0.02%, exact 97.9%; of simulator 1's screen-10 choice: mean 0.000% (<= 0.30%), max 0.02% (48 questions): PASS
+
+== planner cluster_patrol
+test-16 verdicts S1-S6, simulator 1: ['PASS', 'FAIL', 'FAIL', 'PASS', 'PASS', 'PASS']
+test-16 verdicts S1-S6, SIM2:        ['PASS', 'FAIL', 'FAIL', 'PASS', 'PASS', 'PASS']
+V1 same S1-S6 pattern under both simulators: PASS
+V2 S1, S2, S5, S6 pass under SIM2: FAIL
+V3 under SIM2, regret of simulator 1's optimum: mean 0.000% (<= 0.10%), max 0.00%, exact 100.0%; of simulator 1's screen-10 choice: mean 0.102% (<= 0.30%), max 2.69% (48 questions): PASS
+
+-- full test-16 tables: heldout17a_sim1_score16.txt, heldout17a_sim2_score16.txt
