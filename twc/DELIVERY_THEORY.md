@@ -529,6 +529,21 @@ Simulator, tests 14-16 (1200 series, each with all else fixed): quasiconvex in 1
 strict V in 702 = 58.5% (null 22.9%), minimum at 1e6-1e8 Hz. Mean beta*: 0.74-0.79 at 1e4 (0.56-0.59 at 1e6 in the
 test-15 design) -> 0.44-0.60 -> 0.63-0.69 at 1e10. The rising branch is mostly below beta_1 (prop:below), but rises.
 
+## 10x. Second implementation of the delivery layer (SIM2) and simulator 1's time step (12 Dec; twc/sim2/)
+SIM2 (sim2.cpp, c79939b) re-implements collect, carry, relay and the age accounting from the paper text
+(SIM2_SPEC.md, interpretations I1-I7 fixed before any comparison), event-driven with adaptive Simpson quadrature of
+the rate along each trajectory segment; unit checks against closed forms all pass (unit_tests.py: single and shared
+links, fluid limit within 0.15%, moving UAV against scipy quad + brentq, carry/collect ages, urban channel).
+Same author as simulator 1, so independent implementation, not independent author.
+On identical traces: collect and carry agree to 1e-12. Relay differs through simulator 1's 2 s step, which rounds
+transmissions up to a step: dt_probe (seen seed 1, cluster patrol, core 200, K = 32): penalty ratio sim1/SIM2 at
+dt = 2, 1, 0.5, 0.25, 0.1, 0.05 s: 1.27, 1.13, 1.07, 1.03, 1.01, 1.007 (snr1km 3 dB) and 3.68, 2.31, 1.62, 1.29, 1.11,
+1.06 (43 dB); J +0.29% / +0.19% at dt = 2. The two implementations agree in the limit. The paper's sentence "a 0.25 s
+step changes the penalty by less than 0.1 point" came from probe_dt (K = 3-6, penalties 2-94% of J_c) and does not
+hold at K = 32 with strong backhaul (0.19 points). Seen-data dry run of test 17 (seed 1, C4, paper layout, 1120 relay
+rows): J1/J2 - 1 median +0.019%, max 0.187%; S1-S6 pattern identical. Registered test 17 (6158360) decides whether
+the registered results depend on the implementation.
+
 ## 11. Limits
 C4 / cluster patrol only (both territorial); one simulator; synthetic layouts; free-space or Al-Hourani average excess loss on the backhaul (no fading) with a 10 m mast;
 equal-share FDMA scheduler (age-weighted concurrent shares under test, post hoc); backhaul-unaware planners; no buffer limit at the UAV; the
