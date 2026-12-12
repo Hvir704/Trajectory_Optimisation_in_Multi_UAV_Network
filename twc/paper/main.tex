@@ -23,34 +23,29 @@
 \maketitle
 
 \begin{abstract}
-A fleet of UAVs collects data from ground sensors and must deliver it to one ground station (GS), using a single
-band that is split between the sensor uploads (access) and the UAV-to-GS link (backhaul). We measure age of
-information at the GS and study the split together with the fleet size, which is limited by a shared energy
-inventory. The age at the GS decomposes exactly into the age at collection and a mean delivery delay. Carrying data
-to the depot adds half a sortie to the delay; relaying it over the shared backhaul adds a delay that we model as a
-finite-horizon reflected Brownian motion per UAV territory, with no fitted constant. Under a fluid backhaul the
-delivered age is strictly convex in the split, the optimum keeps the backhaul at least just saturated, and an
-access-heavy split is optimal only when the backhaul is useless or abundant; with the stochastic delay the optimum
-stops short of saturation when hovers are short, as the simulator shows at strong backhaul. The fleet size and the split nearly
-separate: sizing the fleet for collection age at the right split costs at most $L^2/(2\kappa)$, where $L$ bounds
-the slope of the delivery penalty in the fleet size and $\kappa$ the curvature of collection age; with equal
-territories and a fluid backhaul, the fleet sized for collection age is optimal if (and, for a continuous fleet size,
-only if) the backhaul carries the collected load with that fleet, and it is always a lower bound on the optimal fleet. We validate on thirteen
-registered held-out simulation tests (12700 instance-configurations, three planners, four backhaul path-loss models, a
-measured 93-node layout, full- and half-duplex relaying). Designing for collection age alone costs 11--22\% in mean GS-side age across the registered tests. A registered test of
-the weak-backhaul limit confirms that the optimal split returns toward the access-heavy end and that separability
-degrades there. A basic model-based split
-rule that sizes the fleet for collection age costs 1.5--1.7\% on average against the simulated optimum, 1.3--1.5 points less than the best fixed split of each
-test, while split rules from the access/backhaul literature cost 11--111\%. Our rule chooses the split and the fleet size together from the collection age at each candidate split and a
-delay model corrected for upload time, sortie length and the number of UAVs a transmitting UAV shares the band with.
-In its two registered tests it costs 0.27--0.58\% on a 10-point split grid (all 24 verdicts passed), against
-2.10--3.07\% for the basic rule and 1.20--2.44\% for a variant that needs the collection age at one split only, and
-its worst case is 4.5--10.1\% against 15--34\%. Ten of the 141 registered verdicts failed and are reported, together
-with their cause.
+A fleet of energy-limited UAVs collects data from ground sensors and delivers it to one ground station (GS) over a
+band shared between the sensor uploads (access) and the UAV-to-GS backhaul. We choose the band split and the fleet
+size to minimise the age of information at the GS. The GS-side age decomposes exactly into the age at collection and a
+mean delivery delay, which we model per UAV territory as a finite-horizon reflected Brownian motion. We show that the optimal split first falls and then rises as the backhaul improves, that the
+fleet sized for collection age is a lower bound on the optimal fleet and is optimal when the backhaul carries the
+collected load, and that the two-hop age rule from the literature gives too little band to access unless the
+backhaul is close to saturation. The design procedure we propose uses the model to rank and the simulator to
+choose: after one collection curve it simulates only the model's ten best grid points. In two registered
+tests it comes within 0.00--0.15\% of the simulated optimum on average with 19--23 runs; coordinate descent
+needs 26--34 runs for 0.03--0.29\%, and Bayesian optimisation with 20 runs costs 0.2--1.9\%. Choosing by the model
+alone costs 0.27--0.71\%; designing for collection age alone costs 11--22\%, and
+throughput-based split rules 11--111\%. All results come from fifteen registered held-out tests (15292
+instance-configurations, including a measured 93-node layout), one with a second, independent
+implementation of the delivery layer; 15 of the 181 verdicts failed and are reported.
 \end{abstract}
 % src: 11-22%: tab_tests.tex (tests 3-8: SA 14.4 ... Chicago C4 22.4) and tab_main.tex (tests 9-13: min 11.4, test 9 cluster patrol); 1.5-1.7: tab_rules.tex; 1.3-1.5: rules.json (test 7:
 % fixed 0.7 3.14 - rule 1.67 = 1.47; test 8: fixed 0.5 2.79 - rule 1.48 = 1.31); 11-111: tab_rules.tex;
-% 12700 = 10300 + 960 (t14) + 1440 (t15); 141 verdicts = 117 + 12 + 12, failed still 10. t14-15 v6 0.54/0.27, 0.58/0.36;
+% 12700 = 10300 + 960 (t14) + 1440 (t15); 141 verdicts = 117 + 12 + 12, failed still 10.
+% Test 16: 15100 = 12700 + 960 (part a) + 1440 (part b); 165 = 141 + 24; failed 11 = 10 + S3 (cyc, part a).
+% Test 17: 15292 = 15100 + 96 (part a) + 96 (part b); 181 = 165 + 16; failed 15 = 11 + A2 (part a) + V2 (cyc a, cp a, cyc b).
+%   screen-10 0.00-0.15 over tests 16-17 (heldout16a/b_score.txt; heldout17a/b_sim2_score16.txt), runs 19.0-23.0;
+%   coord 0.03-0.29, runs 26.1-33.7; bo20 0.17-1.92.
+%   screen-10 means 0.05/0.11/0.01/0.13; coord 29.2-33.7 runs vs alg1 113.3/130 (heldout16a/b_score.txt) t14-15 v6 0.54/0.27, 0.58/0.36;
 %   v2 2.79/2.51, 3.07/2.10; v5 2.08/1.20, 2.44/1.25; worst v6 8.7/4.5, 10.1/8.5 vs v2 33.5/24.4, 22.4/15.0
 % 10300 = 120 (t3) + 240 (t4) + 340 (t5) + 480 (t6) + 2880 (t7) + 1440 (t8) + 480 (t9) + 960 (t10) + 960 (t11) + 960 (t12)
 %   + 1440 (t13); t13: v5 3.04/1.19, v2 3.56/2.10, worst v2 24.1/17.4 -> v5 16.1/10.1. Ranges over t12-t13:
@@ -92,17 +87,23 @@ and a backhaul delay model per UAV territory (finite-horizon reflected Brownian 
 concurrent transmitters) whose fluid and steady-state limits are recovered exactly (Section~\ref{sec:delay}).
 \item Structure of the split: strict convexity under a fluid backhaul; under the stochastic delay, the exact
 curvature of the delay with the landing cap and a single-crossing condition for a unique optimal split; the limits in
-which an access-heavy split is optimal; why throughput-balancing rules err low; a bound on the cost of sizing
+which an access-heavy split is optimal and the fall and rise of the optimal split with the backhaul budget between
+them; why throughput-balancing rules err low, and a closed-form condition under which
+the line-network age rule gives too little access band; a bound on the cost of sizing
 the fleet for collection age (separability); and a closed-form condition on the backhaul budget under which that
 fleet is optimal, with conditions under which the optimal fleet lies below the carry-only optimum and shrinks as the
 backhaul improves (Section~\ref{sec:split}).
-\item A rule that chooses the split and the fleet size together from the collection age at each candidate split
-and the corrected delay model (Algorithm~\ref{alg:rule}); an anchored variant that needs the collection age at one
-split only; and a basic version that sizes the fleet for collection age.
+\item A design procedure in which the model ranks and the simulator chooses: after one collection curve, only the
+grid points that the model ranks best are simulated (screened search, Algorithm~\ref{alg:screen}), with a regret bound
+that depends only on the model's error near the optimum (Proposition~\ref{prop:screen}); and, when only collection
+age can be computed, a model-only rule that chooses the split and the fleet size together (Algorithm~\ref{alg:rule}),
+with an anchored variant and a basic version.
 \item Validation on registered held-out simulation tests, with predictions and code hashes committed before each
 run and independent recomputation of every verdict, including a measured sensor layout, a registered test of the weak-backhaul limit, a registered test of a
 refinement that did not hold up, a registered test of a corrected delay model, half-duplex relaying and a finer split
-grid, and every failed verdict
+grid, a registered comparison with coordinate descent, random search and Bayesian optimisation at a matched number
+of simulator runs, a registered recomputation of every age by a second, independent implementation of the delivery
+layer, and every failed verdict
 (Sections~\ref{sec:protocol}--\ref{sec:results}).
 \end{enumerate}
 
@@ -112,12 +113,16 @@ grid, and every failed verdict
 per-device deadlines \cite{samir2020} are the throughput and deadline versions of the problem. Age-optimal collection was first posed for a single UAV as trajectory or visiting-order design
 \cite{liu2018,tong2019,jia2019}, with peak age \cite{abdelmagid2019} and on general graphs \cite{tripathi2019}; most
 multi-UAV work, often with reinforcement learning, measures age at the UAV or at the moment of collection and
-optimises trajectories and scheduling for a given fleet \cite{yates2021,eldeeb2023}. Fleet size enters as a
+optimises trajectories and scheduling for a given fleet \cite{yates2021,eldeeb2023}. Gao, Zhu and Zhai
+\cite{gao2023} add the offloading time to the age and plan multi-UAV collection by clustering the sensors and routing
+each UAV within its endurance by ant-colony optimisation. Fleet size enters as a
 parameter, is chosen by sweeping a policy, or is minimised for deadlines rather than age by vehicle routing
-\cite{ghdiri2020}; the companion paper \cite{tvt} derives it from a shared energy inventory. Choi and Li \cite{choi2026}
+\cite{ghdiri2020} or by covering the sensors with closed tours that each meet a per-tour time bound, with forwarding to
+the base station taken as immediate \cite{xu2022}; the companion paper \cite{tvt} derives it from a shared energy inventory. Choi and Li \cite{choi2026}
 choose the number of active relay UAVs over time from a fleet-level energy state by model-predictive control, with a
-backlog cost and a backhaul capacity per zone; age does not enter, and access and backhaul do not share a band. In all of these the
-delivery of the collected data to its user is outside the model.
+backlog cost and a backhaul capacity per zone; age does not enter, and access and backhaul do not share a band. Apart from the
+offloading time of \cite{gao2023}, the delivery of the collected data to its user is outside these models.
+% VERIFY gao2023 against its full text (fleet given or chosen; offloading link model) before submission.
 
 \emph{Destination age.} For a relay the age at the UAV and at the destination are different quantities: collection
 refreshes the UAV's copy, but the destination's age keeps growing until the update is forwarded \cite{bedewy2019,gao2026}. Gao
@@ -277,8 +282,8 @@ gets. We compute each territory's rate at $n_k$ (a per-territory fixed point). A
 territories are below saturation, this cuts the error from 0.54 to 0.34 on test-11 data (seen) and leaves weak
 backhaul unchanged. The independence assumption holds closely in the simulator's backhaul: over 30 cases the count a
 transmitting UAV sees is 0.96--1.21 times $n_k$ (median 1.03; correlated activity raises it at strong backhaul), while
-it is up to 5 times the time average. The simulator's 2~s backhaul step is not a cause of the remaining error: a 0.25~s step changes
-the penalty by less than 0.1 point.
+it is up to 5 times the time average. The simulator's 2~s backhaul step rounds each transmission up to a step, so it overstates short delays where the
+backhaul is busy; Section~\ref{sec:sim2} measures this with a second, event-driven implementation.
 % src: dev_v5_model.txt (base vs ncond, strong); probe_ncount.txt (seen/pred median 1.025, 0.960-1.205; seen/n_bar up to 5.21); probe_dt.txt; delay_rbm3.py (ncond=True; ncond=False == delay_rbm2)
 
 \begin{figure}[!t]\centering
@@ -397,6 +402,32 @@ $R=0$ until the first territory saturates at $\beta_1$, and $J_c$ is decreasing,
 optimum the backhaul is at least just saturated. A rule that picks the largest split whose backhaul carries the
 offered load returns $\beta_1$, a lower bound.
 \end{corollary}
+Between the two limits of Corollary~\ref{cor:limits} the optimal split is not monotone in the backhaul budget.
+\begin{proposition}\label{prop:gb}
+Under the assumptions of Proposition~\ref{prop:convex}, let the territories be equal, with load $a$, weight $W/K$ and
+drain rate $c(\beta,g_b)=\frac{W_b}{n}\log_2(1+n\gamma g_b/W_b)$. Let $\beta_1(g_b)$ solve $c(\beta_1,g_b)=a$ and let
+$\beta_F(g_b)$ minimise $J_F=J_c+\frac T2W(1-c/a)$. Then $\beta^*=\max\{\beta_1,\beta_F\}$, with $\beta_1$ increasing and
+$\beta_F$ nonincreasing in $g_b$. Hence $\beta^*$ is nonincreasing in $g_b$ up to the budget at which
+$\beta_F=\beta_1$ and nondecreasing beyond it: the access share is smallest at an intermediate backhaul budget, where
+the first-order split meets the saturation boundary.
+\end{proposition}
+\begin{proof}
+Below $\beta_1$, $J=J_c$ is decreasing; on $[\beta_1,1)$, $J=J_F$, strictly convex as in Proposition~\ref{prop:convex}.
+If $\beta_F\ge\beta_1$ the minimiser is $\beta_F$; otherwise $J_F$ increases on $[\beta_1,1)$ and it is $\beta_1$.
+$c$ increases in $g_b$ and decreases in $\beta$, so $\beta_1$ increases. With $x=n\gamma g_b/W_b$,
+$\partial c/\partial W_b=\psi(x)/n$, $\psi(x)=\log_2(1+x)-x/((1+x)\ln2)$, and $\psi'(x)=x/((1+x)^2\ln2)>0$, so
+$|\partial c/\partial\beta|=W_t\psi(x)/n$ increases with $g_b$. Thus $\partial J_F/\partial\beta=J_c'+\frac{TW}{2a}|\partial
+c/\partial\beta|$ increases with $g_b$, $J_F$ has increasing differences in $(\beta,g_b)$, and its unique minimiser is
+nonincreasing \cite{topkis1998}. As $\beta_1-\beta_F$ increases with $g_b$, it changes sign at most once.
+\end{proof}
+In tests 14--16 (post hoc) the simulated optimal split, with everything but $g_b$ fixed, is quasiconvex in $g_b$ in
+1198 of 1200 series (54\% when the order of the budgets is shuffled) and strictly V-shaped in 59\% (23\% shuffled),
+with the minimum at $10^6$--$10^8$~Hz. The mean optimal split falls from 0.74--0.79 at $10^4$~Hz (0.56--0.59 at
+$10^6$~Hz where that is the weakest budget) to 0.44--0.60 and rises to 0.63--0.69 at $10^{10}$~Hz. At strong backhaul
+the rising branch mostly lies below $\beta_1$ (in tests 14 and 15, $\beta^*\ge\beta_1$ in 0--41\% of configurations at
+$g_b\ge10^8$~Hz; Proposition~\ref{prop:below} below), but it still rises.
+% src: check_beta_gb.txt (check_beta_gb.py; 1198/1200 quasiconvex, shuffled 54.3%; strict V 702 = 58.5%, shuffled 22.9%;
+%      means by g_b per test and planner)
 Proposition~\ref{prop:convex} does not cover the stochastic delay \eqref{eq:dk}. Its uncapped part is convex in the
 service rate (Appendix~A), and the next lemma isolates what the landing cap adds. Fix $a$, $b$, $T$ and write
 $g(s,c)=(\E[Q(s)]+b)/c$ for the uncapped delay of a bit collected at $s$, so that $\E[D]=\frac1T\int_0^T\min\{g(s,c),T-s\}\,ds$.
@@ -486,14 +517,61 @@ configurations), the fluid model would put the optimum at the access-heavy end; 
 % src: check_beta1_t14.txt, check_beta1_t15.txt (check_beta1.py; beta_1 = first grid split with max_k rho_k > 1 at
 %      K_c(beta), rates as in check_fleet_backhaul.py P2; quartile bins of h = Lambda/(K_c C1(beta_1)))
 
-\subsection{A rule for the split and the fleet size}\label{sec:rule}
-Given the collection age at every candidate split and fleet size, the rule adds the modelled delivery penalty and
-takes the minimum (Algorithm~\ref{alg:rule}). The collection age comes from the fleet-size procedure of \cite{tvt}, or
+The same slope explains why an age rule from the network literature gives too little access band. In a two-hop line
+network of memoryless servers the average age is the inverse update rate plus the service time of each hop
+\cite{yates2020}, and for a UAV relay the peak age is set by the same two service times \cite{abdelmagid2019};
+minimising over the split gives $\beta_L=\arg\min_\beta 1/C_1(\beta)+1/c(\beta)$, with $c$ the drain rate of a
+territory. Our objective weighs the same two terms by different factors.
+\begin{proposition}\label{prop:line}
+Under (A1)--(A3), with $J_c=\kappa_0/f$ and the chunk size $b$ fixed, let the $K$ territories have equal load $a=\Lambda/K$, weight $W/K$
+and drain rate $c(\beta)$, so that $R=W\,\E[D](c)$ with $\E[D]$ nonincreasing in $c$, and let $J=J_c+R$ be
+quasiconvex in $\beta$ with $\beta_L$ interior. At $\beta_L$ let
+\begin{equation}\label{eq:amp}
+A=\frac{(1+b')\,a\,\bar A}{f\,b},\qquad q=\frac{c^2}{b}\,\Bigl|\frac{d\E[D]}{dc}\Bigr|,\qquad \bar A=J_c/W .
+\end{equation}
+If $q<A$, every minimiser of $J$ is above $\beta_L$; if $q>A$, every minimiser is below it. Moreover:
+\begin{enumerate}
+\item if every sensor's visit gaps $X$ have the same mean and each visit drains the backlog since the previous one
+($b=\lambda\E[X]$), then $A\ge(1+b')M/(2Kf)\ge M/(2K)$, with equality in the first when visits are periodic;
+\item for the long-sortie delay of Proposition~\ref{prop:limits}, $q=1+\rho(2-\rho)/(2(1-\rho)^2)$ with $\rho=a/c$,
+and $q<A$ if and only if $\rho<1-(2A-1)^{-1/2}$;
+\item for the fluid delay \eqref{eq:fluid}, $q=0$ if $\rho<1$ and $q=Ta/(2b\rho^2)$ if $\rho>1$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+With $h=\Lambda/(KC_1)$, \eqref{eq:jcslope} gives $J_c'=-J_c(1+b')h\epsilon/f=WbA\,(1/C_1)'$, since
+$(1/C_1)'=-\epsilon/C_1$. As $c'<0$ and $d\E[D]/dc\le0$, $R'=W|d\E[D]/dc|\,|c'|=Wbq\,(1/c)'$ with $(1/c)'>0$. At
+$\beta_L$, $(1/C_1)'=-(1/c)'$, so $J'(\beta_L)=Wb\,(q-A)(1/c)'$, and quasiconvexity places the minimisers on the side
+where $J$ falls. (1) $\bar A=\E[X^2]/(2\E[X])\ge\E[X]/2$ by \eqref{eq:decomp}, so $a\bar A/b\ge M/(2K)$; $f\le1$ and
+$b'\ge0$. (2) Differentiate $b/c+ab/(2c(c-a))$; with $u=1-\rho$, $q=(1+u^2)/(2u^2)$, which is below $A$ exactly when
+$u^2>1/(2A-1)$. (3) $\E[D]=\frac T2(1-c/a)$ above saturation.
+\end{proof}
+Since $J_c$ falls with $\beta$, so does the chunk; the delays of statements 2 and 3 do not increase as the chunk
+shrinks, so letting $b$ vary only strengthens the first conclusion there.
+The line-network rule prices each link by the service time of one update. In an energy-limited fleet the access link
+is worth $A$ times that: a shorter hover lengthens the productive part of every sortie, and a territory collects about
+half its sensors' chunks during one collection age, so with ten sensors per UAV $A\ge5$. The backhaul is worth $q$
+times its service time, through queueing. By statement~2, with the long-sortie delay the rule under-allocates access
+unless it already runs the backhaul within $(2A-1)^{-1/2}$ of saturation (a third for $A=5$). Post hoc on tests 14--16
+(4800 configurations, fleet $K_0$ as the rule uses, $q$ from \eqref{eq:dk}), $A$ has median 14--32 and minimum 6.5,
+and $q/A$ is at most 0.54, so the proposition puts the optimal split above $\beta_L$ in every configuration; the
+simulated best split at $K_0$ is above $\beta_L$ in 4732, equal in 59 and below in 9. The long-sortie form of
+statement 2 alone predicts the wrong side in 283 configurations, all just below saturation ($\rho=0.82$--$0.99$) with a
+chunk of 5--90\% of what a UAV's backhaul share sends in a sortie: the sortie ends before that queue builds.
+% src: check_line_rule.txt (check_line_rule.py; A median 14.1-32.0, min 6.5; q_rbm/A max 0.54; fixed K0: 4732 / 59 / 9;
+%      closed form: 283 predicted below, all beta*(K0) >= beta_L (280 above), rho 0.82-0.99, b/(cT) 0.054-0.904)
+
+\subsection{Design procedures}\label{sec:rule}
+We give two procedures. The screened search (Algorithm~\ref{alg:screen}, at the end of this subsection) is the one we
+recommend whenever the fleet can be simulated, as it usually can at design time: the model ranks the candidate designs
+and the simulator chooses among the best of them. Algorithm~\ref{alg:rule} chooses by the model alone and is for the
+case in which only collection age can be computed. Given the collection age at every candidate split and fleet size,
+it adds the modelled delivery penalty and takes the minimum. The collection age comes from the fleet-size procedure of \cite{tvt}, or
 a collection simulation, run once per candidate split; the penalty comes from the corrected model of
 Section~\ref{sec:delay}.
 
 \begin{algorithm}[!t]
-\caption{Split and fleet-size rule}\label{alg:rule}
+\caption{Model-only split and fleet-size rule}\label{alg:rule}
 \begin{algorithmic}[1]
 \Require field, airframe, $W_t$, $g_a$, $g_b$, path-loss model; candidate splits $\mathcal B$ and fleet sizes $\mathcal K$
 \For{$\beta\in\mathcal B$}
@@ -527,6 +605,26 @@ the fluid delay alone the basic rule is about one point worse than with \eqref{e
 % Algorithm 1 = split_rule_v6.py (joint search; delay_rbm3 ncond=True); anchored variant = split_rule_v5.py;
 % basic rule = split_rule_v2.py
 
+\emph{Screened search.} If the designer can run the simulator, one run at $(\beta,K)$ gives the collection age and,
+by replaying its trace through the backhaul model, the GS-side age at that point. Algorithm~\ref{alg:rule} then costs
+as many runs as exhaustive search over the grid, and the right comparison counts runs. Algorithm~\ref{alg:screen}
+uses the model only to choose which points to simulate. It simulates the fleet-size line at $\beta=0.9$, ranks
+every other grid point by the anchored model surface (the anchored variant's scaling at each $K$, with $t_c$ and $h$
+at that $K$), simulates the $m$ best, and returns the best simulated point. It costs $|\mathcal K|+m$ runs.
+\begin{algorithm}[!t]
+\caption{Screened search (recommended)}\label{alg:screen}
+\begin{algorithmic}[1]
+\Require as Algorithm~\ref{alg:rule}; number of screened points $m$
+\State simulate $(0.9,K)$ for $K\in\mathcal K$: collection age $J_c(0.9,K)$ and GS-side age $J(0.9,K)$
+\For{$\beta\in\mathcal B$, $K\in\mathcal K$}
+\State $\hat J_s(\beta,K)\gets J_c(0.9,K)\,f_K(0.9)/f_K(\beta)+\hat R(\beta,K)$
+\EndFor
+\State $\mathcal S\gets$ the $m$ points with $\beta\ne0.9$ and the smallest $\hat J_s$; simulate $J$ on $\mathcal S$
+\State \Return $\arg\min J$ over $\mathcal S\cup\{(0.9,K):K\in\mathcal K\}$
+\end{algorithmic}
+\end{algorithm}
+Proposition~\ref{prop:screen} below says why ranking needs a weaker model than choosing.
+
 \subsection{Choosing by an imperfect model}
 Algorithm~\ref{alg:rule} and both steps of its anchored variant pick the minimiser of a modelled objective over a finite set. The following
 elementary bound says which model errors matter.
@@ -546,11 +644,39 @@ penalty's spread over fleet sizes is 48--121\% of the optimum at $g_b\le10^6$ ag
 holds in every configuration checked (138 of 138).
 % src: check_osc_bound.txt
 
+The same argument bounds the screened search. With $e=\hat J_s-J$, $A$ the points simulated anyway (the line
+$\beta=0.9$) and $S_m$ the union of $A$ with the $m$ best points of $X\setminus A$ by $\hat J_s$:
+\begin{proposition}\label{prop:screen}
+Let $x^*$ minimise $J$ and $\hat x_m=\arg\min_{S_m}J$. If $x^*\notin S_m$, then
+$J(\hat x_m)-J(x^*)\le e(x^*)-\max_{x\in S_m\setminus A}e(x)$. This bound does not increase with $m$ and is at most the
+bound of Proposition~\ref{prop:osc} for $\arg\min_{X\setminus A}\hat J_s$. Moreover $x^*\in S_m$ unless at least $m$
+points of $X\setminus A$ have $J(x)\le J(x^*)+\max_Xe-\min_Xe$.
+\end{proposition}
+\begin{proof}
+If $x^*\notin S_m$, every $x\in S_m\setminus A$ has $\hat J_s(x)\le\hat J_s(x^*)$, that is,
+$J(x)-J(x^*)\le e(x^*)-e(x)\le\max_Xe-\min_Xe$. The minimum over these $x$ gives the first claim; the set grows with
+$m$ and contains $\arg\min_{X\setminus A}\hat J_s$; and there are $m$ such points.
+\end{proof}
+A model that chooses must place the optimum first; a model that screens only has to keep it among its $m$ best, which
+fails only if $m$ other points lie within the model's error spread of the optimum, and even then the loss is bounded
+by the error of the best of them.
+
+Only the model's error near the optimum matters: $x^*$ lies in $L=\{x:J(x)\le J(\hat x)\}$ with
+$\hat x=\arg\min_X\hat J_s$, so $\hat J_s(x^*)\le J(\hat x)+e(x^*)\le\min_X\hat J_s+\max_Le-\min_Le$. Post hoc on a
+random quarter of the test-16 questions, the spread of $e$ is a median 7--28 times $J^*$ over the grid but 1.1--4.9\%
+of $J^*$ over $L$, where it certifies 16--22 points (with the line $\beta=0.9$) against the 21--23 runs of screen-10.
+It is unknown before the runs, so it explains screening rather than giving a stopping rule.
+% src: certified_screen_t16a.txt, certified_screen_t16b.txt (certified_screen.py; seed-16 quarter; global osc median
+%      6.745-27.891, local osc median 0.011-0.049, 90th pct 0.096-0.194; local oracle set mean 16.2-22.2 runs, regret 0;
+%      screen-10 runs 21.3-22.7)
+
 \section{Validation Protocol}\label{sec:protocol}
 \emph{Simulator.} We use the event-driven simulator of \cite{tvt} with a recorded trace of every flight (waypoints,
 visits with upload end times, landings). Collection, carry and relay ages are computed from the same trace, so the
 three differ only in delivery; the relay computation steps the backhaul queues of all UAVs every 2~s with the shares of
-\eqref{eq:rb}. Table~\ref{tab:params} lists the parameters. A run covers 12~h after a 3~h burn-in.
+\eqref{eq:rb}. A second implementation of the delivery layer, written from Sections~\ref{sec:model}
+and~\ref{sec:delay} alone, event-driven and exact up to quadrature, recomputes every age of test 17 from the same
+traces. Table~\ref{tab:params} lists the parameters. A run covers 12~h after a 3~h burn-in.
 
 \emph{Held-out tests.} Each test fixes, before any run on its seeds, the field seeds (absent from every earlier file),
 the grid of splits and fleet sizes, the design rules, the verdicts and their pass bars. The protocol and SHA-256
@@ -560,7 +686,9 @@ by a registered rule when an optimum falls on an edge. Every verdict was recompu
 own loader and scorer before it was accepted. Regret is measured against the best $(K,\beta)$ on the simulated grid
 $\beta\in\{0.1,0.2,0.35,0.5,0.7,0.9\}$ (tests 11--15: ten splits).
 
-\emph{Tests.} Tests 14 and 15 test Algorithm~\ref{alg:rule} on new seeds, test 15 on the measured layout with urban backhaul; tests 12 and 13 test its anchored variant in the same two designs. Test 11 tests the corrected delay model of Section~\ref{sec:delay} in both steps of the rule, on a
+\emph{Tests.} Test 17 repeats a reduced test-16 design on new seeds with every GS-side age computed by both
+implementations of the delivery layer (Section~\ref{sec:sim2}). Test 16 compares search methods at a matched number
+of simulator runs (Section~\ref{sec:budget}). Tests 14 and 15 test Algorithm~\ref{alg:rule} on new seeds, test 15 on the measured layout with urban backhaul; tests 12 and 13 test its anchored variant in the same two designs. Test 11 tests the corrected delay model of Section~\ref{sec:delay} in both steps of the rule, on a
 finer split grid and with half-duplex relaying. Test 10 tests a refinement of the rule's fleet-size step (Section~\ref{sec:weak}). Test 9 lowers the backhaul budget to $g_b\in\{10^4,\dots,10^7\}$~Hz to test Corollary~\ref{cor:limits}
 (Section~\ref{sec:weak}). The tests are numbered as in the project record; tests 1--2 concerned an earlier model of the
 uplink and are not part of this paper. Tests 3--6 use $g_a=10^9$~Hz, $g_b\in\{10^7,10^8\}$~Hz, $W_t\in\{200\text{ kHz},1\text{ MHz}\}$ and
@@ -594,11 +722,12 @@ Horizon & 3 h burn-in + 12 h\\\bottomrule
 Table~\ref{tab:main} gives the mean regret of Algorithm~\ref{alg:rule}, its anchored variant, the basic rule and the
 TVT-style design in every registered test that scored a split rule. The TVT-style design costs 11--22\% on average,
 more where the backhaul is strong. The basic rule costs 1.1--4.0\%, the anchored variant 1.2--3.0\%.
-Algorithm~\ref{alg:rule}, developed on the data of tests 9--13 and scored in tests 14 and 15, costs 0.3--0.6\%. The rest
+Algorithm~\ref{alg:rule}, developed on the data of tests 9--13 and scored in tests 14 and 15, costs 0.3--0.6\%;
+counted in simulator runs it is beaten by coordinate descent and by the screened search (test 16). The rest
 of this section takes these in turn: the cost of ignoring the backhaul (tests 3--8), where the optimal split lies, the
 basic rule against fixed and literature splits (tests 7--8), the weak-backhaul limit and the steps from the basic rule
-to Algorithm~\ref{alg:rule} with their registered failures (tests 9--11), the rules on new data (tests 12--15), and the
-fleet size.
+to Algorithm~\ref{alg:rule} with their registered failures (tests 9--11), the rules on new data (tests 12--15),
+search at a matched simulation budget (test 16), and the fleet size.
 % src: tab_main.tex / numbers_main.txt (make_main_table.py, from the score files). TVT 11.4-22.4; basic 1.1-4.0;
 %      anchored 1.19-3.04; Alg. 1 0.27-0.58
 \begin{table*}[!t]\centering\footnotesize
@@ -656,6 +785,25 @@ measured one, with a worst case of 25\% and 20\% against 41\% and 29\%. Configur
 $\beta=0.7$ on test 7 comes mostly from avoiding large losses: the rule is better in 27--29\% of configurations and
 worse in 22--23\%.
 % src: tab_rules.tex; paired counts: verify_heldout7.txt (better 27-29%, worse 22-23%)
+
+Two further rules come from the age and IAB literature. In a two-hop line network of preemptive memoryless servers the
+average age is the inverse update rate plus the mean service times of the hops \cite{yates2020}, and the peak age through a
+UAV relay is likewise set by the per-update service times of its two hops \cite{abdelmagid2019}. Minimising them over
+the split, with the UAVs sharing the backhaul equally, this gives $\arg\min_\beta 1/C_1+1/c$. The load-based
+integrated partition of mmWave IAB gives each link a share proportional to its load \cite{saha2018,saha2019}; every
+collected bit crosses each link once, so here it is the equal split. Post hoc on tests 14--16, with the fleet sized for
+collection age and no parameter fitted, the age rule costs 17--46\% on average (7--22\% if one UAV gets the whole
+backhaul) and chooses a split below the optimum in 97--100\% of configurations; the equal split costs 3.1--6.6\%; the
+three rules of Table~\ref{tab:rules} cost 24--119\%; Algorithm~\ref{alg:rule} costs 0.3--0.7\%. Proposition~\ref{prop:line}
+explains the direction of the age rule's error.
+The loss is in the split: the best fleet at each rule's own split lowers its mean cost by at most 2 points (the age
+rule 17--45\%, the equal split 2.7--5.9\%), while the collection-age fleet at the split best for it costs 0.03--0.7\%
+on average and at most 22\%; where it costs over 2\% it is never above the best fleet, as $K^*\ge K_c$ in
+Proposition~\ref{prop:fleet} predicts.
+% src: lit_decomp.txt (lit_decomp.py; +K* aoi_line 17.06-44.83, iab_load 2.74-5.85, largest drop tvt test16a 2.04;
+%      best+Kc mean 0.03-0.72, max 3.0-22.0; best+Kc > 2%: 198 configurations, collection fleet above the best 0.0%)
+% src: lit_baselines.txt (lit_baselines.py; aoi_line 17.40-45.70, aoi_line1 7.20-21.47, below beta* 97.2-99.6,
+%      iab_load 3.08-6.56, rate_eq/thr_bal/load_bal 24.11-118.79, alg1 0.27-0.71; tests 14, 15, 16a, 16b)
 
 \begin{table}[!t]\centering\footnotesize
 \caption{Split rules on tests 7 and 8: mean regret (maximum). Rows 1--3 are registered verdicts; rows 4--7 were
@@ -781,6 +929,57 @@ TVT-style design, are in Table~\ref{tab:main}.
 %      heldout13_delivery_score.txt; verify_heldout13.txt; diag_t13.txt; HELDOUT13_DELIVERY.md (be994ab) and
 %      HELDOUT13_ERRATUM.md (the protocol text miscounted configs as 1440)
 
+\subsection{Search at a matched simulation budget}\label{sec:budget}
+Post hoc on the data of tests 14 and 15, plain coordinate descent on the simulated GS-side age (the best fleet size on
+the line $\beta=0.7$, then the best split at that fleet size, repeated until nothing changes) beat
+Algorithm~\ref{alg:rule} in mean regret with about a quarter of its runs, and the screened search beat coordinate
+descent with fewer runs still. Test 16 registered this comparison on new seeds in the designs of tests 14 (full-duplex
+relay only) and 15, with the screened search ($m=5$ and 10), coordinate descent, random search (40 runs) and Bayesian
+optimisation (20 and 40 runs; a Gaussian process on the split and the logarithm of the fleet size, expected
+improvement after five random starts). Table~\ref{tab:budget} gives the results; 23 of the 24 verdicts passed.
+
+With $m=10$ (21--23 runs, about a fifth of the grid) the screened search costs 0.01--0.13\% on average (bar 0.3\%),
+less than coordinate descent (0.10--0.29\% with 29--34 runs) in all four comparisons, with fewer than 80\% of its runs,
+and less than Bayesian optimisation with 20 runs (0.97--1.92\%). Bayesian optimisation needs about 40 runs to match it
+(0.07--0.25\%). Coordinate descent beats Algorithm~\ref{alg:rule} (0.33--0.71\% with every grid point) in all four
+comparisons, which settles where Algorithm~\ref{alg:rule} belongs: it is the method when only collection age can be
+computed, not when GS-side age can be simulated. The failed verdict is the worst case for C4 on the synthetic layouts:
+7.9\% for the screened search against 7.3\% for coordinate descent. That case and four of the next five are on the
+clustered (paper) layout, where C4's collection age does not follow the $1/f$ scaling in the split
+(Section~\ref{sec:split}), so the ranking leaves out the optimal split. Elsewhere the screened search has the smaller
+worst case (2.6--4.6\% against 12.2--16.1\%). It finds the exact grid optimum in 90--99\% of the design questions,
+coordinate descent in 87--95\% and Algorithm~\ref{alg:rule} in 63--69\%. The anchored variant, which chooses from essentially the same model
+instead of simulating its best points, costs 1.2--2.7\% in this test: the model ranks well but does not choose well.
+\input{tab_budget.tex}
+% src: heldout16a/b_score.txt (Ryzen; registered a994adb, HELDOUT16_BASELINES.md); verify_heldout16a/b_*.txt
+%      (independent recompute); tab_budget.tex <- make_budget_table.py (heldout16a/b_choices.csv); post hoc origin:
+%      baselines_budget_t14/t15.txt, baselines_screen_t14/t15.txt; worst-case cells: heldout16a_choices.csv
+%      (cyc, screen10 > 4%: paper M200 x4 + paper M100 + ring M100 among the top six)
+
+\subsection{A second implementation of the delivery layer}\label{sec:sim2}
+Every GS-side age above comes from one implementation of the delivery layer, which steps the backhaul every 2~s. We
+wrote a second one from the model text of Sections~\ref{sec:model} and~\ref{sec:delay} alone: event-driven, with each
+UAV's rate integrated along its path by adaptive quadrature, and checked against closed forms (single and shared
+links, the fluid limit, a moving UAV). Test 17 runs a reduced test-16 design (the three synthetic layouts with
+$M=100$ and the measured layout with its smallest inventory, one new seed each, 192 design questions) and computes
+every age with both implementations from the same traces. Collection and carry ages agree exactly. Relay ages differ
+by a median of 0.01--0.04\%: the first implementation's step overstates them, by up to 1.35\% where the backhaul is
+busy almost all the time, and the registered bar of 1\% failed on the synthetic layouts for that reason. The
+difference does not reach the design. The six test-16 verdicts come out the same under both implementations in all
+four comparisons, and the optimum under the first is within 0.02\% of the optimum under the second (exactly optimal
+in 98--100\% of the questions).
+
+On these new seeds three of the four checks of the matched-budget comparison failed, under both implementations
+alike. The screened search stays within 0.00--0.15\% on average (bar 0.3\%) and below Bayesian optimisation with 20
+runs everywhere, but coordinate descent is closer on average for the cluster patrol on the synthetic layouts (0.03\%
+against 0.10\%) and for C4 on the measured layout (0.08\% against 0.15\%), and Algorithm~\ref{alg:rule} is closer
+than coordinate descent for C4 on the synthetic layouts (0.18\% against 0.29\%). Over tests 16 and 17, the screened
+search is within 0.3\% on average in all eight planner-design comparisons with at most 0.8 times the runs of
+coordinate descent, and closer than coordinate descent on average in six of the eight.
+% src: heldout17a_score.txt, heldout17b_score.txt (A1-A2, V1-V3); heldout17a/b_sim2_score16.txt (method means);
+%      verify_heldout17a/b.txt and verify_heldout17{a,b}_{sim1,sim2}.txt (independent recompute); relay
+%      J1/J2-1 median 0.0434% (a), 0.0133% (b), max 1.348% (a: core, g_b 1e8, busy 0.98-0.99)
+
 \subsection{When the backhaul moves the fleet size}
 Separability holds at the optimal split, but the fleet size does depend on the delivery channel when delivery is slow.
 Table~\ref{tab:carry} compares, at a fixed access rate of 2~Mb/s, the GS-side optimum with the collection-age optimum
@@ -847,17 +1046,21 @@ ten-point one in test 11). The registration timestamps are in a private reposito
 
 \section{Conclusion}
 When the sensor uploads and the UAV backhaul share one band, designing an energy-limited UAV fleet for age at
-collection leaves 11--22\% of GS-side age on the table across the registered tests (Table~\ref{tab:main}). The split should be chosen for delivery: a basic rule built on
-a stochastic delay model, with the fleet sized for collection age, is within 1.5--4.0\% of the simulated optimum on
-average across the registered tests (the larger values at weak backhaul or on a finer split grid), better than any
-fixed split and far better than throughput-based rules. When the backhaul is weak the fleet size should also be
-chosen for delivery, and that step needs a delay model that accounts for the upload time, the sortie length and the
-number of UAVs a transmitting UAV shares the band with. Choosing the split and the fleet size together from the
-collection age itself and that delay model (Algorithm~\ref{alg:rule}) stays within 0.27--0.58\% on average and 10.1\% in
-the worst case on new seeds, including a measured layout with urban backhaul; anchoring the collection age at one split
-instead costs 1.2--3.0\%, mostly because the planner's collection age does not follow a simple scaling in the split.
-% src: tests 7-8 1.5-1.7 (tab_rules.tex); t9 3.6/4.0 (verify_heldout9.txt); t10 2.58/2.11; t11 3.28/2.87
-%      (verify_heldout10/11.txt); worst case 34.6->22.5 (-35%), 33.8->25.2 (-25%)
+collection leaves 11--22\% of GS-side age on the table across the registered tests (Table~\ref{tab:main}). The split
+and the fleet size should be chosen for delivery, and the best way we found uses a delivery-delay model to rank
+candidate designs and a simulator to choose among the best: one collection curve and the ten best points by the model,
+about a fifth of the grid, come within 0.00--0.15\% of the optimum on average in two registered tests on new seeds,
+as close as coordinate descent with fewer runs (closer on average in six of eight comparisons) and closer than random
+search and Bayesian optimisation with 20 runs in all eight. The model need not be accurate
+everywhere; only its error near the optimum matters (Proposition~\ref{prop:screen}). Without GS-side simulation,
+choosing the split and the fleet size directly from the collection age at each split and the delay model
+(Algorithm~\ref{alg:rule}) costs 0.27--0.71\% on average and at most 15.1\% in one configuration, including a
+measured layout with urban backhaul; versions that anchor the collection age at one split or size the fleet for
+collection age cost 1.1--4.0\%. Throughput-balancing split rules from the access/backhaul literature, and the two-hop
+age rule, give too little band to access, because they ignore the hover energy that a slow upload costs an
+energy-limited fleet.
+% src: 15.1 = heldout16a_score.txt (C4 block, alg1 max 15.1); 0.27-0.71: tab_main (t14-15 0.27-0.58) and
+%      heldout16a/b_score.txt alg1 0.33-0.71; 1.1-4.0: basic 1.1-4.0, anchored 1.2-3.0 (Sec. sec:summary)
 
 \appendices
 \section{Convexity of the Backlog in the Drift}
@@ -900,7 +1103,7 @@ backhaul for 5G communications,'' arXiv:1807.07230, 2018.
 \bibitem{alavicheh2024} R. G. Alavicheh, S. M. Razavizadeh, and H. Yanikomeroglu, ``Integrated access and backhaul
 (IAB) in low altitude platforms,'' arXiv:2407.15463, 2024.
 \bibitem{saha2019} C. Saha and H. S. Dhillon, ``Millimeter wave integrated access and backhaul in 5G: Performance
-analysis and design insights,'' arXiv:1902.06300, 2019.
+analysis and design insights,'' \emph{IEEE J. Sel. Areas Commun.}, vol. 37, no. 12, pp. 2669--2684, 2019.
 \bibitem{cicek2020} C. T. Cicek, H. Gultekin, B. Tavli, and H. Yanikomeroglu, ``Backhaul-aware optimization of UAV
 base station location and bandwidth allocation for profit maximization,'' \emph{IEEE Access}, 2020,
 doi:10.1109/ACCESS.2020.3018861.
@@ -925,9 +1128,14 @@ UAV-assisted IoT networks,'' \emph{IEEE Trans. Veh. Technol.}, vol. 68, no. 2, p
 graphs,'' in \emph{Proc. IEEE INFOCOM}, 2019, pp. 2422--2430.
 \bibitem{eldeeb2023} E. Eldeeb, M. Shehab, and H. Alves, ``Age minimization in massive IoT via UAV swarm: A multi-agent
 reinforcement learning approach,'' arXiv:2309.14757, 2023.
+\bibitem{gao2023} X. Gao, X. Zhu, and L. Zhai, ``AoI-sensitive data collection in multi-UAV-assisted wireless sensor
+networks,'' \emph{IEEE Trans. Wireless Commun.}, vol.~22, no.~8, pp.~5185--5197, Aug. 2023.
 \bibitem{ghdiri2020} O. Ghdiri, W. Jaafar, S. Alfattani, J. Ben Abderrazak, and H. Yanikomeroglu, ``Energy-efficient
 multi-UAV data collection for IoT networks with time deadlines,'' in \emph{Proc. IEEE GLOBECOM}, 2020,
 doi:10.1109/GLOBECOM42002.2020.9322626.
+\bibitem{xu2022} W. Xu, T. Xiao, J. Zhang, W. Liang, Z. Xu, X. Liu, X. Jia, and S. K. Das, ``Minimizing the deployment
+cost of UAVs for delay-sensitive data collection in IoT networks,'' \emph{IEEE/ACM Trans. Netw.}, vol.~30, no.~2,
+pp.~812--825, Apr. 2022.
 \bibitem{choi2026} J. Choi and M. Z. Li, ``Dynamic active fleet sizing of heterogeneous UAV relays for post-disaster
 communication networks,'' arXiv:2610.30323, 2026.
 \bibitem{bedewy2019} A. M. Bedewy, Y. Sun, and N. B. Shroff, ``The age of information in multihop networks,''
@@ -957,6 +1165,10 @@ origin,'' \emph{Adv. Appl. Probab.}, vol. 19, no. 3, pp. 560--598, 1987.
 Theory in Action}. Cambridge, U.K.: Cambridge Univ. Press, 2013.
 \bibitem{topkis1998} D. M. Topkis, \emph{Supermodularity and Complementarity}. Princeton, NJ, USA: Princeton Univ.
 Press, 1998.
+\bibitem{yates2020} R. D. Yates, ``The age of information in networks: Moments, distributions, and sampling,''
+\emph{IEEE Trans. Inf. Theory}, vol. 66, no. 9, pp. 5712--5728, 2020.
+\bibitem{saha2018} C. Saha, M. Afshang, and H. S. Dhillon, ``Bandwidth partitioning and downlink analysis in millimeter
+wave integrated access and backhaul for 5G,'' \emph{IEEE Trans. Wireless Commun.}, vol. 17, no. 12, pp. 8195--8210, 2018.
 \bibitem{gudmundson1991} M. Gudmundson, ``Correlation model for shadow fading in mobile radio systems,''
 \emph{Electron. Lett.}, vol. 27, no. 23, pp. 2145--2146, 1991.
 \end{thebibliography}
