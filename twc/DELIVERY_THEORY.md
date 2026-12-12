@@ -464,6 +464,20 @@ S_m, regret <= e(x*) - max_{S_m\A} e <= Prop. osc bound for the model's own choi
 points have J <= J* + osc(e). Test 16: screen-10 finds the exact grid optimum in 90.1-98.5% of questions, coordinate
 descent 87.4-94.9%, Algorithm 1 62.6-68.8%.
 
+## 10s. Literature rules: the loss is in the split, not the fleet (12 Dec; lit_decomp.py, lit_decomp.txt; post hoc)
+Each literature split rule re-scored with the best simulated fleet at its split (oracle fleet). Mean regret falls by
+0.1-2.0 points only: aoi_line 17.1-44.8%, iab_load 2.7-5.9%, tvt 10.4-19.2% (from 17.4-45.7%, 3.1-6.6%, 12.5-19.8%).
+Reverse check, collection fleet K_c(beta) at the best split for it (best+Kc, an oracle over the split that needs the
+whole grid): mean 0.03-0.72%, max 3.0-22.0%, > 2% in 0.3-11.7%. At beta* itself: mean 0.15-1.16%, max 9.7-37.9%.
+K_c(beta*) < K*(beta*) in 2.8-19.6% (largest on the 12.6 km synthetic layouts of tests 14 and 16a).
+Reading: the split is the first-order decision; the collection fleet is right on average once the split is right, and
+its failures are the saturated cases of Proposition prop:fleet (worst case 22%). Fleet sizing in the literature is
+collection-only: minimum fleet whose tours meet a per-tour delay bound, with delivery to the base station taken as
+immediate (W. Xu et al., IEEE/ACM ToN 30(2):812-825, 2022, 4-approximation; INFOCOM 2021 version by J. Zhang et al.);
+multi-UAV AoI collection with offloading time in the age but no shared backhaul (X. Gao, X. Zhu, L. Zhai, IEEE TWC
+22(8):5185-5197, 2023). Neither has a fleet rule that can be run on our grid without inventing a delay bound, so they
+enter related work, not the baseline table; K_c is their closest runnable analogue and is what the rows above use.
+
 ## 11. Limits
 C4 / cluster patrol only (both territorial); one simulator; synthetic layouts; free-space or Al-Hourani average excess loss on the backhaul (no fading) with a 10 m mast;
 equal-share FDMA scheduler (age-weighted concurrent shares under test, post hoc); backhaul-unaware planners; no buffer limit at the UAV; the
