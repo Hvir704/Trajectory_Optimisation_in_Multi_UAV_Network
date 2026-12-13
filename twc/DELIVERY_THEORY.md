@@ -589,3 +589,8 @@ cor:inr: INR = (g_a/W_a) hbar m_k, hbar = Lambda/(K C1), lattice m_k ~ (pi H^2 K
 (A W_a C1): grows only as ln K; loss <= log2(1 + INR). Check: lattice within 2x of K-means coupling; INR ranks J_FI/J_F
 (Spearman 0.41, 3078 points; medians 0.00-0.08% for INR < 0.3, 0.5% 0.3-1, 2% 1-3, 15% > 3); INR at optimum median
 0.02 (< 0.3 in 84%); K* changes in 6/192.
+Addendum (13 Dec, check_fading_shift.txt): the cost of the nominal optimum under F/FI is entirely collection age
+(collection 2.11/3.52/3.64/4.11 points of regret 2.00/3.27/3.65/4.35; penalty -0.25..+0.24): backhaul fading does not
+move the optimum, access shadowing does. Effective-rate fluid model gets the median Jc change right (1.0052 vs 1.0042
+a; 1.0150 vs 1.0169 b) but not its variation (corr 0.2); reproducible part sd 4.6% vs realisation noise 1.6% (b, F):
+planners respond to random hover times grid-point by grid-point. Noisy-simulator remark after prop:screen: bound + 2 eta.
