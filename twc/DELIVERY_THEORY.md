@@ -594,3 +594,9 @@ Addendum (13 Dec, check_fading_shift.txt): the cost of the nominal optimum under
 move the optimum, access shadowing does. Effective-rate fluid model gets the median Jc change right (1.0052 vs 1.0042
 a; 1.0150 vs 1.0169 b) but not its variation (corr 0.2); reproducible part sd 4.6% vs realisation noise 1.6% (b, F):
 planners respond to random hover times grid-point by grid-point. Noisy-simulator remark after prop:screen: bound + 2 eta.
+Addendum 2 (14 Dec, test 19 development, seen seed 1, paper layout): the nominal optimum's cost under fading does NOT
+grow with the shadowing level (C4 4.16/1.36/4.64%, cluster patrol 1.08/0.83/0.71% for 3/6/10 dB): mild shadowing
+already moves the optimum. NEGATIVE for "cost proportional to hover-time variance"; consistent with a threshold
+effect (deterministic vs random hover times change the planners' schedules). Registered as test 19 H4 (F3 >= 0.5%).
+Weakness 3 attempts (check_learned_correction.txt): learned delay-model correction does not transfer across layout
+families (0.252 -> 0.254%, 0.159 -> 0.182%); Algorithm 1 regret identical under SIM2 truth (test 17). NEGATIVE.

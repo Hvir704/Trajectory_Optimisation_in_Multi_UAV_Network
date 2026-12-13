@@ -1,0 +1,3 @@
+Seed scan for held-out test 19 (14 Dec 2026): python twc/seedscan.py 250-251 after git fetch: 250 free, 251 free.
+Release paper-v3 asset results_v2.zip: seeds 248-257 absent (scan of 13 Dec, seedscan_t18.txt). Test 18 used 248-249.
+Test 19 uses 250 (part a) and 251 (part b). The development probe used seen seed 1.
