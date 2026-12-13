@@ -1,0 +1,55 @@
+training questions 2400 (tests 16a/16b), validation questions 192 (tests 17a/17b, simulator 1)
+iter 500: train DRL-0 mean regret 19.20%, validation DRL-0 12.77%, DRL-20 1.823%
+iter 1000: train DRL-0 mean regret 17.98%, validation DRL-0 12.26%, DRL-20 2.497%
+iter 1500: train DRL-0 mean regret 17.67%, validation DRL-0 12.42%, DRL-20 3.050%
+iter 2000: train DRL-0 mean regret 17.54%, validation DRL-0 12.24%, DRL-20 3.518%
+iter 2500: train DRL-0 mean regret 17.52%, validation DRL-0 12.35%, DRL-20 3.115%
+iter 3000: train DRL-0 mean regret 17.51%, validation DRL-0 12.52%, DRL-20 2.764%
+iter 3500: train DRL-0 mean regret 17.48%, validation DRL-0 12.94%, DRL-20 2.161%
+iter 4000: train DRL-0 mean regret 17.48%, validation DRL-0 12.81%, DRL-20 3.300%
+iter 4500: train DRL-0 mean regret 17.46%, validation DRL-0 12.66%, DRL-20 3.371%
+iter 5000: train DRL-0 mean regret 17.42%, validation DRL-0 12.65%, DRL-20 3.249%
+iter 5500: train DRL-0 mean regret 17.37%, validation DRL-0 12.51%, DRL-20 2.834%
+iter 6000: train DRL-0 mean regret 17.17%, validation DRL-0 13.03%, DRL-20 3.152%
+iter 6500: train DRL-0 mean regret 17.17%, validation DRL-0 12.87%, DRL-20 3.416%
+iter 7000: train DRL-0 mean regret 17.17%, validation DRL-0 12.94%, DRL-20 2.761%
+iter 7500: train DRL-0 mean regret 17.15%, validation DRL-0 12.84%, DRL-20 2.908%
+iter 8000: train DRL-0 mean regret 17.16%, validation DRL-0 12.66%, DRL-20 2.389%
+iter 8500: train DRL-0 mean regret 17.14%, validation DRL-0 12.95%, DRL-20 2.444%
+iter 9000: train DRL-0 mean regret 17.14%, validation DRL-0 12.93%, DRL-20 2.666%
+iter 9500: train DRL-0 mean regret 17.15%, validation DRL-0 13.11%, DRL-20 2.583%
+iter 10000: train DRL-0 mean regret 17.15%, validation DRL-0 13.29%, DRL-20 2.476%
+iter 10500: train DRL-0 mean regret 16.89%, validation DRL-0 12.55%, DRL-20 2.246%
+iter 11000: train DRL-0 mean regret 16.87%, validation DRL-0 11.90%, DRL-20 2.236%
+iter 11500: train DRL-0 mean regret 16.81%, validation DRL-0 12.12%, DRL-20 2.401%
+iter 12000: train DRL-0 mean regret 16.82%, validation DRL-0 11.76%, DRL-20 2.463%
+selected iteration 12000 (validation DRL-0 11.76%)
+REINFORCE validation: DRL-0 mean 11.76%, DRL-20 mean 2.463%
+dqn iter 500: train DRL-0 mean regret 23.45%, validation DRL-0 20.81%, DRL-20 1.286%
+dqn iter 1000: train DRL-0 mean regret 13.24%, validation DRL-0 16.93%, DRL-20 1.520%
+dqn iter 1500: train DRL-0 mean regret 10.56%, validation DRL-0 13.91%, DRL-20 1.873%
+dqn iter 2000: train DRL-0 mean regret 8.37%, validation DRL-0 10.16%, DRL-20 1.460%
+dqn iter 2500: train DRL-0 mean regret 7.56%, validation DRL-0 12.05%, DRL-20 1.293%
+dqn iter 3000: train DRL-0 mean regret 8.09%, validation DRL-0 11.86%, DRL-20 2.747%
+dqn iter 3500: train DRL-0 mean regret 7.25%, validation DRL-0 10.94%, DRL-20 1.939%
+dqn iter 4000: train DRL-0 mean regret 7.63%, validation DRL-0 11.79%, DRL-20 1.086%
+dqn iter 4500: train DRL-0 mean regret 7.01%, validation DRL-0 10.77%, DRL-20 1.899%
+dqn iter 5000: train DRL-0 mean regret 6.81%, validation DRL-0 9.82%, DRL-20 2.818%
+dqn iter 5500: train DRL-0 mean regret 6.54%, validation DRL-0 9.63%, DRL-20 1.405%
+dqn iter 6000: train DRL-0 mean regret 6.36%, validation DRL-0 9.13%, DRL-20 1.610%
+dqn iter 6500: train DRL-0 mean regret 6.37%, validation DRL-0 9.51%, DRL-20 0.541%
+dqn iter 7000: train DRL-0 mean regret 6.11%, validation DRL-0 9.82%, DRL-20 2.657%
+dqn iter 7500: train DRL-0 mean regret 5.65%, validation DRL-0 9.17%, DRL-20 2.524%
+dqn iter 8000: train DRL-0 mean regret 5.24%, validation DRL-0 6.73%, DRL-20 1.770%
+dqn iter 8500: train DRL-0 mean regret 5.17%, validation DRL-0 8.98%, DRL-20 0.465%
+dqn iter 9000: train DRL-0 mean regret 4.83%, validation DRL-0 6.46%, DRL-20 0.697%
+dqn iter 9500: train DRL-0 mean regret 4.92%, validation DRL-0 7.73%, DRL-20 1.648%
+dqn iter 10000: train DRL-0 mean regret 5.28%, validation DRL-0 7.80%, DRL-20 0.997%
+dqn iter 10500: train DRL-0 mean regret 4.72%, validation DRL-0 8.91%, DRL-20 2.722%
+dqn iter 11000: train DRL-0 mean regret 5.70%, validation DRL-0 7.93%, DRL-20 1.592%
+dqn iter 11500: train DRL-0 mean regret 4.69%, validation DRL-0 7.13%, DRL-20 1.972%
+dqn iter 12000: train DRL-0 mean regret 5.09%, validation DRL-0 8.52%, DRL-20 2.736%
+dqn selected iteration 8500 (validation DRL-20 0.465%)
+DQN validation: DRL-0 mean 8.98%, DRL-20 mean 0.465%
+kept DQN (lower validation DRL-20 regret)
+validation: DRL-0 mean 8.98% max 67.1%; DRL-20 mean 0.465% max 15.36% (20.0 runs); training time 67 s; interactions 1536000

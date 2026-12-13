@@ -1,0 +1,19 @@
+Test 18dev, part P: held-out checks of prop:line (P9) and prop:gb (P6) in the nominal world.
+== world N, planner cyc: 8 configurations; predicted up (q < A) 8; q/A median 0.056
+   P9 among predicted up: beta*(K0) > beta_L 100.0% (pass >= 95%), < beta_L 0.0% (pass <= 2%): PASS
+   P6 2 series: quasiconvex 100.0% (pass >= 95%; shuffled 46.0%), strict V 0.0%: PASS
+== world N, planner cluster_patrol: 8 configurations; predicted up (q < A) 8; q/A median 0.056
+   P9 among predicted up: beta*(K0) > beta_L 100.0% (pass >= 95%), < beta_L 0.0% (pass <= 2%): PASS
+   P6 2 series: quasiconvex 100.0% (pass >= 95%; shuffled 52.0%), strict V 0.0%: PASS
+== world F, planner cyc (reported, no verdict): 8 configurations; predicted up (q < A) 8; q/A median 0.056
+   P9 among predicted up: beta*(K0) > beta_L 100.0% (pass >= 95%), < beta_L 0.0% (pass <= 2%): PASS (reported, no verdict)
+   P6 2 series: quasiconvex 100.0% (pass >= 95%; shuffled 39.8%), strict V 0.0%: PASS (reported, no verdict)
+== world F, planner cluster_patrol (reported, no verdict): 8 configurations; predicted up (q < A) 8; q/A median 0.056
+   P9 among predicted up: beta*(K0) > beta_L 100.0% (pass >= 95%), < beta_L 0.0% (pass <= 2%): PASS (reported, no verdict)
+   P6 2 series: quasiconvex 100.0% (pass >= 95%; shuffled 52.0%), strict V 0.0%: PASS (reported, no verdict)
+== world FI, planner cyc (reported, no verdict): 8 configurations; predicted up (q < A) 8; q/A median 0.056
+   P9 among predicted up: beta*(K0) > beta_L 100.0% (pass >= 95%), < beta_L 0.0% (pass <= 2%): PASS (reported, no verdict)
+   P6 2 series: quasiconvex 100.0% (pass >= 95%; shuffled 47.8%), strict V 50.0%: PASS (reported, no verdict)
+== world FI, planner cluster_patrol (reported, no verdict): 8 configurations; predicted up (q < A) 8; q/A median 0.056
+   P9 among predicted up: beta*(K0) > beta_L 100.0% (pass >= 95%), < beta_L 0.0% (pass <= 2%): PASS (reported, no verdict)
+   P6 2 series: quasiconvex 100.0% (pass >= 95%; shuffled 52.0%), strict V 0.0%: PASS (reported, no verdict)

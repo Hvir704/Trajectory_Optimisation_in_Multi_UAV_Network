@@ -1,0 +1,4 @@
+Seed scan for held-out test 18 (13 Dec 2026): python twc/seedscan.py 248-257 after git fetch
+9 refs, 280 CSV blobs, 201 with a seed column; seeds used: 1-9944578, 175 distinct; largest five [8372552, 9535879, 9758090, 9925823, 9944578]; 248-257 all free.
+Release paper-v3 asset results_v2.zip: 88 CSV files with a seed column; seeds 248-257: none.
+Test 18 uses 248 (part a) and 249 (part b). The development probe used seen seed 1.

@@ -550,3 +550,26 @@ equal-share FDMA scheduler (age-weighted concurrent shares under test, post hoc)
 access link at a fixed rate (no fading). In-band access/backhaul splitting is well studied for UAV base stations
 (throughput objectives); the new elements are the shared energy inventory, fleet sizing, destination age and the
 separability result.
+
+## 10y. Fading, shadowing and interference: effective rates (13 Dec 2026; development, seen seed 1)
+Motivation: TWC scope requires a prominent role of the wireless channel (fading, interference); the paper's channel
+was deterministic. Model (twc/channel_fade.py): access per-hover log-normal shadowing (6 dB) + Rician fading averaged
+within the hover (K 15 dB); backhaul Rician K(theta) (Azari et al. TCOM 2018, 5 -> 15 dB) averaged per 2 s step x
+log-normal shadowing (6 dB, 50 m AR(1)); FI adds full-reuse co-channel interference on the access band, free-space LoS
+(worst case), processor-shared uploads.
+Effective-rate statement (draft, to become a remark or proposition): the fluid collection model depends on the access
+rate only through the mean hover time, so with independent per-hover shadowing and fast fading within a hover it holds
+with C_1 replaced by C_1^eff = (E_S[1 / rbar(S)])^-1, rbar(S) the in-hover ergodic rate (a harmonic mean); the delay
+model depends on the backhaul through rates averaged along the sortie, so it holds with c replaced by its arithmetic
+mean over fading and shadowing. By Jensen, C_1^eff <= C_1^erg <= C_1 (with zero-median shadowing, C_1^erg can exceed C_1 at
+low SNR). Interference makes C_1^eff decrease with K (closer territories, more concurrent hovers), mean-field fixed
+point I_k = sum_k' h_k' mean H^2/(H^2 + d^2).
+Development probe (dev_t18_score.txt, dev_t18_props.txt; core, M 100, W_t 1e6, 960 runs): J changes by a median
+0.02-0.07%, up to +27% at the smallest access bands; nominal-world optimum costs <= 0.3% under F/FI; screen-10 finds
+the optimum in every question; optimal K identical under F and FI; delay model median ratio 1.27 (effective) vs 1.29
+(nominal), N world 1.19. Registered as test 18 (HELDOUT18_FADING.md).
+DRL baseline (twc/drl_design.py): REINFORCE plateaued at 17-20% training regret (policy collapse; even full-information
+policy gradient reached only 6.8% against the best context-to-action table's 2.9%); deep Q-learning reached 5.1% train,
+validation DRL-0 9.0%, DRL-20 0.47% (iteration selected on validation). A context-only policy cannot beat about 3%
+(train) / 7% (test 17) without instance information: the optimum depends on the instance, which Algorithm 1 sees
+through the simulated collection curve.
