@@ -1,0 +1,141 @@
+  scored 1/96
+  scored 51/96
+TWC held-out test 18b (seeds [249]; g_a [10000000.0, 100000000.0, 1000000000.0]; g_b [1000000.0, 10000000.0, 100000000.0, 10000000000.0]; W_t [200000.0, 1000000.0]; backhaul ['fs', 'urban']; beta grid [0.1, 0.2, 0.3, 0.35, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]). Regret against the grid optimum of each world; runs = grid points simulated.
+== planner cyc, world N: 48 design questions; grid points per question 90.0
+   method           mean %   max %  >2% (%)    runs
+   exhaustive         0.00     0.0      0.0    90.0
+   screen10_eff       0.00     0.0      0.0    19.0
+   screen10_nom       0.00     0.0      0.0    19.0
+   alg1_eff           0.16     2.3      2.1    90.0
+   alg1_nom           0.16     2.3      2.1    90.0
+   optN               0.00     0.0      0.0     0.0
+   screen10_N         0.00     0.0      0.0     0.0
+   coord              0.03     0.7      0.0    24.5
+   random40           2.59     6.2     56.2    40.0
+   bo20               0.33     3.3      4.2    20.0
+   drl0               5.10    39.8     52.1     0.0
+   drl20              0.00     0.0      0.0    20.0
+   g_b 1e+06 (12): screen10_eff 0.00%, screen10_nom 0.00%, optN 0.00%, coord 0.00%, bo20 0.35%, drl20 0.00%
+   g_b 1e+07 (12): screen10_eff 0.00%, screen10_nom 0.00%, optN 0.00%, coord 0.00%, bo20 0.23%, drl20 0.00%
+   g_b 1e+08 (12): screen10_eff 0.00%, screen10_nom 0.00%, optN 0.00%, coord 0.00%, bo20 0.42%, drl20 0.00%
+   g_b 1e+10 (12): screen10_eff 0.00%, screen10_nom 0.00%, optN 0.00%, coord 0.12%, bo20 0.31%, drl20 0.00%
+== planner cyc, world F: 48 design questions; grid points per question 90.0
+   method           mean %   max %  >2% (%)    runs
+   exhaustive         0.00     0.0      0.0    90.0
+   screen10_eff       0.00     0.0      0.0    19.0
+   screen10_nom       0.00     0.0      0.0    19.0
+   alg1_eff           0.45     3.2      8.3    90.0
+   alg1_nom           0.71     6.7     12.5    90.0
+   optN               5.16    15.5     64.6     0.0
+   screen10_N         5.16    15.5     64.6     0.0
+   coord              0.25     6.2      4.2    22.7
+   random40           3.45     8.0     70.8    40.0
+   bo20               0.56     4.0     10.4    20.0
+   drl0               4.90    14.4     62.5     0.0
+   drl20              0.00     0.0      0.0    20.0
+   g_b 1e+06 (12): screen10_eff 0.00%, screen10_nom 0.00%, optN 4.78%, coord 0.00%, bo20 0.18%, drl20 0.00%
+   g_b 1e+07 (12): screen10_eff 0.00%, screen10_nom 0.00%, optN 4.84%, coord 0.00%, bo20 0.34%, drl20 0.00%
+   g_b 1e+08 (12): screen10_eff 0.00%, screen10_nom 0.00%, optN 4.97%, coord 1.01%, bo20 1.19%, drl20 0.00%
+   g_b 1e+10 (12): screen10_eff 0.00%, screen10_nom 0.00%, optN 6.05%, coord 0.00%, bo20 0.54%, drl20 0.00%
+== planner cyc, world FI: 48 design questions; grid points per question 90.0
+   method           mean %   max %  >2% (%)    runs
+   exhaustive         0.00     0.0      0.0    90.0
+   screen10_eff       0.00     0.0      0.0    19.0
+   screen10_nom       0.00     0.0      0.0    19.0
+   alg1_eff           0.34     4.0      6.2    90.0
+   alg1_nom           0.37     4.0      4.2    90.0
+   optN               5.55    12.9     79.2     0.0
+   screen10_N         5.55    12.9     79.2     0.0
+   coord              0.00     0.0      0.0    24.3
+   random40           3.51    10.5     64.6    40.0
+   bo20               0.47     3.2      6.2    20.0
+   drl0               4.30    14.3     56.2     0.0
+   drl20              0.00     0.0      0.0    20.0
+   g_b 1e+06 (12): screen10_eff 0.00%, screen10_nom 0.00%, optN 6.62%, coord 0.00%, bo20 0.29%, drl20 0.00%
+   g_b 1e+07 (12): screen10_eff 0.00%, screen10_nom 0.00%, optN 5.65%, coord 0.00%, bo20 0.68%, drl20 0.00%
+   g_b 1e+08 (12): screen10_eff 0.00%, screen10_nom 0.00%, optN 4.68%, coord 0.00%, bo20 0.52%, drl20 0.00%
+   g_b 1e+10 (12): screen10_eff 0.00%, screen10_nom 0.00%, optN 5.25%, coord 0.00%, bo20 0.38%, drl20 0.00%
+== planner cyc: optimal K under FI minus under F: < 0 in 0.0%, = 0 in 95.8%, > 0 in 4.2% (mean +0.04)
+== planner cluster_patrol, world N: 48 design questions; grid points per question 90.0
+   method           mean %   max %  >2% (%)    runs
+   exhaustive         0.00     0.0      0.0    90.0
+   screen10_eff       0.00     0.0      0.0    19.0
+   screen10_nom       0.00     0.0      0.0    19.0
+   alg1_eff           0.34     2.3      4.2    90.0
+   alg1_nom           0.34     2.3      4.2    90.0
+   optN               0.00     0.0      0.0     0.0
+   screen10_N         0.00     0.0      0.0     0.0
+   coord              0.26     4.6      4.2    25.2
+   random40           1.99     5.0     50.0    40.0
+   bo20               0.03     0.6      0.0    20.0
+   drl0               1.33     9.0     31.2     0.0
+   drl20              0.00     0.0      0.0    20.0
+   g_b 1e+06 (12): screen10_eff 0.00%, screen10_nom 0.00%, optN 0.00%, coord 0.00%, bo20 0.00%, drl20 0.00%
+   g_b 1e+07 (12): screen10_eff 0.00%, screen10_nom 0.00%, optN 0.00%, coord 0.00%, bo20 0.06%, drl20 0.00%
+   g_b 1e+08 (12): screen10_eff 0.00%, screen10_nom 0.00%, optN 0.00%, coord 0.75%, bo20 0.00%, drl20 0.00%
+   g_b 1e+10 (12): screen10_eff 0.00%, screen10_nom 0.00%, optN 0.00%, coord 0.30%, bo20 0.05%, drl20 0.00%
+== planner cluster_patrol, world F: 48 design questions; grid points per question 90.0
+   method           mean %   max %  >2% (%)    runs
+   exhaustive         0.00     0.0      0.0    90.0
+   screen10_eff       0.00     0.0      0.0    19.0
+   screen10_nom       0.12     2.9      4.2    19.0
+   alg1_eff           0.08     1.5      0.0    90.0
+   alg1_nom           0.08     1.5      0.0    90.0
+   optN               2.14    15.4     29.2     0.0
+   screen10_N         2.14    15.4     29.2     0.0
+   coord              0.73     8.8     12.5    23.3
+   random40           1.89     6.1     39.6    40.0
+   bo20               0.16     1.8      0.0    20.0
+   drl0               3.04    15.5     43.8     0.0
+   drl20              0.00     0.0      0.0    20.0
+   g_b 1e+06 (12): screen10_eff 0.00%, screen10_nom 0.00%, optN 1.78%, coord 0.00%, bo20 0.13%, drl20 0.00%
+   g_b 1e+07 (12): screen10_eff 0.00%, screen10_nom 0.46%, optN 2.78%, coord 0.46%, bo20 0.39%, drl20 0.00%
+   g_b 1e+08 (12): screen10_eff 0.00%, screen10_nom 0.00%, optN 2.74%, coord 1.45%, bo20 0.03%, drl20 0.00%
+   g_b 1e+10 (12): screen10_eff 0.00%, screen10_nom 0.00%, optN 1.27%, coord 1.00%, bo20 0.09%, drl20 0.00%
+== planner cluster_patrol, world FI: 48 design questions; grid points per question 90.0
+   method           mean %   max %  >2% (%)    runs
+   exhaustive         0.00     0.0      0.0    90.0
+   screen10_eff       0.07     1.9      0.0    19.0
+   screen10_nom       0.07     1.9      0.0    19.0
+   alg1_eff           0.26     3.5      8.3    90.0
+   alg1_nom           0.31     3.5      8.3    90.0
+   optN               3.15    11.4     41.7     0.0
+   screen10_N         3.15    11.4     41.7     0.0
+   coord              0.10     1.9      0.0    24.3
+   random40           1.98     7.2     35.4    40.0
+   bo20               0.21     2.2      2.1    20.0
+   drl0               3.39    18.4     41.7     0.0
+   drl20              0.00     0.0      0.0    20.0
+   g_b 1e+06 (12): screen10_eff 0.00%, screen10_nom 0.00%, optN 3.42%, coord 0.00%, bo20 0.23%, drl20 0.00%
+   g_b 1e+07 (12): screen10_eff 0.30%, screen10_nom 0.30%, optN 3.66%, coord 0.30%, bo20 0.40%, drl20 0.00%
+   g_b 1e+08 (12): screen10_eff 0.00%, screen10_nom 0.00%, optN 3.06%, coord 0.00%, bo20 0.10%, drl20 0.00%
+   g_b 1e+10 (12): screen10_eff 0.00%, screen10_nom 0.00%, optN 2.46%, coord 0.11%, bo20 0.09%, drl20 0.00%
+== planner cluster_patrol: optimal K under FI minus under F: < 0 in 0.0%, = 0 in 100.0%, > 0 in 0.0% (mean +0.00)
+== delay model, world N: 3501 grid points with simulated penalty > 5% of J; predicted/simulated median 1.092 (effective-rate model), 1.092 (nominal model); within [0.5, 2]: 89.9% / 89.9%
+== delay model, world F: 3421 grid points with simulated penalty > 5% of J; predicted/simulated median 1.090 (effective-rate model), 1.146 (nominal model); within [0.5, 2]: 89.5% / 96.0%
+== delay model, world FI: 3412 grid points with simulated penalty > 5% of J; predicted/simulated median 1.092 (effective-rate model), 1.150 (nominal model); within [0.5, 2]: 89.1% / 95.6%
+
+== VERDICTS (22; P9 and P6 are in heldout18b_props.txt)
+cyc             G1 F   PASS  screen-10 (effective-rate model) mean regret 0.00% <= 0.30%
+cyc             G2 F   PASS  screen-10 mean 0.00% <= coordinate descent mean 0.25%
+cyc             G3 F   PASS  screen-10 mean 0.00% < BO-20 mean 0.56%
+cyc             G4 F   FAIL  nominal-world optimum, used under F: mean regret 5.16% <= 0.50% and max 15.5% <= 3.0%
+cyc             G1 FI  PASS  screen-10 (effective-rate model) mean regret 0.00% <= 0.30%
+cyc             G2 FI  PASS  screen-10 mean 0.00% <= coordinate descent mean 0.00%
+cyc             G3 FI  PASS  screen-10 mean 0.00% < BO-20 mean 0.47%
+cyc             G4 FI  FAIL  nominal-world optimum, used under FI: mean regret 5.55% <= 0.50% and max 12.9% <= 3.0%
+cyc             G5a N  PASS  screen-10 mean 0.00% <= DRL-20 mean 0.00%
+cyc             G5b N  PASS  Algorithm 1 mean 0.16% < DRL-0 mean 5.10%
+cluster_patrol  G1 F   PASS  screen-10 (effective-rate model) mean regret 0.00% <= 0.30%
+cluster_patrol  G2 F   PASS  screen-10 mean 0.00% <= coordinate descent mean 0.73%
+cluster_patrol  G3 F   PASS  screen-10 mean 0.00% < BO-20 mean 0.16%
+cluster_patrol  G4 F   FAIL  nominal-world optimum, used under F: mean regret 2.14% <= 0.50% and max 15.4% <= 3.0%
+cluster_patrol  G1 FI  PASS  screen-10 (effective-rate model) mean regret 0.07% <= 0.30%
+cluster_patrol  G2 FI  PASS  screen-10 mean 0.07% <= coordinate descent mean 0.10%
+cluster_patrol  G3 FI  PASS  screen-10 mean 0.07% < BO-20 mean 0.21%
+cluster_patrol  G4 FI  FAIL  nominal-world optimum, used under FI: mean regret 3.15% <= 0.50% and max 11.4% <= 3.0%
+cluster_patrol  G5a N  PASS  screen-10 mean 0.00% <= DRL-20 mean 0.00%
+cluster_patrol  G5b N  PASS  Algorithm 1 mean 0.34% < DRL-0 mean 1.33%
+all             G6 F   PASS  delay model: |log median predicted/simulated| effective-rate 0.086 <= nominal 0.136
+all             G6 FI  PASS  delay model: |log median predicted/simulated| effective-rate 0.088 <= nominal 0.140
+passed 18 of 22
