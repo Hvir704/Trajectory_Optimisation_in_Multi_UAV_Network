@@ -75,3 +75,18 @@ backhaul fleet size, recent arXiv)
   backhaul, no AoI); arXiv 2611.34818 (DRL data harvesting with variable team sizes and agent loss; team size not
   optimised).
 - Criterion 4 still holds: no paper found that sizes a fleet with destination age over a shared-band backhaul.
+
+## Gao, Zhu, Zhai, IEEE TWC 22(8):5185-5197, Aug. 2023 (full text read 13 Dec 2026; doi 10.1109/TWC.2022.3232366)
+- Fleet: CHOSEN, but by endurance feasibility, not by age. Algorithm 2 (CUKK-means) starts at K = 1 and adds one UAV
+  (re-clustering the collection points) until the longest cluster tour fits T_max (Sec. V-B, Alg. 2; Sec. VI "the
+  number of the UAVs put into use is determined at the end of the algorithm"). Sec. II says they "jointly optimize the
+  number of UAVs"; Figs. 5-6 then sweep K as a parameter (ave-AoI generally rises with K, peak-AoI falls).
+- Offloading: on return to the data center, eq. (6) R_off = B log2(1 + beta P_o / (L(h) sigma^2)), LoS at distance h,
+  same system bandwidth B as the uploads (eq. 4); offloading time eq. (7) = data / R_off per UAV, offloaded
+  immediately, no queue or contention between UAVs, no split of B between uploading and offloading.
+- Age: per SN, from the start of its collection to the end of the UAV's offloading (eqs. 8-9), per round trip;
+  peak and average over SNs. Not a long-run time-average at the receiver.
+- Baselines: DDPG (Wu et al., TCOM 2021), RL (Yin et al., VTC 2021), tabu search (Ghdiri et al., GLOBECOM 2020).
+- Effect on our paper: related-work sentence changed in draft 10 (smallest feasible fleet, whole-band LoS offloading,
+  no queueing); % VERIFY comment removed. Our claim that no prior work chooses the fleet for GS-side age still holds;
+  the claim "none ... chooses the fleet size" in the destination-age paragraph refers to that paragraph's papers only.
