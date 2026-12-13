@@ -1,0 +1,37 @@
+Post hoc checks of the fading proposition and the interference corollary (check_fading_theory.py).
+1. C1_eff/C1 over 60 access bands (x = g_a/W_a from 11 to 50000): min 0.724, median 0.943, max 0.980; E[log2 G] = -0.0448 (K = 15.0 dB), v = 3.973 bit^2
+   x in [0, 100): 13 bands, C1_eff/C1 0.724-0.883
+   x in [100, 1000): 20 bands, C1_eff/C1 0.892-0.949
+   x in [1000, 10000): 20 bands, C1_eff/C1 0.952-0.972
+   x in [10000, 1e+07): 7 bands, C1_eff/C1 0.973-0.980
+   high-SNR form / exact, x >= 100: 1.0006-1.0098
+2. part a, world F: screen-10 effective vs nominal model choose the same grid point in 95 of 96
+2. part a, world FI: screen-10 effective vs nominal model choose the same grid point in 92 of 96
+2. part b, world F: screen-10 effective vs nominal model choose the same grid point in 94 of 96
+2. part b, world FI: screen-10 effective vs nominal model choose the same grid point in 96 of 96
+3. paper K=2: coupling 3.38e-04, lattice form 3.02e-04
+3. paper K=4: coupling 1.81e-03, lattice form 1.21e-03
+3. paper K=6: coupling 2.50e-03, lattice form 2.35e-03
+3. paper K=8: coupling 4.21e-03, lattice form 3.63e-03
+3. ring K=2: coupling 1.58e-04, lattice form 2.74e-04
+3. ring K=4: coupling 6.96e-04, lattice form 1.10e-03
+3. ring K=6: coupling 1.17e-03, lattice form 2.13e-03
+3. ring K=8: coupling 1.76e-03, lattice form 3.29e-03
+3. core K=2: coupling 4.84e-03, lattice form 9.04e-04
+3. core K=4: coupling 7.24e-03, lattice form 3.62e-03
+3. core K=6: coupling 1.11e-02, lattice form 7.01e-03
+3. core K=8: coupling 2.14e-02, lattice form 1.08e-02
+3. core K=12: coupling 3.21e-02, lattice form 1.94e-02
+3. core K=18: coupling 6.25e-02, lattice form 3.39e-02
+3. real:chicago_aot K=2: coupling 6.96e-05, lattice form 6.22e-05
+3. real:chicago_aot K=4: coupling 3.50e-04, lattice form 2.49e-04
+3. real:chicago_aot K=6: coupling 5.64e-04, lattice form 4.82e-04
+3. real:chicago_aot K=8: coupling 1.02e-03, lattice form 7.47e-04
+4. INR [0, 0.03): 1140 grid points; J_FI/J_F - 1 median +0.0000, 90th pct +0.026, > 5% in 4%
+4. INR [0.03, 0.1): 480 grid points; J_FI/J_F - 1 median +0.0002, 90th pct +0.026, > 5% in 5%
+4. INR [0.1, 0.3): 440 grid points; J_FI/J_F - 1 median +0.0008, 90th pct +0.037, > 5% in 8%
+4. INR [0.3, 1): 426 grid points; J_FI/J_F - 1 median +0.0046, 90th pct +0.072, > 5% in 15%
+4. INR [1, 3): 280 grid points; J_FI/J_F - 1 median +0.0199, 90th pct +0.179, > 5% in 33%
+4. INR [3, 1e+12): 312 grid points; J_FI/J_F - 1 median +0.1472, 90th pct +4.353, > 5% in 69%
+4. Spearman rank correlation INR vs J_FI/J_F: 0.414 over 3078 grid points
+5. INR at the F optimum: median 0.020, 90th pct 0.433, max 34.65; < 0.3 in 84% of 192; optimal K changes from F to FI in 6 questions, INR there 0.012, 0.012, 0.021, 0.537, 0.639, 4.002

@@ -573,3 +573,19 @@ policy gradient reached only 6.8% against the best context-to-action table's 2.9
 validation DRL-0 9.0%, DRL-20 0.47% (iteration selected on validation). A context-only policy cannot beat about 3%
 (train) / 7% (test 17) without instance information: the optimum depends on the instance, which Algorithm 1 sees
 through the simulated collection curve.
+
+## 10z. Fading proposition (prop:fade) and interference corollary (cor:inr) (13 Dec 2026; post hoc on test 18)
+prop:fade: under (F1) per-hover i.i.d. shadowing constant within a hover and independent of the backlog, (F2) backhaul
+fading/shadowing decorrelating within a sortie, (F3) fixed mean interference: (1) mean hover time per bit = E_S[1/rbar],
+so J_c = kappa0/f with C1_eff = (E_S[1/rbar])^-1 (exact in the fluid model); (2) 1/C1_eff convex decreasing (phi(u) =
+u ln(1 + a/(u+c)) concave: phi'' = (q-p)[u(p+q) - 2pq]/(p^2 q^2) < 0, p = u+c, q = p+a), averaged backhaul rates concave
+decreasing, d cbar/dW_b = E[psi(.)]/n increasing in g_b -> Props 5-9, Cor 1-2, Lemma 1 carry over; (3) C1_eff <=
+E rbar <= W_a log2(1 + x E S); high SNR C1_eff = W_a mu (1 - v/mu^2 + O(mu^-3)), mu = log2 x + E log2 G, v = Var log2 S.
+Check (check_fading_theory.txt): C1_eff/C1 0.72-0.88 below 20 dB, 0.95-0.98 above 30 dB; high-SNR form within 1% for
+x >= 100; screen-10 effective vs nominal model same choice in 377/384; Props 6, 9 hold 100% in F and FI (registered
+scorer, reported). Direction of the optimum shift F vs N: no consistent sign (up 26-41, down 26-30 of 96 per set):
+the shift is not a mean-rate effect.
+cor:inr: INR = (g_a/W_a) hbar m_k, hbar = Lambda/(K C1), lattice m_k ~ (pi H^2 K/A) ln K => INR ~ pi H^2 g_a Lambda ln K /
+(A W_a C1): grows only as ln K; loss <= log2(1 + INR). Check: lattice within 2x of K-means coupling; INR ranks J_FI/J_F
+(Spearman 0.41, 3078 points; medians 0.00-0.08% for INR < 0.3, 0.5% 0.3-1, 2% 1-3, 15% > 3); INR at optimum median
+0.02 (< 0.3 in 84%); K* changes in 6/192.
