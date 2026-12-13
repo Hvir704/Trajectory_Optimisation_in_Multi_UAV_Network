@@ -734,8 +734,9 @@ the ranking unchanged: the screened search chooses the same point with the effec
 of 384 test-18 questions, and Propositions~\ref{prop:gb} and~\ref{prop:line} hold in all 192 configurations and 48
 series of the fading channels as in the nominal one (reported without verdict). The optimum does move under fading
 (Section~\ref{sec:fading}), but in no consistent direction (the optimal split rises in 26--41 and falls in 26--30 of
-each set of 96 questions): the shift comes from what a mean-rate model leaves out, the randomness of hover times and of
-the backhaul along a path, to which the planners and the delivery queues respond. That is why the procedure simulates
+each set of 96 questions), so it is not a mean-rate effect. It must come from what a mean-rate model leaves out; the randomness of the hover
+times, to which the planners respond, and of the backhaul along a path, to which the queues respond, are the
+candidates, and we have not separated them. That is why the procedure simulates
 in the actual channel.
 % src: check_fading_theory.txt (check_fading_theory.py; items 1-2); heldout18{a,b}_props.txt (worlds F, FI, reported);
 %      heldout18{a,b}_choices.csv (direction of the F-world optimum against the N-world one: up 26/37/40/41, down
