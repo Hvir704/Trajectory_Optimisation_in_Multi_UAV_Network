@@ -798,7 +798,7 @@ $\beta$, and $|\partial\bar c/\partial\beta|$ increases with $g_b$; so Propositi
 Corollaries~\mbox{\ref{cor:limits}}--\mbox{\ref{cor:sat}} and Lemma~\mbox{\ref{lem:cap}} hold with $C_1^{\mathrm{eff}}$ and $\bar c$, with
 $\epsilon=d\ln C_1^{\mathrm{eff}}/d\beta$ in \mbox{\eqref{eq:jcslope}};
 }\item \DIFadd{$C_1^{\mathrm{eff}}\le\E_S\bar r(S)\le W_a\log_2(1+\tilde x\,\E S)$ with $\tilde x=g_a/(W_a+g_aI_k)$, and as
-$\tilde x\to\infty$ with $S$ log-normal, $C_1^{\mathrm{eff}}=W_a\mu\,(1-v/\mu^2+O(\mu^{-3}))$, where
+$\tilde x$ large, to second order in $1/\mu$, $C_1^{\mathrm{eff}}\approx W_a\mu\,(1-v/\mu^2)$, where
 $\mu=\log_2\tilde x+\E\log_2G$ and $v=\mathrm{Var}\log_2S$.
 }\end{enumerate}
 \end{proposition}
@@ -812,7 +812,9 @@ same holds for each backhaul rate, and averages and the harmonic mean over senso
 Proposition~\mbox{\ref{prop:gb}}, $\partial\bar c/\partial W_b=\E[\psi(n\gamma g_bSG/W_b)]/n$ with $\psi'>0$. The proofs of the
 cited results use only these properties, the form $J_c=\kappa_0/f$ and \mbox{\eqref{eq:dk}}. (3) Harmonic mean $\le$
 arithmetic mean, and Jensen's inequality for the concave logarithm. For large $\tilde x$,
-$\bar r(S)/W_a=\mu+Z+O(1/\tilde x)$ with $Z=\log_2S$ centred, and $\E[1/(\mu+Z)]=\mu^{-1}(1+v/\mu^2+O(\mu^{-3}))$.
+$\bar r(S)/W_a\approx\mu+Z$ with $Z=\log_2S$ centred, and the second-order expansion of $1/(\mu+Z)$ about
+$\mu$ gives $\E[1/(\mu+Z)]\approx\mu^{-1}(1+v/\mu^2)$ (a delta-method approximation; with Gaussian $Z$ the exact
+mean of $1/(\mu+Z)$ does not exist, but $\bar r(S)>0$ and the approximation is checked numerically below).
 }\end{proof}
 \DIFadd{The access rate enters the model through a harmonic mean and the backhaul through an arithmetic one, so shadowing
 costs the access link more; but at high SNR the loss falls as $1/\log^2$ of the SNR. With 6~dB shadowing ($v=4.0$~bit$^2$)
