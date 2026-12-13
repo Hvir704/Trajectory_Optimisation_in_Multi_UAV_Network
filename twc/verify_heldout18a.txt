@@ -1,0 +1,29 @@
+Independent recompute of test 18a (verify_heldout18.py; own loader).
+design questions 96; mismatches 0
+G6 F: 3229 points; median ratio effective 1.098, nominal 1.108
+G6 FI: 3121 points; median ratio effective 1.107, nominal 1.107
+P6 cyc: 12 series, quasiconvex 100.0% (PASS); props file agrees
+P6 cluster_patrol: 12 series, quasiconvex 100.0% (PASS); props file agrees
+cyc             G1 F   PASS
+cyc             G2 F   PASS
+cyc             G3 F   PASS
+cyc             G4 F   FAIL
+cyc             G1 FI  PASS
+cyc             G2 FI  FAIL
+cyc             G3 FI  PASS
+cyc             G4 FI  FAIL
+cyc             G5a N  PASS
+cyc             G5b N  PASS
+cluster_patrol  G1 F   PASS
+cluster_patrol  G2 F   PASS
+cluster_patrol  G3 F   PASS
+cluster_patrol  G4 F   FAIL
+cluster_patrol  G1 FI  PASS
+cluster_patrol  G2 FI  PASS
+cluster_patrol  G3 FI  PASS
+cluster_patrol  G4 FI  FAIL
+cluster_patrol  G5a N  PASS
+cluster_patrol  G5b N  PASS
+all             G6 F   PASS
+all             G6 FI  PASS
+verdicts recomputed 22, passed 17, agree with score file 22/22; total mismatches 0

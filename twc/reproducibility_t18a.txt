@@ -1,0 +1,9 @@
+Cross-machine reproducibility of test 18a (post hoc): the registered runs (Ryzen 9 9900X, Windows, Python 3.11,
+numpy 1.26) against the 2094 rows of an interrupted sandbox run of the same jobs (Linux, numpy 2.x); file not committed
+(partial, superseded). Relative difference of J_del at the same row:
+  world N: 472 rows; max 2.22e-15; > 1e-9 in 0; > 1% in 0; median 0.00e+00; 90% 2.22e-16
+  world F: 944 rows; max 2.22e-15; > 1e-9 in 0; > 1% in 0; median 0.00e+00; 90% 3.33e-16
+  world FI: 678 rows; max 2.10e-01; > 1e-9 in 568; > 1% in 155; median 8.11e-05; 90% 3.74e-02
+N and F agree to rounding. FI (processor-shared uploads with interference) diverges in some runs although the planners'
+access-rate inputs agree to 3e-16: last-digit floating-point differences change the order of upload events and the
+planners' decisions. The registered result uses the Ryzen runs.

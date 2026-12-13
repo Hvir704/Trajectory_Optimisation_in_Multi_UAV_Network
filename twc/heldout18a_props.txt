@@ -1,0 +1,19 @@
+Test 18a, part P: held-out checks of prop:line (P9) and prop:gb (P6) in the nominal world.
+== world N, planner cyc: 48 configurations; predicted up (q < A) 48; q/A median 0.037
+   P9 among predicted up: beta*(K0) > beta_L 100.0% (pass >= 95%), < beta_L 0.0% (pass <= 2%): PASS
+   P6 12 series: quasiconvex 100.0% (pass >= 95%; shuffled 57.7%), strict V 58.3%: PASS
+== world N, planner cluster_patrol: 48 configurations; predicted up (q < A) 48; q/A median 0.035
+   P9 among predicted up: beta*(K0) > beta_L 100.0% (pass >= 95%), < beta_L 0.0% (pass <= 2%): PASS
+   P6 12 series: quasiconvex 100.0% (pass >= 95%; shuffled 58.6%), strict V 66.7%: PASS
+== world F, planner cyc (reported, no verdict): 48 configurations; predicted up (q < A) 48; q/A median 0.036
+   P9 among predicted up: beta*(K0) > beta_L 100.0% (pass >= 95%), < beta_L 0.0% (pass <= 2%): PASS (reported, no verdict)
+   P6 12 series: quasiconvex 100.0% (pass >= 95%; shuffled 55.9%), strict V 41.7%: PASS (reported, no verdict)
+== world F, planner cluster_patrol (reported, no verdict): 48 configurations; predicted up (q < A) 48; q/A median 0.034
+   P9 among predicted up: beta*(K0) > beta_L 100.0% (pass >= 95%), < beta_L 0.0% (pass <= 2%): PASS (reported, no verdict)
+   P6 12 series: quasiconvex 100.0% (pass >= 95%; shuffled 63.6%), strict V 66.7%: PASS (reported, no verdict)
+== world FI, planner cyc (reported, no verdict): 48 configurations; predicted up (q < A) 48; q/A median 0.036
+   P9 among predicted up: beta*(K0) > beta_L 100.0% (pass >= 95%), < beta_L 0.0% (pass <= 2%): PASS (reported, no verdict)
+   P6 12 series: quasiconvex 100.0% (pass >= 95%; shuffled 63.9%), strict V 41.7%: PASS (reported, no verdict)
+== world FI, planner cluster_patrol (reported, no verdict): 48 configurations; predicted up (q < A) 48; q/A median 0.034
+   P9 among predicted up: beta*(K0) > beta_L 100.0% (pass >= 95%), < beta_L 0.0% (pass <= 2%): PASS (reported, no verdict)
+   P6 12 series: quasiconvex 100.0% (pass >= 95%; shuffled 63.6%), strict V 66.7%: PASS (reported, no verdict)
