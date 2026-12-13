@@ -3,7 +3,7 @@
     J_W(q_N) - J_W(q_W) = [Jc_W(q_N) - Jc_W(q_W)] + [R_W(q_N) - R_W(q_W)],  R = J - Jc (relay minus collection age).
  2. Does the effective-rate model explain the change of the collection age from N to F at each grid point? Predicted
     ratio f(C1)/f(C1_eff) (fluid model, prop:fade) against the simulated Jc_F/Jc_N.
- 3. How much of that change is reproducible? Part b only: a second shadowing realisation (heldout18b_runs_Frep2.csv)
+ 3. How much of that change is reproducible? A second shadowing realisation (heldout18{a,b}_runs_{F,FI}rep2.csv, where run)
     gives the realisation-to-realisation spread of log Jc; the reproducible spread of log(Jc_F/Jc_N) across grid points is
     sqrt(Var log(F1/N) - Var log(F2/F1)/2).
 Usage: python twc/check_fading_shift.py   -> twc/check_fading_shift.txt"""
@@ -54,13 +54,15 @@ for part, seed in (("a", 248), ("b", 249)):
 def load(path, W):
     d = {}
     for r in csv.DictReader(open(path, newline="")):
-        if r["mode"] == "collect" and r["world"] == W: d[(r["planner"], r["K"], r["Wa"], r["ga"])] = float(r["J_del"])
+        if r["mode"] == "collect" and r["world"] == W: d[(r["planner"], r["layout"], r["K"], r["Wa"], r["ga"])] = float(r["J_del"])
     return d
-F1 = load(os.path.join(HERE, "heldout18b_runs.csv"), "F"); N = load(os.path.join(HERE, "heldout18b_runs.csv"), "N")
-F2 = load(os.path.join(HERE, "heldout18b_runs_Frep2.csv"), "F")
-k = [x for x in F1 if x in F2]
-a = np.log([F2[x] / F1[x] for x in k]); b = np.log([F1[x] / N[x] for x in k])
-L.append(f"3. part b, world F, {len(k)} grid points: sd log(Jc rep2/rep1) {a.std():.4f} (so one realisation's noise sd "
-         f"{a.std() / math.sqrt(2):.4f}); sd log(Jc_F/Jc_N) {b.std():.4f}; reproducible part "
-         f"{math.sqrt(max(b.var() - a.var() / 2, 0)):.4f}")
+for part, W in (("b", "F"), ("a", "F"), ("a", "FI")):
+    rp = os.path.join(HERE, f"heldout18{part}_runs_{W}rep2.csv")
+    if not os.path.exists(rp): continue
+    F1 = load(os.path.join(HERE, f"heldout18{part}_runs.csv"), W); N = load(os.path.join(HERE, f"heldout18{part}_runs.csv"), "N")
+    F2 = load(rp, W); k = [x for x in F1 if x in F2]
+    a = np.log([F2[x] / F1[x] for x in k]); b = np.log([F1[x] / N[x] for x in k])
+    L.append(f"3. part {part}, world {W}, {len(k)} grid points: sd log(Jc rep2/rep1) {a.std():.4f} (so one realisation's noise sd "
+             f"{a.std() / math.sqrt(2):.4f}); sd log(Jc_{W}/Jc_N) {b.std():.4f}; reproducible part "
+             f"{math.sqrt(max(b.var() - a.var() / 2, 0)):.4f}")
 out = os.path.join(HERE, "check_fading_shift.txt"); open(out, "w").write("\n".join(L) + "\n"); print("\n".join(L))

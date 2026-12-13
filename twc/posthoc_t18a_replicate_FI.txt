@@ -1,0 +1,5 @@
+Post hoc, test 18a: world FI, second shadowing realisation (rep2) against the registered one (rep1).
+== cyc: 48 questions; J(rep2)/J(rep1) at the same grid point: median 1.0000, 5-95% [0.959, 1.049]
+   regret under rep2 of the rep1 optimum: mean 0.42%, max 7.3% (same grid point in 81%); of the nominal-world optimum: mean 3.72%, max 23.5%
+== cluster_patrol: 48 questions; J(rep2)/J(rep1) at the same grid point: median 1.0000, 5-95% [0.976, 1.031]
+   regret under rep2 of the rep1 optimum: mean 0.07%, max 1.6% (same grid point in 83%); of the nominal-world optimum: mean 1.42%, max 12.3%

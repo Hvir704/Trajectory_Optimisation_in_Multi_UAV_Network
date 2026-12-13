@@ -6,3 +6,5 @@ Post hoc: source of the cost of the nominal-channel optimum under fading (check_
 1. part b, world FI: 96 questions; mean regret of the N optimum 4.35% = collection 4.11 + penalty +0.24 points; where regret > 0.5% (67), collection share median 1.02
 2. part b: 1080 grid points; Jc_F/Jc_N predicted median 1.0150 (5-95% 1.000-1.199), simulated median 1.0169 (0.976-1.130); correlation of logs 0.234; sd of log simulated 0.0482, of the residual 0.0972, of the residual where the predicted change < 1% 0.0418
 3. part b, world F, 1026 grid points: sd log(Jc rep2/rep1) 0.0219 (so one realisation's noise sd 0.0155); sd log(Jc_F/Jc_N) 0.0483; reproducible part 0.0458
+3. part a, world F, 2052 grid points: sd log(Jc rep2/rep1) 0.0344 (so one realisation's noise sd 0.0243); sd log(Jc_F/Jc_N) 0.0687; reproducible part 0.0642
+3. part a, world FI, 2052 grid points: sd log(Jc rep2/rep1) 0.0466 (so one realisation's noise sd 0.0329); sd log(Jc_FI/Jc_N) 0.3426; reproducible part 0.3410
