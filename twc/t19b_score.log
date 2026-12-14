@@ -1,0 +1,66 @@
+  scored 1/96
+  scored 26/96
+  scored 51/96
+  scored 76/96
+TWC held-out test 19b (seeds [251]; cells [('real:chicago_aot', 93, 3460000.0)]; g_a [10000000.0, 100000000.0, 1000000000.0]; g_b [1000000.0, 10000000.0, 100000000.0, 10000000000.0]; W_t [200000.0, 1000000.0]; backhaul ['fs', 'urban']). Regret against the grid optimum of each world; runs = grid points simulated.
+== planner cyc: 48 design questions
+   world   exhaustive     screen10         alg1         optN        coord         bo20   (mean regret %; runs of screen10 / coord / bo20)
+   N             0.00         0.05         0.25         0.00         0.57         1.17   runs 19.0 / 25.0 / 20.0; optN max 0.0%
+   F3            0.00         0.36         0.75         3.95         0.00         1.30   runs 19.0 / 24.0 / 20.0; optN max 23.0%
+   F6            0.00         0.13         0.08         2.55         0.67         1.40   runs 19.0 / 25.7 / 20.0; optN max 13.9%
+   F10           0.00         0.24         0.37        11.54         1.61         1.25   runs 19.0 / 25.0 / 20.0; optN max 30.5%
+   R0            0.00         0.00         0.47        13.64         0.08         1.76   runs 19.0 / 23.3 / 20.0; optN max 39.3%
+   U6            0.00         0.00         0.33        10.43         1.29         1.47   runs 19.0 / 25.3 / 20.0; optN max 28.8%
+   IU            0.00         0.09         0.16         3.05         0.62         1.85   runs 19.0 / 25.3 / 20.0; optN max 16.1%
+== planner cluster_patrol: 48 design questions
+   world   exhaustive     screen10         alg1         optN        coord         bo20   (mean regret %; runs of screen10 / coord / bo20)
+   N             0.00         0.00         0.05         0.00         0.40         0.25   runs 19.0 / 23.7 / 20.0; optN max 0.0%
+   F3            0.00         0.00         0.20         0.68         0.15         0.32   runs 19.0 / 23.7 / 20.0; optN max 5.7%
+   F6            0.00         0.19         0.00         3.33         0.19         0.35   runs 19.0 / 23.0 / 20.0; optN max 12.7%
+   F10           0.00         0.00         0.13         2.49         0.00         0.16   runs 19.0 / 23.7 / 20.0; optN max 10.5%
+   R0            0.00         0.00         0.03         5.17         0.04         0.51   runs 19.0 / 25.5 / 20.0; optN max 17.7%
+   U6            0.00         0.00         0.19         3.98         0.21         0.12   runs 19.0 / 24.3 / 20.0; optN max 14.6%
+   IU            0.00         0.05         0.24         3.35         0.08         0.11   runs 19.0 / 23.7 / 20.0; optN max 12.8%
+
+== VERDICTS (40)
+cyc             H1 F3   FAIL  screen-10 mean 0.36% <= 0.30%
+cyc             H2 F3   FAIL  screen-10 mean 0.36% <= coordinate descent 0.00%
+cyc             H3 F3   PASS  screen-10 mean 0.36% <= BO-20 1.30%
+cyc             H1 F6   PASS  screen-10 mean 0.13% <= 0.30%
+cyc             H2 F6   PASS  screen-10 mean 0.13% <= coordinate descent 0.67%
+cyc             H3 F6   PASS  screen-10 mean 0.13% <= BO-20 1.40%
+cyc             H1 F10  PASS  screen-10 mean 0.24% <= 0.30%
+cyc             H2 F10  PASS  screen-10 mean 0.24% <= coordinate descent 1.61%
+cyc             H3 F10  PASS  screen-10 mean 0.24% <= BO-20 1.25%
+cyc             H1 R0   PASS  screen-10 mean 0.00% <= 0.30%
+cyc             H2 R0   PASS  screen-10 mean 0.00% <= coordinate descent 0.08%
+cyc             H3 R0   PASS  screen-10 mean 0.00% <= BO-20 1.76%
+cyc             H1 U6   PASS  screen-10 mean 0.00% <= 0.30%
+cyc             H2 U6   PASS  screen-10 mean 0.00% <= coordinate descent 1.29%
+cyc             H3 U6   PASS  screen-10 mean 0.00% <= BO-20 1.47%
+cyc             H1 IU   PASS  screen-10 mean 0.09% <= 0.30%
+cyc             H2 IU   PASS  screen-10 mean 0.09% <= coordinate descent 0.62%
+cyc             H3 IU   PASS  screen-10 mean 0.09% <= BO-20 1.85%
+cyc             H4      PASS  even 3 dB shadowing moves the optimum: nominal-optimum mean regret under F3 3.95% >= 0.50% (reported: F6 2.55%, F10 11.54%)
+cyc             H5      PASS  optimal fleet size the same under IU as under F6 in 100.0% (>= 90%)
+cluster_patrol  H1 F3   PASS  screen-10 mean 0.00% <= 0.30%
+cluster_patrol  H2 F3   PASS  screen-10 mean 0.00% <= coordinate descent 0.15%
+cluster_patrol  H3 F3   PASS  screen-10 mean 0.00% <= BO-20 0.32%
+cluster_patrol  H1 F6   PASS  screen-10 mean 0.19% <= 0.30%
+cluster_patrol  H2 F6   FAIL  screen-10 mean 0.19% <= coordinate descent 0.19%
+cluster_patrol  H3 F6   PASS  screen-10 mean 0.19% <= BO-20 0.35%
+cluster_patrol  H1 F10  PASS  screen-10 mean 0.00% <= 0.30%
+cluster_patrol  H2 F10  PASS  screen-10 mean 0.00% <= coordinate descent 0.00%
+cluster_patrol  H3 F10  PASS  screen-10 mean 0.00% <= BO-20 0.16%
+cluster_patrol  H1 R0   PASS  screen-10 mean 0.00% <= 0.30%
+cluster_patrol  H2 R0   PASS  screen-10 mean 0.00% <= coordinate descent 0.04%
+cluster_patrol  H3 R0   PASS  screen-10 mean 0.00% <= BO-20 0.51%
+cluster_patrol  H1 U6   PASS  screen-10 mean 0.00% <= 0.30%
+cluster_patrol  H2 U6   PASS  screen-10 mean 0.00% <= coordinate descent 0.21%
+cluster_patrol  H3 U6   PASS  screen-10 mean 0.00% <= BO-20 0.12%
+cluster_patrol  H1 IU   PASS  screen-10 mean 0.05% <= 0.30%
+cluster_patrol  H2 IU   PASS  screen-10 mean 0.05% <= coordinate descent 0.08%
+cluster_patrol  H3 IU   PASS  screen-10 mean 0.05% <= BO-20 0.11%
+cluster_patrol  H4      PASS  even 3 dB shadowing moves the optimum: nominal-optimum mean regret under F3 0.68% >= 0.50% (reported: F6 3.33%, F10 2.49%)
+cluster_patrol  H5      PASS  optimal fleet size the same under IU as under F6 in 95.8% (>= 90%)
+passed 37 of 40
