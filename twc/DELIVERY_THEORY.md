@@ -674,3 +674,16 @@ Status: post hoc. To claim it, register test 20 on new seeds: (T1) two-stage reg
 nominal channel, split from Algorithm 2 restricted to that fleet in each world) <= 1% mean over worlds; (T2) P_1 >= 3%
 median (channel knowledge needed); (T3) minimax fleet = nominal fleet in >= 90%; (T4) nominal-split/fleet-tuned
 worse than nominal-fleet/split-tuned in every planner set. Same worlds as test 19; cost about test 19's.
+Test 20 (registered 626fe6e, 19 Dec 2026, HELDOUT20_TWOSTAGE.md; seeds 252 a paper / 253 b Chicago; sandbox runs, the
+Ryzen being unavailable; independent recompute verify_heldout20{a,b}.txt 28/28 agree, 0 mismatches): 27/28.
+                                         C4 a     C4 b     cluster patrol a   cluster patrol b
+  T1 two-stage mean regret (<= 1.5%)     0.26%    0.20%    0.00%              0.20%
+  T2 price of not knowing, median (>= 1%) 5.24%   6.42%    1.82%              3.70%
+  T3 robust fleet = nominal (>= 85%)     94%      92%      100%               94%
+  T4 fix fleet vs fix split              0.52 vs 6.99   1.18 vs 7.57   0.00 vs 4.17   0.58 vs 8.44
+  T5 collection fleet unchanged (>= 60%): a 91-96% every world; b F3 82, F6 76, F10 57 (FAIL), R0 72, U6 60, IU 75%.
+The two-stage claim (T1-T4) holds 16/16 on new seeds. The failed T5 repeats the post hoc finding: under strong
+shadowing (F10, U6) the collection-optimal fleet moves often on the measured layout, which Prop F does not explain;
+at the GS level the robust fleet still equals the nominal one in 92-94% there. Secondary: screen-10 <= 0.29% in all
+28 (planner, world, part) cells (replicates test 19 H1 on new seeds); nominal design costs 0.02-7.18% mean.
+Paper totals if added: 18 tests, 15740 configs (+128 design questions), 341 verdicts, 29 failed.
