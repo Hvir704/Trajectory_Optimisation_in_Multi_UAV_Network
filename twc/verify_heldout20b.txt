@@ -1,0 +1,17 @@
+Independent recompute of test 20b from heldout20b_runs.csv: 96 questions
+cyc             T1     PASS  value 0.002001
+cyc             T2     PASS  value 0.064209
+cyc             T3     PASS  value 0.916667
+cyc             T4     PASS  value -0.063971
+cluster_patrol  T1     PASS  value 0.002021
+cluster_patrol  T2     PASS  value 0.037042
+cluster_patrol  T3     PASS  value 0.937500
+cluster_patrol  T4     PASS  value -0.078570
+both            T5 F3  PASS  value 0.825000
+both            T5 F6  PASS  value 0.758333
+both            T5 F10 FAIL  value 0.575000
+both            T5 R0  PASS  value 0.716667
+both            T5 U6  PASS  value 0.600000
+both            T5 IU  PASS  value 0.750000
+verdicts: 13/14 pass
+registered scorer: 14/14 verdicts agree; questions compared 96, mismatches 0
