@@ -1,0 +1,145 @@
+=== heldout19: worlds ['N', 'F3', 'F6', 'F10', 'R0', 'U6', 'IU']; corner sets [('N', 'F10'), ('F3', 'F10'), ('N', 'R0')]; harshest world F10
+-- planner cyc (64 design questions); worst-case regret over all worlds:
+   nominal                median 13.71%, mean 16.74%, max 39.3%
+   harsh                  median 12.06%, mean 13.90%, max 34.0%
+   bayes                  median 8.21%, mean 9.33%, max 22.4%
+   corner_N+F10           median 8.95%, mean 11.42%, max 25.1%
+   corner_F3+F10          median 8.82%, mean 11.32%, max 25.1%
+   corner_N+R0            median 12.76%, mean 12.72%, max 28.4%
+   minimax                median 7.59%, mean 8.56%, max 18.8%
+   two-stage fleetN_splittuned  median 0.00%, mean 2.23%, max 20.0%
+   two-stage fleet2_splittuned  median 0.00%, mean 1.03%, max 9.4%
+   two-stage splitN_fleettuned  median 13.71%, mean 13.60%, max 29.7%
+   minimax fleet (split tuned) = nominal fleet in 91%
+   mean over worlds: nominal 6.10%, Bayes (min mean) 3.47%, minimax 4.17%
+   minimax worst-case <= 0.5% in 0%, <= 1% in 0%, <= 2% in 0% of questions; nominal worst-case <= 1% in 0%
+   minimax vs nominal design: fleet size differs in 12% (larger in 9%), split differs in 80% (larger in 55%)
+-- planner cluster_patrol (64 design questions); worst-case regret over all worlds:
+   nominal                median 5.01%, mean 6.31%, max 17.7%
+   harsh                  median 5.19%, mean 5.63%, max 19.0%
+   bayes                  median 2.92%, mean 3.41%, max 12.6%
+   corner_N+F10           median 3.73%, mean 4.39%, max 13.8%
+   corner_F3+F10          median 3.13%, mean 4.28%, max 12.6%
+   corner_N+R0            median 3.83%, mean 4.93%, max 30.1%
+   minimax                median 2.92%, mean 3.05%, max 7.8%
+   two-stage fleetN_splittuned  median 0.00%, mean 0.38%, max 5.0%
+   two-stage fleet2_splittuned  median 0.00%, mean 0.38%, max 5.0%
+   two-stage splitN_fleettuned  median 3.90%, mean 5.79%, max 17.7%
+   minimax fleet (split tuned) = nominal fleet in 100%
+   mean over worlds: nominal 2.28%, Bayes (min mean) 1.09%, minimax 1.15%
+   minimax worst-case <= 0.5% in 9%, <= 1% in 22%, <= 2% in 39% of questions; nominal worst-case <= 1% in 19%
+   minimax vs nominal design: fleet size differs in 0% (larger in 0%), split differs in 56% (larger in 42%)
+-- planner all (128 design questions); worst-case regret over all worlds:
+   nominal                median 9.55%, mean 11.52%, max 39.3%
+   harsh                  median 8.24%, mean 9.76%, max 34.0%
+   bayes                  median 6.00%, mean 6.37%, max 22.4%
+   corner_N+F10           median 7.15%, mean 7.91%, max 25.1%
+   corner_F3+F10          median 7.24%, mean 7.80%, max 25.1%
+   corner_N+R0            median 7.28%, mean 8.82%, max 30.1%
+   minimax                median 5.25%, mean 5.81%, max 18.8%
+   two-stage fleetN_splittuned  median 0.00%, mean 1.30%, max 20.0%
+   two-stage fleet2_splittuned  median 0.00%, mean 0.70%, max 9.4%
+   two-stage splitN_fleettuned  median 8.56%, mean 9.70%, max 29.7%
+   minimax fleet (split tuned) = nominal fleet in 95%
+   mean over worlds: nominal 4.19%, Bayes (min mean) 2.28%, minimax 2.66%
+   minimax worst-case <= 0.5% in 5%, <= 1% in 11%, <= 2% in 20% of questions; nominal worst-case <= 1% in 9%
+   minimax vs nominal design: fleet size differs in 6% (larger in 5%), split differs in 68% (larger in 48%)
+-- theory checks: beta -> J_w(beta, K) unimodal on the grid in 1834/7616 (24.1%); minimax split at fixed K between the per-world optima in 1034/1088 (95.0%)
+   spread of per-world optimal splits at K_R in [0.00, 0.00): 3 questions, price of robustness median 0.00%, max 0.00%
+   spread of per-world optimal splits at K_R in [0.00, 0.15): 33 questions, price of robustness median 3.75%, max 9.57%
+   spread of per-world optimal splits at K_R in [0.15, 0.35): 58 questions, price of robustness median 5.31%, max 17.16%
+   spread of per-world optimal splits at K_R in [0.35, 1.00): 34 questions, price of robustness median 7.17%, max 18.79%
+=== heldout18: worlds ['N', 'F', 'FI']; corner sets [('N', 'F'), ('N', 'FI')]; harshest world FI
+-- planner cyc (96 design questions); worst-case regret over all worlds:
+   nominal                median 5.27%, mean 6.32%, max 29.6%
+   harsh                  median 3.63%, mean 4.78%, max 30.8%
+   bayes                  median 1.85%, mean 2.73%, max 11.5%
+   corner_N+F             median 2.38%, mean 3.47%, max 28.6%
+   corner_N+FI            median 1.79%, mean 2.93%, max 16.7%
+   minimax                median 1.78%, mean 2.37%, max 7.9%
+   two-stage fleetN_splittuned  median 0.00%, mean 0.44%, max 19.0%
+   two-stage fleet2_splittuned  median 0.00%, mean 0.16%, max 3.8%
+   two-stage splitN_fleettuned  median 3.44%, mean 5.54%, max 27.7%
+   minimax fleet (split tuned) = nominal fleet in 95%
+   mean over worlds: nominal 3.12%, Bayes (min mean) 1.06%, minimax 1.24%
+   minimax worst-case <= 0.5% in 22%, <= 1% in 32%, <= 2% in 54% of questions; nominal worst-case <= 1% in 18%
+   minimax vs nominal design: fleet size differs in 5% (larger in 0%), split differs in 64% (larger in 47%)
+-- planner cluster_patrol (96 design questions); worst-case regret over all worlds:
+   nominal                median 0.75%, mean 2.81%, max 15.4%
+   harsh                  median 0.50%, mean 1.77%, max 17.1%
+   bayes                  median 0.35%, mean 1.41%, max 9.0%
+   corner_N+F             median 0.35%, mean 1.92%, max 12.1%
+   corner_N+FI            median 0.42%, mean 1.44%, max 10.5%
+   minimax                median 0.35%, mean 1.23%, max 6.4%
+   two-stage fleetN_splittuned  median 0.00%, mean 0.13%, max 2.3%
+   two-stage fleet2_splittuned  median 0.00%, mean 0.13%, max 2.3%
+   two-stage splitN_fleettuned  median 0.72%, mean 2.34%, max 12.1%
+   minimax fleet (split tuned) = nominal fleet in 98%
+   mean over worlds: nominal 1.30%, Bayes (min mean) 0.54%, minimax 0.68%
+   minimax worst-case <= 0.5% in 56%, <= 1% in 73%, <= 2% in 79% of questions; nominal worst-case <= 1% in 52%
+   minimax vs nominal design: fleet size differs in 5% (larger in 0%), split differs in 46% (larger in 28%)
+-- planner all (192 design questions); worst-case regret over all worlds:
+   nominal                median 2.49%, mean 4.57%, max 29.6%
+   harsh                  median 1.50%, mean 3.27%, max 30.8%
+   bayes                  median 0.87%, mean 2.07%, max 11.5%
+   corner_N+F             median 1.17%, mean 2.70%, max 28.6%
+   corner_N+FI            median 0.94%, mean 2.18%, max 16.7%
+   minimax                median 0.87%, mean 1.80%, max 7.9%
+   two-stage fleetN_splittuned  median 0.00%, mean 0.29%, max 19.0%
+   two-stage fleet2_splittuned  median 0.00%, mean 0.14%, max 3.8%
+   two-stage splitN_fleettuned  median 1.81%, mean 3.94%, max 27.7%
+   minimax fleet (split tuned) = nominal fleet in 96%
+   mean over worlds: nominal 2.21%, Bayes (min mean) 0.80%, minimax 0.96%
+   minimax worst-case <= 0.5% in 39%, <= 1% in 53%, <= 2% in 67% of questions; nominal worst-case <= 1% in 35%
+   minimax vs nominal design: fleet size differs in 5% (larger in 0%), split differs in 55% (larger in 38%)
+-- theory checks: beta -> J_w(beta, K) unimodal on the grid in 1942/5184 (37.5%); minimax split at fixed K between the per-world optima in 1652/1728 (95.6%)
+   spread of per-world optimal splits at K_R in [0.00, 0.00): 32 questions, price of robustness median 0.00%, max 0.44%
+   spread of per-world optimal splits at K_R in [0.00, 0.15): 112 questions, price of robustness median 1.24%, max 6.62%
+   spread of per-world optimal splits at K_R in [0.15, 0.35): 42 questions, price of robustness median 1.63%, max 7.88%
+   spread of per-world optimal splits at K_R in [0.35, 1.00): 6 questions, price of robustness median 5.56%, max 5.91%
+=== NOISE CONTROL: the rows below use worlds F and F rep2 of test 18 (same channel); 'nominal' = design for F
+=== heldout18: worlds ['N', 'Frep2']; corner sets [('N', 'Frep2')]; harshest world Frep2
+-- planner cyc (96 design questions); worst-case regret over all worlds:
+   nominal                median 0.00%, mean 0.43%, max 6.4%
+   harsh                  median 0.00%, mean 0.54%, max 16.0%
+   bayes                  median 0.00%, mean 0.24%, max 3.5%
+   corner_N+Frep2         median 0.00%, mean 0.24%, max 3.5%
+   minimax                median 0.00%, mean 0.24%, max 3.5%
+   two-stage fleetN_splittuned  median 0.00%, mean 0.00%, max 0.0%
+   two-stage fleet2_splittuned  median 0.00%, mean 0.00%, max 0.0%
+   two-stage splitN_fleettuned  median 0.00%, mean 0.43%, max 6.4%
+   minimax fleet (split tuned) = nominal fleet in 100%
+   mean over worlds: nominal 0.21%, Bayes (min mean) 0.12%, minimax 0.12%
+   minimax worst-case <= 0.5% in 85%, <= 1% in 90%, <= 2% in 96% of questions; nominal worst-case <= 1% in 86%
+   minimax vs nominal design: fleet size differs in 0% (larger in 0%), split differs in 14% (larger in 7%)
+-- planner cluster_patrol (96 design questions); worst-case regret over all worlds:
+   nominal                median 0.00%, mean 0.43%, max 4.3%
+   harsh                  median 0.00%, mean 0.48%, max 8.3%
+   bayes                  median 0.00%, mean 0.18%, max 2.1%
+   corner_N+Frep2         median 0.00%, mean 0.18%, max 2.1%
+   minimax                median 0.00%, mean 0.18%, max 2.1%
+   two-stage fleetN_splittuned  median 0.00%, mean 0.07%, max 1.6%
+   two-stage fleet2_splittuned  median 0.00%, mean 0.04%, max 1.6%
+   two-stage splitN_fleettuned  median 0.00%, mean 0.40%, max 4.3%
+   minimax fleet (split tuned) = nominal fleet in 96%
+   mean over worlds: nominal 0.21%, Bayes (min mean) 0.09%, minimax 0.09%
+   minimax worst-case <= 0.5% in 90%, <= 1% in 94%, <= 2% in 98% of questions; nominal worst-case <= 1% in 84%
+   minimax vs nominal design: fleet size differs in 4% (larger in 4%), split differs in 22% (larger in 15%)
+-- planner all (192 design questions); worst-case regret over all worlds:
+   nominal                median 0.00%, mean 0.43%, max 6.4%
+   harsh                  median 0.00%, mean 0.51%, max 16.0%
+   bayes                  median 0.00%, mean 0.21%, max 3.5%
+   corner_N+Frep2         median 0.00%, mean 0.21%, max 3.5%
+   minimax                median 0.00%, mean 0.21%, max 3.5%
+   two-stage fleetN_splittuned  median 0.00%, mean 0.04%, max 1.6%
+   two-stage fleet2_splittuned  median 0.00%, mean 0.02%, max 1.6%
+   two-stage splitN_fleettuned  median 0.00%, mean 0.41%, max 6.4%
+   minimax fleet (split tuned) = nominal fleet in 98%
+   mean over worlds: nominal 0.21%, Bayes (min mean) 0.11%, minimax 0.11%
+   minimax worst-case <= 0.5% in 88%, <= 1% in 92%, <= 2% in 97% of questions; nominal worst-case <= 1% in 85%
+   minimax vs nominal design: fleet size differs in 2% (larger in 2%), split differs in 18% (larger in 11%)
+-- theory checks: beta -> J_w(beta, K) unimodal on the grid in 1272/3456 (36.8%); minimax split at fixed K between the per-world optima in 1687/1728 (97.6%)
+   spread of per-world optimal splits at K_R in [0.00, 0.00): 148 questions, price of robustness median 0.00%, max 1.57%
+   spread of per-world optimal splits at K_R in [0.00, 0.15): 34 questions, price of robustness median 0.60%, max 3.54%
+   spread of per-world optimal splits at K_R in [0.15, 0.35): 7 questions, price of robustness median 0.13%, max 0.29%
+   spread of per-world optimal splits at K_R in [0.35, 1.00): 3 questions, price of robustness median 1.24%, max 1.59%

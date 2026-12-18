@@ -600,3 +600,77 @@ already moves the optimum. NEGATIVE for "cost proportional to hover-time varianc
 effect (deterministic vs random hover times change the planners' schedules). Registered as test 19 H4 (F3 >= 0.5%).
 Weakness 3 attempts (check_learned_correction.txt): learned delay-model correction does not transfer across layout
 families (0.252 -> 0.254%, 0.159 -> 0.182%); Algorithm 1 regret identical under SIM2 truth (test 17). NEGATIVE.
+
+## 10aa. One design for an uncertain channel: the fleet is channel-blind, the split is not (19 Dec 2026; post hoc on
+tests 18-19; check_robust_design.py/.txt, check_fleet_robust.py/.txt; not registered, not in the paper)
+Question. Tests 18-19 show the design made for the nominal channel costs 0.4-13.6% on average (max 39%) under fading.
+The paper's answer is "simulate in the actual channel". New question: what does a designer lose who does not know the
+channel, and which of the two decisions actually needs the channel? The fleet is a purchase made before deployment;
+the split is a radio parameter that can be set on site. This is a two-stage (adjustable) robust design problem.
+
+Definitions. Worlds w in W (channel parameter sets), grid X of (beta, K), r_w(x) = J_w(x)/min_X J_w - 1.
+One-shot blind design: x_R = argmin_x max_w r_w(x); its worst-case regret P_1 = price of not knowing the channel
+(no channel-blind design does better in the worst case, by definition). Two-stage design: K chosen blind, split
+re-optimised in the actual world: r_w^2(K) = min_beta r_w(beta, K), P_2 = min_K max_w r_w^2(K).
+
+Proposition R (robust split at a fixed fleet). Fix K. If every beta -> J_w(beta, K) is strictly convex (Prop 5, and
+under fading Prop 12), then (1) max_w r_w(., K) is strictly convex, so the minimax split is unique; (2) it lies in
+[min_w beta_w*, max_w beta_w*]; (3) if each r_w is m-strongly convex and L-smooth on that interval and
+Delta = max_w beta_w* - min_w beta_w*, then m Delta^2/8 <= P_1(K) <= L Delta^2/8, while a design for one of the
+worlds can cost up to L Delta^2/2 in the worst case (a factor 4 in the quadratic regime).
+Proof. (1) maximum of strictly convex functions; (2) outside the interval every r_w is monotone in the same direction,
+so moving towards the interval lowers all of them; (3) lower: for the two extreme worlds u, v, at any beta
+max(r_u, r_v) >= (m/2) max((beta - beta_u*)^2, (beta - beta_v*)^2) >= m Delta^2/8; upper: at the midpoint every
+optimum is within Delta/2, so every r_w <= (L/2)(Delta/2)^2; the design for an extreme world is Delta away from the
+other extreme. QED.
+
+Proposition F (the fleet size responds weakly to the access rate). Collection model J_c = kappa0(K)/f, with
+f = 1 - h - delta - eta, h = Lambda u/K (u = 1/C1, hover fraction), delta = (t_c/U) P_f K (commute share),
+eta = (t_c/U)(P_h - P_f) Lambda u (= (t_c/U)(P_h - P_f) K h, independent of K). Assume kappa0 ~ K^(-p), t_c and U
+independent of K and u, and an interior optimum K_c with f > 0. Then
+    e := d ln K_c / d ln u = (h (1 - p) - p eta) / (2 h + p (1 + p) f)      (all terms at K_c).
+Proof. ln J_c = -p ln K - ln f. With K f_K = h - delta, u f_u = -(h + eta), K u f_Ku = h, K d(K f_K)/dK = -(h + delta):
+d^2 ln J_c/(d ln K d ln u) = -[h/f + (h - delta)(h + eta)/f^2]; d^2 ln J_c/d(ln K)^2 = (h + delta)/f + p^2. The
+first-order condition gives h - delta = -p f; substituting, the cross term is -(h(1 - p) - p eta)/f and the curvature
+(2h + p(1 + p) f)/f; the implicit-function theorem gives e. QED. Numerical check: 3000 random parameter sets,
+root-solved optimum, central difference: max |e_num - e| = 3.4e-10.
+Consequences. For p in [1/4, 1] and eta >= 0, 0 <= e <= h(1 - p)/(2h + p(1 + p) f) < 1/2; at p = 1/2, e ~ (2/3) h/f for
+small h. Fading lowers C1_eff by at most a factor 0.72 here (Prop 12 checks), |ln(u_w/u_N)| <= 0.33, so
+|d ln K_c| <= e * 0.33. The split, by contrast, enters the first-order condition of Prop 5 directly through C1(beta).
+Data (check_fleet_robust.txt, test 19 nominal world): p fitted from ln(J_c f) on ln K: median 0.52 (the TSP scaling
+1/2), but quartiles -0.15 to 0.61 (the power law is a rough description in a quarter of the fits). e at the nominal
+optimum median 0.061 (90th pct 0.130, max 0.205), h median 0.080, f median 0.544. Predicted |d ln K_c| over the six
+faded worlds median 0.004, max 0.070: never enough for an integer step (about 0.18 at K = 5).
+Simulated collection-optimal fleet unchanged from N in 77-89% per world (F10, U6 lowest), against 93% between two
+shadowing realisations of the same channel (noise control, test 18 F). So 4-16 points of fleet moves are real channel
+effects that the mean-rate model does not explain (where the prediction exceeds 0.05 the fleet moves in the predicted
+direction in only 20%): consistent with addendum 1 of 10z, the planners' response to random hover times is not a
+mean-rate effect. Prop F explains why the mean-rate change cannot move the fleet, not the residual moves. Partly NEGATIVE.
+
+GS-side results (check_robust_design.txt; full grids of tests 18-19; worst case over all worlds of the test):
+                                  test 19 (7 worlds, 128 q.)        test 18 (N, F, FI; 192 q.)
+  nominal design (one shot)       median 9.55%, mean 11.52%, max 39.3%   median 2.49%, mean 4.57%, max 29.6%
+  best blind one-shot (minimax)   median 5.25%, mean 5.81%, max 18.8%    median 0.87%, mean 1.80%, max 7.9%
+  nominal split, fleet tuned      median 8.56%, mean 9.70%, max 29.7%    median 1.81%, mean 3.94%, max 27.7%
+  nominal fleet, split tuned      median 0.00%, mean 1.30%, max 20.0%    median 0.00%, mean 0.29%, max 19.0%
+  minimax fleet, split tuned (P_2) median 0.00%, mean 0.70%, max 9.4%    median 0.00%, mean 0.14%, max 3.8%
+  minimax fleet = nominal fleet   95% (cyc 91%, cluster patrol 100%)     96%
+Noise control (worlds F and F rep2 of test 18, same channel): one-shot minimax mean 0.21%, two-stage 0.02-0.04%,
+nominal 0.43%: the test-19 numbers are 10-30 times the noise.
+Reading. (i) Not knowing the channel costs at least 5.8% on average in the worst case over test 19's channels (P_1),
+whatever single design is chosen: channel knowledge is necessary, not just the nominal design that is wrong.
+(ii) Almost all of that value is in the split: fixing the fleet blind (nominal or minimax) and tuning only the split in
+the actual channel loses 0.7-1.3% on average (0.00% median); fixing the split and tuning the fleet loses 9.7%.
+(iii) Design principle: size the fleet for the nominal channel before deployment; set the split once the channel is
+measured. (iv) Proposition R's factor-4 range shows up as a factor 2 (11.5% -> 5.8%), within the bounds.
+On-site split tuning (check_fleet_robust.txt (4)): at the nominal fleet, golden-section search over the 10-point split
+grid (5.1 evaluations) in each faded world: mean regret 1.26% (cyc 2.25%, cluster patrol 0.27%; <= 0.5% in 74%) vs
+4.89% untuned and 0.43% exact tuning. Golden section loses on C4 because the simulated split curve is not unimodal
+(strictly unimodal on the grid in only 24-37% of (world, K) curves; simulation noise on flat curves), so on-site tuning
+should end with a neighbour check or use the screen in simulation. Caveat: each evaluation on site is hours of
+operation; the realistic version measures the channel statistics on site and runs the split search in simulation.
+Remaining exceptions: the nominal-fleet two-stage maximum of 20% (C4, test 19) is a case where the fleet must change.
+Status: post hoc. To claim it, register test 20 on new seeds: (T1) two-stage regret (fleet from Algorithm 2 in the
+nominal channel, split from Algorithm 2 restricted to that fleet in each world) <= 1% mean over worlds; (T2) P_1 >= 3%
+median (channel knowledge needed); (T3) minimax fleet = nominal fleet in >= 90%; (T4) nominal-split/fleet-tuned
+worse than nominal-fleet/split-tuned in every planner set. Same worlds as test 19; cost about test 19's.
