@@ -1,0 +1,4 @@
+Seed scan for held-out test 20 (19 Dec 2026): git fetch --all, then python twc/seedscan.py 252-255: 252 free, 253 free,
+254 free, 255 free. Release paper-v3 asset results_v2.zip (/home/claude/data/results_v2.zip), every CSV column named
+seed(s): 252-255 absent. Test 20 uses 252 (part a) and 253 (part b). Development used only test 19's seen runs
+(seeds 250-251), scored by the replay command (dev_t20_replay19{a,b}_score.txt).
