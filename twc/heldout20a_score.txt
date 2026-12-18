@@ -1,0 +1,21 @@
+TWC held-out test 20a (seeds [252]; worlds ['N', 'F3', 'F6', 'F10', 'R0', 'U6', 'IU']); 32 design questions with full grids in every world.
+cyc             T1     PASS  nominal fleet (Algorithm 2), split re-chosen in the actual channel: mean regret 0.26% <= 1.5% (max 4.3%; Algorithm 2's fleet = nominal-optimal fleet in 100%)
+cyc             T2     PASS  price of not knowing the channel P1: median 5.24% >= 1.0% (mean 5.29%, max 7.4%)
+cyc             T3     PASS  two-stage robust fleet = nominal-optimal fleet in 94% >= 85%
+cyc             T4     PASS  worst-case regret, fleet fixed / split re-chosen mean 0.52% < split fixed / fleet re-chosen mean 6.99%
+cluster_patrol  T1     PASS  nominal fleet (Algorithm 2), split re-chosen in the actual channel: mean regret 0.00% <= 1.5% (max 0.0%; Algorithm 2's fleet = nominal-optimal fleet in 100%)
+cluster_patrol  T2     PASS  price of not knowing the channel P1: median 1.82% >= 1.0% (mean 2.22%, max 6.1%)
+cluster_patrol  T3     PASS  two-stage robust fleet = nominal-optimal fleet in 100% >= 85%
+cluster_patrol  T4     PASS  worst-case regret, fleet fixed / split re-chosen mean 0.00% < split fixed / fleet re-chosen mean 4.17%
+both            T5 F3  PASS  collection-optimal fleet unchanged from N: 73/80 (91%) >= 60%
+both            T5 F6  PASS  collection-optimal fleet unchanged from N: 77/80 (96%) >= 60%
+both            T5 F10 PASS  collection-optimal fleet unchanged from N: 73/80 (91%) >= 60%
+both            T5 R0  PASS  collection-optimal fleet unchanged from N: 75/80 (94%) >= 60%
+both            T5 U6  PASS  collection-optimal fleet unchanged from N: 74/80 (92%) >= 60%
+both            T5 IU  PASS  collection-optimal fleet unchanged from N: 76/80 (95%) >= 60%
+verdicts: 14/14 pass
+secondary (not verdicts): screen-10 mean regret per world / nominal design mean regret per faded world
+  cyc             screen-10: N 0.00%, F3 0.00%, F6 0.00%, F10 0.00%, R0 0.00%, U6 0.00%, IU 0.00%
+  cyc             nominal:   F3 2.36%, F6 4.45%, F10 2.41%, R0 6.48%, U6 6.80%, IU 4.81%
+  cluster_patrol  screen-10: N 0.00%, F3 0.00%, F6 0.00%, F10 0.00%, R0 0.00%, U6 0.00%, IU 0.00%
+  cluster_patrol  nominal:   F3 0.02%, F6 0.84%, F10 1.82%, R0 1.95%, U6 3.48%, IU 0.80%
