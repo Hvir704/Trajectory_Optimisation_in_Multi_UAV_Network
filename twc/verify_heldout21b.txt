@@ -1,0 +1,10 @@
+cyc: T1 0.004505 T2 0.088872 T3 0.979167 fleet fixed 0.015510 split fixed 0.119993
+cluster_patrol: T1 0.002428 T2 0.027580 T3 0.965278 fleet fixed 0.008979 split fixed 0.073176
+T5 F3: 299/360
+T5 F6: 274/360
+T5 F10: 243/360
+T5 R0: 257/360
+T5 U6: 222/360
+T5 IU: 275/360
+verdicts: 16/16 pass
+registered scorer: 16/16 verdicts agree; questions compared 288, mismatches 0
