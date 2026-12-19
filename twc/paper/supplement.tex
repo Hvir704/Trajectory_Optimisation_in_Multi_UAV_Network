@@ -1,19 +1,34 @@
-% Supplementary material for the TWC draft (draft 19, 19 Dec 2026). Section S1 is the development record moved out of
-% Section VII of the paper unchanged except for cross-references, which name the paper's numbers.
+% Supplementary material for the TWC draft (draft 21, 20 Dec 2026). S1 is the development record moved in draft 19;
+% S2-S7 were moved out of the paper in draft 21 unchanged except for headings; cross-references to the paper resolve
+% through xr from main.aux.
 \documentclass[journal,onecolumn]{IEEEtran}
-\usepackage{amsmath,amssymb}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xr}
+\externaldocument{main}
+\graphicspath{{figs/}}
+\newtheorem{proposition}{Proposition}
+\newcommand{\E}{\mathbb{E}}
 \renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theequation}{S\arabic{equation}}
+% reference numbers of the paper's bibliography (generated from main.aux by build_with_supplement.sh)
+\InputIfFileExists{supp_bibcites.tex}{}{}
+\emergencystretch=2em
 \begin{document}
 \title{Supplementary Material: Age of Information at the Ground Station in Energy-Limited Multi-UAV Data Collection}
 \author{Harshvir~Singh, Yug~Savalia, and Manish~Kumar}
 \maketitle
-\section{Development record of the split rules (tests 10--13)}
-The two intermediate rules and the anchored variant were registered on new seeds before Algorithm~1 of the paper.
+Equation, section, proposition, table and reference numbers without an S refer to the paper.
+\section{Development record of the split rules (tests 10--13)}\label{sec:S-dev}
+The two intermediate rules and the anchored variant were registered on new seeds before Algorithm~\ref{alg:rule} of the paper.
 This section gives their verdicts in full; the paper's Table~II gives their mean regrets.
 
 \subsection*{Tests 10 and 11}
 Two intermediate rules were registered and partly failed; their failures
-located the errors that Algorithm~1 removes. Test 10 (new seeds, $g_a\in\{10^8,10^9\}$,
+located the errors that Algorithm~\ref{alg:rule} removes. Test 10 (new seeds, $g_a\in\{10^8,10^9\}$,
 $g_b\in\{10^4,\dots,10^{10}\}$, 960 configurations) kept the basic rule's split and sized the fleet for delivery with the
 uncorrected delay model. It lowered the mean regret (C4 2.58\% to 2.10\%, cluster patrol 2.11\% to 1.38\%) and passed all
 four verdicts for the cluster patrol, but two failed for C4: it gained 0.94 points at weak backhaul (bar: 1.0) and raised
@@ -30,7 +45,7 @@ was all in the split step: both rules gave the access link too much of the band 
 0.085 above the optimum on average). A post hoc analysis at $K_0$ traced it to the penalty model, which predicted
 0.54--0.88 of the simulated penalty there against 1.03--1.11 at weak backhaul; replacing either modelled term by its
 simulated value cut the split error from 2.9\% to about 1.2\%. The first finding led to the transmitter count $n_k$;
-the second, with the planner's non-monotone collection age (Section~V of the paper), to Algorithm~1's use
+the second, with the planner's non-monotone collection age (Section~\ref{sec:split} of the paper), to Algorithm~\ref{alg:rule}'s use
 of the collection age at every split.
 % src: diag_anchor.txt (split choice at K0: mJ+mR 2.92, sJ+mR 1.17, mJ+sR 1.25; penalty ratio medians)
 
@@ -46,10 +61,513 @@ for C4, which misses the 3\% bar; 0.52 and 0.91 points better than the basic rul
 a worst case of 16.1\% and 10.1\% against 24.1\% and 17.4\%. C4's shortfall sits at $g_b\le10^7$~Hz with the two smaller
 inventories (5.7\% and 5.1\%), where the anchored variant is no better than the basic rule; at $g_b\ge10^8$ the access
 bias of test 11 remains (0.085 and 0.079 in the split) at a cost of 2.1\% and 0.8\%. The per-test numbers, including the
-TVT-style design, are in Table~II of the paper.
+TVT-style design, are in Table~\ref{tab:main} of the paper.
 % src: heldout12_delivery_score.txt; verify_heldout12.txt; HELDOUT12_DELIVERY.md (registered a46f49f);
 %      heldout13_delivery_score.txt; verify_heldout13.txt; diag_t13.txt; HELDOUT13_DELIVERY.md (be994ab) and
 %      HELDOUT13_ERRATUM.md (the protocol text miscounted configs as 1440)
 
 
+\section{Tests 3--8: the cost of ignoring the backhaul, the location of the optimal split and split rules}
+\label{sec:S-rules}
+Table~\ref{tab:tests} reports, for tests 3--8 and each planner, the cost of the split that a collection-age design would
+use ($\beta=0.9$, fleet size for collection age), how often the optimal split is interior, and the cost of sizing the
+fleet for collection age at the optimal split. Ignoring the backhaul costs 14--22\% on average and up to 68\%; the
+optimal split is interior in 86--99\% of configurations; separability costs 0.0--0.7\%. The annealer, which plans over
+the shared field, loses least. Fig.~\ref{fig:surface} shows one instance.
+% src: tab_tests.tex
+
+\begin{table}[!t]\centering\footnotesize
+\caption{Registered held-out tests: mean regret (maximum) of the TVT-style split, share of configurations with an
+interior optimal split, and mean regret of separability}\label{tab:tests}
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{\input{tab_tests.tex}}
+\end{table}
+
+\begin{figure}[!t]\centering
+\includegraphics[width=0.95\columnwidth]{F1_surface}
+\caption{GS-side age over split and fleet size for one test-7 instance (C4, clustered layout, $M=200$, $g_a=10^8$,
+$W_t=200$ kHz, $g_b=10^8$, free space), relative to its minimum.}
+\label{fig:surface}
+\end{figure}
+
+\subsection*{Where the optimal split lies}
+Fig.~\ref{fig:beta} shows the mean optimal split over the link budgets of test 7. It rises as the sensor link
+weakens (more band is needed for uploads) and, at 1~MHz, as the backhaul strengthens (less band is needed to relay),
+consistent with Corollary~\ref{cor:limits}. No single fixed split is best everywhere: the best fixed split is
+$\beta=0.7$ on the synthetic layouts and $\beta=0.5$ on the measured one (Table~\ref{tab:rules}).
+
+\begin{figure}[!t]\centering
+\includegraphics[width=0.95\columnwidth]{F2_beta_star}
+\caption{Mean optimal split $\beta^*$ by sensor budget $g_a$ and backhaul budget $g_b$ (test 7, both planners and
+backhaul models).}
+\label{fig:beta}
+\end{figure}
+
+\subsection*{Split rules}
+Table~\ref{tab:rules} and Fig.~\ref{fig:cdf} compare the basic rule (Section~\ref{sec:rule}; ``the rule'' in this
+subsection) with fixed splits and with three rules
+from the access/backhaul literature, all with the fleet sized for collection age at the chosen split. The
+literature rules size the backhaul for throughput: equal access and backhaul rates at the mean sensor distance, equal
+fleet access and backhaul throughput, or the largest split whose backhaul carries the offered load. The first two
+maximise the end-to-end throughput of a store-and-forward relay, which under the information-causality constraint of
+UAV relaying is the smaller of the two hop throughputs \cite{zeng2016relay}, per link or for the fleet; the fleet
+version is also the closed-form sum-rate split of aerial integrated access and backhaul, at which the backhaul
+constraint is active \cite{alavicheh2024}. The third is the backhaul-capacity constraint of backhaul-aware UAV
+base-station design \cite{cicek2020}. All three choose
+too little access band and cost 11--111\% on average, as Corollary~\ref{cor:sat} predicts for the last. The basic
+rule costs 1.7\% and 1.5\%. Against the best fixed split it gains 1.4 points on the synthetic layouts and 1.3 on the
+measured one, with a worst case of 25\% and 20\% against 41\% and 29\%. Configuration by configuration the gain over
+$\beta=0.7$ on test 7 comes mostly from avoiding large losses: the rule is better in 27--29\% of configurations and
+worse in 22--23\%.
+% src: tab_rules.tex; paired counts: verify_heldout7.txt (better 27-29%, worse 22-23%)
+
+Two further rules come from the age and IAB literature. In a two-hop line network of preemptive memoryless servers the
+average age is the inverse update rate plus the mean service times of the hops \cite{yates2020}, and the peak age through a
+UAV relay is likewise set by the per-update service times of its two hops \cite{abdelmagid2019}. Minimising them over
+the split, with the UAVs sharing the backhaul equally, this gives $\arg\min_\beta 1/C_1+1/c$. The load-based
+integrated partition of mmWave IAB gives each link a share proportional to its load \cite{saha2018,saha2019}; every
+collected bit crosses each link once, so here it is the equal split. Post hoc on tests 14--16, with the fleet sized for
+collection age and no parameter fitted, the age rule costs 17--46\% on average (7--22\% if one UAV gets the whole
+backhaul) and chooses a split below the optimum in 97--100\% of configurations; the equal split costs 3.1--6.6\%; the
+three rules of Table~\ref{tab:rules} cost 24--119\%; Algorithm~\ref{alg:rule} costs 0.3--0.7\%. Proposition~\ref{prop:line}
+explains the direction of the age rule's error.
+The loss is in the split: the best fleet at each rule's own split lowers its mean cost by at most 2 points (the age
+rule 17--45\%, the equal split 2.7--5.9\%), while the collection-age fleet at the split best for it costs 0.03--0.7\%
+on average and at most 22\%; where it costs over 2\% it is never above the best fleet, as $K^*\ge K_c$ in
+Proposition~\ref{prop:fleet} predicts.
+% src: lit_decomp.txt (lit_decomp.py; +K* aoi_line 17.06-44.83, iab_load 2.74-5.85, largest drop tvt test16a 2.04;
+%      best+Kc mean 0.03-0.72, max 3.0-22.0; best+Kc > 2%: 198 configurations, collection fleet above the best 0.0%)
+% src: lit_baselines.txt (lit_baselines.py; aoi_line 17.40-45.70, aoi_line1 7.20-21.47, below beta* 97.2-99.6,
+%      iab_load 3.08-6.56, rate_eq/thr_bal/load_bal 24.11-118.79, alg1 0.27-0.71; tests 14, 15, 16a, 16b)
+
+\begin{table}[!t]\centering\footnotesize
+\caption{Split rules on tests 7 and 8: mean regret (maximum). Rows 1--3 are registered verdicts; rows 4--7 were
+computed afterwards on the same runs.}\label{tab:rules}
+\input{tab_rules.tex}
+\end{table}
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=0.72\textwidth]{F3_regret_cdf}
+\caption{Distribution of regret against the simulated optimum, both planners pooled.}
+\label{fig:cdf}
+\end{figure*}
+
+\emph{Narrow and wide bands.} Table~\ref{tab:breakdown} splits tests 7 and 8 by total band. At 200~kHz the band is
+scarce: the TVT-style split costs 22\% on the synthetic layouts and 35--36\% on the measured one, and the rule beats
+the better of the two fixed splits by 1.1--3.0 points. At 1~MHz both fixed splits are within 1.3 points of the rule and
+the TVT-style split costs 7--10\%. The split is therefore worth optimising when the band is narrow relative to the
+offered load; with ample band a moderate fixed split is nearly as good.
+% src: numbers.txt tab_breakdown. 200 kHz: t7 cyc 4.64-1.88=2.76, cp 5.20-2.24=2.96; t8 cyc 4.41-2.10=2.31,
+% cp 2.97-1.84=1.13 -> 1.1-3.0. 1 MHz max gap to rule: t8 cp f0.5 1.71-0.41=1.30. TVT 1 MHz 7.37-10.25.
+
+\begin{table}[!t]\centering\footnotesize
+\caption{Tests 7 and 8 by planner and total band: mean regret of the rule, two fixed splits and the TVT-style split}
+\label{tab:breakdown}
+\setlength{\tabcolsep}{3pt}
+\input{tab_breakdown.tex}
+\end{table}
+
+\emph{Where the rule misses.} The rule picks the optimal grid split in 58\% (test 7) and 48\% (test 8) of
+configurations. When it misses by one grid step toward less access band the mean regret is 6.6\% and 5.3\%; one step
+toward more access band costs 2.2\% and 1.9\%. Errors toward a smaller access share are the expensive ones, because
+the hover time grows quickly as $C_1$ falls; a rule biased toward more access band is a natural refinement that we have
+not tested on held-out data.
+% src: numbers.txt "miss test 7/8" (make_tables.py miss_asymmetry)
+
+\emph{The failed verdicts.} Test 8 required the rule to beat $\beta=0.5$ by at least 2 points; it did so by 1.40 points
+for C4 and 1.22 for the cluster patrol, so the verdict failed for both planners. The other ten verdicts of test 8 and
+all verdicts of tests 3--7 passed; test 9's rule-accuracy verdict also failed (Section~\ref{sec:weak}). A pilot of four configurations on the measured layout had suggested that the
+split matters little there; it was too narrow, and the test showed the opposite (TVT-style cost 21--22\%).
+% src: heldout8_delivery_score.txt V2 lines; verify_heldout8.txt; HELDOUT8_DELIVERY.md (pilot)
+
+
+\section{Test 9: the weak-backhaul limit}
+\label{sec:S-weak}
+Corollary~\ref{cor:limits} predicts that as the backhaul becomes useless the optimal split returns to the access-heavy
+end, and the carry law \eqref{eq:carry} that the delivered-age optimum then needs more UAVs than collection age
+suggests. Before test 9 the model predicted a mean split of 0.86 at $g_b=10^4$ against 0.53 at $10^7$ (200~kHz). Test 9
+(C4 and cluster patrol, $g_a=10^9$, 480 configurations, seeds unused before) registered three directional verdicts and
+the rule's accuracy (Table~\ref{tab:weak}). The mean optimal split rose by 0.19 (C4) and 0.23 (cluster patrol) from
+$g_b=10^7$ to $10^4$ (bar: 0.10); the cost of the access-heavy split fell from 18--20\% to 5.4--5.5\% (bar: half);
+separability cost 4.6--5.4\% at $10^4$ against 0.5--1.1\% at $10^7$. All six directional verdicts passed. The rule
+failed its accuracy bar of 3\% (3.6\% and 4.0\%), and the failure is where the theory says it should be: its fleet-size
+step assumes separability, and the split itself adds only 1.3 and 0.6 points on average.
+% src: HELDOUT9_DELIVERY.md (model prediction 0.86 / 0.53, registered before the runs); verify_heldout9.txt (W1 +0.194 /
+%      +0.233; W2 5.4/5.5 vs 19.8/18.4; W3 4.56/5.40 vs 0.50/1.09; W4 3.6/4.0; rule minus sep +1.30/+0.57)
+
+\begin{table}[!t]\centering\footnotesize
+\caption{Test 9 (weak backhaul): mean optimal split and mean regret of the rule, the TVT-style split and
+separability, by backhaul budget and band (C4 and cluster patrol averaged)}
+\label{tab:weak}
+\setlength{\tabcolsep}{3pt}
+\input{tab_weak.tex}
+\end{table}
+
+\section{A second implementation of the delivery layer (test 17)}
+\label{sec:S-sim2}
+Every GS-side age above comes from one implementation of the delivery layer, which steps the backhaul every 2~s. We
+wrote a second one from the model text of Sections~\ref{sec:model} and~\ref{sec:delay} alone: event-driven, with each
+UAV's rate integrated along its path by adaptive quadrature, and checked against closed forms (single and shared
+links, the fluid limit, a moving UAV). Test 17 runs a reduced test-16 design (the three synthetic layouts with
+$M=100$ and the measured layout with its smallest inventory, one new seed each, 192 design questions) and computes
+every age with both implementations from the same traces. Collection and carry ages agree exactly. Relay ages differ
+by a median of 0.01--0.04\%: the first implementation's step overstates them, by up to 1.35\% where the backhaul is
+busy almost all the time, and the registered bar of 1\% failed on the synthetic layouts for that reason. The
+difference does not reach the design. The six test-16 verdicts come out the same under both implementations in all
+four comparisons, and the optimum under the first is within 0.02\% of the optimum under the second (exactly optimal
+in 98--100\% of the questions).
+
+On these new seeds three of the four checks of the matched-budget comparison failed, under both implementations
+alike. The screened search stays within 0.00--0.15\% on average (bar 0.3\%) and below Bayesian optimisation with 20
+runs everywhere, but coordinate descent is closer on average for the cluster patrol on the synthetic layouts (0.03\%
+against 0.10\%) and for C4 on the measured layout (0.08\% against 0.15\%), and Algorithm~\ref{alg:rule} is closer
+than coordinate descent for C4 on the synthetic layouts (0.18\% against 0.29\%). Over tests 16 and 17, the screened
+search is within 0.3\% on average in all eight planner-design comparisons with at most 0.8 times the runs of
+coordinate descent, and closer than coordinate descent on average in six of the eight.
+% src: heldout17a_score.txt, heldout17b_score.txt (A1-A2, V1-V3); heldout17a/b_sim2_score16.txt (method means);
+%      verify_heldout17a/b.txt and verify_heldout17{a,b}_{sim1,sim2}.txt (independent recompute); relay
+%      J1/J2-1 median 0.0434% (a), 0.0133% (b), max 1.348% (a: core, g_b 1e8, busy 0.98-0.99)
+
+
+\section{When the backhaul moves the fleet size, and robustness}
+\label{sec:S-carry}
+Separability holds at the optimal split, but the fleet size does depend on the delivery channel when delivery is slow.
+Table~\ref{tab:carry} compares, at a fixed access rate of 2~Mb/s, the GS-side optimum with the collection-age optimum
+for carry-only delivery and for relaying at several backhaul settings (C4, 18 instances on development seeds, not a
+held-out test). With carry-only delivery the GS-side age is 1.61 times the collection age at the median, the optimal
+fleet grows in 39\% of instances (by up to 18 UAVs on a layout whose collection-age curve is flat), and sizing for
+collection age costs 4.2\% on average and up to 19\%, as the carry law \eqref{eq:carry} predicts. As the backhaul
+improves the effect fades, and at 1~MHz with 20~dB at 1~km it is gone.
+% src: tab_carry.tex <- analyse_probe7.txt (probe7_runs.csv, 291 runs, seeds 1-3)
+
+Proposition~\ref{prop:fleet} predicts where it moves. We checked it, post hoc, on the scored data of tests 14 and 15:
+24,000 relay configurations over every split, access rate and backhaul budget, with $K_c$, $K^*$ and
+$K_{\mathrm{carry}}$ the simulated optima of collection, GS-side and carry-only age. The optimal fleet is at least $K_c$
+in 97.4--99.7\% of configurations per test and planner and at most $K_{\mathrm{carry}}$ in 96.3--99.9\%. Where the
+corrected model (per-territory rates at the transmitter count $n_k$) finds no saturated territory at $K_c$, sizing the
+fleet for collection age costs more than 1\% in 0.1--0.6\% of configurations (mean 0.00--0.02\%, at most 4.6\%);
+where it finds one, in 15.9--29.2\% (mean 0.79--1.88\%, up to 41\%). The closed-form threshold of statement 2, with
+$S$ at the median sensor distance, separates the two groups almost as well on the synthetic layouts (0.2--0.3\% against
+23.0--30.1\%) and less well on the Chicago layout (1.6--2.7\% against 16.8--17.7\%), whose territories are unequal. Between
+adjacent backhaul budgets the optimal fleet rises with $g_b$ in 0.1--3.6\% of steps, by more than one UAV in at most 7
+of 3600--5400 steps.
+% src: check_fleet_backhaul_t14.txt, check_fleet_backhaul_t15.txt (check_fleet_backhaul.py B; relay mode only,
+%      9600 + 14400 configurations; K_c costs > 1%: P2 unsaturated 3/5/3/21, saturated 758/581/592/594)
+
+\begin{table}[!t]\centering\footnotesize
+\caption{GS-side vs collection-age optimum at a fixed access rate (development data): median ratio of optima (range),
+share of instances whose optimal fleet size moves, and mean (max) cost of using the collection-age fleet size}
+\label{tab:carry}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\input{tab_carry.tex}}
+\end{table}
+
+\subsection*{Robustness}
+Log-normal shadowing on the backhaul (correlated along each UAV's path, 50~m decorrelation \cite{gudmundson1991},
+$\sigma=4$ or 8~dB) changes the delivered age by a median factor 0.92--1.00 and costs at most 1.4\% if ignored when
+sizing the fleet. Giving the whole backhaul to one UAV at a time (oldest data first, or best channel first) is 4--17\%
+worse than equal sharing, because sharing raises each UAV's SNR in its narrower sub-band. Allocating the shares to
+maximise weighted rate or sum rate every 2~s is not better than equal sharing in our traces.
+% src: analyse_probe8.txt (median 0.92-1.00; max cost 1.4%); analyse_sched.txt (1.04-1.17 medians);
+%      sched_concurrent_probe.txt (6 traces; +0.1% to +5.7%).
+
+
+\section{Proofs of Section~\ref{sec:split}}
+\label{sec:S-proofs}
+\subsection*{Proof of Proposition~\ref{prop:sep}}
+\begin{proof}
+$J(K_c)-J(K^*)=[R(K_c)-R(K^*)]-[J_c(K^*)-J_c(K_c)]\le Ld-\kappa d^2/2\le L^2/(2\kappa)$ with $d=|K^*-K_c|$.
+\end{proof}
+
+\subsection*{Proof of Proposition~\ref{prop:fleet}}
+\begin{proof}
+If every territory is saturated, all $K$ transmit, $n=n_k=K$, each drains at $(W_b/K)\log_2(1+KS)$ and
+$\rho=\Lambda/(W_b\log_2(1+KS))$, which is at least one exactly when $W_b\log_2(1+KS)\le\Lambda$; otherwise no
+territory is saturated and the fluid delay is zero. Summing \eqref{eq:fluid} over territories gives \eqref{eq:Rsym}.
+(1) $T_s$ is positive and decreasing and the bracket is nonincreasing in $K$, so $R$ is nonincreasing; for $K<K_c$,
+$J(K)>J_c(K_c)+R(K)\ge J(K_c)$. (2) If the condition holds, $R(K_c)=0$ and $J(K)\ge J_c(K)\ge J_c(K_c)=J(K_c)$. If it
+fails, $R'(K_c)<0$ because $T_s'<0$, the bracket is positive and its derivative negative; with $J_c'(K_c)=0$,
+$J'(K_c)<0$. (3) Where the backhaul is saturated at both $g_b<g_b'$,
+$\partial^2R/\partial K\partial g_b=\frac{W\gamma U}{2\Lambda\ln2}\,\frac{P_fK^2S-H_0}{(P_fK+H_0)^2(1+KS)^2}\ge0$; where
+it is saturated only at $g_b$, $R(K,g_b')-R(K,g_b)=-R(K,g_b)$, nondecreasing in $K$ by (1); elsewhere the difference
+is zero, and it is continuous in $K$. So $J$ has increasing differences in $(K,g_b)$, and the smallest minimiser is
+nonincreasing \cite{topkis1998}. (4) $J=J_c+\frac W2T_s+G$ with
+$G=-\frac W2T_s\min\{1,\frac{W_b}\Lambda\log_2(1+KS)\}$, which is nondecreasing in $K$ under the condition
+($\frac{d}{dK}[T_s\ln(1+KS)]\le0$ is that condition); for $K>K_{\mathrm{carry}}$ both parts are at least their values
+at $K_{\mathrm{carry}}$.
+\end{proof}
+
+\subsection*{Proof of Proposition~\ref{prop:convex}}
+\begin{proof}
+$C(x)=x\log_2(1+g/x)$ has $C''=-g^2/(x(x+g)^2\ln2)<0$, so $C_1$ is increasing and concave in $\beta$, and each
+$r(d)$ in \eqref{eq:rb} is concave and decreasing in $\beta$ (its bandwidth is affine in $\beta$). $h=\Lambda/(KC_1)$
+is the reciprocal of a positive concave function, hence convex and decreasing; $f$ is affine in $h$, hence concave and
+increasing; $(1/f)''=(2f'^2-ff'')/f^3>0$. The harmonic mean is concave and nondecreasing in each argument on the
+positive orthant, so $c_k$ is concave and decreasing in $\beta$, $1-c_k/a_k$ is convex and increasing, and so is its
+positive part. A sum of convex functions with a strictly convex term is strictly convex.
+\end{proof}
+
+\subsection*{Proof of Proposition~\ref{prop:gb}}
+\begin{proof}
+Below $\beta_1$, $J=J_c$ is decreasing; on $[\beta_1,1)$, $J=J_F$, strictly convex as in Proposition~\ref{prop:convex}.
+If $\beta_F\ge\beta_1$ the minimiser is $\beta_F$; otherwise $J_F$ increases on $[\beta_1,1)$ and it is $\beta_1$.
+$c$ increases in $g_b$ and decreases in $\beta$, so $\beta_1$ increases. With $x=n\gamma g_b/W_b$,
+$\partial c/\partial W_b=\psi(x)/n$, $\psi(x)=\log_2(1+x)-x/((1+x)\ln2)$, and $\psi'(x)=x/((1+x)^2\ln2)>0$, so
+$|\partial c/\partial\beta|=W_t\psi(x)/n$ increases with $g_b$. Thus $\partial J_F/\partial\beta=J_c'+\frac{TW}{2a}|\partial
+c/\partial\beta|$ increases with $g_b$, $J_F$ has increasing differences in $(\beta,g_b)$, and its unique minimiser is
+nonincreasing \cite{topkis1998}. As $\beta_1-\beta_F$ increases with $g_b$, it changes sign at most once.
+\end{proof}
+
+\subsection*{Proof of Lemma~\ref{lem:cap}}
+\begin{proof}
+$\E[Q(s)]$ is nondecreasing in $s$ (an RBM started empty) and nonincreasing in $c$ (Appendix~A), so $g$ is
+nondecreasing in $s$, $T-s$ is decreasing, and they cross once, at $s^*$. Hence
+$T\,\E[D]=\int_0^{s^*}g\,ds+(T-s^*)^2/2$. Differentiating, the boundary terms cancel because $g(s^*)=T-s^*$, which
+leaves $T\,d\E[D]/dc=\int_0^{s^*}g_c\,ds\le0$. Differentiating again and using $ds^*/dc=-g_c/(1+g_s)$ from the
+definition of $s^*$ gives \eqref{eq:capcurv}; $g_{cc}\ge0$ by Appendix~A.
+\end{proof}
+
+\subsection*{Proof of Proposition~\ref{prop:unimodal}}
+\begin{proof}
+Where $R'\le0$, $J'<0$. Elsewhere write $J'=|J_c'|(\phi-1)$ with $\phi=R'/|J_c'|$; since $|J_c'|'=-J_c''$,
+$\phi'=(R''|J_c'|+R'J_c'')/|J_c'|^2$, which is nonnegative under \eqref{eq:single}. So the sign of $J'$ is
+nondecreasing in $\beta$.
+\end{proof}
+
+\subsection*{Proof of Proposition~\ref{prop:below}}
+\begin{proof}
+$J_c'/J_c=-f'/f$ and $f'=-(1+b')h'=(1+b')h\epsilon$ because $h=\Lambda/(KC_1)$; differentiating
+$C_1=\beta W_t\log_2(1+x)$ gives $\epsilon$. For a quasiconvex $J$, $J'(\beta_1^-)>0$ puts every minimiser below
+$\beta_1$ and $J'(\beta_1^-)<0$ makes $J$ decreasing on $(0,\beta_1)$. For the bound, the proof of
+Lemma~\ref{lem:cap} gives $d\E[D]/dc=\frac1T\int_0^{s^*}g_c\,ds$, and $g_c=-(\E[Q]+b)/c^2+\partial_c\E[Q]/c\le-b/c^2$
+because $\E[Q]\ge0$ and is nonincreasing in $c$; with $a_k$ and $T$ fixed, $c_k$ depends on $\beta$ only through
+$W_b=(1-\beta)W_t$ and is decreasing in $\beta$.
+\end{proof}
+
+\subsection*{Proof of Proposition~\ref{prop:line}}
+\begin{proof}
+With $h=\Lambda/(KC_1)$, \eqref{eq:jcslope} gives $J_c'=-J_c(1+b')h\epsilon/f=WbA\,(1/C_1)'$, since
+$(1/C_1)'=-\epsilon/C_1$. As $c'<0$ and $d\E[D]/dc\le0$, $R'=W|d\E[D]/dc|\,|c'|=Wbq\,(1/c)'$ with $(1/c)'>0$. At
+$\beta_L$, $(1/C_1)'=-(1/c)'$, so $J'(\beta_L)=Wb\,(q-A)(1/c)'$, and quasiconvexity places the minimisers on the side
+where $J$ falls. (1) $\bar A=\E[X^2]/(2\E[X])\ge\E[X]/2$ by \eqref{eq:decomp}, so $a\bar A/b\ge M/(2K)$; $f\le1$ and
+$b'\ge0$. (2) Differentiate $b/c+ab/(2c(c-a))$; with $u=1-\rho$, $q=(1+u^2)/(2u^2)$, which is below $A$ exactly when
+$u^2>1/(2A-1)$. (3) $\E[D]=\frac T2(1-c/a)$ above saturation.
+\end{proof}
+
+\subsection*{Proof of Proposition~\ref{prop:osc}}
+\begin{proof}
+$J(\hat x)-J(x^*)=[\hat J(\hat x)-\hat J(x^*)]+[e(x^*)-e(\hat x)]$, and the first bracket is not positive.
+\end{proof}
+
+\subsection*{Proof of Proposition~\ref{prop:screen}}
+\begin{proof}
+If $x^*\notin S_m$, every $x\in S_m\setminus A$ has $\hat J_s(x)\le\hat J_s(x^*)$, that is,
+$J(x)-J(x^*)\le e(x^*)-e(x)\le\max_Xe-\min_Xe$. The minimum over these $x$ gives the first claim; the set grows with
+$m$ and contains $\arg\min_{X\setminus A}\hat J_s$; and there are $m$ such points.
+\end{proof}
+
+\subsection*{Proof of Proposition~\ref{prop:fade}}
+\begin{proof}
+(1) A hover that drains backlog $B$ lasts $B/\bar r(S)$; by (F1) its mean is $\E B\,\E_S[1/\bar r(S)]$, and the
+collection model depends on $C_1$ only through the mean hover share $h=\Lambda/(KC_1)$. (2) For $p=u+c$, $q=p+a$ with
+$a,c\ge0$, $\varphi(u)=u\ln(1+a/p)$ has $\varphi''=(q-p)\,[u(p+q)-2pq]/(p^2q^2)<0$ because $u\le p<q$; with
+$u=\beta W_t$, $a=g_aSG$, $c=g_aI_k$ each in-hover rate is concave and increasing in $\beta$, $\E_G$ keeps this, the
+reciprocal of a positive concave function is convex, and $\E_S$ keeps convexity. With $u=(1-\beta)W_t$ and $c=0$ the
+same holds for each backhaul rate, and averages and the harmonic mean over sensors keep concavity. As in
+Proposition~\ref{prop:gb}, $\partial\bar c/\partial W_b=\E[\psi(n\gamma g_bSG/W_b)]/n$ with $\psi'>0$. The proofs of the
+cited results use only these properties, the form $J_c=\kappa_0/f$ and \eqref{eq:dk}. (3) Harmonic mean $\le$
+arithmetic mean, and Jensen's inequality for the concave logarithm. For large $\tilde x$,
+$\bar r(S)/W_a\approx\mu+Z$ with $Z=\log_2S$ centred, and the second-order expansion of $1/(\mu+Z)$ about
+$\mu$ gives $\E[1/(\mu+Z)]\approx\mu^{-1}(1+v/\mu^2)$ (a delta-method approximation; with Gaussian $Z$ the exact
+mean of $1/(\mu+Z)$ does not exist, but $\bar r(S)>0$ and the approximation is checked numerically below).
+\end{proof}
+
+\subsection*{Proof of Corollary~\ref{cor:inr}}
+\begin{proof}
+Replacing the lattice sum by an integral from the spacing $\ell=\sqrt{\mathcal A/K}$ to the field radius
+$\sqrt{\mathcal A/\pi}$, $m_k\approx(K/\mathcal A)\int 2\pi r\,H^2/r^2\,dr=(2\pi H^2K/\mathcal A)\ln(\sqrt{K/\pi})$;
+then substitute $\bar h$. The bound is $\log_2(1+x)-\log_2(1+x/(1+\mathrm{INR}))\le\log_2(1+\mathrm{INR})$.
+\end{proof}
+
+\subsection*{Proof of Proposition~\ref{prop:robust}}
+\begin{proof}
+(1) A maximum of strictly convex functions is strictly convex. Below $\min_w\beta_w^*$ every $\tilde r_w$ decreases and
+above $\max_w\beta_w^*$ every one increases. (2) For the two extreme channels $u$ and $v$,
+$\max(\tilde r_u,\tilde r_v)\ge\frac m2\max\{(\beta-\beta_u^*)^2,(\beta-\beta_v^*)^2\}\ge m\Delta^2/8$. At the midpoint
+every $\beta_w^*$ is within $\Delta/2$, so every $\tilde r_w\le\frac L2(\Delta/2)^2$; the optimum of one extreme channel
+is $\Delta$ from the other.
+\end{proof}
+
+\subsection*{Proof of Proposition~\ref{prop:fleetel}}
+\begin{proof}
+With $u=1/C_1$ and $f=1-h-a-b'h$, where $h=\Lambda u/K$, $a\propto K$ and $b'h\propto u$: $K\partial_Kf=h-a$,
+$u\partial_uf=-(h+b'h)$, $Ku\,\partial^2_{Ku}f=h$ and $K\partial_K(K\partial_Kf)=-(h+a)$. For $\ln J_c=-p\ln K-\ln f$ the
+first-order condition is $h-a=-pf$; with it, the mixed derivative in $(\ln K,\ln u)$ is $-[h(1-p)-p\,b'h]/f$ and the
+second derivative in $\ln K$ is $(h+a)/f+p^2=[2h+p(1+p)f]/f$. The implicit-function theorem gives \eqref{eq:fleetel}.
+\end{proof}
+
+\subsection*{Proof of Corollary~\ref{cor:blind}}
+\begin{proof}
+Expand $\ln J_c$ to second order in $\ln K$ about the new optimum, where its derivative vanishes and its second
+derivative is $[2h+p(1+p)f]/f$, with $\ln K_c$ at distance $eD+O(D^2)$ by \eqref{eq:fleetel}.
+\end{proof}
+
+\section{Data checks of the propositions}\label{sec:S-checks}
+\subsection*{Proposition~\ref{prop:sep} on test 7}
+On test-7 data the
+bound, evaluated with discrete $L$ and $\kappa$, holds in every configuration; it is below 1\% in 67\% of them (mean
+regret 0.00\% there) and is loose (at least 5\%) in 21\% (mean regret 0.99\%). Fig.~\ref{fig:sep} shows that sizing
+the fleet for collection age at the optimal split gives the delivered-age optimum in 94\% of 2880 configurations.
+% src: sep_bound.txt; F5 text (make_figs.py f5_separability)
+
+\subsection*{Proposition~\ref{prop:fleet}: brute-force check}
+The conditions of 3 and 4 fail only where $KS$ is small next to $H_0/(P_fK)=(P_h-P_f)h/P_f$ (at most $h/3$
+for our airframe), where each added UAV adds transmit power to a power-limited backhaul; there a stronger backhaul can
+favour a larger fleet. The effect is small: by brute force over 2625 random parameter sets, 80 fleet sizes and 37
+values of $g_b$, statements 1 and 4 and the first part of 2 hold in every case and the integer optimum never rises with $g_b$, although the
+condition of 3 fails somewhere in 2622 of the sets; with $K$ continuous it rises by at most 0.007 UAV.
+% src: check_fleet_backhaul_A.txt (check_fleet_backhaul.py A)
+
+\subsection*{Figure for Proposition~\ref{prop:sep}}
+\begin{figure}[!t]\centering
+\includegraphics[width=0.72\columnwidth]{F5_separability}
+\caption{Separability on test 7: fleet size that minimises collection age at the optimal split against the fleet size
+that minimises GS-side age (point area: number of configurations).}
+\label{fig:sep}
+\end{figure}
+
+\subsection*{Proposition~\ref{prop:gb} in tests 14--16 and 18}
+In tests 14--16 (post hoc) the simulated optimal split, with everything but $g_b$ fixed, is quasiconvex in $g_b$ in
+1198 of 1200 series (54\% when the order of the budgets is shuffled) and strictly V-shaped in 59\% (23\% shuffled),
+with the minimum at $10^6$--$10^8$~Hz. The mean optimal split falls from 0.74--0.79 at $10^4$~Hz (0.56--0.59 at
+$10^6$~Hz where that is the weakest budget) to 0.44--0.60 and rises to 0.63--0.69 at $10^{10}$~Hz. At strong backhaul
+the rising branch mostly lies below $\beta_1$ (in tests 14 and 15, $\beta^*\ge\beta_1$ in 0--41\% of configurations at
+$g_b\ge10^8$~Hz; Proposition~\ref{prop:below} below), but it still rises. Registered on the unseen seeds of test 18,
+the quasiconvexity holds in all 48 series (shuffled 58--79\%).
+% src: heldout18a_props.txt, heldout18b_props.txt (24 + 24 series); verify_heldout18{a,b}.txt
+% src: check_beta_gb.txt (check_beta_gb.py; 1198/1200 quasiconvex, shuffled 54.3%; strict V 702 = 58.5%, shuffled 22.9%;
+%      means by g_b per test and planner)
+
+\subsection*{Lemma~\ref{lem:cap}: numerical checks}
+We checked \eqref{eq:capcurv} against finite differences of \eqref{eq:dk} (relative
+gap below $4\times10^{-4}$ in eight cases) and scanned 300 random $(\rho,\,b/(cT),\,T)$: the delay was concave in $c$ only
+above saturation ($\rho>1$), and materially so (curvature below $-0.05|\E[D]'|/c$) only when sending one chunk takes
+at least 17\% of the sortie ($b/(cT)\ge0.17$).
+
+\subsection*{Proposition~\ref{prop:unimodal} on test 11}
+On the test-11
+configurations (seen data) the modelled $J$ is unimodal on the ten-point grid in 958 of 960, and the discrete form of
+\eqref{eq:single} holds in 860, with no case where it holds and $J$ is not unimodal. The simulated $J$ is less regular:
+it is unimodal to within 2\% in 75\% of configurations at $K_0$ (82\% at the best fleet size per split). Of the 242
+exceptions, 194 come from the collection age itself, which the C4 planner does not reduce monotonically as $\beta$ grows
+on the paper and ring layouts (it re-plans as hovers shorten); no model of the form $J_c\propto1/f$ captures that, and
+in those configurations the corrected-model rule of test 11 costs 3.4\% against 1.8\% elsewhere.
+
+\subsection*{Proposition~\ref{prop:below}: the chunk bound}
+The bound counts only the chunk; over 150 random $(a,b,T,c)$ the slope of the capped RBM delay is a median 23 times
+the bound (never below it).
+% src: check_below.txt (eps vs differences, max gap 3.6e-7; bound: 0 violations, ratio median 22.58, 10th pct 2.14)
+
+\subsection*{Proposition~\ref{prop:below} in tests 14--15}
+In tests 14 and 15 (post hoc; $\beta_1$ from the corrected model at the
+collection-optimal fleet of each split), $\beta^*\ge\beta_1$ holds in 63--66\% of configurations per test and planner:
+in 77--100\% at $g_b\le10^7$~Hz and in 0--41\% at $g_b\ge10^8$~Hz. Ordered by the hover share at $\beta_1$, it holds in
+6--15\% of the lowest quarter and in all of the highest. Where no territory saturates up to $\beta=0.9$ (21--25\% of
+configurations), the fluid model would put the optimum at the access-heavy end; the simulated optimum averages
+0.61--0.69, and $\beta=0.9$ costs 3.4--6.1\% on average.
+% src: check_beta1_t14.txt, check_beta1_t15.txt (check_beta1.py; beta_1 = first grid split with max_k rho_k > 1 at
+%      K_c(beta), rates as in check_fleet_backhaul.py P2; quartile bins of h = Lambda/(K_c C1(beta_1)))
+
+\subsection*{Proposition~\ref{prop:line} in tests 14--16}
+Post hoc on tests 14--16
+(4800 configurations, fleet $K_0$ as the rule uses, $q$ from \eqref{eq:dk}), $A$ has median 14--32 and minimum 6.5,
+and $q/A$ is at most 0.54, so the proposition puts the optimal split above $\beta_L$ in every configuration; the
+simulated best split at $K_0$ is above $\beta_L$ in 4732, equal in 59 and below in 9. The long-sortie form of
+statement 2 alone predicts the wrong side in 283 configurations, all just below saturation ($\rho=0.82$--$0.99$) with a
+chunk of 5--90\% of what a UAV's backhaul share sends in a sortie: the sortie ends before that queue builds.
+
+\subsection*{Proposition~\ref{prop:osc} on test 10}
+On test-10 data the
+penalty's spread over fleet sizes is 48--121\% of the optimum at $g_b\le10^6$ against 3--33\% over splits, and the bound
+holds in every configuration checked (138 of 138).
+% src: check_osc_bound.txt
+
+\subsection*{The local bound on test 16}
+Post hoc on a
+random quarter of the test-16 questions, the spread of $e$ is a median 7--28 times $J^*$ over the grid but 1.1--4.9\%
+of $J^*$ over $L$, where it certifies 16--22 points (with the line $\beta=0.9$) against the 21--23 runs of screen-10.
+It is unknown before the runs, so it explains screening rather than giving a stopping rule.
+
+\subsection*{Noise of one shadowing realisation}
+One shadowing realisation moves the collection age of a grid
+point by 1.6--2.4\% (standard deviation), and the optimum of one realisation costs 0.07--0.78\% on average under
+another (post hoc, Section~\ref{sec:fading}).
+
+\subsection*{Proposition~\ref{prop:fade}: data}
+With 6~dB shadowing ($v=4.0$~bit$^2$)
+over the 60 access bands of test 18, $C_1^{\mathrm{eff}}/C_1$ is 0.72--0.88 below 20~dB and 0.95--0.98 above 30~dB, and
+the high-SNR form is within 1\% of the exact value above 20~dB. A factor that is nearly the same at every split leaves
+the ranking unchanged: the screened search chooses the same point with the effective-rate and the nominal model in 377
+of 384 test-18 questions, and Propositions~\ref{prop:gb} and~\ref{prop:line} hold in all 192 configurations and 48
+series of the fading channels as in the nominal one (reported without verdict). The optimum does move under fading
+(Section~\ref{sec:fading}), but in no consistent direction (the optimal split rises in 26--41 and falls in 26--30 of
+each set of 96 questions), so it is not a mean-rate effect. Post hoc, the cost of the nominal design lies entirely in the collection age: of its
+2.0--4.4\% (averaged over the planners), the collection age accounts for 2.1--4.1 points and the delivery penalty for
+$-0.25$ to $+0.24$. The backhaul fading therefore does not move the optimum; the access shadowing does. The
+effective-rate model gets the median change of the collection age right ($+0.5$\% predicted against $+0.4$\%
+simulated on the synthetic layouts, $+1.5$\% against $+1.7$\% on the measured one) but not its variation across
+the grid (correlation 0.2). That variation is mostly reproducible: its standard deviation across grid points is 4.6\% on the
+measured layout and 6.4\% on the synthetic ones, beyond the 1.6\% and 2.4\% that separate two shadowing realisations. It must come from how the
+planners respond to random hover times, which differs from one split and fleet size to the next and which a model
+that sees only the mean hover time cannot capture. That is why the procedure simulates in the actual channel.
+On the new seeds of test 19 the cost does not grow steadily with the shadowing level (0.47--4.3\% at 3~dB,
+0.45--5.7\% at 6~dB, 1.8--11.5\% at 10~dB): any randomness in the hover times moves the optimum, and more randomness
+moves it further only on average.
+% src: heldout19{a,b}_score.txt (optN under F3/F6/F10: a cyc 4.28/5.68/6.77, a cp 0.47/0.45/1.81, b cyc 3.95/2.55/11.54,
+%      b cp 0.68/3.33/2.49)
+% src: check_fading_shift.txt (check_fading_shift.py; items 1-3: regret 2.00/3.27/3.65/4.35% = collection
+%      2.11/3.52/3.64/4.11 + penalty -0.11/-0.25/+0.01/+0.24; Jc_F/Jc_N medians predicted 1.0052/1.0150, simulated
+%      1.0042/1.0169, correlation 0.195/0.234; reproducible sd 0.0458 b / 0.0642 a, realisation sd 0.0155 b / 0.0243 a)
+% src: check_fading_theory.txt (check_fading_theory.py; items 1-2); heldout18{a,b}_props.txt (worlds F, FI, reported);
+%      heldout18{a,b}_choices.csv (direction of the F-world optimum against the N-world one: up 26/37/40/41, down
+%      30/26/27/29 of 96 for a-F, a-FI, b-F, b-FI)
+
+\subsection*{Corollary~\ref{cor:inr}: data}
+Post hoc on test 18, the lattice form is within a factor of two of $m_k$ computed from the
+territories, and \eqref{eq:inr} ranks the simulated increase of the collection age from interference: a median of
+0.00--0.08\% for $\mathrm{INR}<0.3$, 0.5\% for $0.3$--$1$, 2\% for 1--3 and 15\% above 3. At the optimal designs the
+median INR is 0.02 (below 0.3 in 84\%), and the optimal fleet size changes in 6 of 192 questions.
+% src: check_fading_theory.txt (items 3-5: coupling vs lattice 0.5-2.0x; 3078 grid points by INR bin: medians
+%      +0.0000/+0.0002/+0.0008/+0.0046/+0.0199/+0.1472; Spearman 0.414; INR at the F optimum median 0.020, < 0.3 in 84%)
+
+\subsection*{Two attempts to close the gap of Algorithm~\ref{alg:rule}}
+Two attempts to close the gap of Algorithm~\ref{alg:rule} failed (post hoc). Its regret is the same when the true ages
+come from the second implementation of the delivery layer (test 17: 0.07--0.30\% under both), so the gap is not an
+artefact of the 2~s step of simulator 1. A gradient-boosted correction of the delay model, learned on one family of
+layouts in test 18 and applied to the other, leaves the mean regret unchanged or worse (0.252\% to 0.254\% on the
+measured layout, 0.159\% to 0.182\% on the synthetic ones): the model's error depends on the instance in a way that
+does not transfer. We therefore keep the model for ranking and leave the choice to the simulator.
+
+\subsection*{Choosing the split by trial on site}
+How the split is chosen on site matters. Post hoc on the same grids, a controller that finds it by trial (each epoch
+of operation at the current split, every third epoch at a neighbouring one, moving when the neighbour is 0.5\%
+better) costs 1.8--4.1\% per epoch, more than holding the minimax split (1.3--3.4\%), in a fixed faded channel and in
+a slowly drifting one: the trial epochs cost 3.6--7.9\%, and the simulated age is not unimodal on the split grid, so
+13--29\% of the runs settle away from the best split. The second stage should therefore estimate the channel's
+statistics on site and choose the split by simulation in that channel, as in test 20.
+
+\section{Computing the delay}
+\label{sec:S-delay}
+$\E[Q(s)]=\int_0^\infty\Pr[Q(s)>z]\,dz$ is evaluated from \eqref{eq:rbm} by the trapezoidal rule on a grid up to
+$\mu^+s+12\sigma\sqrt s$ ($\mu\ge0$) or $\min\{12\sigma\sqrt s,\,20\sigma^2/|\mu|\}$ ($\mu<0$, where $Q(s)$ is
+stochastically below its exponential stationary law), using the log of the normal distribution function for the second
+term. \eqref{eq:dk} is averaged over 48 points in $s$. The fixed point \eqref{eq:neff} is solved by damped iteration
+from $n=1$. Evaluating the basic rule over six splits takes a median 0.14~s (at most 0.46~s) per configuration in Python.
+% src: rule_timing.txt
+
+
+\begin{thebibliography}{S1}
+\bibitem[S1]{topkis1998} D. M. Topkis, \emph{Supermodularity and Complementarity}. Princeton, NJ, USA: Princeton Univ.
+Press, 1998.
+\end{thebibliography}
 \end{document}
