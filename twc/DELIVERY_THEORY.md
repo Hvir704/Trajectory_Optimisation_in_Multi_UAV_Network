@@ -728,7 +728,7 @@ sqrt(M/K)". That is wrong for territory planners: the territory also shrinks, an
 law a tour through n = M/K points in area A/K has length ~ sqrt(nA/K) = sqrt(MA)/K, i.e. p = 1 if kappa0 followed
 the tour length (the TVT surrogate's visit rate, proportional to the productive fleet, also gives p = 1).
 Measured (tests 19-21, nominal world, 974 fits; planners' own partitions):
-- geometry: mean in-territory tour length ~ K^(-0.84..-0.98) (C4 sectors 0.84-0.87, k-means 0.98); with the depot legs
+- geometry: mean in-territory tour length ~ K^(-0.84..-1.00) (C4 sectors 0.84-0.87, k-means 0.98-1.00); with the depot legs
   K^(-0.73..-0.75). So the tours are close to BHH.
 - data: fitted p from ln(J_c f) on ln K at fixed split: paper layout median 0.07 (cluster patrol) / 0.10 (C4), quartiles
   about -0.2 to 0.37 (a quarter of fits have p <= 0, where the power law has no interior optimum); measured Chicago
