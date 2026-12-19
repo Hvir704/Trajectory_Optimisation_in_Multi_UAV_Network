@@ -1,0 +1,11 @@
+draft 19 base length 17.58 pages (lines on last page / 130)
+B1 tests 3-8: Ignoring the backhaul is costly (+Table, Fig.)      saves  0.42 pages
+B2 Where the optimal split lies (+Fig.)                           saves  0.25 pages
+B3 Split rules vs literature (+2 tables, Fig.)                    saves  1.27 pages
+B4 Weak-backhaul limit, test 9 + development summary (+Table)     saves  0.42 pages
+B5 Second implementation of the delivery layer                    saves  0.27 pages
+B6 When the backhaul moves the fleet size (+Table)                saves  0.46 pages
+B7 Robustness                                                     saves  0.08 pages
+B8 Appendix: Computing the Delay                                  saves  0.08 pages
+B9 every proof in Sections IV-V (to the supplement)               saves  1.04 pages
+ALL blocks together: 13.26 pages (saves 4.32)
