@@ -747,3 +747,27 @@ mean-rate model predicts larger shifts on the paper layout, but the fleet moves 
 mechanism therefore does not explain WHERE the fleet moves; that is the random-hover-time effect of 10z addendum 1.
 (iii) Draft 20's numbers after Prop 14 ("median 0.52 (quartiles -0.15 to 0.61)", "at most 0.07", "about 0.03%") must
 be replaced by the layout-split numbers above, and the sqrt(M/K) sentence removed. Not a registered result.
+
+## 10ae. Proposition 15: what fixing one decision costs, to second order (20 Dec 2026; check_prop15.py/.txt,
+check_twostage_decomp.py/.txt)
+Setting. J(beta, L; th), L = ln K, th a channel parameter (e.g. ln(1/C1)), nominal optimum x0 at th = 0, Hessian H in
+(beta, L) positive definite, sensitivity g = d/dth grad J at x0. For a channel change th = D:
+ (1) one-shot (both fixed) regret       R1  = D^2 g' H^-1 g / 2 + O(D^3)
+ (2) fleet fixed, split re-chosen        R_F = D^2 (g_L - H_bL g_b / H_bb)^2 / (2 S_L) + O(D^3),  S_L = H_LL - H_bL^2/H_bb
+ (3) split fixed, fleet re-chosen        R_S = D^2 (g_b - H_bL g_L / H_LL)^2 / (2 S_b) + O(D^3),  S_b = H_bb - H_bL^2/H_LL
+ (4) R1 - R_F = D^2 g_b^2 / (2 H_bb) + O(D^3) exactly what re-choosing the split recovers; and if H_bL = 0 (the two
+     decisions are separable), R_F = D^2 g_L^2 / (2 H_LL), R_S = D^2 g_b^2 / (2 H_bb) and R_F + R_S = R1 + O(D^3).
+Proof. The optimum moves by -D H^-1 g + O(D^2); the regret of a point y is (y - x*)' H (y - x*)/2 + O(|y - x*|^3).
+(1) y = x0. (2) minimising the quadratic over beta at L = L0 leaves S_L (L0 - L*)^2 / 2 (Schur complement), with
+L0 - L* = D (H^-1 g)_L = D (g_L - H_bL g_b/H_bb)/S_L by the block inverse. (4) the block LDL' form
+g'H^-1 g = g_b^2/H_bb + (g_L - H_bL g_b/H_bb)^2/S_L. QED. With H_bL = 0, R_F is Corollary 4 (cor:blind) for the GS age:
+the fleet elasticity e = -g_L/H_LL of Prop 14 sets it.
+Reading: the fleet can be chosen blind when the channel's effect on the fleet's marginal value, after the split is
+re-chosen (g_L - H_bL g_b/H_bb), is small; that combines small g_L (Prop 14) with near-separability (Prop 3).
+Numerical check (check_prop15.txt; 300 random smooth objectives): relative errors of (1), (2), (4) fall tenfold from
+D = 0.1 to 0.01 (medians 0.002 / 0.005 / 0.0001 at 0.01).
+Data (check_twostage_decomp.txt; tests 19-21 grids, per (question, faded world)): the GS-optimal fleet differs from
+the nominal one in only 2-10% of pairs; elsewhere R_F = 0 and re-choosing the split recovers all of R1 (median share
+1.00). Where the fleet does move, the two decisions interact: (R_F + R_S)/R1 median 0.51-1.30 (quartiles 0.34-1.80), and
+R_F < R_S in 31-91% of those pairs. So the two-stage result rests mostly on the fleet rarely moving, not on separability.
+Status: theory + numerical check + post hoc data; planned as Proposition 15 in draft 23.

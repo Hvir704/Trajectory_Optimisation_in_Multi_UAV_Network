@@ -1,0 +1,3 @@
+Numerical check of Proposition 15 (DELIVERY_THEORY 10ae, 20 Dec 2026): for J(x; th) = x'Hx/2 + th g'x + cubic terms,
+D = 0.1: relative error median / 95th pct: one-shot 0.0219 / 0.1772; fleet fixed 0.0552 / 2.4576; difference 0.0010 / 0.0437
+D = 0.01: relative error median / 95th pct: one-shot 0.0022 / 0.0184; fleet fixed 0.0054 / 0.0588; difference 0.0001 / 0.0042

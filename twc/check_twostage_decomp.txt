@@ -1,0 +1,15 @@
+Post hoc (20 Dec 2026): check of the two-stage regret decomposition (DELIVERY_THEORY 10ae, Proposition 15 draft).
+per (design question, faded world); R1 = nominal design, R_F = fleet fixed / split re-chosen, R_S = split fixed /
+fleet re-chosen; shares of R1 among pairs with R1 >= 1%
+  part a cluster_patrol  480 pairs (154 with R1 >= 1%): mean R1 1.46%, R_F 0.10%, R_S 1.38%
+       among R1 >= 1%: split-recoverable share (R1 - R_F)/R1 median 1.00; fleet-recoverable share (R1 - R_S)/R1 median 0.00; (R_F + R_S)/R1 median 1.00 (quartiles 1.00-1.00); |I| <= 0.25 R1 in 89%
+       where the channel's optimal fleet differs from K_N (16 of 154; 3% of all pairs): R_F/R1 median 0.67, R_S/R1 median 0.84, (R_F + R_S)/R1 median 1.30 (quartiles 0.92-1.80), R_F < R_S in 50%
+  part a cyc             480 pairs (307 with R1 >= 1%): mean R1 4.10%, R_F 0.06%, R_S 3.76%
+       among R1 >= 1%: split-recoverable share (R1 - R_F)/R1 median 1.00; fleet-recoverable share (R1 - R_S)/R1 median 0.00; (R_F + R_S)/R1 median 1.00 (quartiles 1.00-1.00); |I| <= 0.25 R1 in 94%
+       where the channel's optimal fleet differs from K_N (11 of 307; 2% of all pairs): R_F/R1 median 0.15, R_S/R1 median 0.35, (R_F + R_S)/R1 median 0.51 (quartiles 0.34-0.78), R_F < R_S in 91%
+  part b cluster_patrol  1440 pairs (810 with R1 >= 1%): mean R1 3.61%, R_F 0.20%, R_S 3.13%
+       among R1 >= 1%: split-recoverable share (R1 - R_F)/R1 median 1.00; fleet-recoverable share (R1 - R_S)/R1 median 0.00; (R_F + R_S)/R1 median 1.00 (quartiles 1.00-1.00); |I| <= 0.25 R1 in 85%
+       where the channel's optimal fleet differs from K_N (112 of 810; 9% of all pairs): R_F/R1 median 0.38, R_S/R1 median 0.23, (R_F + R_S)/R1 median 0.81 (quartiles 0.49-1.11), R_F < R_S in 31%
+  part b cyc             1440 pairs (990 with R1 >= 1%): mean R1 6.27%, R_F 0.52%, R_S 5.12%
+       among R1 >= 1%: split-recoverable share (R1 - R_F)/R1 median 1.00; fleet-recoverable share (R1 - R_S)/R1 median 0.00; (R_F + R_S)/R1 median 1.00 (quartiles 1.00-1.00); |I| <= 0.25 R1 in 82%
+       where the channel's optimal fleet differs from K_N (138 of 990; 10% of all pairs): R_F/R1 median 0.46, R_S/R1 median 0.86, (R_F + R_S)/R1 median 1.16 (quartiles 0.82-1.60), R_F < R_S in 62%
