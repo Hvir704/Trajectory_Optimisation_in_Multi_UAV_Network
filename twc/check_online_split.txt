@@ -1,0 +1,11 @@
+Post hoc (19 Dec 2026): tuning the split on site while the channel drifts, with the fleet fixed at the nominal
+
+-- stationary faded channel, 30 epochs: mean regret per epoch (mean over questions), fleet at the nominal optimum
+   cyc             nominal split 5.63%, minimax split 3.35%, online 4.13%, oracle 0.50%, online over the last 10 epochs 4.28%  (768 runs)
+   cluster_patrol  nominal split 3.32%, minimax split 1.25%, online 1.79%, oracle 0.11%, online over the last 10 epochs 1.80%  (768 runs)
+
+-- slow drift over 11 channel periods of 12 epochs: mean regret per epoch (mean over questions), fleet at the nominal optimum
+   cyc             nominal split 3.66%, minimax split 3.05%, online 4.09%, oracle 0.37%  (128 runs)
+   cluster_patrol  nominal split 2.17%, minimax split 1.25%, online 1.79%, oracle 0.08%  (128 runs)
+   cyc             stationary, non-probe epochs: first epoch from which the split stays within 0.5 points of the best split at K_N: median 3, 90th percentile 30; not reached in 30 epochs: 29%; ends more than 0.5 points off: 29%; regret at the home split 2.26%, in probe epochs 7.87%
+   cluster_patrol  stationary, non-probe epochs: first epoch from which the split stays within 0.5 points of the best split at K_N: median 3, 90th percentile 30; not reached in 30 epochs: 13%; ends more than 0.5 points off: 13%; regret at the home split 0.91%, in probe epochs 3.56%

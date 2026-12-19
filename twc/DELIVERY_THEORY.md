@@ -702,3 +702,22 @@ test 20 must come from the effects the mean-rate model does not see (random hove
 Contrast: a blind split costs (1/2) J_bb (d beta*/d ln u)^2 D^2, and beta* moves by 0.15-0.35 between channels in the
 data (check_robust_design.txt), i.e. first order with an O(1) coefficient.
 Status: theory + numerical check; not yet in the paper (planned as a corollary after prop:fleetel in draft 20).
+
+## 10ac. Tuning the split by trial on site does not work well (19 Dec 2026; check_online_split.py/.txt; post hoc) - NEGATIVE
+Question (reviewer item: how is the split re-chosen on site?). Fleet fixed at the nominal optimum; a model-free
+probe-and-move controller (probe a neighbouring split every 3rd epoch, move if 0.5% better, else reverse; parameters
+fixed before looking) runs on the full grids of tests 19-20 (one epoch at split beta in channel w costs the simulated
+J_w(beta, K_N)). Mean regret per epoch:
+  stationary faded channel, 30 epochs: C4 online 4.13% vs nominal split 5.63%, minimax split 3.35%, oracle 0.50%;
+                                       cluster patrol 1.79% vs 3.32%, 1.25%, 0.11%.
+  slow drift (N, F3, F6, F10, F6, F3, N, R0, U6, IU, N; 12 epochs each): C4 online 4.09% vs nominal 3.66%, minimax
+                                       3.05%, oracle 0.37%; cluster patrol 1.79% vs 2.17%, 1.25%, 0.08%.
+Root cause. (1) Probing: a third of the epochs run at a neighbouring split, costing 7.87% (C4) and 3.56% (cluster
+patrol) on average; neighbouring splits differ by several percent in age. (2) Local minima: the simulated age is not
+unimodal in the split on the grid (10aa), so in 29% (C4) and 13% (cluster patrol) of stationary runs the controller
+settles more than 0.5 points from the best split at K_N (part a of test 20: 55 of 65 off-optimum ends at a grid-local
+minimum). At its home split it costs 2.26% / 0.91%. Where it does converge it takes a median of 3 non-probe epochs.
+Conclusion. Trial-and-error on site is worse than holding the minimax split and, under drift, no better than the
+nominal one for C4. The second stage should be: measure the channel's statistics on site and choose the split by
+simulation in that channel (test 20's T1: 0.00-0.26%). This also answers the reviewer question with data. Not a
+registered test; parameters not tuned (one controller, fixed before running).
