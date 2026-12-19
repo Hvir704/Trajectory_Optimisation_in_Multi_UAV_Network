@@ -1,0 +1,5 @@
+Numerical check of Corollary 4 (DELIVERY_THEORY 10ab, 19 Dec 2026): with J_c = K^(-p)/f, f = 1 - Lam u/K - c K - g Lam u,
+|D| = 0.35: 2493 cases, exact / second-order formula median 1.403, 5-95% 0.707-1.448
+|D| = 0.1: 2481 cases, exact / second-order formula median 1.100, 5-95% 0.903-1.109
+|D| = 0.02: 2402 cases, exact / second-order formula median 1.019, 5-95% 0.980-1.021
+at the test-19 medians (h 0.08, f 0.544, p 0.5, b'h = 0) and D = 0.33: 0.028%

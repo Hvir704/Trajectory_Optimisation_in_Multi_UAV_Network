@@ -687,3 +687,18 @@ shadowing (F10, U6) the collection-optimal fleet moves often on the measured lay
 at the GS level the robust fleet still equals the nominal one in 92-94% there. Secondary: screen-10 <= 0.29% in all
 28 (planner, world, part) cells (replicates test 19 H1 on new seeds); nominal design costs 0.02-7.18% mean.
 Paper totals if added: 18 tests, 15740 configs (+128 design questions), 341 verdicts, 29 failed.
+
+## 10ab. The cost of a blind fleet is second order (19 Dec 2026; check_blind_fleet.py/.txt)
+Corollary 4 (of Prop 14 = prop:fleetel). Same assumptions, split fixed. If the channel changes ln(1/C1) by D, the
+collection age at the old optimal fleet K_N exceeds the new minimum by
+  ln J_c(K_N) - ln J_c(K_w) = D^2 [h(1-p) - p b'h]^2 / (2 f (2h + p(1+p) f)) + O(D^3)   (terms at K_N).
+Proof. Second-order Taylor expansion of ln J_c in ln K about K_w, where the first derivative vanishes and the second is
+(2h + p(1+p)f)/f (proof of Prop 14); ln K_N - ln K_w = -e D + O(D^2) with e from eq:fleetel. QED.
+Numerical check (exact optimum by root-finding, 2400-2500 random parameter sets per row): exact / formula median 1.019
+(5-95% 0.980-1.021) at |D| = 0.02, 1.100 at 0.1, 1.403 (0.707-1.448) at 0.35 - second order, third-order error.
+At the test-19 medians (h 0.080, f 0.544, p 1/2, b'h -> 0) and the largest effective-rate change seen (D = 0.33):
+0.028%. So the mean-rate change costs a blind fleet a few hundredths of a percent; the 0.00-0.26% two-stage regret of
+test 20 must come from the effects the mean-rate model does not see (random hover times), not from this mechanism.
+Contrast: a blind split costs (1/2) J_bb (d beta*/d ln u)^2 D^2, and beta* moves by 0.15-0.35 between channels in the
+data (check_robust_design.txt), i.e. first order with an O(1) coefficient.
+Status: theory + numerical check; not yet in the paper (planned as a corollary after prop:fleetel in draft 20).
