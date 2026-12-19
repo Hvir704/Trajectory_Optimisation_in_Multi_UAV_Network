@@ -1,0 +1,29 @@
+TWC held-out test 21a (seeds [254, 255, 256]; test 20's design, scorer and bars); 96 design questions with full grids in every world.
+cyc             T1     PASS  two-stage mean regret 0.02% <= 1.5%
+cyc             T2     PASS  price of not knowing the channel, median 6.16% >= 1.0%
+cyc             T3     PASS  robust fleet = nominal-optimal fleet in 100% >= 85%
+cyc             T4     PASS  fleet fixed 0.08% < split fixed 8.59% (mean worst case)
+cyc             S1     PASS  T1 bar in every seed: 254 0.06%, 255 0.00%, 256 0.00%
+cluster_patrol  T1     PASS  two-stage mean regret 0.16% <= 1.5%
+cluster_patrol  T2     PASS  price of not knowing the channel, median 1.49% >= 1.0%
+cluster_patrol  T3     PASS  robust fleet = nominal-optimal fleet in 94% >= 85%
+cluster_patrol  T4     PASS  fleet fixed 0.51% < split fixed 3.95% (mean worst case)
+cluster_patrol  S1     PASS  T1 bar in every seed: 254 0.39%, 255 0.00%, 256 0.10%
+both            T5 F3  PASS  collection-optimal fleet unchanged from N: 228/240 (95%) >= 60%
+both            T5 F6  PASS  collection-optimal fleet unchanged from N: 223/240 (93%) >= 60%
+both            T5 F10 PASS  collection-optimal fleet unchanged from N: 217/240 (90%) >= 60%
+both            T5 R0  PASS  collection-optimal fleet unchanged from N: 223/240 (93%) >= 60%
+both            T5 U6  PASS  collection-optimal fleet unchanged from N: 217/240 (90%) >= 60%
+both            T5 IU  PASS  collection-optimal fleet unchanged from N: 220/240 (92%) >= 60%
+verdicts: 16/16 pass
+secondary: per-seed values (test 20's seed included) and mean with 95% t-interval over the four seeds
+  cyc             two-stage regret         252: 0.26%, 254: 0.06%, 255: 0.00%, 256: 0.00%  | mean 0.08% +- 0.19%
+  cyc             price P1 (median)        252: 5.24%, 254: 5.30%, 255: 6.77%, 256: 6.41%  | mean 5.93% +- 1.23%
+  cyc             robust fleet = nominal   252: 0.94, 254: 1.00, 255: 1.00, 256: 1.00  | mean 0.98 +- 0.05
+  cyc             fleet fixed              252: 0.52%, 254: 0.24%, 255: 0.00%, 256: 0.00%  | mean 0.19% +- 0.39%
+  cyc             split fixed              252: 6.99%, 254: 6.56%, 255: 9.92%, 256: 9.30%  | mean 8.19% +- 2.65%
+  cluster_patrol  two-stage regret         252: 0.00%, 254: 0.39%, 255: 0.00%, 256: 0.10%  | mean 0.12% +- 0.29%
+  cluster_patrol  price P1 (median)        252: 1.82%, 254: 0.97%, 255: 1.90%, 256: 1.75%  | mean 1.61% +- 0.69%
+  cluster_patrol  robust fleet = nominal   252: 1.00, 254: 0.94, 255: 1.00, 256: 0.88  | mean 0.95 +- 0.10
+  cluster_patrol  fleet fixed              252: 0.00%, 254: 1.13%, 255: 0.00%, 256: 0.41%  | mean 0.39% +- 0.85%
+  cluster_patrol  split fixed              252: 4.17%, 254: 3.50%, 255: 2.53%, 256: 5.83%  | mean 4.01% +- 2.21%
