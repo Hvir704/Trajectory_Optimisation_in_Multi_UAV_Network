@@ -815,3 +815,33 @@ an age-aware scheduler gains 1.7-3.1% (median) over equal-share FIFO, and at mos
 whether that last part is real or LP looseness is open. The design results (split, fleet) are relative to the paper's
 equal-share delivery; with a better scheduler the penalty, and possibly the optimum, shift slightly at g_b = 1e6-1e7.
 Not registered.
+
+## 10ah. Tightening the LP converse; a second scheduler (20 Dec 2026; check_delivery_converse3.py/.txt/_rows.csv; post hoc)
+Question: is the 5-7% left between the age-priority scheduler and the LP of 10ag real loss or looseness of the bound?
+Three tightenings of the bound, two schedulers.
+(i) Polymatroid capacity. The LP of 10ag caps each slot by single-user capacities and by the sum capacity of ALL
+airborne UAVs, so UAVs with data could borrow the SNR of airborne UAVs with nothing to send. The Gaussian MAC region is
+sum_{k in S} r_k <= W_b log2(1 + sum_{k in S} SNR_k) for every subset S; integrating each over a slot is valid. Added
+by cutting planes (enumerate all 2^K - 1 subsets per slot, add violated ones, re-solve; at most 30 rounds). The LP with
+any subset of these rows is still a relaxation, so its value is a valid lower bound whether or not the loop converged
+(14 of 72 questions stopped at 30 rounds, at g_b = 1e4, 1e7 and 1e10).
+Result (same 72 questions): the bound rises by a median 0.30% of J_c at 1e6 and 1.03% at 1e7; equal share above it
+median 6.76% (1e6, max 11.7%; was 6.94 / 13.6%) and 8.98% (1e7, max 13.5%; was 9.66 / 15.8%); 1e4 and 1e10 unchanged
+(0.95%, 0.41%).
+(ii)+(iii) Finer slots and half-processing cuts (exploratory, 5 questions at 1e6-1e7 only; run in the shell with the
+slot/tangents options of check_delivery_converse2.lp_bound, output not saved; the run hit its time limit after 5):
+slots of 30 -> 10 -> 4 s and the cuts z_c >= mean + (2 x0 x - x0^2)/(2 R b) (tangents of completion >= mean + x^2/(2 R b) at
+x0 = b/2, b) moved the gap by 0.1-0.5 points in total (e.g. 8.87 -> 8.35%). Small; not pursued.
+Schedulers. LP-order (alpha-point rounding): per UAV, send chunks in increasing order of their LP mean bit time; SIC
+decodes the UAV whose head has the earliest LP time last. Against equal share: median -1.75% (1e6), -2.25% (1e7), best
+-2.9%; beats WSPT-SIC in 21/32 questions at 1e6 but only 2/24 at 1e7 (WSPT-SIC median -1.68% / -3.05%).
+A landing-aware variant of WSPT (weight v_c (t_land - t)/b_c) is the same schedule by construction: t_land - t is the
+same for all chunks queued on one UAV, so the order within a UAV does not change (checked: identical ages on the 5 exploratory questions).
+Best of equal share, WSPT-SIC and LP-order is above the polymatroid LP by a median 4.80% (1e6, max 6.7%) and 5.86%
+(1e7, max 7.3%); 0.66% at 1e4, 0.29% at 1e10.
+Reading. The residual near saturation shrank from 5.2/6.7% to 4.8/5.9% (median), mostly by tightening the bound.
+Two different schedulers stop at about the same level, and three tightenings of the bound move it by about one point.
+The remaining relaxation that none of these touch is "completion time >= mean bit time": the LP may spread a chunk's
+bits and is charged only their mean, the classical source of looseness in LP bounds for weighted completion time.
+So the residual is most likely bound looseness of that kind, but this is not shown; an exact solution on small
+instances would settle it. Not registered.

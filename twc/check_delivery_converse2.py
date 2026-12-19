@@ -59,7 +59,7 @@ def linear_penalty(deliv_times, vis, v, Tb, T):
     return tot
 
 
-def relay_wspt(tr, recs, Wb, s1, env, home, vis, v, dt=2.0, sic=True):
+def relay_wspt(tr, recs, Wb, s1, env, home, vis, v, dt=2.0, sic=True, landing_aware=False):
     """age-aware achievable scheme suggested by the LP (weighted shortest processing time): each UAV sends its queued
     chunk with the largest v_c / b_c first; with sic=True all queued UAVs transmit on the whole band and the GS decodes
     them in increasing order of their head chunk's v/b, so the most valuable head is decoded last without interference;
@@ -91,7 +91,12 @@ def relay_wspt(tr, recs, Wb, s1, env, home, vis, v, dt=2.0, sic=True):
                 q[k] = []; li[k] += 1
         act = [k for k in range(K) if q[k] and k in air and air[k][it]]
         if not act: continue
-        for k in act: q[k].sort(key=lambda c: -c[3])
+        if landing_aware:
+            for k in act:
+                tl = lands[k][li[k]] if li[k] < len(lands[k]) else T_end
+                q[k].sort(key=lambda c: -c[3] * max(tl - t, 0.0))     # value of sending now instead of at landing, per bit
+        else:
+            for k in act: q[k].sort(key=lambda c: -c[3])
         snr = {k: float(dv.snr_b(pos[k][it], s1, env)) for k in act}
         if sic:
             dec = sorted(act, key=lambda k: q[k][0][3])          # lowest priority decoded first, highest last
@@ -113,7 +118,7 @@ def relay_wspt(tr, recs, Wb, s1, env, home, vis, v, dt=2.0, sic=True):
     return out
 
 
-def lp_bound(sim, Wb, s1, env):
+def lp_bound(sim, Wb, s1, env, slot=None, tangents=False):
     import delivery as dv
     from scipy.optimize import linprog
     from scipy.sparse import coo_matrix
@@ -131,7 +136,9 @@ def lp_bound(sim, Wb, s1, env):
         for r in recs_s:
             if r.drone == k: m[(grid >= r.t_launch) & (grid < r.t_land)] = True
         air[k] = m; snr[k] = np.where(m, dv.snr_b(d, s1, env), 0.0)
-    nslot = int(math.ceil(T_end / SLOT)); sidx = np.minimum((grid // SLOT).astype(int), nslot - 1)
+    SL = slot or SLOT
+    nslot = int(math.ceil(T_end / SL)); sidx = np.minimum((grid // SL).astype(int), nslot - 1)
+    Rmax = {k: Wb * np.log2(1 + snr[k]) for k in snr}                          # single-user rate on the 2 s grid
     capk = {k: np.bincount(sidx[:-1], weights=Wb * np.log2(1 + snr[k][:-1]) * dt, minlength=nslot) for k in snr}
     tot = sum(snr[k] for k in snr)
     caps = np.bincount(sidx[:-1], weights=Wb * np.log2(1 + tot[:-1]) * dt, minlength=nslot)
@@ -154,11 +161,10 @@ def lp_bound(sim, Wb, s1, env):
     for i, (k, j, ta, tu, bits) in enumerate(vis):
         if v[i] <= 0 or ta < Tb or ta >= T or tu >= T: continue       # dropping chunks keeps a lower bound
         L = lands.get(k); li = np.searchsorted(L, tu - 1e-9); tl = float(L[li]) if li < len(L) else T_end
-        b = max(bits, 1.0); s0 = int(tu // SLOT); s1i = int(tl // SLOT)
+        b = max(bits, 1.0); s0 = int(tu // SL); s1i = int(tl // SL)
         xs = list(range(s0, max(s0, s1i)))
         start = nvar
         for s in xs:
-            tau = min(max(s * SLOT, tu), T)
             cost.append(0.0); slot_tot[s].append(nvar); slot_k[(k, s)].append(nvar); nvar += 1
         yv = nvar; cost.append(0.0); nvar += 1
         z = nvar; cost.append(v[i]); nvar += 1
@@ -168,7 +174,18 @@ def lp_bound(sim, Wb, s1, env):
         # z >= mean time: sum x tau / b + y tl / b - z <= 0
         r = len(b_ub); A_ub_r += [r] * (len(xs) + 2)
         A_ub_c += list(range(start, start + len(xs))) + [yv, z]
-        A_ub_v += [min(max(s * SLOT, tu), T) / b for s in xs] + [min(tl, T) / b, -1.0]; b_ub.append(0.0)
+        A_ub_v += [min(max(s * SL, tu), T) / b for s in xs] + [min(tl, T) / b, -1.0]; b_ub.append(0.0)
+        if tangents and xs and k in Rmax:
+            # completion >= mean + x^2 / (2 R b) (bits through the backhaul at rate <= R, landing bits instantaneous);
+            # x^2 >= 2 x0 x - x0^2, so z >= mean + (2 x0 x - x0^2) / (2 R b) for x0 = b/2 and b
+            g0 = int(tu // dt); g1 = max(g0 + 1, int(tl // dt)); R = float(Rmax[k][g0:g1].max()) if g1 > g0 else 0.0
+            if R > 0:
+                for x0 in (0.5 * b, b):
+                    r = len(b_ub); A_ub_r += [r] * (len(xs) + 2)
+                    A_ub_c += list(range(start, start + len(xs))) + [yv, z]
+                    coef = 2 * x0 / (2 * R * b)
+                    A_ub_v += [min(max(s * SL, tu), T) / b + coef for s in xs] + [min(tl, T) / b, -1.0]
+                    b_ub.append(x0 * x0 / (2 * R * b))
         keep.append((i, z, min(lb1_list[i][1], T), ta))
     for s, idx in slot_tot.items():
         r = len(b_ub); A_ub_r += [r] * len(idx); A_ub_c += idx; A_ub_v += [1.0] * len(idx); b_ub.append(caps[s])

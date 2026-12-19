@@ -1,0 +1,115 @@
+Post hoc (20 Dec 2026): tighter contention-aware converse for the delivery layer (DELIVERY_THEORY 10ah).
+  a cluster_patrol gb 1e+04 K 4: equal share above LP (singleton+full) +0.0108, above polymatroid LP +0.0108; WSPT-SIC -0.0038, LP-order -0.0037 (30 rounds, 9762 cuts, 14s)
+  a cluster_patrol gb 1e+06 K 4: equal share above LP (singleton+full) +0.0969, above polymatroid LP +0.0816; WSPT-SIC -0.0310, LP-order -0.0184 (6 rounds, 7752 cuts, 9s)
+  a cluster_patrol gb 1e+10 K 4: equal share above LP (singleton+full) +0.0063, above polymatroid LP +0.0063; WSPT-SIC -0.0021, LP-order -0.0015 (30 rounds, 5155 cuts, 7s)
+  a cluster_patrol gb 1e+04 K 4: equal share above LP (singleton+full) +0.0180, above polymatroid LP +0.0180; WSPT-SIC -0.0099, LP-order -0.0099 (30 rounds, 9146 cuts, 16s)
+  a cluster_patrol gb 1e+06 K 4: equal share above LP (singleton+full) +0.0906, above polymatroid LP +0.0861; WSPT-SIC -0.0282, LP-order -0.0205 (10 rounds, 7786 cuts, 14s)
+  a cluster_patrol gb 1e+10 K 4: equal share above LP (singleton+full) +0.0011, above polymatroid LP +0.0011; WSPT-SIC -0.0000, LP-order +0.0000 (1 rounds, 4568 cuts, 1s)
+  a cluster_patrol gb 1e+04 K 4: equal share above LP (singleton+full) +0.0101, above polymatroid LP +0.0101; WSPT-SIC -0.0037, LP-order -0.0036 (30 rounds, 9839 cuts, 17s)
+  a cluster_patrol gb 1e+06 K 4: equal share above LP (singleton+full) +0.1362, above polymatroid LP +0.1172; WSPT-SIC -0.0450, LP-order -0.0292 (7 rounds, 7852 cuts, 18s)
+  a cluster_patrol gb 1e+10 K 4: equal share above LP (singleton+full) +0.0149, above polymatroid LP +0.0149; WSPT-SIC -0.0058, LP-order -0.0031 (30 rounds, 5937 cuts, 10s)
+  a cluster_patrol gb 1e+04 K 4: equal share above LP (singleton+full) +0.0185, above polymatroid LP +0.0185; WSPT-SIC -0.0099, LP-order -0.0102 (30 rounds, 9090 cuts, 14s)
+  a cluster_patrol gb 1e+06 K 4: equal share above LP (singleton+full) +0.0878, above polymatroid LP +0.0839; WSPT-SIC -0.0271, LP-order -0.0204 (6 rounds, 7769 cuts, 7s)
+  a cluster_patrol gb 1e+10 K 4: equal share above LP (singleton+full) +0.0011, above polymatroid LP +0.0011; WSPT-SIC -0.0000, LP-order +0.0000 (1 rounds, 4359 cuts, 1s)
+  [cyc] cyc paper M=100 E=1.5e+06 K=4 s=252: init=kmeans J_sur=4.9191e+05 J_sur_start={'kmeans': 521444.5, 'sector': 663330.2} J_sim=8.8681e+05 J_age=5.4567e+05 classes=[96, 2, 2, 0] build=2.6s
+  a cyc            gb 1e+04 K 4: equal share above LP (singleton+full) +0.0090, above polymatroid LP +0.0090; WSPT-SIC -0.0022, LP-order -0.0021 (30 rounds, 9841 cuts, 15s)
+  [cyc] cyc paper M=100 E=1.5e+06 K=4 s=252: init=kmeans J_sur=4.9734e+05 J_sur_start={'kmeans': 522268.4, 'sector': 681428.1} J_sim=8.8112e+05 J_age=5.4083e+05 classes=[98, 2, 0, 0] build=2.8s
+  a cyc            gb 1e+06 K 4: equal share above LP (singleton+full) +0.1132, above polymatroid LP +0.0964; WSPT-SIC -0.0385, LP-order -0.0235 (6 rounds, 7842 cuts, 13s)
+  [cyc] cyc paper M=100 E=1.5e+06 K=4 s=252: init=kmeans J_sur=4.9560e+05 J_sur_start={'kmeans': 521430.7, 'sector': 662152.4} J_sim=9.8220e+05 J_age=5.5764e+05 classes=[95, 3, 2, 0] build=2.4s
+  a cyc            gb 1e+10 K 4: equal share above LP (singleton+full) +0.0111, above polymatroid LP +0.0111; WSPT-SIC -0.0039, LP-order -0.0026 (30 rounds, 6002 cuts, 11s)
+  [cyc] cyc paper M=100 E=1.5e+06 K=4 s=252: init=kmeans J_sur=4.7398e+05 J_sur_start={'kmeans': 520781.1, 'sector': 621667.1} J_sim=7.3270e+05 J_age=4.7488e+05 classes=[96, 4, 0, 0] build=2.4s
+  a cyc            gb 1e+04 K 4: equal share above LP (singleton+full) +0.0045, above polymatroid LP +0.0045; WSPT-SIC -0.0004, LP-order -0.0002 (30 rounds, 10274 cuts, 17s)
+  [cyc] cyc paper M=100 E=1.5e+06 K=4 s=252: init=kmeans J_sur=4.7398e+05 J_sur_start={'kmeans': 520781.1, 'sector': 621667.1} J_sim=7.3270e+05 J_age=4.7488e+05 classes=[96, 4, 0, 0] build=2.6s
+  a cyc            gb 1e+06 K 4: equal share above LP (singleton+full) +0.1025, above polymatroid LP +0.0984; WSPT-SIC -0.0336, LP-order -0.0214 (10 rounds, 7850 cuts, 14s)
+  [cyc] cyc paper M=100 E=1.5e+06 K=3 s=252: init=sector J_sur=4.6022e+05 J_sur_start={'kmeans': 577800.7, 'sector': 624679.5} J_sim=6.7972e+05 J_age=4.6132e+05 classes=[90, 9, 1, 0] build=3.1s
+  a cyc            gb 1e+10 K 3: equal share above LP (singleton+full) +0.0013, above polymatroid LP +0.0013; WSPT-SIC -0.0000, LP-order +0.0000 (1 rounds, 4054 cuts, 4s)
+  [cyc] cyc paper M=100 E=1.5e+06 K=4 s=252: init=kmeans J_sur=4.9153e+05 J_sur_start={'kmeans': 509042.6, 'sector': 652949.1} J_sim=7.8341e+05 J_age=5.0107e+05 classes=[99, 1, 0, 0] build=2.2s
+  a cyc            gb 1e+04 K 4: equal share above LP (singleton+full) +0.0079, above polymatroid LP +0.0079; WSPT-SIC -0.0022, LP-order -0.0022 (30 rounds, 10008 cuts, 16s)
+  [cyc] cyc paper M=100 E=1.5e+06 K=4 s=252: init=kmeans J_sur=4.9153e+05 J_sur_start={'kmeans': 509042.6, 'sector': 652949.1} J_sim=7.8341e+05 J_age=5.0107e+05 classes=[99, 1, 0, 0] build=2.5s
+  a cyc            gb 1e+06 K 4: equal share above LP (singleton+full) +0.1135, above polymatroid LP +0.0960; WSPT-SIC -0.0340, LP-order -0.0232 (4 rounds, 7776 cuts, 9s)
+  [cyc] cyc paper M=100 E=1.5e+06 K=4 s=252: init=kmeans J_sur=5.0217e+05 J_sur_start={'kmeans': 523431.2, 'sector': 656977.4} J_sim=8.2195e+05 J_age=5.1539e+05 classes=[99, 1, 0, 0] build=2.0s
+  a cyc            gb 1e+10 K 4: equal share above LP (singleton+full) +0.0119, above polymatroid LP +0.0119; WSPT-SIC -0.0042, LP-order -0.0029 (30 rounds, 5792 cuts, 11s)
+  [cyc] cyc paper M=100 E=1.5e+06 K=4 s=252: init=kmeans J_sur=4.6437e+05 J_sur_start={'kmeans': 525457.7, 'sector': 598287.8} J_sim=7.1770e+05 J_age=4.6508e+05 classes=[98, 2, 0, 0] build=2.8s
+  a cyc            gb 1e+04 K 4: equal share above LP (singleton+full) +0.0056, above polymatroid LP +0.0056; WSPT-SIC -0.0004, LP-order -0.0002 (30 rounds, 9863 cuts, 15s)
+  [cyc] cyc paper M=100 E=1.5e+06 K=4 s=252: init=kmeans J_sur=4.6461e+05 J_sur_start={'kmeans': 527615.8, 'sector': 594620.5} J_sim=7.0711e+05 J_age=4.6440e+05 classes=[95, 4, 1, 0] build=2.7s
+  a cyc            gb 1e+06 K 4: equal share above LP (singleton+full) +0.0861, above polymatroid LP +0.0832; WSPT-SIC -0.0222, LP-order -0.0133 (12 rounds, 7766 cuts, 16s)
+  [cyc] cyc paper M=100 E=1.5e+06 K=3 s=252: init=sector J_sur=4.3994e+05 J_sur_start={'kmeans': 573500.1, 'sector': 565552.4} J_sim=6.8421e+05 J_age=4.5624e+05 classes=[94, 6, 0, 0] build=3.6s
+  a cyc            gb 1e+10 K 3: equal share above LP (singleton+full) +0.0018, above polymatroid LP +0.0018; WSPT-SIC -0.0002, LP-order -0.0001 (1 rounds, 4183 cuts, 4s)
+  b cluster_patrol gb 1e+06 K 4: equal share above LP (singleton+full) +0.0392, above polymatroid LP +0.0363; WSPT-SIC -0.0057, LP-order -0.0090 (8 rounds, 7346 cuts, 6s)
+  b cluster_patrol gb 1e+06 K 4: equal share above LP (singleton+full) +0.0377, above polymatroid LP +0.0351; WSPT-SIC -0.0058, LP-order -0.0084 (16 rounds, 7374 cuts, 11s)
+  b cluster_patrol gb 1e+07 K 4: equal share above LP (singleton+full) +0.0887, above polymatroid LP +0.0740; WSPT-SIC -0.0136, LP-order -0.0138 (4 rounds, 7429 cuts, 6s)
+  b cluster_patrol gb 1e+07 K 4: equal share above LP (singleton+full) +0.0869, above polymatroid LP +0.0725; WSPT-SIC -0.0132, LP-order -0.0146 (7 rounds, 7437 cuts, 10s)
+  b cluster_patrol gb 1e+06 K 4: equal share above LP (singleton+full) +0.0729, above polymatroid LP +0.0703; WSPT-SIC -0.0173, LP-order -0.0197 (7 rounds, 7892 cuts, 16s)
+  b cluster_patrol gb 1e+06 K 4: equal share above LP (singleton+full) +0.0695, above polymatroid LP +0.0671; WSPT-SIC -0.0151, LP-order -0.0184 (8 rounds, 7926 cuts, 20s)
+  b cluster_patrol gb 1e+07 K 4: equal share above LP (singleton+full) +0.1038, above polymatroid LP +0.0944; WSPT-SIC -0.0324, LP-order -0.0258 (20 rounds, 7324 cuts, 28s)
+  b cluster_patrol gb 1e+07 K 4: equal share above LP (singleton+full) +0.1026, above polymatroid LP +0.0936; WSPT-SIC -0.0313, LP-order -0.0252 (22 rounds, 7409 cuts, 35s)
+  b cluster_patrol gb 1e+06 K 4: equal share above LP (singleton+full) +0.0445, above polymatroid LP +0.0423; WSPT-SIC -0.0062, LP-order -0.0097 (15 rounds, 7536 cuts, 16s)
+  b cluster_patrol gb 1e+06 K 4: equal share above LP (singleton+full) +0.0423, above polymatroid LP +0.0404; WSPT-SIC -0.0061, LP-order -0.0092 (16 rounds, 7508 cuts, 15s)
+  b cluster_patrol gb 1e+07 K 4: equal share above LP (singleton+full) +0.1057, above polymatroid LP +0.0926; WSPT-SIC -0.0298, LP-order -0.0232 (14 rounds, 7527 cuts, 23s)
+  b cluster_patrol gb 1e+07 K 4: equal share above LP (singleton+full) +0.1033, above polymatroid LP +0.0909; WSPT-SIC -0.0294, LP-order -0.0234 (11 rounds, 7532 cuts, 19s)
+  b cluster_patrol gb 1e+06 K 4: equal share above LP (singleton+full) +0.0856, above polymatroid LP +0.0844; WSPT-SIC -0.0253, LP-order -0.0257 (7 rounds, 8389 cuts, 15s)
+  b cluster_patrol gb 1e+06 K 4: equal share above LP (singleton+full) +0.0828, above polymatroid LP +0.0817; WSPT-SIC -0.0238, LP-order -0.0243 (7 rounds, 8357 cuts, 19s)
+  b cluster_patrol gb 1e+07 K 4: equal share above LP (singleton+full) +0.0960, above polymatroid LP +0.0926; WSPT-SIC -0.0343, LP-order -0.0227 (20 rounds, 6789 cuts, 18s)
+  b cluster_patrol gb 1e+07 K 4: equal share above LP (singleton+full) +0.0991, above polymatroid LP +0.0952; WSPT-SIC -0.0315, LP-order -0.0240 (22 rounds, 6925 cuts, 25s)
+  b cluster_patrol gb 1e+06 K 4: equal share above LP (singleton+full) +0.0450, above polymatroid LP +0.0428; WSPT-SIC -0.0062, LP-order -0.0076 (12 rounds, 7605 cuts, 13s)
+  b cluster_patrol gb 1e+06 K 4: equal share above LP (singleton+full) +0.0428, above polymatroid LP +0.0409; WSPT-SIC -0.0055, LP-order -0.0072 (16 rounds, 7634 cuts, 17s)
+  b cluster_patrol gb 1e+07 K 4: equal share above LP (singleton+full) +0.0972, above polymatroid LP +0.0867; WSPT-SIC -0.0290, LP-order -0.0196 (14 rounds, 7247 cuts, 19s)
+  b cluster_patrol gb 1e+07 K 4: equal share above LP (singleton+full) +0.0956, above polymatroid LP +0.0856; WSPT-SIC -0.0273, LP-order -0.0193 (15 rounds, 7270 cuts, 22s)
+  b cluster_patrol gb 1e+06 K 4: equal share above LP (singleton+full) +0.0841, above polymatroid LP +0.0831; WSPT-SIC -0.0248, LP-order -0.0257 (8 rounds, 8360 cuts, 22s)
+  b cluster_patrol gb 1e+06 K 4: equal share above LP (singleton+full) +0.0816, above polymatroid LP +0.0808; WSPT-SIC -0.0235, LP-order -0.0241 (8 rounds, 8394 cuts, 22s)
+  b cluster_patrol gb 1e+07 K 4: equal share above LP (singleton+full) +0.0881, above polymatroid LP +0.0858; WSPT-SIC -0.0296, LP-order -0.0208 (23 rounds, 6673 cuts, 19s)
+  b cluster_patrol gb 1e+07 K 4: equal share above LP (singleton+full) +0.0914, above polymatroid LP +0.0888; WSPT-SIC -0.0278, LP-order -0.0224 (18 rounds, 6774 cuts, 16s)
+  [cyc] cyc real:chicago_aot M=93 E=3.5e+06 K=4 s=253: init=sector J_sur=9.5725e+05 J_sur_start={'kmeans': 1152923.8, 'sector': 1291717.6} J_sim=1.2325e+06 J_age=9.5769e+05 classes=[88, 5, 0, 0] build=1.9s
+  b cyc            gb 1e+06 K 4: equal share above LP (singleton+full) +0.0448, above polymatroid LP +0.0430; WSPT-SIC -0.0036, LP-order -0.0103 (11 rounds, 7959 cuts, 10s)
+  [cyc] cyc real:chicago_aot M=93 E=3.5e+06 K=4 s=253: init=sector J_sur=9.5725e+05 J_sur_start={'kmeans': 1152923.8, 'sector': 1291717.6} J_sim=1.2325e+06 J_age=9.5769e+05 classes=[88, 5, 0, 0] build=1.6s
+  b cyc            gb 1e+06 K 4: equal share above LP (singleton+full) +0.0426, above polymatroid LP +0.0411; WSPT-SIC -0.0038, LP-order -0.0110 (9 rounds, 8007 cuts, 10s)
+  [cyc] cyc real:chicago_aot M=93 E=3.5e+06 K=4 s=253: init=sector J_sur=1.0031e+06 J_sur_start={'kmeans': 1288675.4, 'sector': 1375356.6} J_sim=1.3156e+06 J_age=1.0054e+06 classes=[93, 0, 0, 0] build=1.8s
+  b cyc            gb 1e+07 K 4: equal share above LP (singleton+full) +0.1295, above polymatroid LP +0.1094; WSPT-SIC -0.0356, LP-order -0.0248 (10 rounds, 7960 cuts, 29s)
+  [cyc] cyc real:chicago_aot M=93 E=3.5e+06 K=4 s=253: init=sector J_sur=1.0031e+06 J_sur_start={'kmeans': 1288675.4, 'sector': 1375356.6} J_sim=1.3156e+06 J_age=1.0054e+06 classes=[93, 0, 0, 0] build=1.5s
+  b cyc            gb 1e+07 K 4: equal share above LP (singleton+full) +0.1271, above polymatroid LP +0.1076; WSPT-SIC -0.0332, LP-order -0.0247 (11 rounds, 7959 cuts, 31s)
+  [cyc] cyc real:chicago_aot M=93 E=3.5e+06 K=4 s=253: init=sector J_sur=8.2900e+05 J_sur_start={'kmeans': 1092157.4, 'sector': 945048.6} J_sim=1.0945e+06 J_age=8.2943e+05 classes=[88, 5, 0, 0] build=1.1s
+  b cyc            gb 1e+06 K 4: equal share above LP (singleton+full) +0.0693, above polymatroid LP +0.0675; WSPT-SIC -0.0174, LP-order -0.0207 (3 rounds, 8395 cuts, 11s)
+  [cyc] cyc real:chicago_aot M=93 E=3.5e+06 K=4 s=253: init=sector J_sur=8.2900e+05 J_sur_start={'kmeans': 1092157.4, 'sector': 945048.6} J_sim=1.0945e+06 J_age=8.2943e+05 classes=[88, 5, 0, 0] build=1.1s
+  b cyc            gb 1e+06 K 4: equal share above LP (singleton+full) +0.0655, above polymatroid LP +0.0640; WSPT-SIC -0.0149, LP-order -0.0203 (4 rounds, 8384 cuts, 13s)
+  [cyc] cyc real:chicago_aot M=93 E=3.5e+06 K=4 s=253: init=sector J_sur=8.2900e+05 J_sur_start={'kmeans': 1092157.4, 'sector': 945048.6} J_sim=1.0945e+06 J_age=8.2943e+05 classes=[88, 5, 0, 0] build=1.6s
+  b cyc            gb 1e+07 K 4: equal share above LP (singleton+full) +0.0894, above polymatroid LP +0.0851; WSPT-SIC -0.0354, LP-order -0.0157 (21 rounds, 7352 cuts, 33s)
+  [cyc] cyc real:chicago_aot M=93 E=3.5e+06 K=4 s=253: init=sector J_sur=8.2900e+05 J_sur_start={'kmeans': 1092157.4, 'sector': 945048.6} J_sim=1.0945e+06 J_age=8.2943e+05 classes=[88, 5, 0, 0] build=1.4s
+  b cyc            gb 1e+07 K 4: equal share above LP (singleton+full) +0.0931, above polymatroid LP +0.0886; WSPT-SIC -0.0370, LP-order -0.0176 (15 rounds, 7447 cuts, 25s)
+  [cyc] cyc real:chicago_aot M=93 E=3.5e+06 K=4 s=253: init=sector J_sur=8.6607e+05 J_sur_start={'kmeans': 1131759.3, 'sector': 1090574.7} J_sim=1.1430e+06 J_age=8.7499e+05 classes=[90, 3, 0, 0] build=1.3s
+  b cyc            gb 1e+06 K 4: equal share above LP (singleton+full) +0.0592, above polymatroid LP +0.0563; WSPT-SIC -0.0146, LP-order -0.0151 (17 rounds, 8572 cuts, 21s)
+  [cyc] cyc real:chicago_aot M=93 E=3.5e+06 K=4 s=253: init=sector J_sur=8.6607e+05 J_sur_start={'kmeans': 1131759.3, 'sector': 1090574.7} J_sim=1.1430e+06 J_age=8.7499e+05 classes=[90, 3, 0, 0] build=1.4s
+  b cyc            gb 1e+06 K 4: equal share above LP (singleton+full) +0.0561, above polymatroid LP +0.0537; WSPT-SIC -0.0140, LP-order -0.0150 (23 rounds, 8609 cuts, 26s)
+  [cyc] cyc real:chicago_aot M=93 E=3.5e+06 K=4 s=253: init=sector J_sur=8.6607e+05 J_sur_start={'kmeans': 1131759.3, 'sector': 1090574.7} J_sim=1.1430e+06 J_age=8.7499e+05 classes=[90, 3, 0, 0] build=1.3s
+  b cyc            gb 1e+07 K 4: equal share above LP (singleton+full) +0.1367, above polymatroid LP +0.1128; WSPT-SIC -0.0370, LP-order -0.0229 (8 rounds, 8253 cuts, 20s)
+  [cyc] cyc real:chicago_aot M=93 E=3.5e+06 K=4 s=253: init=sector J_sur=8.6607e+05 J_sur_start={'kmeans': 1131759.3, 'sector': 1090574.7} J_sim=1.1430e+06 J_age=8.7499e+05 classes=[90, 3, 0, 0] build=1.0s
+  b cyc            gb 1e+07 K 4: equal share above LP (singleton+full) +0.1336, above polymatroid LP +0.1105; WSPT-SIC -0.0364, LP-order -0.0227 (8 rounds, 8259 cuts, 26s)
+  [cyc] cyc real:chicago_aot M=93 E=3.5e+06 K=4 s=253: init=sector J_sur=7.3518e+05 J_sur_start={'kmeans': 852840.5, 'sector': 937094.1} J_sim=9.1412e+05 J_age=7.3543e+05 classes=[86, 7, 0, 0] build=1.3s
+  b cyc            gb 1e+06 K 4: equal share above LP (singleton+full) +0.0708, above polymatroid LP +0.0686; WSPT-SIC -0.0152, LP-order -0.0164 (5 rounds, 8634 cuts, 19s)
+  [cyc] cyc real:chicago_aot M=93 E=3.5e+06 K=4 s=253: init=sector J_sur=7.3518e+05 J_sur_start={'kmeans': 852840.5, 'sector': 937094.1} J_sim=9.1412e+05 J_age=7.3543e+05 classes=[86, 7, 0, 0] build=1.2s
+  b cyc            gb 1e+06 K 4: equal share above LP (singleton+full) +0.0686, above polymatroid LP +0.0666; WSPT-SIC -0.0162, LP-order -0.0158 (4 rounds, 8636 cuts, 16s)
+  [cyc] cyc real:chicago_aot M=93 E=3.5e+06 K=4 s=253: init=sector J_sur=7.6881e+05 J_sur_start={'kmeans': 860537.7, 'sector': 938966.4} J_sim=9.7696e+05 J_age=7.6935e+05 classes=[90, 3, 0, 0] build=1.1s
+  b cyc            gb 1e+07 K 4: equal share above LP (singleton+full) +0.0723, above polymatroid LP +0.0707; WSPT-SIC -0.0211, LP-order -0.0098 (30 rounds, 8133 cuts, 39s)
+  [cyc] cyc real:chicago_aot M=93 E=3.5e+06 K=4 s=253: init=sector J_sur=7.6881e+05 J_sur_start={'kmeans': 860537.7, 'sector': 938966.4} J_sim=9.7696e+05 J_age=7.6935e+05 classes=[90, 3, 0, 0] build=1.4s
+  b cyc            gb 1e+07 K 4: equal share above LP (singleton+full) +0.0741, above polymatroid LP +0.0724; WSPT-SIC -0.0224, LP-order -0.0089 (30 rounds, 8294 cuts, 42s)
+  [cyc] cyc real:chicago_aot M=93 E=3.5e+06 K=4 s=253: init=sector J_sur=8.4402e+05 J_sur_start={'kmeans': 1137751.6, 'sector': 974582.0} J_sim=1.1337e+06 J_age=8.4613e+05 classes=[88, 5, 0, 0] build=1.4s
+  b cyc            gb 1e+06 K 4: equal share above LP (singleton+full) +0.0590, above polymatroid LP +0.0556; WSPT-SIC -0.0125, LP-order -0.0177 (14 rounds, 8670 cuts, 28s)
+  [cyc] cyc real:chicago_aot M=93 E=3.5e+06 K=4 s=253: init=sector J_sur=8.4402e+05 J_sur_start={'kmeans': 1137751.6, 'sector': 974582.0} J_sim=1.1337e+06 J_age=8.4613e+05 classes=[88, 5, 0, 0] build=1.2s
+  b cyc            gb 1e+06 K 4: equal share above LP (singleton+full) +0.0560, above polymatroid LP +0.0531; WSPT-SIC -0.0124, LP-order -0.0172 (9 rounds, 8618 cuts, 16s)
+  [cyc] cyc real:chicago_aot M=93 E=3.5e+06 K=4 s=253: init=sector J_sur=8.5998e+05 J_sur_start={'kmeans': 1128000.0, 'sector': 1095891.6} J_sim=1.0996e+06 J_age=8.6037e+05 classes=[90, 3, 0, 0] build=1.4s
+  b cyc            gb 1e+07 K 4: equal share above LP (singleton+full) +0.1579, above polymatroid LP +0.1349; WSPT-SIC -0.0545, LP-order -0.0254 (9 rounds, 8168 cuts, 40s)
+  [cyc] cyc real:chicago_aot M=93 E=3.5e+06 K=4 s=253: init=sector J_sur=8.5998e+05 J_sur_start={'kmeans': 1128000.0, 'sector': 1095891.6} J_sim=1.0996e+06 J_age=8.6037e+05 classes=[90, 3, 0, 0] build=1.2s
+  b cyc            gb 1e+07 K 4: equal share above LP (singleton+full) +0.1548, above polymatroid LP +0.1326; WSPT-SIC -0.0530, LP-order -0.0252 (10 rounds, 8171 cuts, 43s)
+  [cyc] cyc real:chicago_aot M=93 E=3.5e+06 K=4 s=253: init=sector J_sur=7.2469e+05 J_sur_start={'kmeans': 849095.9, 'sector': 933097.9} J_sim=9.2024e+05 J_age=7.2488e+05 classes=[88, 5, 0, 0] build=1.1s
+  b cyc            gb 1e+06 K 4: equal share above LP (singleton+full) +0.0728, above polymatroid LP +0.0708; WSPT-SIC -0.0185, LP-order -0.0151 (21 rounds, 9079 cuts, 95s)
+  [cyc] cyc real:chicago_aot M=93 E=3.5e+06 K=4 s=253: init=sector J_sur=7.2469e+05 J_sur_start={'kmeans': 849095.9, 'sector': 933097.9} J_sim=9.2024e+05 J_age=7.2488e+05 classes=[88, 5, 0, 0] build=1.0s
+  b cyc            gb 1e+06 K 4: equal share above LP (singleton+full) +0.0693, above polymatroid LP +0.0676; WSPT-SIC -0.0184, LP-order -0.0139 (19 rounds, 9064 cuts, 85s)
+  [cyc] cyc real:chicago_aot M=93 E=3.5e+06 K=4 s=253: init=sector J_sur=7.3265e+05 J_sur_start={'kmeans': 853137.6, 'sector': 937453.3} J_sim=9.3654e+05 J_age=7.3292e+05 classes=[85, 8, 0, 0] build=1.5s
+  b cyc            gb 1e+07 K 4: equal share above LP (singleton+full) +0.0723, above polymatroid LP +0.0697; WSPT-SIC -0.0259, LP-order -0.0165 (18 rounds, 7535 cuts, 21s)
+  [cyc] cyc real:chicago_aot M=93 E=3.5e+06 K=4 s=253: init=sector J_sur=7.3265e+05 J_sur_start={'kmeans': 853137.6, 'sector': 937453.3} J_sim=9.3654e+05 J_age=7.3292e+05 classes=[85, 8, 0, 0] build=1.5s
+  b cyc            gb 1e+07 K 4: equal share above LP (singleton+full) +0.0748, above polymatroid LP +0.0721; WSPT-SIC -0.0273, LP-order -0.0165 (18 rounds, 7636 cuts, 23s)
+
+summary by g_b (medians, max): equal share above the converse; best achievable above the converse
+   g_b 1e+04: 8 questions; vs LP of 10ag 0.95% / 1.85%; vs polymatroid LP 0.95% / 1.85%; WSPT-SIC -0.29%, LP-order -0.29% (best -1.02%); best achievable above polymatroid LP 0.66% / 0.81%
+   g_b 1e+06: 32 questions; vs LP of 10ag 6.94% / 13.62%; vs polymatroid LP 6.76% / 11.72%; WSPT-SIC -1.68%, LP-order -1.75% (best -2.92%); best achievable above polymatroid LP 4.80% / 6.69%
+   g_b 1e+07: 24 questions; vs LP of 10ag 9.66% / 15.79%; vs polymatroid LP 8.98% / 13.49%; WSPT-SIC -3.05%, LP-order -2.25% (best -2.58%); best achievable above polymatroid LP 5.86% / 7.31%
+   g_b 1e+10: 8 questions; vs LP of 10ag 0.41% / 1.49%; vs polymatroid LP 0.41% / 1.49%; WSPT-SIC -0.12%, LP-order -0.08% (best -0.31%); best achievable above polymatroid LP 0.29% / 0.90%
