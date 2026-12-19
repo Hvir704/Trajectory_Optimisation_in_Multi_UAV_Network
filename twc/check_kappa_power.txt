@@ -1,0 +1,21 @@
+Post hoc (20 Dec 2026): how kappa0 (the collection age at f = 1) scales with the fleet size K.
+
+(1) geometry: slope of ln(mean territory tour length) on ln K (BHH predicts 1 for large territories)
+   cluster_patrol  paper             territory only    5 fields: median 1.00, range 0.96-1.03
+   cluster_patrol  paper             with depot legs   5 fields: median 0.74, range 0.68-0.78
+   cluster_patrol  real:chicago_aot  territory only    5 fields: median 0.98, range 0.98-0.98
+   cluster_patrol  real:chicago_aot  with depot legs   5 fields: median 0.73, range 0.73-0.73
+   cyc             paper             territory only    5 fields: median 0.87, range 0.76-0.90
+   cyc             paper             with depot legs   5 fields: median 0.75, range 0.70-0.78
+   cyc             real:chicago_aot  territory only    5 fields: median 0.84, range 0.84-0.84
+   cyc             real:chicago_aot  with depot legs   5 fields: median 0.74, range 0.74-0.74
+
+(2) data: fitted p from ln(J_c f) on ln K (nominal world, fixed split), by sensors per UAV at the optimum
+   cluster_patrol  paper     197 fits: median 0.07 (quartiles -0.15-0.34); M/K in [15,inf): 0.07 (n=197); elasticity e at the fitted p (clipped to [0.05, 1]): median 0.249, 95th pct 0.437
+      largest effective-rate change D over the six fading worlds: median 0.200, max 0.510; predicted |d ln K_c| = e D: median 0.051, 95th pct 0.117, max 0.137; Corollary-4 cost: median 0.036%, max 4.38%; simulated collection-optimal fleet moves in 3% of (fit, world) pairs
+   cluster_patrol  real:chicago_aot  290 fits: median 0.54 (quartiles 0.50-0.60); M/K in [15,inf): 0.54 (n=290); elasticity e at the fitted p (clipped to [0.05, 1]): median 0.040, 95th pct 0.163
+      largest effective-rate change D over the six fading worlds: median 0.243, max 1.383; predicted |d ln K_c| = e D: median 0.011, 95th pct 0.061, max 0.119; Corollary-4 cost: median 0.008%, max 1.22%; simulated collection-optimal fleet moves in 26% of (fit, world) pairs
+   cyc             paper     197 fits: median 0.10 (quartiles -0.20-0.37); M/K in [15,inf): 0.10 (n=197); elasticity e at the fitted p (clipped to [0.05, 1]): median 0.268, 95th pct 0.438
+      largest effective-rate change D over the six fading worlds: median 0.200, max 0.510; predicted |d ln K_c| = e D: median 0.052, 95th pct 0.123, max 0.143; Corollary-4 cost: median 0.044%, max 4.38%; simulated collection-optimal fleet moves in 9% of (fit, world) pairs
+   cyc             real:chicago_aot  290 fits: median 0.55 (quartiles 0.49-0.61); M/K in [15,inf): 0.55 (n=290); elasticity e at the fitted p (clipped to [0.05, 1]): median 0.035, 95th pct 0.117
+      largest effective-rate change D over the six fading worlds: median 0.243, max 1.383; predicted |d ln K_c| = e D: median 0.010, 95th pct 0.056, max 0.107; Corollary-4 cost: median 0.006%, max 0.88%; simulated collection-optimal fleet moves in 29% of (fit, world) pairs

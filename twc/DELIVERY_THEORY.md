@@ -721,3 +721,29 @@ Conclusion. Trial-and-error on site is worse than holding the minimax split and,
 nominal one for C4. The second stage should be: measure the channel's statistics on site and choose the split by
 simulation in that channel (test 20's T1: 0.00-0.26%). This also answers the reviewer question with data. Not a
 registered test; parameters not tuned (one controller, fixed before running).
+
+## 10ad. CORRECTION: the exponent of kappa0 is layout-dependent, not 1/2 (20 Dec 2026; check_kappa_power.py/.txt)
+Error found in draft 19/20. The text after Prop 14 motivated p = 1/2 by "a tour through M/K sensors grows as
+sqrt(M/K)". That is wrong for territory planners: the territory also shrinks, and by the Beardwood-Halton-Hammersley
+law a tour through n = M/K points in area A/K has length ~ sqrt(nA/K) = sqrt(MA)/K, i.e. p = 1 if kappa0 followed
+the tour length (the TVT surrogate's visit rate, proportional to the productive fleet, also gives p = 1).
+Measured (tests 19-21, nominal world, 974 fits; planners' own partitions):
+- geometry: mean in-territory tour length ~ K^(-0.84..-0.98) (C4 sectors 0.84-0.87, k-means 0.98); with the depot legs
+  K^(-0.73..-0.75). So the tours are close to BHH.
+- data: fitted p from ln(J_c f) on ln K at fixed split: paper layout median 0.07 (cluster patrol) / 0.10 (C4), quartiles
+  about -0.2 to 0.37 (a quarter of fits have p <= 0, where the power law has no interior optimum); measured Chicago
+  layout 0.54 / 0.55, quartiles 0.49-0.61. All fits have M/K >= 15 at the optimum. So kappa0 does NOT follow the tour
+  length; the collection age depends on K beyond f much less than the tours suggest, most on the clustered paper layout.
+  The pooled "median 0.52" of 10aa was dominated by the Chicago fits; it hides the layout dependence.
+Consequences for Prop 14 / Cor 4 (with the fitted p clipped to [0.05, 1], h, f, b'h at the collection optimum, and D =
+the largest |ln(C1/C1_eff)| over the six fading worlds of test 19 at that point):
+  paper layout:  e median 0.25-0.27 (95th pct 0.44); D median 0.20 (max 0.51); predicted |d ln K_c| median 0.05, max 0.14;
+                 Cor 4 cost median 0.04%, max 4.4%; simulated collection-optimal fleet moves in 3-9% of (fit, world) pairs.
+  Chicago:       e median 0.04 (95th 0.12-0.16); D median 0.24 (max 1.38); predicted |d ln K_c| median 0.01, max 0.12;
+                 Cor 4 cost median 0.01%, max 0.9-1.2%; simulated fleet moves in 26-29%.
+Reading. (i) The elasticity is below one fleet-size step in every case (max predicted shift 0.14 in ln K), so the
+qualitative claim of Prop 14 survives with the corrected exponent. (ii) The ranking between layouts is inverted: the
+mean-rate model predicts larger shifts on the paper layout, but the fleet moves far more on the measured one. Prop 14's
+mechanism therefore does not explain WHERE the fleet moves; that is the random-hover-time effect of 10z addendum 1.
+(iii) Draft 20's numbers after Prop 14 ("median 0.52 (quartiles -0.15 to 0.61)", "at most 0.07", "about 0.03%") must
+be replaced by the layout-split numbers above, and the sqrt(M/K) sentence removed. Not a registered result.
