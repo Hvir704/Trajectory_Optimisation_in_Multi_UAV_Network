@@ -33,7 +33,7 @@ rule gives access too little band unless the backhaul nears saturation. Our proc
 the model and, after one collection curve, simulates the ten best. In two registered tests it comes within
 0.00--0.15\% of the optimum on average with 19--23 runs, coordinate descent within 0.03--0.29\% with 26--34,
 and Bayesian optimisation with 20 runs costs 0.2--1.9\%. Across seven fading and interference channels a design for the nominal channel costs 0.4--13.6\% on average and the procedure, simulating in the actual channel, at most 0.36\%; the fleet size, unlike the split, can be chosen before the channel is known. Choosing by the model alone costs 0.27--0.71\%, designing for collection age 11--22\%,
-throughput-based split rules 11--111\%. All results come from eighteen registered held-out tests (15740 instance-configurations, one measured layout); 29 of the 341 verdicts failed and are reported.
+throughput-based split rules 11--111\%. All results come from nineteen registered held-out tests (16124 instance-configurations, one measured layout); 29 of the 373 verdicts failed and are reported.
 \end{abstract}
 % src: 11-22%: tab_tests.tex (tests 3-8: SA 14.4 ... Chicago C4 22.4) and tab_main.tex (tests 9-13: min 11.4, test 9 cluster patrol); 1.5-1.7: tab_rules.tex; 1.3-1.5: rules.json (test 7:
 % fixed 0.7 3.14 - rule 1.67 = 1.47; test 8: fixed 0.5 2.79 - rule 1.48 = 1.31); 11-111: tab_rules.tex;
@@ -43,6 +43,7 @@ throughput-based split rules 11--111\%. All results come from eighteen registere
 % Test 18: 15484 = 15292 + 96 (part a) + 96 (part b); 233 = 181 + 52; failed 24 = 15 + G4 x8 + G2 FI (C4, part a).
 % Test 19: 15612 = 15484 + 32 (part a) + 96 (part b); 313 = 233 + 80; failed 28 = 24 + H4 (cp, a) + H1/H2 F3 (cyc, b) + H2 F6 (cp, b).
 % Test 20: 15740 = 15612 + 32 (part a) + 96 (part b); 341 = 313 + 28; failed 29 = 28 + T5 F10 (b).
+% Test 21: 16124 = 15740 + 96 (part a, 3 seeds) + 288 (part b, 3 seeds); 373 = 341 + 32; failed 29 (none).
 % src (two-stage, test 20): heldout20{a,b}_score.txt T1 means 0.26/0.00 (a), 0.20/0.20 (b).
 % src (fading sentence, tests 18-19): optN mean 0.44-13.64% (heldout18{a,b}, heldout19{a,b}_score.txt); screen max mean 0.36%.
 % src (fading sentence): heldout18{a,b}_score.txt: optN mean regret in F/FI 0.78-5.55%; screen10_eff mean <= 0.14%.
@@ -895,7 +896,7 @@ own loader and scorer before it was accepted. Regret is measured against the bes
 $\beta\in\{0.1,0.2,0.35,0.5,0.7,0.9\}$ (tests 11--15: ten splits).
 
 \emph{Tests.} Test 20 simulates every grid point in each of test 19's seven channels on new seeds to score the
-two-stage design (Section~\ref{sec:twostageres}). Tests 18 and 19 repeat the matched-budget comparison under fading, shadowing and co-channel
+two-stage design, and test 21 repeats it unchanged on three more seeds per layout (Section~\ref{sec:twostageres}). Tests 18 and 19 repeat the matched-budget comparison under fading, shadowing and co-channel
 interference, with two and six sets of channel parameters, seven of them distinct (Section~\ref{sec:fading}); test 18 also scores the learned
 design policy and checks Propositions~\ref{prop:gb} and~\ref{prop:line} on new seeds. Test 17 repeats a reduced test-16 design on new seeds with every GS-side age computed by both
 implementations of the delivery layer (Section~\ref{sec:sim2}). Test 16 compares search methods at a matched number
@@ -1262,7 +1263,14 @@ comparisons. Of the 28 verdicts, 27 passed. The failure is the one the post hoc 
 on the measured layout the collection-optimal fleet at a fixed split was unchanged in only 57\% of the cases (bar:
 60\%; 60--96\% in the other channels), so strong shadowing moves the fleet more than Proposition~\ref{prop:fleetel}
 explains, though not enough to change the robust choice at the GS. The screened search stayed within 0.29\% on average
-in every channel, which repeats test 19 on new seeds. The bars were set after scoring test 19's runs with the
+in every channel, which repeats test 19 on new seeds. Test 21 repeated test 20 unchanged, with the same scorer and
+bars, on three more seeds per layout (32718 simulations); all 32 of its verdicts passed, including the two-stage bar
+in each seed separately. Over the four sensor fields of each layout (mean and 95\% interval over fields), the
+two-stage design costs $0.08\pm0.19$\% (C4) and $0.12\pm0.29$\% (cluster patrol) on the paper layout and
+$0.39\pm0.59$\% and $0.23\pm0.08$\% on the measured one, against a price of not knowing the channel of
+$5.9\pm1.2$\%, $1.6\pm0.7$\%, $8.4\pm2.6$\% and $3.0\pm0.9$\%. Under 10~dB shadowing on the measured layout the
+collection-optimal fleet was unchanged in 68\% of the cases over the three new fields (bar 60\%), so test 20's failure
+lies within the spread between fields. The bars of test 20 were set after scoring test 19's runs with the
 registered scorer, where the first-draft bars failed four verdicts; the protocol records both.
 How the split is chosen on site matters. Post hoc on the same grids, a controller that finds it by trial (each epoch
 of operation at the current split, every third epoch at a neighbouring one, moving when the neighbour is 0.5\%
@@ -1275,6 +1283,9 @@ statistics on site and choose the split by simulation in that channel, as in tes
 % src: heldout20{a,b}_score.txt (registered 626fe6e, HELDOUT20_TWOSTAGE.md; runs in the sandbox), verify_heldout20{a,b}.txt
 %      (28/28 agree, 0 mismatches); T1 0.26/0.00 a, 0.20/0.20 b; T2 5.24/1.82 a, 6.42/3.70 b; T3 94/100 a, 92/94 b;
 %      T4 0.52 vs 6.99, 0.00 vs 4.17, 1.18 vs 7.57, 0.58 vs 8.44; T5 b F10 69/120; dev_t20_replay19{a,b}_score.txt
+% src (test 21): heldout21{a,b}_score.txt (registered b3d7cfe, HELDOUT21_SEEDS.md; sandbox runs; 3 x 3724 + 3 x 7182
+%      simulations), verify_heldout21{a,b}.txt (32/32 agree, 0 mismatches); four-seed means and t-intervals in the
+%      score files' secondary section; T5 F10 b 243/360
 
 \subsection{When the backhaul moves the fleet size}
 Separability holds at the optimal split, but the fleet size does depend on the delivery channel when delivery is slow.
@@ -1326,8 +1337,9 @@ for the nominal channel is not safe, but the screened search, which simulates in
 the effective-rate model does not improve its ranking. The two-stage design assumes that the split can be chosen in
 the actual channel by simulation once the channel's statistics are measured (choosing it by trial on site costs more
 than a fixed split, Section~\ref{sec:twostageres}); Proposition~\ref{prop:fleetel} assumes a power law for $\kappa_0$, which fits roughly, and does
-not explain every move of the fleet under strong shadowing (test 20, Section~\ref{sec:twostageres}). Test 20 was run on a
-different machine from the other tests, and its bars were set after scoring the data of test 19.
+not explain every move of the fleet under strong shadowing (test 20, Section~\ref{sec:twostageres}). Tests 20 and 21 were run on a
+different machine from the earlier tests, and the bars of test 20, which test 21 kept, were set after scoring the data
+of test 19.
 A UAV receives and
 transmits at once on disjoint sub-bands in the model; a half-duplex relay (no transmission during an upload), tested in
 test 11, changes the costs by under one point on average but is not part of the rule.
@@ -1370,13 +1382,14 @@ age rule, give too little band to access, because they ignore the hover energy t
 energy-limited fleet. With fading, shadowing and co-channel interference the model carries over through effective
 rates (Proposition~\ref{prop:fade}), and interference grows only as the logarithm of the fleet size
 (Corollary~\ref{cor:inr}); but the optimum moves, through the planners' response to random hover times, so a design made for the nominal channel costs 0.4--13.6\% on average across seven channels, while the screened search, simulating in the actual channel, stays within 0.36\%. Not knowing the channel costs
-1.8--6.4\% whatever single design is chosen, but almost all of that is in the split: the fleet size can be chosen for
-the nominal channel before deployment and the split once the channel is known, at 0.00--0.26\% on average in a
-registered test on new seeds (Propositions~\ref{prop:robust} and~\ref{prop:fleetel}). A learned design policy needs simulation as well: without it, it costs 1.3--9.2\%.
+1.5--8.9\% whatever single design is chosen, but almost all of that is in the split: the fleet size can be chosen for
+the nominal channel before deployment and the split once the channel is known, at 0.00--0.45\% on average in two
+registered tests over eight sensor fields (Propositions~\ref{prop:robust} and~\ref{prop:fleetel}). A learned design policy needs simulation as well: without it, it costs 1.3--9.2\%.
 % src: 15.1 = heldout16a_score.txt (C4 block, alg1 max 15.1); 0.27-0.71: tab_main (t14-15 0.27-0.58) and
 %      heldout16a/b_score.txt alg1 0.33-0.71; 1.1-4.0: basic 1.1-4.0, anchored 1.2-3.0 (Sec. sec:summary)
 % src (fading sentences): heldout18{a,b}_score.txt (optN 0.78-5.55%, screen10_eff <= 0.14%, drl0 1.33-9.23%)
-% src (two-stage): heldout20{a,b}_score.txt (T2 medians 1.82-6.42; T1 0.00-0.26)
+% src (two-stage): heldout20{a,b}_score.txt (T2 medians 1.82-6.42; T1 0.00-0.26); heldout21{a,b}_score.txt (T2 1.49-8.89;
+%      T1 0.02-0.45)
 
 \appendices
 \section{Convexity of the Backlog in the Drift}
