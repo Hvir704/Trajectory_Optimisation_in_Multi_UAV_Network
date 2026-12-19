@@ -1,0 +1,19 @@
+Run-time table (19 Dec 2026): wall-clock cost of a design question for each method, on one core of the sandbox.
+seconds per simulated grid point (test 20, world N, sandbox core): cluster_patrol a: median 0.5, mean 0.4; cluster_patrol b: median 0.8, mean 0.8; cyc a: median 2.8, mean 2.7; cyc b: median 1.9, mean 2.0
+model ranking inside the screened search: median 1.03 s CPU per question (12 questions)
+
+method                        planner         runs (test 16)   est. minutes per question (paper / Chicago)
+exhaustive grid               cyc               123.3             5.6 /    4.2
+exhaustive grid               cluster_patrol    123.3             0.9 /    1.7
+screened search (Alg. 2)      cyc                22.3             1.0 /    0.8
+screened search (Alg. 2)      cluster_patrol     22.3             0.2 /    0.3
+coordinate descent            cyc                32.0             1.4 /    1.1
+coordinate descent            cluster_patrol     31.4             0.2 /    0.4
+random search, 40             cyc                40.0             1.8 /    1.4
+random search, 40             cluster_patrol     40.0             0.3 /    0.6
+Bayesian optimisation, 20     cyc                20.0             0.9 /    0.7
+Bayesian optimisation, 20     cluster_patrol     20.0             0.1 /    0.3
+model-only rule (Alg. 1)      cyc               123.3             5.6 /    4.2
+model-only rule (Alg. 1)      cluster_patrol    123.3             0.9 /    1.7
+
+Note: alg1's runs are its collection runs (no GS-side simulation); the table charges them at the same cost per point, an upper bound since they need no delivery computation.
