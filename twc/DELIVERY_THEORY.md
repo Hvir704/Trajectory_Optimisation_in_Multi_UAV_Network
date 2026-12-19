@@ -771,3 +771,27 @@ the nominal one in only 2-10% of pairs; elsewhere R_F = 0 and re-choosing the sp
 1.00). Where the fleet does move, the two decisions interact: (R_F + R_S)/R1 median 0.51-1.30 (quartiles 0.34-1.80), and
 R_F < R_S in 31-91% of those pairs. So the two-stage result rests mostly on the fleet rarely moving, not on separability.
 Status: theory + numerical check + post hoc data; planned as Proposition 15 in draft 23.
+
+## 10af. A converse for the delivery layer (20 Dec 2026; check_delivery_converse.py/.txt/_rows.csv; post hoc, seen data)
+Proposition 16 (draft). Fix the trajectories and uploads. Any delivery scheme - any multiple access (FDMA, TDMA, NOMA
+with SIC), scheduling, order and power up to each UAV's full power - delivers chunk c (UAV k, upload end t_u, b bits) no
+earlier than t_c^LB = min{ next landing of k, inf{t : int_{t_u}^t W_b log2(1 + SNR_k(s)) ds >= b} } (the time UAV k
+would need ALONE with the whole band). The GS-side age is nonincreasing in every delivery time, so the age with every
+chunk delivered at t_c^LB is a lower bound J_LB on the GS-side age of any scheme, with J_c <= J_LB <= J(any scheme).
+Proof: a UAV's rate under any scheme is at most its single-user capacity (the corner of the MAC region for that UAV);
+landing delivers everything; monotonicity of age in delivery times. QED. (Same 2 s channel model as simulator 1;
+linear within a step.)
+Data (test 20 seeds 252/253, nominal channel, 128 design questions at the equal-share grid optimum; re-simulated traces
+reproduce the stored ages exactly):
+- delivery penalty (J - J_c)/J_c median 16-21% (max 53%);
+- equal share above the converse J/LB - 1: median 0.96% / 1.68% (paper layout, C4 / cluster patrol), 7.0% / 7.4%
+  (Chicago); max 24%. By backhaul budget: g_b = 1e4: median 1.2% (max 4.6%); 1e6: 12.2% (23.7%); 1e7: 14.1% (21.3%);
+  1e8: 2.7% (13.8%); 1e10: 0.5% (4.6%). So at weak and strong backhaul no scheme can gain more than a few percent.
+- achievable alternatives on the same traces: newest-first per UAV is WORSE (+0.3% to +2.5% median; chunks in a queue
+  belong to different sensors, so serving the newest delays the others); SIC at the GS with the oldest data decoded last
+  (sum capacity) gains a median 0.01-0.11% and at most 2.3%.
+Reading. Equal-share FIFO is within 2.3% of the best scheme we tried everywhere and provably within a few percent of ANY
+scheme at weak and strong backhaul. The converse ignores contention, so its 12-14% median gap at g_b = 1e6-1e7 - where
+the shared backhaul is near saturation and sum capacity binds - is most likely looseness of the bound rather than lost
+performance (SIC, which reaches the sum capacity, gains little there), but this is not proven. A contention-aware
+converse (sum-capacity constraint across UAVs) would close it; left open.

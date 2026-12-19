@@ -1,0 +1,45 @@
+Post hoc (20 Dec 2026): a converse for the delivery layer (DELIVERY_THEORY 10af).
+  [cyc] cyc paper M=100 E=1.5e+06 K=3 s=252: init=sector J_sur=4.6022e+05 J_sur_start={'kmeans': 577800.7, 'sector': 624679.5} J_sim=6.7972e+05 J_age=4.6132e+05 classes=[90, 9, 1, 0] build=3.3s
+  [cyc] cyc paper M=100 E=1.5e+06 K=3 s=252: init=sector J_sur=4.3994e+05 J_sur_start={'kmeans': 573500.1, 'sector': 565552.4} J_sim=6.8421e+05 J_age=4.5624e+05 classes=[94, 6, 0, 0] build=3.7s
+  [cyc] cyc paper M=100 E=1.5e+06 K=4 s=252: init=kmeans J_sur=5.2724e+05 J_sur_start={'kmeans': 568660.5, 'sector': 666611.9} J_sim=9.8241e+05 J_age=5.7399e+05 classes=[96, 4, 0, 0] build=2.5s
+  [cyc] cyc paper M=100 E=1.5e+06 K=4 s=252: init=kmeans J_sur=4.8141e+05 J_sur_start={'kmeans': 526710.0, 'sector': 671289.2} J_sim=8.8134e+05 J_age=5.3415e+05 classes=[95, 5, 0, 0] build=2.4s
+  [cyc] cyc paper M=100 E=1.5e+06 K=4 s=252: init=kmeans J_sur=4.9560e+05 J_sur_start={'kmeans': 521430.7, 'sector': 662152.4} J_sim=9.8220e+05 J_age=5.5764e+05 classes=[95, 3, 2, 0] build=2.1s
+  [cyc] cyc paper M=100 E=1.5e+06 K=4 s=252: init=kmeans J_sur=5.0217e+05 J_sur_start={'kmeans': 523431.2, 'sector': 656977.4} J_sim=8.2195e+05 J_age=5.1539e+05 classes=[99, 1, 0, 0] build=2.0s
+  [cyc] cyc paper M=100 E=1.5e+06 K=4 s=252: init=kmeans J_sur=4.9734e+05 J_sur_start={'kmeans': 522268.4, 'sector': 681428.1} J_sim=8.8112e+05 J_age=5.4083e+05 classes=[98, 2, 0, 0] build=2.3s
+  [cyc] cyc paper M=100 E=1.5e+06 K=4 s=252: init=kmeans J_sur=4.9153e+05 J_sur_start={'kmeans': 509042.6, 'sector': 652949.1} J_sim=7.8341e+05 J_age=5.0107e+05 classes=[99, 1, 0, 0] build=2.1s
+  [cyc] cyc paper M=100 E=1.5e+06 K=4 s=252: init=kmeans J_sur=4.9191e+05 J_sur_start={'kmeans': 521444.5, 'sector': 663330.2} J_sim=8.8681e+05 J_age=5.4567e+05 classes=[96, 2, 2, 0] build=2.5s
+  [cyc] cyc paper M=100 E=1.5e+06 K=4 s=252: init=kmeans J_sur=4.6461e+05 J_sur_start={'kmeans': 527615.8, 'sector': 594620.5} J_sim=7.0711e+05 J_age=4.6440e+05 classes=[95, 4, 1, 0] build=2.7s
+  [cyc] cyc paper M=100 E=1.5e+06 K=4 s=252: init=kmeans J_sur=4.7398e+05 J_sur_start={'kmeans': 520781.1, 'sector': 621667.1} J_sim=7.3270e+05 J_age=4.7488e+05 classes=[96, 4, 0, 0] build=2.9s
+  [cyc] cyc paper M=100 E=1.5e+06 K=4 s=252: init=kmeans J_sur=4.6437e+05 J_sur_start={'kmeans': 525457.7, 'sector': 598287.8} J_sim=7.1770e+05 J_age=4.6508e+05 classes=[98, 2, 0, 0] build=3.1s
+  [cyc] cyc real:chicago_aot M=93 E=3.5e+06 K=3 s=253: init=sector J_sur=8.4480e+05 J_sur_start={'kmeans': 1088831.4, 'sector': 986949.3} J_sim=1.0501e+06 J_age=8.4636e+05 classes=[84, 9, 0, 0] build=1.2s
+  [cyc] cyc real:chicago_aot M=93 E=3.5e+06 K=3 s=253: init=sector J_sur=8.1082e+05 J_sur_start={'kmeans': 1034486.6, 'sector': 881086.1} J_sim=1.0322e+06 J_age=8.1095e+05 classes=[83, 9, 1, 0] build=1.4s
+  [cyc] cyc real:chicago_aot M=93 E=3.5e+06 K=4 s=253: init=sector J_sur=8.9830e+05 J_sur_start={'kmeans': 1148234.3, 'sector': 1237936.9} J_sim=1.1897e+06 J_age=9.1907e+05 classes=[91, 2, 0, 0] build=1.4s
+  [cyc] cyc real:chicago_aot M=93 E=3.5e+06 K=4 s=253: init=sector J_sur=9.0452e+05 J_sur_start={'kmeans': 1167336.9, 'sector': 1300212.4} J_sim=1.2373e+06 J_age=9.4290e+05 classes=[88, 5, 0, 0] build=1.1s
+  [cyc] cyc real:chicago_aot M=93 E=3.5e+06 K=4 s=253: init=sector J_sur=8.5998e+05 J_sur_start={'kmeans': 1128000.0, 'sector': 1095891.6} J_sim=1.0996e+06 J_age=8.6037e+05 classes=[90, 3, 0, 0] build=1.5s
+  [cyc] cyc real:chicago_aot M=93 E=3.5e+06 K=4 s=253: init=sector J_sur=1.0031e+06 J_sur_start={'kmeans': 1288675.4, 'sector': 1375356.6} J_sim=1.3156e+06 J_age=1.0054e+06 classes=[93, 0, 0, 0] build=1.5s
+  [cyc] cyc real:chicago_aot M=93 E=3.5e+06 K=4 s=253: init=sector J_sur=8.6607e+05 J_sur_start={'kmeans': 1131759.3, 'sector': 1090574.7} J_sim=1.1430e+06 J_age=8.7499e+05 classes=[90, 3, 0, 0] build=1.2s
+  [cyc] cyc real:chicago_aot M=93 E=3.5e+06 K=4 s=253: init=sector J_sur=8.4402e+05 J_sur_start={'kmeans': 1137751.6, 'sector': 974582.0} J_sim=1.1337e+06 J_age=8.4613e+05 classes=[88, 5, 0, 0] build=1.1s
+  [cyc] cyc real:chicago_aot M=93 E=3.5e+06 K=4 s=253: init=sector J_sur=9.5725e+05 J_sur_start={'kmeans': 1152923.8, 'sector': 1291717.6} J_sim=1.2325e+06 J_age=9.5769e+05 classes=[88, 5, 0, 0] build=1.5s
+  [cyc] cyc real:chicago_aot M=93 E=3.5e+06 K=4 s=253: init=sector J_sur=7.3265e+05 J_sur_start={'kmeans': 853137.6, 'sector': 937453.3} J_sim=9.3654e+05 J_age=7.3292e+05 classes=[85, 8, 0, 0] build=1.5s
+  [cyc] cyc real:chicago_aot M=93 E=3.5e+06 K=4 s=253: init=sector J_sur=7.6881e+05 J_sur_start={'kmeans': 860537.7, 'sector': 938966.4} J_sim=9.7696e+05 J_age=7.6935e+05 classes=[90, 3, 0, 0] build=1.4s
+  [cyc] cyc real:chicago_aot M=93 E=3.5e+06 K=4 s=253: init=sector J_sur=7.2741e+05 J_sur_start={'kmeans': 850784.8, 'sector': 934487.2} J_sim=9.1594e+05 J_age=7.2782e+05 classes=[88, 5, 0, 0] build=1.2s
+  [cyc] cyc real:chicago_aot M=93 E=3.5e+06 K=4 s=253: init=sector J_sur=8.2900e+05 J_sur_start={'kmeans': 1092157.4, 'sector': 945048.6} J_sim=1.0945e+06 J_age=8.2943e+05 classes=[88, 5, 0, 0] build=1.2s
+  [cyc] cyc real:chicago_aot M=93 E=3.5e+06 K=4 s=253: init=sector J_sur=7.2469e+05 J_sur_start={'kmeans': 849095.9, 'sector': 933097.9} J_sim=9.2024e+05 J_age=7.2488e+05 classes=[88, 5, 0, 0] build=1.1s
+  [cyc] cyc real:chicago_aot M=93 E=3.5e+06 K=4 s=253: init=sector J_sur=7.3518e+05 J_sur_start={'kmeans': 852840.5, 'sector': 937094.1} J_sim=9.1412e+05 J_age=7.3543e+05 classes=[86, 7, 0, 0] build=1.1s
+  [cyc] cyc real:chicago_aot M=93 E=3.5e+06 K=4 s=253: init=sector J_sur=7.0609e+05 J_sur_start={'kmeans': 850951.4, 'sector': 930294.1} J_sim=8.6866e+05 J_age=7.0629e+05 classes=[88, 5, 0, 0] build=1.3s
+by backhaul budget g_b (both parts, both planners): equal share above the converse, median / max
+   g_b = 1e+04:   8 questions, 1.18% / 4.62%
+   g_b = 1e+06:  32 questions, 12.24% / 23.71%
+   g_b = 1e+07:  24 questions, 14.05% / 21.31%
+   g_b = 1e+08:  32 questions, 2.72% / 13.79%
+   g_b = 1e+10:  32 questions, 0.53% / 4.56%
+128 design questions (test 20, nominal channel, at the equal-share grid optimum)
+reproduction: max |J_resim / J_stored - 1| = 0.00e+00
+  part a cyc              16: delivery penalty (J - J_c)/J_c median 16.1% (max 49.3%); equal share above the converse J/LB - 1 median 0.96%, 90th pct 17.46%, max 21.64%; share of the penalty any scheme could remove at most: median 0.33, max 0.64
+      achievable alternatives vs equal share: newest-first +0.27% median (min +0.00%), SIC by data age -0.01% median (min -1.07%); best of the three above the converse: median 0.84%, max 21.64%
+  part a cluster_patrol   16: delivery penalty (J - J_c)/J_c median 16.0% (max 51.4%); equal share above the converse J/LB - 1 median 1.68%, 90th pct 16.44%, max 23.71%; share of the penalty any scheme could remove at most: median 0.23, max 0.63
+      achievable alternatives vs equal share: newest-first +0.28% median (min +0.00%), SIC by data age -0.02% median (min -1.19%); best of the three above the converse: median 1.62%, max 23.71%
+  part b cyc              48: delivery penalty (J - J_c)/J_c median 19.6% (max 52.9%); equal share above the converse J/LB - 1 median 7.03%, 90th pct 18.45%, max 21.31%; share of the penalty any scheme could remove at most: median 0.40, max 0.73
+      achievable alternatives vs equal share: newest-first +2.48% median (min +0.00%), SIC by data age -0.11% median (min -2.26%); best of the three above the converse: median 6.15%, max 21.31%
+  part b cluster_patrol   48: delivery penalty (J - J_c)/J_c median 20.6% (max 52.0%); equal share above the converse J/LB - 1 median 7.44%, 90th pct 14.62%, max 16.23%; share of the penalty any scheme could remove at most: median 0.35, max 0.73
+      achievable alternatives vs equal share: newest-first +1.80% median (min +0.00%), SIC by data age -0.04% median (min -2.22%); best of the three above the converse: median 6.86%, max 16.23%
