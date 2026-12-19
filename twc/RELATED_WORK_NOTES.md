@@ -90,3 +90,25 @@ backhaul fleet size, recent arXiv)
 - Effect on our paper: related-work sentence changed in draft 10 (smallest feasible fleet, whole-band LoS offloading,
   no queueing); % VERIFY comment removed. Our claim that no prior work chooses the fleet for GS-side age still holds;
   the claim "none ... chooses the fleet size" in the destination-age paragraph refers to that paragraph's papers only.
+
+## 19 Dec 2026: additions for reviewer items (related work, robust/two-stage design, learning baselines)
+- Neetu R. R, Ghatak, Srivastava, Bohara, "Cache enabled UAV HetNets: Access-xHaul coverage analysis and optimal
+  resource partitioning", IEEE TCCN 10(1):292-307, 2024, doi 10.1109/TCCN.2023.3322985. Read via arXiv 2207.06822
+  (tool account of the full text, Secs. II, VI.B, VII). One band split by beta between access (beta B) and xHaul;
+  objective: probability of successful content delivery (stochastic geometry); no UAV energy, fleet size or age.
+  Optimal beta rises with cache size; densifying UAVs beyond a threshold does not help.
+- Rahimi, Ghanbari, Mohajerzadeh, Ahmadi, "3-D UAV small cell base station positioning and resource allocation in
+  cellular network: a stochastic optimization approach", IEEE IoT-J 11(6):10951-10963, 2024, doi
+  10.1109/JIOT.2023.3329718. Read via the accepted manuscript (White Rose). LoS/NLoS mode uncertain; step one chooses
+  the minimum number of UAVs, positions and association; step two fixes that count and assigns channels and altitudes.
+  Not described as a two-stage program with recourse.
+- Wang, Yi, Liu, Zhang, Wang, Bai, "Cooperative data collection with multiple UAVs for information freshness in the
+  IoT", IEEE TCOM 71(5):2740-2755, 2023, doi 10.1109/TCOMM.2023.3255240. Read via arXiv 2303.01381 (preprint). QMIX
+  multi-agent DRL over trajectories and sensor scheduling; number of UAVs fixed per scenario; no bandwidth split.
+- From abstracts only (not read in full): Zhang et al., IEEE WCL 10(4):780-784, 2021, doi 10.1109/LWC.2020.3043365
+  (robust counterpart under a parametric channel-uncertainty set, multi-UAV vehicular); Zheng, Qin, Zhang, Huo, Appl.
+  Sci. 15(20):11249, 2025, doi 10.3390/app152011249 (two-stage: depots and UAV fleet sizes, then assignment and
+  scheduling, SAA and robust models); Ndiaye, Bergou, El Hammouti, IEEE WCNC 2024, doi
+  10.1109/WCNC57260.2024.10571111 (MAPPO for multi-UAV AoI); Wang et al., IEEE IoT-J 9(5):3899-3912, 2022, doi
+  10.1109/JIOT.2021.3102185 (TD3 trajectory design with imperfect CSI; not cited in the draft).
+All seven DOIs resolved (verify_dois, 19 Dec): titles, authors and years match; none retracted, no notices.
