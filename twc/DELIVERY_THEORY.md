@@ -795,3 +795,23 @@ scheme at weak and strong backhaul. The converse ignores contention, so its 12-1
 the shared backhaul is near saturation and sum capacity binds - is most likely looseness of the bound rather than lost
 performance (SIC, which reaches the sum capacity, gains little there), but this is not proven. A contention-aware
 converse (sum-capacity constraint across UAVs) would close it; left open.
+
+## 10ag. A contention-aware converse (LP) and an age-priority scheduler (20 Dec 2026; check_delivery_converse2.py/.txt)
+LP converse. With in-order delivery per sensor, the GS-side age penalty is exactly linear in the delivery times:
+penalty = sum_c v_c |[t_a,c, D_c] cap [T_b, T]|, v_c = w_j (t_a,c - t_a,prev)/(T - T_b) (checked: equals the exact
+J - J_c of the equal-share relay to 1e-4 in all 72 questions). Minimising it over x_{c,s} (bits of chunk c in 30 s slot
+s) and y_c (bits left for landing) subject to: per-UAV single-user capacity per slot, the MAC sum capacity per slot
+(W_b log2(1 + sum of the SNRs of all airborne UAVs), integrated), release at t_u, and z_c >= mean bit time and z_c >=
+Prop 16's time, is a relaxation of every in-order scheme (slot start times, mean <= completion, sum capacity over all
+airborne UAVs, chunks before T_b dropped), so its value is a valid lower bound. HiGHS, ~1 s per question.
+Result (72 test-20 questions; g_b = 1e6-1e7 all, plus 1e4 and 1e10 on part a): equal share above the LP converse
+median 0.95% (1e4), 6.9% (1e6, max 13.6%), 9.7% (1e7, max 15.8%), 0.41% (1e10); Prop 16 gave 1.2 / 12.2 / 14.1 / 0.41%.
+Age-priority scheduling (the LP's weighted-shortest-processing-time structure): each UAV sends its chunk with the
+largest v_c/b_c first, and with SIC the GS decodes the most valuable head last. Against equal-share FIFO: with SIC
+-1.7% (1e6) and -3.1% (1e7) median, best -5.5%; with FDMA -1.0% / -1.6%; at 1e4 and 1e10 within 0.3%. Best achievable
+is then within a median 5.2% (1e6) and 6.7% (1e7) of the LP converse (max 9.5%).
+Reading. At weak and strong backhaul the delivery layer is within ~1% of any in-order scheme. Near backhaul saturation
+an age-aware scheduler gains 1.7-3.1% (median) over equal-share FIFO, and at most 5-7% more is possible by the LP;
+whether that last part is real or LP looseness is open. The design results (split, fleet) are relative to the paper's
+equal-share delivery; with a better scheduler the penalty, and possibly the optimum, shift slightly at g_b = 1e6-1e7.
+Not registered.
