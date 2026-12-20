@@ -932,3 +932,24 @@ below it keeps 8.4-10 of 10 grid points and costs up to 17.8% mean at 1e8 on par
 10o (square-root headroom law, negative) this says the optimal split is set by the sub-saturation delay and by which
 territories are worth carrying, which no one-line formula here captures; Algorithm 1's numeric minimisation of the full
 model is needed. Not for the paper beyond, at most, the Lambert-W expression of beta_1 as a description of Cor. cor:sat.
+
+## 10am. Independent check of draft 27 (20 Dec 2026; claude/twc/CHECK_TWC_REPORT.md) and draft 28
+The check reproduced every verdict of tests 13-21, the totals, protocol integrity of tests 16-21, the Prop. 16 / LP /
+group / Prop. 15 numbers and all 16 propositions (as stated). Findings verified here before changing the paper:
+F1 a sentence inside a % src comment (true; fixed). F2 p <= 0 in 39-41% of paper-layout fits, not a quarter, and the
+elasticity statistics used p clipped to [0.05, 1] (true: check_kappa_power.py now prints section (3) without clipping;
+on fits with 0 < p <= 1: e median 0.110/0.137 paper, 0.040/0.036 Chicago, max |d ln K_c| 0.140, Cor-4 cost max 1.22%;
+second-order term <= 0 in 28/33 paper fits; text rewritten). F3 the factor four needs equal curvature; for two channels
+the factor is at most (1 + sqrt(L/m))^2 (re-derived: regrets (L/2)(x-x1)^2 and (m/2)(x2-x)^2 give nominal/minimax =
+(1 + sqrt(L/m))^2 or (1 + sqrt(m/L))^2 by which channel is nominal; fixed). F4/F9 Prop. 16 assumes store and forward,
+the share W_b and the simulator's 2 s channel; "nor before" read as the later time (fixed; the checker's cut-through
+numbers are not in the paper because its scripts are not in the repo). F5 abstract "all results" (fixed). F6 under the
+first-draft bars test 20 fails 3 (T2 cp a 1.82%, T5 F10 b 57%, T5 U6 b 60%) and test 21 fails 3 (T2 cp a 1.49%, T5
+F10 b 68%, U6 b 62%) - verified from the score files; added. F7 LP paragraph not labelled post hoc, cut loop stopped in
+14 of 72, finer-slot sentence had no committed output (removed), group extrapolation qualified; converse3 docstring
+corrected. F8 window-clipped penalty (fixed). F10 tests 11-21 (fixed). F11 per-field ranges instead of n = 4 t-intervals;
+"within the spread" removed. F12 chronology, SIM2 scope, tautology, "as Cor. 3 predicts", Prop. 16 maxima (4.6% at 1e4
+and 1e10, 13.8% at 1e8; recomputed) (all fixed). F13 step wording, Prop. 8 upload term, yates2021 removed from the
+multi-UAV list (it is a survey), xu2022 description reduced to what its abstract says, alavicheh2024 "closed-form split"
+kept: Eq. (25c) of arXiv 2407.15463 gives mu_a* in closed form at the active backhaul constraint (read through a fetch
+tool's account of the PDF, not checked against the published version).

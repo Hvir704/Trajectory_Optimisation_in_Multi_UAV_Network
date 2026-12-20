@@ -67,7 +67,9 @@ def main():
                         for w in t19.FADED)
                 cost = (D ** 2 * (h * (1 - pe) - pe * eta) ** 2 / (2 * f * (2 * h + pe * (1 + pe) * f))) if f > 0.05 else float("nan")
                 moved = [min(Kb, key=lambda K: col[w][inst][(b, K)]) != Kc for w in t19.FADED if all((b, K) in col[w][inst] for K in Kb)]
-                fits[(pl, lay)].append((pfit, n, e, D, e * D, cost, np.mean(moved) if moved else float("nan")))
+                so2 = 2 * h + pfit * (1 + pfit) * f                    # second-order term at the unclipped fit
+                e_raw = (h * (1 - pfit) - pfit * eta) / so2 if (f > 0.05 and so2 > 0) else float("nan")
+                fits[(pl, lay)].append((pfit, n, e, D, e * D, cost, np.mean(moved) if moved else float("nan"), e_raw, so2))
     print("\n(1) geometry: slope of ln(mean territory tour length) on ln K (BHH predicts 1 for large territories)")
     for k, v in sorted(geo.items()):
         print(f"   {k[0]:15s} {k[1]:17s} {'with depot legs' if k[2] else 'territory only '} {len(v):3d} fields: median {np.median(v):.2f}, range {min(v):.2f}-{max(v):.2f}")
@@ -86,6 +88,21 @@ def main():
               f"predicted |d ln K_c| = e D: median {np.median(g(4)):.3f}, 95th pct {np.percentile(g(4), 95):.3f}, max {g(4).max():.3f}; "
               f"Corollary-4 cost: median {np.median(g(5))*100:.3f}%, max {g(5).max()*100:.2f}%; "
               f"simulated collection-optimal fleet moves in {np.mean(g(6))*100:.0f}% of (fit, world) pairs")
+    print("\n(3) without clipping (added 20 Dec after the independent check, finding F2): share of fits with p <= 0;"
+          " Proposition 14's range 0 < p <= 1; the second-order term 2h + p(1+p)f at the fitted p")
+    for k, v in sorted(fits.items()):
+        a = np.array(v); P = a[:, 0]; ok = (P > 0) & (P <= 1)
+        er = a[:, 7]; so2 = a[:, 8]
+        e_in = a[ok, 2]; e_in = e_in[~np.isnan(e_in)]; eD = a[ok, 4]; eD = eD[~np.isnan(eD)]; cst = a[ok, 5]; cst = cst[~np.isnan(cst)]
+        ern = er[~np.isnan(er)]
+        print(f"   {k[0]:15s} {k[1]:17s} {len(a)} fits: p <= 0 in {100*np.mean(P <= 0):.1f}%, 0 < p <= 1 in {100*np.mean(ok):.1f}%, "
+              f"p > 1 in {100*np.mean(P > 1):.1f}%; second-order term <= 0 in {int((so2 <= 0).sum())}")
+        print(f"      fits with 0 < p <= 1 ({ok.sum()}): elasticity median {np.median(e_in):.3f}, 95th pct {np.percentile(e_in, 95):.3f}; "
+              f"predicted |d ln K_c| max {eD.max():.3f}; Cor-4 cost median {np.median(cst)*100:.3f}%, max {cst.max()*100:.2f}%")
+        pn = P <= 0; ern_p = er[pn & ~np.isnan(er)]
+        print(f"      unclipped elasticity at the fitted p (where the second-order term > 0): median {np.median(ern):.3f}, "
+              f"90th pct {np.percentile(ern, 90):.3f}, max {ern.max():.2f}; among p <= 0 fits median "
+              f"{(np.median(ern_p) if len(ern_p) else float('nan')):.3f}")
 
 
 if __name__ == "__main__":

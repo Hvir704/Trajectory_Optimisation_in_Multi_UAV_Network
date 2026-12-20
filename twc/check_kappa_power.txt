@@ -19,3 +19,17 @@ Post hoc (20 Dec 2026): how kappa0 (the collection age at f = 1) scales with the
       largest effective-rate change D over the six fading worlds: median 0.200, max 0.510; predicted |d ln K_c| = e D: median 0.052, 95th pct 0.123, max 0.143; Corollary-4 cost: median 0.044%, max 4.38%; simulated collection-optimal fleet moves in 9% of (fit, world) pairs
    cyc             real:chicago_aot  290 fits: median 0.55 (quartiles 0.49-0.61); M/K in [15,inf): 0.55 (n=290); elasticity e at the fitted p (clipped to [0.05, 1]): median 0.035, 95th pct 0.117
       largest effective-rate change D over the six fading worlds: median 0.243, max 1.383; predicted |d ln K_c| = e D: median 0.010, 95th pct 0.056, max 0.107; Corollary-4 cost: median 0.006%, max 0.88%; simulated collection-optimal fleet moves in 29% of (fit, world) pairs
+
+(3) without clipping (added 20 Dec after the independent check, finding F2): share of fits with p <= 0; Proposition 14's range 0 < p <= 1; the second-order term 2h + p(1+p)f at the fitted p
+   cluster_patrol  paper             197 fits: p <= 0 in 40.6%, 0 < p <= 1 in 59.4%, p > 1 in 0.0%; second-order term <= 0 in 28
+      fits with 0 < p <= 1 (117): elasticity median 0.110, 95th pct 0.423; predicted |d ln K_c| max 0.099; Cor-4 cost median 0.012%, max 0.37%
+      unclipped elasticity at the fitted p (where the second-order term > 0): median 0.186, 90th pct 1.023, max 8.87; among p <= 0 fits median 0.864
+   cluster_patrol  real:chicago_aot  290 fits: p <= 0 in 0.0%, 0 < p <= 1 in 100.0%, p > 1 in 0.0%; second-order term <= 0 in 0
+      fits with 0 < p <= 1 (290): elasticity median 0.040, 95th pct 0.163; predicted |d ln K_c| max 0.119; Cor-4 cost median 0.008%, max 1.22%
+      unclipped elasticity at the fitted p (where the second-order term > 0): median 0.040, 90th pct 0.119, max 0.25; among p <= 0 fits median nan
+   cyc             paper             197 fits: p <= 0 in 38.6%, 0 < p <= 1 in 60.9%, p > 1 in 0.5%; second-order term <= 0 in 33
+      fits with 0 < p <= 1 (120): elasticity median 0.137, 95th pct 0.397; predicted |d ln K_c| max 0.140; Cor-4 cost median 0.016%, max 0.74%
+      unclipped elasticity at the fitted p (where the second-order term > 0): median 0.203, 90th pct 1.152, max 15.48; among p <= 0 fits median 0.957
+   cyc             real:chicago_aot  290 fits: p <= 0 in 0.0%, 0 < p <= 1 in 99.7%, p > 1 in 0.3%; second-order term <= 0 in 0
+      fits with 0 < p <= 1 (289): elasticity median 0.036, 95th pct 0.117; predicted |d ln K_c| max 0.107; Cor-4 cost median 0.006%, max 0.88%
+      unclipped elasticity at the fitted p (where the second-order term > 0): median 0.035, 90th pct 0.090, max 0.22; among p <= 0 fits median nan

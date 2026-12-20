@@ -5,8 +5,10 @@ the sum capacity of ALL airborne UAVs. The Gaussian MAC capacity region is the p
 and integrating each of these over a slot is still a valid constraint on the bits sent in it. The full-set constraint
 lets two UAVs with data borrow the SNR of airborne UAVs that have nothing to send; the subset constraints remove that.
 All 2^K - 1 subsets per slot are too many rows, so they are added by cutting planes: solve, enumerate every subset in
-every slot, add each violated one, re-solve, until none is violated by more than 1e-6 of its capacity. The final LP value
-is the exact optimum of the LP with all subset constraints, so it is a lower bound for every in-order delivery scheme.
+every slot, add each violated one, re-solve, until none is violated by more than 1e-6 of its capacity or 30 rounds have
+run. When the loop converges the value is the optimum of the LP with all subset constraints; when it stops at 30 rounds
+(14 of 72 questions; column rounds) it is the optimum of a relaxation of that LP. Either way it is a lower bound for every
+in-order store-and-forward delivery scheme (corrected 20 Dec after the independent check, finding F7).
 Inside the LP bits are in Mbit and times relative to T_b (scaling; 20 Dec correction, 10ak).
 Also reports the LP-order scheme: the achievable schedule that sends, per UAV, chunks in increasing order of their LP
 mean bit time and decodes UAVs (SIC) in decreasing order of that time (alpha-point rounding).
