@@ -161,8 +161,8 @@ def lp_bound(sim, Wb, s1, env, slot=None, tangents=False):
     for i, (k, j, ta, tu, bits) in enumerate(vis):
         if v[i] <= 0 or ta < Tb or ta >= T or tu >= T: continue       # dropping chunks keeps a lower bound
         L = lands.get(k); li = np.searchsorted(L, tu - 1e-9); tl = float(L[li]) if li < len(L) else T_end
-        b = max(bits, 1.0); s0 = int(tu // SL); s1i = int(tl // SL)
-        xs = list(range(s0, max(s0, s1i)))
+        b = max(bits, 1.0) / 1e6; s0 = int(tu // SL); s1i = int(tl // SL)                # Mbit (scaling, 20 Dec)
+        xs = list(range(s0, s1i + 1)) if tl > s1i * SL else list(range(s0, max(s0, s1i)))   # landing slot (fix 20 Dec)
         start = nvar
         for s in xs:
             cost.append(0.0); slot_tot[s].append(nvar); slot_k[(k, s)].append(nvar); nvar += 1
@@ -174,30 +174,30 @@ def lp_bound(sim, Wb, s1, env, slot=None, tangents=False):
         # z >= mean time: sum x tau / b + y tl / b - z <= 0
         r = len(b_ub); A_ub_r += [r] * (len(xs) + 2)
         A_ub_c += list(range(start, start + len(xs))) + [yv, z]
-        A_ub_v += [min(max(s * SL, tu), T) / b for s in xs] + [min(tl, T) / b, -1.0]; b_ub.append(0.0)
+        A_ub_v += [(min(max(s * SL, tu), T) - Tb) / b for s in xs] + [(min(tl, T) - Tb) / b, -1.0]; b_ub.append(0.0)
         if tangents and xs and k in Rmax:
             # completion >= mean + x^2 / (2 R b) (bits through the backhaul at rate <= R, landing bits instantaneous);
             # x^2 >= 2 x0 x - x0^2, so z >= mean + (2 x0 x - x0^2) / (2 R b) for x0 = b/2 and b
-            g0 = int(tu // dt); g1 = max(g0 + 1, int(tl // dt)); R = float(Rmax[k][g0:g1].max()) if g1 > g0 else 0.0
+            g0 = int(tu // dt); g1 = max(g0 + 1, int(tl // dt)); R = float(Rmax[k][g0:g1].max()) / 1e6 if g1 > g0 else 0.0
             if R > 0:
                 for x0 in (0.5 * b, b):
                     r = len(b_ub); A_ub_r += [r] * (len(xs) + 2)
                     A_ub_c += list(range(start, start + len(xs))) + [yv, z]
                     coef = 2 * x0 / (2 * R * b)
-                    A_ub_v += [min(max(s * SL, tu), T) / b + coef for s in xs] + [min(tl, T) / b, -1.0]
+                    A_ub_v += [(min(max(s * SL, tu), T) - Tb) / b + coef for s in xs] + [(min(tl, T) - Tb) / b, -1.0]
                     b_ub.append(x0 * x0 / (2 * R * b))
         keep.append((i, z, min(lb1_list[i][1], T), ta))
     for s, idx in slot_tot.items():
-        r = len(b_ub); A_ub_r += [r] * len(idx); A_ub_c += idx; A_ub_v += [1.0] * len(idx); b_ub.append(caps[s])
+        r = len(b_ub); A_ub_r += [r] * len(idx); A_ub_c += idx; A_ub_v += [1.0] * len(idx); b_ub.append(caps[s] / 1e6)
     for (k, s), idx in slot_k.items():
-        r = len(b_ub); A_ub_r += [r] * len(idx); A_ub_c += idx; A_ub_v += [1.0] * len(idx); b_ub.append(capk[k][s])
+        r = len(b_ub); A_ub_r += [r] * len(idx); A_ub_c += idx; A_ub_v += [1.0] * len(idx); b_ub.append(capk[k][s] / 1e6)
     bounds = [(0, None)] * nvar
-    for i, z, lb1, ta in keep: bounds[z] = (lb1, None)                     # z_c >= t_alone (Prop 16)
+    for i, z, lb1, ta in keep: bounds[z] = (lb1 - Tb, None)                     # z_c >= t_alone (Prop 16)
     A_ub = coo_matrix((A_ub_v, (A_ub_r, A_ub_c)), shape=(len(b_ub), nvar)).tocsr()
     A_eq = coo_matrix((A_eq_v, (A_eq_r, A_eq_c)), shape=(len(b_eq), nvar)).tocsr()
     res = linprog(cost, A_ub=A_ub, b_ub=b_ub, A_eq=A_eq, b_eq=b_eq, bounds=bounds, method="highs")
     if res.status != 0: return None
-    const = sum(v[i] * max(ta, Tb) for i, z, lb1, ta in keep)
+    const = sum(v[i] * (max(ta, Tb) - Tb) for i, z, lb1, ta in keep)
     pen_lp = res.fun - const
     # Prop 16 penalty in the same linear form, and the exact LB1 age
     pen_lb1 = linear_penalty([d for (_, d, _) in lb1_list], vis, v, Tb, T)

@@ -7,6 +7,7 @@ lets two UAVs with data borrow the SNR of airborne UAVs that have nothing to sen
 All 2^K - 1 subsets per slot are too many rows, so they are added by cutting planes: solve, enumerate every subset in
 every slot, add each violated one, re-solve, until none is violated by more than 1e-6 of its capacity. The final LP value
 is the exact optimum of the LP with all subset constraints, so it is a lower bound for every in-order delivery scheme.
+Inside the LP bits are in Mbit and times relative to T_b (scaling; 20 Dec correction, 10ak).
 Also reports the LP-order scheme: the achievable schedule that sends, per UAV, chunks in increasing order of their LP
 mean bit time and decodes UAVs (SIC) in decreasing order of that time (alpha-point rounding).
   python twc/check_delivery_converse3.py > twc/check_delivery_converse3.txt"""
@@ -21,7 +22,7 @@ from check_delivery_converse import lower_bound_deliveries
 from check_delivery_converse2 import sim_trace, penalty_weights, linear_penalty, relay_wspt, SLOT
 
 
-def lp_poly(sim, Wb, s1, env, slot=SLOT, max_rounds=30, tol=1e-6):
+def lp_poly(sim, Wb, s1, env, slot=SLOT, max_rounds=30, tol=1e-6, BS=1e6):
     import delivery as dv
     from scipy.optimize import linprog
     from scipy.sparse import coo_matrix
@@ -60,8 +61,10 @@ def lp_poly(sim, Wb, s1, env, slot=SLOT, max_rounds=30, tol=1e-6):
     for i, (k, j, ta, tu, bits) in enumerate(vis):
         if v[i] <= 0 or ta < Tb or ta >= T or tu >= T: continue
         L = lands.get(k); li = np.searchsorted(L, tu - 1e-9); tl = float(L[li]) if li < len(L) else T_end
-        b = max(bits, 1.0); s0 = int(tu // slot); s1i = int(tl // slot)
-        xs = list(range(s0, max(s0, s1i))) if k in kpos else []
+        b = max(bits, 1.0) / BS; s0 = int(tu // slot); s1i = int(tl // slot)
+        # the landing slot is included when the UAV is airborne in part of it (fix 20 Dec: it was left out, which
+        # forbade backhaul in the last partial slot before each landing and could overstate the bound)
+        xs = (list(range(s0, s1i + 1)) if tl > s1i * slot else list(range(s0, max(s0, s1i)))) if k in kpos else []
         start = nvar
         for s_ in xs:
             cost.append(0.0); xk[(kpos[k], s_)].append(nvar); nvar += 1
@@ -70,22 +73,22 @@ def lp_poly(sim, Wb, s1, env, slot=SLOT, max_rounds=30, tol=1e-6):
         r = len(b_eq); E_r += [r] * (len(xs) + 1); E_c += list(range(start, start + len(xs))) + [yv]
         E_v += [1.0] * (len(xs) + 1); b_eq.append(b)
         r = len(b_ub); A_r += [r] * (len(xs) + 2); A_c += list(range(start, start + len(xs))) + [yv, z]
-        A_v += [min(max(s_ * slot, tu), T) / b for s_ in xs] + [min(tl, T) / b, -1.0]; b_ub.append(0.0)
+        A_v += [(min(max(s_ * slot, tu), T) - Tb) / b for s_ in xs] + [(min(tl, T) - Tb) / b, -1.0]; b_ub.append(0.0)
         keep.append((i, z, min(lb1_list[i][1], T), ta, k, b, start, xs, yv, tl))
     base_rows = len(b_ub)
     # initial capacity rows: singletons and the full set in each slot (as in converse2)
     def add_cut(mi, s_):
         idx = [vid for n in range(nk) if bitm[mi, n] for vid in xk.get((n, s_), [])]
         if not idx: return False
-        r = len(b_ub); A_r.extend([r] * len(idx)); A_c.extend(idx); A_v.extend([1.0] * len(idx)); b_ub.append(capS[mi, s_])
+        r = len(b_ub); A_r.extend([r] * len(idx)); A_c.extend(idx); A_v.extend([1.0] * len(idx)); b_ub.append(capS[mi, s_] / BS)
         return True
     single = [int(2 ** n) - 1 for n in range(nk)]; full = len(masks) - 1
     for s_ in range(nslot):
         for mi in single + [full]: add_cut(mi, s_)
     bounds = [(0, None)] * nvar
-    for i, z, lb1, ta, *_ in keep: bounds[z] = (lb1, None)
+    for i, z, lb1, ta, *_ in keep: bounds[z] = (lb1 - Tb, None)
     E = coo_matrix((E_v, (E_r, E_c)), shape=(len(b_eq), nvar)).tocsr()
-    const = sum(v[i] * max(ta, Tb) for i, z, lb1, ta, *_ in keep)
+    const = sum(v[i] * (max(ta, Tb) - Tb) for i, z, lb1, ta, *_ in keep)
     hist = []
     for rnd in range(max_rounds):
         A = coo_matrix((A_v, (A_r, A_c)), shape=(len(b_ub), nvar)).tocsr()
@@ -93,7 +96,7 @@ def lp_poly(sim, Wb, s1, env, slot=SLOT, max_rounds=30, tol=1e-6):
         if res.status != 0: return None
         X = res.x
         load = np.zeros((nk, nslot))
-        for (n, s_), idx in xk.items(): load[n, s_] = X[idx].sum()
+        for (n, s_), idx in xk.items(): load[n, s_] = X[idx].sum() * BS
         used = bitm @ load                                                             # nmask x nslot
         viol = used - capS * (1 + tol) - 1e-3
         hist.append((res.fun - const, int((viol > 0).sum())))

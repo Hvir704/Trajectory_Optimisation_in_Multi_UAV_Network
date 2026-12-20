@@ -845,3 +845,41 @@ The remaining relaxation that none of these touch is "completion time >= mean bi
 bits and is charged only their mean, the classical source of looseness in LP bounds for weighted completion time.
 So the residual is most likely bound looseness of that kind, but this is not shown; an exact solution on small
 instances would settle it. Not registered.
+
+## 10ai. A certified stopping rule for the screened search does not beat a fixed screen (20 Dec 2026; certified_stop.py/.txt; post hoc) - NEGATIVE
+Aim: replace the fixed m of Algorithm 2 by a sequential rule with a certificate. eps(x) = ln J_hat_s(x) - ln J(x).
+Assumption: |eps(x) - eps(y)| <= c [x != y] + L_b |di_b| + L_k |di_k| (grid indices). Then every unsimulated x has
+ln J(x) >= ln J_hat_s(x) - min_{s in S}[eps(s) + c + L_b |di_b| + L_k |di_k|]; simulate the anchor line, then the
+point with the smallest such bound, until it is >= the best simulated ln J. Under the assumption this returns the exact
+grid optimum (trivial proof). Constants calibrated on test-16 seeds 236, 237, 241, 242 as quantile q of neighbour
+differences of eps (distance 1 and 4, per axis) over points within 2 J*; evaluated on the other test-16 seeds (both
+planners on part a, cluster patrol only on part b: the build was stopped for time) and on test 17 (simulator 2).
+1769 complete design questions.
+Diagnostic: near the optimum |d eps| barely grows with distance along K (90th pct 0.090 at d = 1, 0.10 at d = 4) and
+slowly along beta (0.057 -> 0.111): the error is jumpy (offset-dominated), not smooth.
+Result: the assumption holds on the near-optimal set in only 2-57% of questions, depending on q and form. At q = 0.99
+(offset form) the rule needs 34-35 runs on test 16 (exact optimum 98.6-99.0%, max regret 7.7%) and 23 on test 17
+(exact 100%). A fixed screen with matched runs does better: screen-20 (31.3-31.4 runs) finds the exact optimum in all
+905 test-16 questions, and screen-15 (24.8 runs) in all 192 of test 17. At lower q the rule uses ~15-27 runs but
+misses more than screen-10 (exact 75-96% vs 92-98%).
+Reading. The model's ranking is good but its error near the optimum is not smooth, so a smoothness certificate is
+loose where it matters; Proposition prop:screen (the optimum is lost only if m other points lie within the local
+error spread of it) remains the right explanation, and a fixed m is the better rule. By-product (post hoc): on these
+data screen-20 found the exact grid optimum in every question (1097 of 1097 in the evaluation groups).
+
+## 10ak. CORRECTION to the LP converses of 10ag-10ah (20 Dec 2026; check_delivery_converse2/3.py re-run, .txt and rows rewritten)
+Found while testing exact solutions on small groups (10aj): an achievable schedule came out below a group "bound".
+Two causes. (1) Modelling: each chunk's backhaul variables ran over slots s0 .. s1i - 1, leaving out the slot that
+contains the landing time, so backhaul in the last partial slot before each landing was forbidden. That is a
+restriction, not a relaxation, and can overstate the bound. Fixed: the landing slot is included when the UAV is
+airborne in part of it. (2) Numerics: unscaled (bits ~1e7, times ~4e4 s), HiGHS returned "optimal" MILP values above
+a feasible schedule's; bits are now in Mbit and times relative to T_b (LPs) or the group's first upload (MILPs).
+Corrected numbers (72 questions; changes <= 0.15 points, conclusions unchanged):
+  10ag LP: equal share above it 0.96% (1e4), 7.06% (1e6, max 13.70%), 9.67% (1e7, max 15.82%), 0.41% (1e10);
+           best achievable above it 5.34% / 6.70% (max 9.51%). [was 0.95 / 6.94 / 9.66 / 0.41; 5.20 / 6.69]
+  10ah polymatroid LP: equal share above it 6.89% (1e6, max 11.83%), 9.00% (1e7, max 13.54%); LP-order -1.74% /
+           -2.25%; best achievable above it 4.90% (max 6.80%) and 5.87% (max 7.36%); 0.66% at 1e4, 0.29% at 1e10.
+           [was 6.76 / 8.98; -1.75 / -2.25; 4.80 / 5.86]
+Validity: best achievable above the corrected polymatroid bound in all 72 questions (minimum +0.11%).
+The scheduler numbers (WSPT-SIC -1.68% / -3.05%) do not depend on the LP and are unchanged. Draft 26 carries the old
+numbers; draft 27 corrects them.

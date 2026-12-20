@@ -1,0 +1,38 @@
+A stopping rule with a certificate for the screened search (post hoc, 20 Dec 2026; DELIVERY_THEORY 10ai).
+1769 design questions; calibration seeds [236, 237, 241, 242] (672 questions)
+
+quantile 0.9, offset + slope: c = 0.0863, L_b = 0.0179, L_k = 0.0038 (log units; per grid step)
+   test 16, other seeds   cluster_patrol  617 q, grid 113.9: certified stop runs mean  21.7 (median 17, max 74), regret mean 0.387% max 17.25%, exact 88.2% | screen-10 runs 21.4, regret mean 0.031% max 4.58%, exact 97.2% | assumption holds within 2J* 7.6%
+   test 16, other seeds   cyc             288 q, grid 113.3: certified stop runs mean  20.4 (median 16, max 68), regret mean 0.315% max 8.92%, exact 87.8% | screen-10 runs 21.3, regret mean 0.161% max 7.88%, exact 91.7% | assumption holds within 2J* 8.3%
+   test 17 (simulator 2)  cluster_patrol   96 q, grid  98.3: certified stop runs mean  16.8 (median 15, max 45), regret mean 0.160% max 7.69%, exact 90.6% | screen-10 runs 19.8, regret mean 0.051% max 2.69%, exact 96.9% | assumption holds within 2J* 5.2%
+   test 17 (simulator 2)  cyc              96 q, grid  98.3: certified stop runs mean  14.5 (median 13, max 25), regret mean 0.598% max 8.87%, exact 75.0% | screen-10 runs 19.8, regret mean 0.073% max 3.65%, exact 97.9% | assumption holds within 2J* 2.1%
+
+quantile 0.9, Lipschitz: c = 0.0000, L_b = 0.0574, L_k = 0.0901 (log units; per grid step)
+   test 16, other seeds   cluster_patrol  617 q, grid 113.9: certified stop runs mean  22.5 (median 19, max 72), regret mean 0.162% max 9.28%, exact 91.4% | screen-10 runs 21.4, regret mean 0.031% max 4.58%, exact 97.2% | assumption holds within 2J* 7.6%
+   test 16, other seeds   cyc             288 q, grid 113.3: certified stop runs mean  21.8 (median 17, max 64), regret mean 0.199% max 6.34%, exact 88.2% | screen-10 runs 21.3, regret mean 0.161% max 7.88%, exact 91.7% | assumption holds within 2J* 8.7%
+   test 17 (simulator 2)  cluster_patrol   96 q, grid  98.3: certified stop runs mean  16.3 (median 14, max 45), regret mean 0.235% max 9.14%, exact 87.5% | screen-10 runs 19.8, regret mean 0.051% max 2.69%, exact 96.9% | assumption holds within 2J* 3.1%
+   test 17 (simulator 2)  cyc              96 q, grid  98.3: certified stop runs mean  15.0 (median 14, max 31), regret mean 0.252% max 4.10%, exact 80.2% | screen-10 runs 19.8, regret mean 0.073% max 3.65%, exact 97.9% | assumption holds within 2J* 0.0%
+
+quantile 0.95, offset + slope: c = 0.1280, L_b = 0.0232, L_k = 0.0043 (log units; per grid step)
+   test 16, other seeds   cluster_patrol  617 q, grid 113.9: certified stop runs mean  25.6 (median 21, max 87), regret mean 0.144% max 9.28%, exact 95.1% | screen-10 runs 21.4, regret mean 0.031% max 4.58%, exact 97.2% | assumption holds within 2J* 14.7%
+   test 16, other seeds   cyc             288 q, grid 113.3: certified stop runs mean  24.5 (median 19, max 75), regret mean 0.121% max 7.88%, exact 95.5% | screen-10 runs 21.3, regret mean 0.161% max 7.88%, exact 91.7% | assumption holds within 2J* 13.5%
+   test 17 (simulator 2)  cluster_patrol   96 q, grid  98.3: certified stop runs mean  19.0 (median 17, max 62), regret mean 0.085% max 7.69%, exact 97.9% | screen-10 runs 19.8, regret mean 0.051% max 2.69%, exact 96.9% | assumption holds within 2J* 10.4%
+   test 17 (simulator 2)  cyc              96 q, grid  98.3: certified stop runs mean  16.6 (median 15, max 30), regret mean 0.228% max 4.10%, exact 89.6% | screen-10 runs 19.8, regret mean 0.073% max 3.65%, exact 97.9% | assumption holds within 2J* 6.2%
+
+quantile 0.95, Lipschitz: c = 0.0000, L_b = 0.0837, L_k = 0.1323 (log units; per grid step)
+   test 16, other seeds   cluster_patrol  617 q, grid 113.9: certified stop runs mean  26.8 (median 22, max 85), regret mean 0.046% max 7.70%, exact 96.4% | screen-10 runs 21.4, regret mean 0.031% max 4.58%, exact 97.2% | assumption holds within 2J* 12.2%
+   test 16, other seeds   cyc             288 q, grid 113.3: certified stop runs mean  26.7 (median 22, max 77), regret mean 0.069% max 5.53%, exact 96.5% | screen-10 runs 21.3, regret mean 0.161% max 7.88%, exact 91.7% | assumption holds within 2J* 12.2%
+   test 17 (simulator 2)  cluster_patrol   96 q, grid  98.3: certified stop runs mean  19.1 (median 16, max 64), regret mean 0.019% max 0.69%, exact 95.8% | screen-10 runs 19.8, regret mean 0.051% max 2.69%, exact 96.9% | assumption holds within 2J* 10.4%
+   test 17 (simulator 2)  cyc              96 q, grid  98.3: certified stop runs mean  17.4 (median 16, max 39), regret mean 0.256% max 4.33%, exact 87.5% | screen-10 runs 19.8, regret mean 0.073% max 3.65%, exact 97.9% | assumption holds within 2J* 6.2%
+
+quantile 0.99, offset + slope: c = 0.2282, L_b = 0.0335, L_k = 0.0028 (log units; per grid step)
+   test 16, other seeds   cluster_patrol  617 q, grid 113.9: certified stop runs mean  34.0 (median 27, max 105), regret mean 0.028% max 7.70%, exact 99.0% | screen-10 runs 21.4, regret mean 0.031% max 4.58%, exact 97.2% | assumption holds within 2J* 51.4%
+   test 16, other seeds   cyc             288 q, grid 113.3: certified stop runs mean  35.2 (median 28, max 97), regret mean 0.034% max 4.40%, exact 98.6% | screen-10 runs 21.3, regret mean 0.161% max 7.88%, exact 91.7% | assumption holds within 2J* 47.9%
+   test 17 (simulator 2)  cluster_patrol   96 q, grid  98.3: certified stop runs mean  23.5 (median 22, max 76), regret mean 0.000% max 0.00%, exact 100.0% | screen-10 runs 19.8, regret mean 0.051% max 2.69%, exact 96.9% | assumption holds within 2J* 49.0%
+   test 17 (simulator 2)  cyc              96 q, grid  98.3: certified stop runs mean  22.9 (median 22, max 68), regret mean 0.000% max 0.00%, exact 100.0% | screen-10 runs 19.8, regret mean 0.073% max 3.65%, exact 97.9% | assumption holds within 2J* 28.1%
+
+quantile 0.99, Lipschitz: c = 0.0000, L_b = 0.1617, L_k = 0.2310 (log units; per grid step)
+   test 16, other seeds   cluster_patrol  617 q, grid 113.9: certified stop runs mean  36.4 (median 30, max 98), regret mean 0.004% max 1.21%, exact 99.7% | screen-10 runs 21.4, regret mean 0.031% max 4.58%, exact 97.2% | assumption holds within 2J* 54.8%
+   test 16, other seeds   cyc             288 q, grid 113.3: certified stop runs mean  39.6 (median 32, max 104), regret mean 0.005% max 1.06%, exact 99.3% | screen-10 runs 21.3, regret mean 0.161% max 7.88%, exact 91.7% | assumption holds within 2J* 56.6%
+   test 17 (simulator 2)  cluster_patrol   96 q, grid  98.3: certified stop runs mean  24.7 (median 21, max 94), regret mean 0.060% max 5.71%, exact 99.0% | screen-10 runs 19.8, regret mean 0.051% max 2.69%, exact 96.9% | assumption holds within 2J* 55.2%
+   test 17 (simulator 2)  cyc              96 q, grid  98.3: certified stop runs mean  24.4 (median 21, max 73), regret mean 0.299% max 7.75%, exact 95.8% | screen-10 runs 19.8, regret mean 0.073% max 3.65%, exact 97.9% | assumption holds within 2J* 32.3%
