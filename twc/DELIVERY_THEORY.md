@@ -905,3 +905,30 @@ Caveats: isolated groups have less contention than the whole question, and group
 whole-question bound by a partition into groups (sum of group MILPs, valid) was implemented (extra(), part b) but not
 run after the 10ak fixes. Reading: the LP converse is loose mainly through the mean-time relaxation, and WSPT is not
 optimal either; neither side alone explains the 5-6% residual of 10ah.
+
+## 10al. A closed form for the optimal split: the saturation split via Lambert W - exact in the fluid model, NEGATIVE
+## as a rule (20 Dec 2026; check_split_closed_form.py/.txt/_rows.csv; post hoc on test 16)
+Derivation. In the fluid model R = 0 until the first territory saturates (Cor. cor:sat: beta* >= beta_1). Territory k
+(k-means at K_0, the collection-optimal fleet at split 0.9) carries a_k = lambda M_k; at backhaul band x with n UAVs
+transmitting its rate is c_k(x) = (x/n) log2(1 + n g_k/x), g_k = g_b l_k. With u = n g_k/x and kappa = a_k ln2/g_k,
+c_k(x) = a_k is ln(1+u)/u = kappa, so for kappa < 1
+      1 + u = -W_{-1}(-kappa e^{-kappa})/kappa,   x_k = n g_k/u,   beta_1 = 1 - max_k x_k / W_t,
+and kappa >= 1 (a_k >= g_k/ln 2) means no split carries territory k (weak-backhaul limit, beta -> 0.9). Closed-form
+ingredients: l_k = geometric mean of the sensors' path gains (exact at high SNR), n = sum a / max a. Checked: the
+inversion is exact to 1e-15; against the saturation split with the model's exact mean rates and transmitter-count
+fixed point the band ratio is median 0.886 (IQR 0.83-0.94) and the rounded grid split agrees in 87.9% of 2400
+questions. Comparative statics are explicit: beta_1 rises with g_b (W_{-1} branch, kappa falls) and falls with the
+load a_k; a headroom rho_bar < 1 (load a/rho_bar) lowers it.
+Result as a split rule (test 16, evaluation seeds 238-240, 243-245, 1440 questions; split regret with the fleet chosen
+in hindsight): rho_bar = 1, rounded up: mean 12.7-15.0% per planner and part (median 1.7-9.2%); rounded to nearest
+9.3-13.4%; one fitted headroom (rho_bar = 0.7, calibration seeds 236, 237, 241, 242) 6.5-23.2%; headroom as a power of
+the hover share (rho_bar = e^0.2 h^0.2, fitted) 5.1-8.1%. Against: Algorithm 1's split 0.28-0.56%, fixed 0.5
+2.8-5.6%, fixed 0.7 3.5-5.6%. The closed form loses even to a fixed split.
+Why. The saturation split is above beta* in 80-93% of questions at g_b >= 1e6 (too little backhaul band: the
+sub-saturation delay of prop:below), but at g_b = 1e8 on the synthetic layouts it sometimes asks for almost the whole
+band for one far territory while the optimum leaves that territory saturated (max regret 560% at beta = 0.1). So beta_1
+is neither a reliable bound (beta* <= rounded-up beta_1 in 83-100% by budget; restricting the search to splits at or
+below it keeps 8.4-10 of 10 grid points and costs up to 17.8% mean at 1e8 on part a) nor a good estimate. Together with
+10o (square-root headroom law, negative) this says the optimal split is set by the sub-saturation delay and by which
+territories are worth carrying, which no one-line formula here captures; Algorithm 1's numeric minimisation of the full
+model is needed. Not for the paper beyond, at most, the Lambert-W expression of beta_1 as a description of Cor. cor:sat.
