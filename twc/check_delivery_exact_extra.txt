@@ -1,0 +1,5 @@
+
+(a) slot sensitivity at g_b = 1e7 (same groups, 30 s vs 10 s slots)
+  cluster_patrol group@426: MILP bound 30 s 4220, 10 s 4187 (x0.992, status 1); best achievable / bound: 1.096 (30 s), 1.105 (10 s)
+  cluster_patrol group@467: MILP bound 30 s 3368, 10 s 3140 (x0.932, status 1); best achievable / bound: 1.099 (30 s), 1.179 (10 s)
+  cluster_patrol group@614: MILP bound 30 s 2468, 10 s 2339 (x0.948, status 1); best achievable / bound: 1.211 (30 s), 1.278 (10 s)

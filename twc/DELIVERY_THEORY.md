@@ -883,3 +883,25 @@ Corrected numbers (72 questions; changes <= 0.15 points, conclusions unchanged):
 Validity: best achievable above the corrected polymatroid bound in all 72 questions (minimum +0.11%).
 The scheduler numbers (WSPT-SIC -1.68% / -3.05%) do not depend on the LP and are unchanged. Draft 26 carries the old
 numbers; draft 27 corrects them.
+
+## 10aj. Exact completion times on small groups (20 Dec 2026; check_delivery_exact.py/.txt, _extra.txt; post hoc)
+Question left by 10ah: how much of the residual is the "completion >= mean bit time" relaxation? For a group of chunks
+alone (others removed, whole capacity available) the min penalty over all schemes is bounded by an LP (as 10ah,
+corrected per 10ak) and by a MILP with exact completion: binaries u_{c,s} = "complete by the end of slot s",
+cumulative bits >= b_c u_{c,s}, z_c >= end_s (1 - u_{c,s}), end_s capped at the landing time. Same 30 s slots, so
+MILP - LP isolates the mean-time relaxation; the MILP is still a relaxation (slot start times, capacity integrated per
+slot). The bound used is HiGHS's dual bound (96-97% of MILPs solved to optimality within 120 s). Achievable on the
+same group: WSPT with SIC and with FDMA. 336 groups of 12 consecutive chunks (6 per question, g_b = 1e6 and 1e7).
+Validity: no achievable schedule below either bound (0 of 336). [Before the fixes of 10ak, 32 of 338 were.]
+Result (ratios of group penalties, median / 90th pct / max):
+   MILP bound over LP:                 1.104 / 1.241 / 1.396 (1e6);  1.213 / 1.320 / 1.468 (1e7)
+   best achievable over MILP bound:    1.046 / 1.137 / 1.500 (1e6);  1.144 / 1.286 / 1.438 (1e7)
+So on isolated groups the mean-time relaxation accounts for about two thirds of the gap between the best scheduler and
+the LP in log terms (ln 1.104 / ln(1.104 x 1.046) = 0.69 at 1e6; 0.59 at 1e7), and a gap of a median 5% (1e6) to 14%
+(1e7) of group penalty remains between WSPT and the exact-completion bound. Part of that may be the MILP's own slot
+relaxation: an attempt with 10 s slots (check_delivery_exact_extra.txt, 3 groups) did not solve within 120 s per MILP
+(dual bounds below the 30 s ones), so this is open; the run was stopped.
+Caveats: isolated groups have less contention than the whole question, and group penalties are not shares of J. The
+whole-question bound by a partition into groups (sum of group MILPs, valid) was implemented (extra(), part b) but not
+run after the 10ak fixes. Reading: the LP converse is loose mainly through the mean-time relaxation, and WSPT is not
+optimal either; neither side alone explains the 5-6% residual of 10ah.
