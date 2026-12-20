@@ -1,0 +1,1 @@
+test 19 (128 questions): minimax single design mean 5.81%, median 5.25%, max 18.8%; nominal design worst case mean 11.52%, median 9.55%, max 39.3%; nominal fleet, split re-chosen mean 1.30%, median 0.00%, max 20.0%; nominal split, fleet re-chosen mean 9.70%, median 8.56%, max 29.7%; P1 <= nominal/4 in 90% of questions (P1 >= NOM/4)

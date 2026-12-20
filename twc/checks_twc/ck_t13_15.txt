@@ -1,0 +1,9 @@
+test 13: 1440 questions (unmatched relay rows 0); rule rows 1440
+  cyc            (n=720, optimum mismatches 0, K0 mismatches 0): W1 FAIL (v5 3.04%); W2 PASS (+0.52); W3 PASS (+0.51); W4 PASS (+0.60); W5 PASS (16.1 < 24.1); W6 PASS (19.1%); means v5 3.04%, v4 3.64%, v2 3.56%, tvt 19.14%
+  cluster_patrol (n=720, optimum mismatches 0, K0 mismatches 0): W1 PASS (v5 1.19%); W2 PASS (+0.91); W3 PASS (+0.91); W4 PASS (+0.91); W5 PASS (10.1 < 17.4); W6 PASS (17.1%); means v5 1.19%, v4 2.10%, v2 2.10%, tvt 17.12%
+test 14: 960 questions (unmatched relay rows 0); rule rows 960
+  cyc            (n=480, optimum mismatches 0, K0 mismatches 0): U1 PASS (v6 0.54%); U2 PASS (+1.54); U3 PASS (+1.36); U4 PASS (8.7 < 20.7); U5 PASS (hd 0.70%); U6 PASS (12.9%); means v6 0.54%, v5 2.08%, v2 2.79%, tvt 12.88%, hd 0.70%
+  cluster_patrol (n=480, optimum mismatches 0, K0 mismatches 0): U1 PASS (v6 0.27%); U2 PASS (+0.94); U3 PASS (+0.51); U4 PASS (4.5 < 16.0); U5 PASS (hd 0.40%); U6 PASS (12.5%); means v6 0.27%, v5 1.20%, v2 2.51%, tvt 12.49%, hd 0.40%
+test 15: 1440 questions (unmatched relay rows 0); rule rows 1440
+  cyc            (n=720, optimum mismatches 0, K0 mismatches 0): V1 PASS (v6 0.58%); V2 PASS (+1.86); V3 PASS (+1.86); V4 PASS (+2.01); V5 PASS (10.1 < 21.7); V6 PASS (19.8%); means v6 0.58%, v5 2.44%, v2 3.07%, tvt 19.80%
+  cluster_patrol (n=720, optimum mismatches 0, K0 mismatches 0): V1 PASS (v6 0.36%); V2 PASS (+0.89); V3 PASS (+0.86); V4 PASS (+0.97); V5 PASS (8.5 < 8.9); V6 PASS (17.3%); means v6 0.36%, v5 1.25%, v2 2.10%, tvt 17.29%

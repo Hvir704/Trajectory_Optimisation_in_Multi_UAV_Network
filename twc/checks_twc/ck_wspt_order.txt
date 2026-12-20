@@ -1,0 +1,5 @@
+a cluster_patrol gb 1e+06: 2265 deliveries, consecutive out-of-order pairs per sensor: 0
+a cluster_patrol gb 1e+06: 2305 deliveries, consecutive out-of-order pairs per sensor: 0
+a cluster_patrol gb 1e+06: 2288 deliveries, consecutive out-of-order pairs per sensor: 0
+a cluster_patrol gb 1e+06: 2303 deliveries, consecutive out-of-order pairs per sensor: 0
+SIC rates: max violation of any MAC subset constraint over 2000 random draws: 1.78e-15 (<= 0 means inside the region)

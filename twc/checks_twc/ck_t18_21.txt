@@ -1,0 +1,76 @@
+test 18a: worlds ['F', 'FI', 'N']; questions per world [96, 96, 96]; choices 96
+  mismatches against the choices CSV: none
+  cyc            F : G1-G4 PASS PASS PASS FAIL  (screen 0.048%, coord 0.115%, bo20 1.031%, optN mean 3.23% max 26.1%)
+  cyc            FI: G1-G4 PASS FAIL PASS FAIL  (screen 0.136%, coord 0.063%, bo20 1.180%, optN mean 4.80% max 29.6%)
+  cyc            N : G5a G5b PASS PASS  (screen 0.018% vs drl20 0.186%; alg1 0.199% vs drl0 9.227%)
+  cluster_patrol F : G1-G4 PASS PASS PASS FAIL  (screen 0.017%, coord 0.037%, bo20 0.404%, optN mean 0.78% max 5.3%)
+  cluster_patrol FI: G1-G4 PASS PASS PASS FAIL  (screen 0.043%, coord 0.090%, bo20 0.592%, optN mean 1.74% max 12.1%)
+  cluster_patrol N : G5a G5b PASS PASS  (screen 0.001% vs drl20 0.316%; alg1 0.120% vs drl0 8.348%)
+  G6 input: R_sim = J - J_c from the runs in 500/500 sampled rows
+  G6 F: effective 0.094 <= nominal 0.103: PASS (n=3229)
+  G6 FI: effective 0.102 <= nominal 0.102: PASS (n=3121)
+  P6 cyc           : 12 series, quasiconvex 100.0% -> PASS
+  P6 cluster_patrol: 12 series, quasiconvex 100.0% -> PASS
+test 18b: worlds ['F', 'FI', 'N']; questions per world [96, 96, 96]; choices 96
+  mismatches against the choices CSV: none
+  cyc            F : G1-G4 PASS PASS PASS FAIL  (screen 0.000%, coord 0.252%, bo20 0.563%, optN mean 5.16% max 15.5%)
+  cyc            FI: G1-G4 PASS PASS PASS FAIL  (screen 0.000%, coord 0.000%, bo20 0.471%, optN mean 5.55% max 12.9%)
+  cyc            N : G5a G5b PASS PASS  (screen 0.000% vs drl20 0.000%; alg1 0.165% vs drl0 5.103%)
+  cluster_patrol F : G1-G4 PASS PASS PASS FAIL  (screen 0.000%, coord 0.728%, bo20 0.158%, optN mean 2.14% max 15.4%)
+  cluster_patrol FI: G1-G4 PASS PASS PASS FAIL  (screen 0.075%, coord 0.102%, bo20 0.207%, optN mean 3.15% max 11.4%)
+  cluster_patrol N : G5a G5b PASS PASS  (screen 0.000% vs drl20 0.000%; alg1 0.338% vs drl0 1.328%)
+  G6 input: R_sim = J - J_c from the runs in 500/500 sampled rows
+  G6 F: effective 0.086 <= nominal 0.136: PASS (n=3421)
+  G6 FI: effective 0.088 <= nominal 0.140: PASS (n=3412)
+  P6 cyc           : 12 series, quasiconvex 100.0% -> PASS
+  P6 cluster_patrol: 12 series, quasiconvex 100.0% -> PASS
+test 19a: worlds ['F10', 'F3', 'F6', 'IU', 'N', 'R0', 'U6']; questions [32, 32, 32, 32, 32, 32, 32]; choices 32
+  mismatches against the choices CSV: none
+  cyc            H1-H3 per world (screen/coord/bo20 %): F3:PPP(0.00/1.46/0.28) F6:PPP(0.00/0.00/0.51) F10:PPP(0.00/0.00/0.79) R0:PPP(0.00/0.00/0.05) U6:PPP(0.00/0.00/0.29) IU:PPP(0.00/0.00/0.28)
+  cyc            H4 optN under F3 4.28% >= 0.50%: PASS; H5 fleet IU = F6 100% >= 90%: PASS; optN F3/F6/F10/R0/U6/IU 4.28/5.68/6.77/6.76/6.06/5.85
+  cyc            screen-10 max over worlds of the mean regret 0.000%
+  cluster_patrol H1-H3 per world (screen/coord/bo20 %): F3:PPP(0.00/0.00/0.01) F6:PPP(0.00/0.00/0.04) F10:PPP(0.00/0.00/0.05) R0:PPP(0.00/0.00/0.01) U6:PPP(0.00/0.00/0.04) IU:PPP(0.00/0.00/0.00)
+  cluster_patrol H4 optN under F3 0.47% >= 0.50%: FAIL; H5 fleet IU = F6 100% >= 90%: PASS; optN F3/F6/F10/R0/U6/IU 0.47/0.45/1.81/1.07/2.72/0.44
+  cluster_patrol screen-10 max over worlds of the mean regret 0.000%
+test 19b: worlds ['F10', 'F3', 'F6', 'IU', 'N', 'R0', 'U6']; questions [96, 96, 96, 96, 96, 96, 96]; choices 96
+  mismatches against the choices CSV: none
+  cyc            H1-H3 per world (screen/coord/bo20 %): F3:FFP(0.36/0.00/1.30) F6:PPP(0.13/0.67/1.40) F10:PPP(0.24/1.61/1.25) R0:PPP(0.00/0.08/1.76) U6:PPP(0.00/1.29/1.47) IU:PPP(0.09/0.62/1.85)
+  cyc            H4 optN under F3 3.95% >= 0.50%: PASS; H5 fleet IU = F6 100% >= 90%: PASS; optN F3/F6/F10/R0/U6/IU 3.95/2.55/11.54/13.64/10.43/3.05
+  cyc            screen-10 max over worlds of the mean regret 0.358%
+  cluster_patrol H1-H3 per world (screen/coord/bo20 %): F3:PPP(0.00/0.15/0.32) F6:PFP(0.19/0.19/0.35) F10:PPP(0.00/0.00/0.16) R0:PPP(0.00/0.04/0.51) U6:PPP(0.00/0.21/0.12) IU:PPP(0.05/0.08/0.11)
+  cluster_patrol H4 optN under F3 0.68% >= 0.50%: PASS; H5 fleet IU = F6 96% >= 90%: PASS; optN F3/F6/F10/R0/U6/IU 0.68/3.33/2.49/5.17/3.98/3.35
+  cluster_patrol screen-10 max over worlds of the mean regret 0.193%
+test 20a:
+  t20a cyc            T1 0.26% PASS (max 4.3%, KA=KN 100%); T2 median 5.24% PASS; T3 94% PASS; T4 0.52% < 6.99% PASS (n=16)
+  t20a cluster_patrol T1 0.00% PASS (max 0.0%, KA=KN 100%); T2 median 1.82% PASS; T3 100% PASS; T4 0.00% < 4.17% PASS (n=16)
+  t20a T5: F3 73/80 (91%) PASS, F6 77/80 (96%) PASS, F10 73/80 (91%) PASS, R0 75/80 (94%) PASS, U6 74/80 (92%) PASS, IU 76/80 (95%) PASS
+  (with the nominal-optimal fleet in place of Algorithm 2's: T1 cyc 0.26%, cluster_patrol 0.00%)
+  t21a seed 254: cyc T1 0.06%; cluster_patrol T1 0.39%
+  t21a seed 255: cyc T1 0.00%; cluster_patrol T1 0.00%
+  t21a seed 256: cyc T1 0.00%; cluster_patrol T1 0.10%
+test 21a (pooled seeds (254, 255, 256)):
+  t21a cyc            T1 0.02% PASS (max 2.9%, KA=KN 100%); T2 median 6.16% PASS; T3 100% PASS; T4 0.08% < 8.59% PASS (n=48)
+  t21a cluster_patrol T1 0.16% PASS (max 14.6%, KA=KN 100%); T2 median 1.49% PASS; T3 94% PASS; T4 0.51% < 3.95% PASS (n=48)
+  t21a T5: F3 228/240 (95%) PASS, F6 223/240 (93%) PASS, F10 217/240 (90%) PASS, R0 223/240 (93%) PASS, U6 217/240 (90%) PASS, IU 220/240 (92%) PASS
+  t21a S1 (T1 bar in each seed): cyc PASS, cluster_patrol PASS
+  four fields a cyc            T1: 0.26 0.06 0.00 0.00 -> 0.08 +- 0.19%
+  four fields a cyc            T2: 5.24 5.30 6.77 6.41 -> 5.93 +- 1.23%
+  four fields a cluster_patrol T1: 0.00 0.39 0.00 0.10 -> 0.12 +- 0.29%
+  four fields a cluster_patrol T2: 1.82 0.97 1.90 1.75 -> 1.61 +- 0.69%
+test 20b:
+  t20b cyc            T1 0.20% PASS (max 8.9%, KA=KN 100%); T2 median 6.42% PASS; T3 92% PASS; T4 1.18% < 7.57% PASS (n=48)
+  t20b cluster_patrol T1 0.20% PASS (max 5.8%, KA=KN 100%); T2 median 3.70% PASS; T3 94% PASS; T4 0.58% < 8.44% PASS (n=48)
+  t20b T5: F3 99/120 (82%) PASS, F6 91/120 (76%) PASS, F10 69/120 (58%) FAIL, R0 86/120 (72%) PASS, U6 72/120 (60%) PASS, IU 90/120 (75%) PASS
+  (with the nominal-optimal fleet in place of Algorithm 2's: T1 cyc 0.20%, cluster_patrol 0.20%)
+  t21b seed 257: cyc T1 0.34%; cluster_patrol T1 0.18%
+  t21b seed 258: cyc T1 0.09%; cluster_patrol T1 0.26%
+  t21b seed 259: cyc T1 0.92%; cluster_patrol T1 0.28%
+test 21b (pooled seeds (257, 258, 259)):
+  t21b cyc            T1 0.45% PASS (max 12.5%, KA=KN 100%); T2 median 8.89% PASS; T3 98% PASS; T4 1.55% < 12.00% PASS (n=144)
+  t21b cluster_patrol T1 0.24% PASS (max 8.5%, KA=KN 100%); T2 median 2.76% PASS; T3 97% PASS; T4 0.90% < 7.32% PASS (n=144)
+  t21b T5: F3 299/360 (83%) PASS, F6 274/360 (76%) PASS, F10 243/360 (68%) PASS, R0 257/360 (71%) PASS, U6 222/360 (62%) PASS, IU 275/360 (76%) PASS
+  t21b S1 (T1 bar in each seed): cyc PASS, cluster_patrol PASS
+  four fields b cyc            T1: 0.20 0.34 0.09 0.92 -> 0.39 +- 0.59%
+  four fields b cyc            T2: 6.42 8.56 8.31 10.43 -> 8.43 +- 2.61%
+  four fields b cluster_patrol T1: 0.20 0.18 0.26 0.28 -> 0.23 +- 0.08%
+  four fields b cluster_patrol T2: 3.70 3.07 2.38 2.76 -> 2.98 +- 0.89%

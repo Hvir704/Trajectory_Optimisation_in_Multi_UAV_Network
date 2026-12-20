@@ -1,0 +1,31 @@
+(a)-(b) order, ancestry, manifests
+ test 16: reg a994adb; heldout16a_runs.csv +1591 min, reg ancestor True; heldout16b_runs.csv +1591 min, reg ancestor True
+   manifest 17 files: mismatched at registration none; code changed at the score commit(s) none; changed at HEAD none
+ test 17: reg 6158360; heldout17a_runs_sim1.csv +107 min, reg ancestor True; heldout17a_runs_sim2.csv +107 min, reg ancestor True; heldout17b_runs_sim1.csv +107 min, reg ancestor True; heldout17b_runs_sim2.csv +107 min, reg ancestor True
+   manifest 19 files: mismatched at registration none; code changed at the score commit(s) none; changed at HEAD none
+ test 18: reg d9b4f21; heldout18a_runs.csv +490 min, reg ancestor True; heldout18b_runs.csv +78 min, reg ancestor True
+   manifest 22 files: mismatched at registration none; code changed at the score commit(s) none; changed at HEAD none
+ test 19: reg eebd558; heldout19a_runs.csv +1051 min, reg ancestor True; heldout19b_runs.csv +1051 min, reg ancestor True
+   manifest 17 files: mismatched at registration none; code changed at the score commit(s) none; changed at HEAD none
+ test 20: reg 626fe6e; heldout20a_runs.csv +73 min, reg ancestor True; heldout20b_runs.csv +144 min, reg ancestor True
+   manifest 18 files: mismatched at registration none; code changed at the score commit(s) none; changed at HEAD none
+ test 21: reg b3d7cfe; heldout21a_s254_runs.csv +87 min, reg ancestor True; heldout21a_s255_runs.csv +154 min, reg ancestor True; heldout21a_s256_runs.csv +207 min, reg ancestor True; heldout21b_s257_runs.csv +301 min, reg ancestor True; heldout21b_s258_runs.csv +394 min, reg ancestor True; heldout21b_s259_runs.csv +486 min, reg ancestor True
+   manifest 19 files: mismatched at registration none; code changed at the score commit(s) none; changed at HEAD none
+
+(c) seed novelty
+ test 16 seeds 236-245: blobs on commits not descending from registration containing them: 0 []; in results_v2.zip: none
+ test 17 seeds 246-247: blobs on commits not descending from registration containing them: 0 []; in results_v2.zip: none
+ test 18 seeds 248-249: blobs on commits not descending from registration containing them: 0 []; in results_v2.zip: none
+ test 19 seeds 250-251: blobs on commits not descending from registration containing them: 0 []; in results_v2.zip: none
+ test 20 seeds 252-253: blobs on commits not descending from registration containing them: 0 []; in results_v2.zip: none
+ test 21 seeds 254-259: blobs on commits not descending from registration containing them: 0 []; in results_v2.zip: none
+
+(d)-(e) runs completeness and wall-clock feasibility (tests 20-21)
+ heldout20a_runs.csv: 3724 collection jobs (dup 0), relay rows 15680 (dup 0), relay rows per job 4-8, worlds per job 7-7; sum secs / 2 = 61 min vs 73 min since the previous commit of this test
+ heldout20b_runs.csv: 7182 collection jobs (dup 0), relay rows 60480 (dup 0), relay rows per job 8-16, worlds per job 7-7; sum secs / 2 = 77 min vs 71 min since the previous commit of this test
+ heldout21a_s254_runs.csv: 3724 collection jobs (dup 0), relay rows 15680 (dup 0), relay rows per job 4-8, worlds per job 7-7; sum secs / 2 = 62 min vs 87 min since the previous commit of this test
+ heldout21a_s255_runs.csv: 3724 collection jobs (dup 0), relay rows 15680 (dup 0), relay rows per job 4-8, worlds per job 7-7; sum secs / 2 = 66 min vs 67 min since the previous commit of this test
+ heldout21a_s256_runs.csv: 3724 collection jobs (dup 0), relay rows 15680 (dup 0), relay rows per job 4-8, worlds per job 7-7; sum secs / 2 = 59 min vs 53 min since the previous commit of this test
+ heldout21b_s257_runs.csv: 7182 collection jobs (dup 0), relay rows 60480 (dup 0), relay rows per job 8-16, worlds per job 7-7; sum secs / 2 = 94 min vs 94 min since the previous commit of this test
+ heldout21b_s258_runs.csv: 7182 collection jobs (dup 0), relay rows 60480 (dup 0), relay rows per job 8-16, worlds per job 7-7; sum secs / 2 = 93 min vs 93 min since the previous commit of this test
+ heldout21b_s259_runs.csv: 7182 collection jobs (dup 0), relay rows 60480 (dup 0), relay rows per job 8-16, worlds per job 7-7; sum secs / 2 = 93 min vs 93 min since the previous commit of this test

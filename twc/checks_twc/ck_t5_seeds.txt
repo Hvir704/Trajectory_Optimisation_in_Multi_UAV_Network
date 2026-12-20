@@ -1,0 +1,8 @@
+heldout20a_runs.csv        F3 91%, F6 96%, F10 91%, R0 94%, U6 92%, IU 95%; below 70%: none
+heldout21a_s254_runs.csv   F3 95%, F6 94%, F10 94%, R0 94%, U6 91%, IU 92%; below 70%: none
+heldout21a_s255_runs.csv   F3 99%, F6 99%, F10 98%, R0 99%, U6 96%, IU 96%; below 70%: none
+heldout21a_s256_runs.csv   F3 91%, F6 86%, F10 80%, R0 86%, U6 84%, IU 86%; below 70%: none
+heldout20b_runs.csv        F3 82%, F6 76%, F10 58%, R0 72%, U6 60%, IU 75%; below 70%: F10, U6
+heldout21b_s257_runs.csv   F3 82%, F6 77%, F10 69%, R0 73%, U6 62%, IU 69%; below 70%: F10, U6, IU
+heldout21b_s258_runs.csv   F3 81%, F6 76%, F10 67%, R0 68%, U6 61%, IU 76%; below 70%: F10, R0, U6
+heldout21b_s259_runs.csv   F3 86%, F6 76%, F10 67%, R0 73%, U6 62%, IU 84%; below 70%: F10, U6

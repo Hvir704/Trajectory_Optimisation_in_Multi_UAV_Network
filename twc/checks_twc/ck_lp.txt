@@ -1,0 +1,8 @@
+a cluster_patrol gb 1e+06 K 4: Jeq 779756 (stored 779756); linear/exact 1.00000; Prop16 gap +0.2060; LP30 mine 0.36809 vs theirs 0.36809 (x J_c) [eq above: mine +0.0820, theirs +0.0820; rounds 8]; LP10 0.37398 (eq above +0.0774); best achievable above LP10 +0.0440; cut-through: Prop16 gap +0.2112, LP30 0.36656 (eq above +0.0832); median upload 6 s (60s)
+b cluster_patrol gb 1e+06 K 4: Jeq 1.62471e+06 (stored 1.62471e+06); linear/exact 1.00000; Prop16 gap +0.0656; LP30 mine 0.36150 vs theirs 0.36150 (x J_c) [eq above: mine +0.0363, theirs +0.0363; rounds 6]; LP10 0.36255 (eq above +0.0355); best achievable above LP10 +0.0260; cut-through: Prop16 gap +0.0675, LP30 0.36033 (eq above +0.0372); median upload 20 s (25s)
+b cluster_patrol gb 1e+07 K 4: Jeq 1.5917e+06 (stored 1.5917e+06); linear/exact 1.00000; Prop16 gap +0.1623; LP30 mine 0.28684 vs theirs 0.28684 (x J_c) [eq above: mine +0.0742, theirs +0.0742; rounds 6]; LP10 0.28915 (eq above +0.0722); best achievable above LP10 +0.0575; cut-through: Prop16 gap +0.1693, LP30 0.28377 (eq above +0.0767); median upload 20 s (66s)
+
+3 questions: my LP30 / their polymatroid LP: [1.0, 1.0, 1.0]
+10 s slots raise the bound by [0.589, 0.105, 0.231] % of J_c
+cut-through LP30 / store-and-forward LP30: [0.996, 0.997, 0.989]
+achievable below any of my bounds: 0

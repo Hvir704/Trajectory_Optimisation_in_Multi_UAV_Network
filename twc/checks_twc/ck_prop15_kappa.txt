@@ -1,0 +1,16 @@
+Prop. 15 data (per (question, faded world); tests 19-21):
+  part a cluster_patrol: 480 pairs; GS-optimal fleet differs from nominal in 3.3%; among R1 >= 1% and fleet moved (16): (R_F + R_S)/R1 median 1.30; R_F where the fleet did not move: max 0.00e+00 (zero by definition)
+  part a cyc           : 480 pairs; GS-optimal fleet differs from nominal in 2.5%; among R1 >= 1% and fleet moved (11): (R_F + R_S)/R1 median 0.51; R_F where the fleet did not move: max 0.00e+00 (zero by definition)
+  part b cluster_patrol: 1440 pairs; GS-optimal fleet differs from nominal in 8.5%; among R1 >= 1% and fleet moved (112): (R_F + R_S)/R1 median 0.81; R_F where the fleet did not move: max 0.00e+00 (zero by definition)
+  part b cyc           : 1440 pairs; GS-optimal fleet differs from nominal in 10.3%; among R1 >= 1% and fleet moved (138): (R_F + R_S)/R1 median 1.16; R_F where the fleet did not move: max 0.00e+00 (zero by definition)
+
+kappa0 exponent fits (ln(J_c f) on ln K, nominal world, fixed split):
+  cluster_patrol paper            : 197 fits; median p 0.074, quartiles -0.15 / 0.34; share p <= 0: 41%; share p > 1: 0%
+      elasticity e: p clipped to [0.05,1] median 0.249 (95th 0.437); at the unclipped fitted p median 0.186, 90th pct 1.023, max 8.87; second-order term 2h + p(1+p)f <= 0 in 28; among p <= 0 fits: median e 0.864; median h/f 0.126
+  cluster_patrol real:chicago_aot : 290 fits; median p 0.542, quartiles 0.50 / 0.60; share p <= 0: 0%; share p > 1: 0%
+      elasticity e: p clipped to [0.05,1] median 0.040 (95th 0.163); at the unclipped fitted p median 0.040, 90th pct 0.119, max 0.25; second-order term 2h + p(1+p)f <= 0 in 0; among p <= 0 fits: median e nan; median h/f 0.148
+  cyc            paper            : 197 fits; median p 0.099, quartiles -0.20 / 0.37; share p <= 0: 39%; share p > 1: 1%
+      elasticity e: p clipped to [0.05,1] median 0.268 (95th 0.438); at the unclipped fitted p median 0.203, 90th pct 1.152, max 15.48; second-order term 2h + p(1+p)f <= 0 in 33; among p <= 0 fits: median e 0.957; median h/f 0.125
+  cyc            real:chicago_aot : 290 fits; median p 0.546, quartiles 0.49 / 0.61; share p <= 0: 0%; share p > 1: 0%
+      elasticity e: p clipped to [0.05,1] median 0.035 (95th 0.117); at the unclipped fitted p median 0.035, 90th pct 0.090, max 0.22; second-order term 2h + p(1+p)f <= 0 in 0; among p <= 0 fits: median e nan; median h/f 0.147
+  total fits 974

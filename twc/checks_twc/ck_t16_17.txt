@@ -1,0 +1,42 @@
+test 16a: 960 questions loaded (unmatched relay rows 0); choices rows 960
+mismatches against the choices CSV: none
+Algorithm 2 re-derived from the paper on 28 sampled questions: same point 28, same runs 28, max |regret diff| 2.05e-07
+  cyc            n=480: screen10 mean 0.109% max 7.88% runs 21.33; coord mean 0.149% max 7.28% runs 29.45; alg1 mean 0.486% max 15.06%; bo20 mean 1.919%
+  cyc            S1-S6: PASS PASS FAIL PASS PASS PASS
+  cluster_patrol n=480: screen10 mean 0.051% max 4.58% runs 21.33; coord mean 0.189% max 16.14% runs 29.15; alg1 mean 0.332% max 7.76%; bo20 mean 1.339%
+  cluster_patrol S1-S6: PASS PASS PASS PASS PASS PASS
+test 16b: 1440 questions loaded (unmatched relay rows 0); choices rows 1440
+mismatches against the choices CSV: none
+Algorithm 2 re-derived from the paper on 43 sampled questions: same point 43, same runs 43, max |regret diff| 2.99e-07
+  cyc            n=720: screen10 mean 0.126% max 4.27% runs 23.00; coord mean 0.293% max 14.91% runs 33.69; alg1 mean 0.714% max 12.24%; bo20 mean 1.109%
+  cyc            S1-S6: PASS PASS PASS PASS PASS PASS
+  cluster_patrol n=720: screen10 mean 0.013% max 2.64% runs 23.00; coord mean 0.103% max 12.23% runs 32.91; alg1 mean 0.335% max 6.82%; bo20 mean 0.970%
+  cluster_patrol S1-S6: PASS PASS PASS PASS PASS PASS
+test 17a: sim1 15104 rows, sim2 15104 rows; questions 96 / 96
+  row matching: {'both': 15104, 'left_only': 0, 'right_only': 0}
+  collect : max |J1/J2-1| 0.000e+00, median 0.000e+00 (n=2432)
+  carry   : max |J1/J2-1| 0.000e+00, median 0.000e+00 (n=2432)
+  relay   : max |J1/J2-1| 1.348e-02, median 4.343e-04 (n=10240)
+  A1 (collect, carry to 1e-9): PASS; A2 (relay max <= 1%, median <= 0.1%): FAIL
+  cyc            V3a: sim1 optimum under SIM2 mean 0.000% max 0.021% exact 97.9% (n=48)
+  cyc            V3b: sim1 screen-10 choice under SIM2 mean 0.000% max 0.02% (n=48); V3 PASS
+     sim1: S1-S6 PASS PASS PASS PASS FAIL PASS  (screen10 0.000%, coord 0.289%, alg1 0.180%, bo20 1.499%; opt mismatches 0; coord(choices) vs mine max diff 0.0e+00)
+     sim2: S1-S6 PASS PASS PASS PASS FAIL PASS  (screen10 0.000%, coord 0.289%, alg1 0.177%, bo20 1.233%; opt mismatches 0; coord(choices) vs mine max diff 0.0e+00)
+  cluster_patrol V3a: sim1 optimum under SIM2 mean 0.000% max 0.000% exact 100.0% (n=48)
+  cluster_patrol V3b: sim1 screen-10 choice under SIM2 mean 0.102% max 2.69% (n=48); V3 PASS
+     sim1: S1-S6 PASS FAIL FAIL PASS PASS PASS  (screen10 0.102%, coord 0.035%, alg1 0.072%, bo20 1.043%; opt mismatches 0; coord(choices) vs mine max diff 0.0e+00)
+     sim2: S1-S6 PASS FAIL FAIL PASS PASS PASS  (screen10 0.102%, coord 0.035%, alg1 0.069%, bo20 1.076%; opt mismatches 0; coord(choices) vs mine max diff 0.0e+00)
+test 17b: sim1 10692 rows, sim2 10692 rows; questions 96 / 96
+  row matching: {'both': 10692, 'left_only': 0, 'right_only': 0}
+  collect : max |J1/J2-1| 0.000e+00, median 0.000e+00 (n=1026)
+  carry   : max |J1/J2-1| 0.000e+00, median 0.000e+00 (n=1026)
+  relay   : max |J1/J2-1| 1.454e-03, median 1.332e-04 (n=8640)
+  A1 (collect, carry to 1e-9): PASS; A2 (relay max <= 1%, median <= 0.1%): PASS
+  cyc            V3a: sim1 optimum under SIM2 mean 0.000% max 0.000% exact 100.0% (n=48)
+  cyc            V3b: sim1 screen-10 choice under SIM2 mean 0.147% max 3.65% (n=48); V3 PASS
+     sim1: S1-S6 PASS FAIL FAIL PASS PASS PASS  (screen10 0.147%, coord 0.076%, alg1 0.297%, bo20 0.780%; opt mismatches 0; coord(choices) vs mine max diff 0.0e+00)
+     sim2: S1-S6 PASS FAIL FAIL PASS PASS PASS  (screen10 0.147%, coord 0.076%, alg1 0.294%, bo20 0.782%; opt mismatches 0; coord(choices) vs mine max diff 0.0e+00)
+  cluster_patrol V3a: sim1 optimum under SIM2 mean 0.000% max 0.002% exact 97.9% (n=48)
+  cluster_patrol V3b: sim1 screen-10 choice under SIM2 mean 0.000% max 0.00% (n=48); V3 PASS
+     sim1: S1-S6 PASS PASS PASS PASS PASS PASS  (screen10 0.000%, coord 0.062%, alg1 0.228%, bo20 0.169%; opt mismatches 0; coord(choices) vs mine max diff 0.0e+00)
+     sim2: S1-S6 PASS PASS PASS PASS PASS PASS  (screen10 0.000%, coord 0.063%, alg1 0.226%, bo20 0.169%; opt mismatches 0; coord(choices) vs mine max diff 0.0e+00)

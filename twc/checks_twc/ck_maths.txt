@@ -1,0 +1,15 @@
+Prop5 C'': residual 0
+Prop12 phi'': residual 0
+Prop4(3) d2R/dK dg_b: residual 0
+Prop6 dc/dWb: residual 0
+Prop6 psi': residual 0
+Prop8 eps: residual 0
+Prop9(2) q: residual 0
+Prop4(4) sign form: residual 0
+Prop14 elasticity: max relative error vs numerical implicit derivative 2.25e-09 (random models)
+Cor4 at D = 0.02: exact/predicted loss median 1.035, range 1.019-1.212
+Prop15: max |formula - brute force| over 2000 random positive-definite H: 9.9e-14
+Prop15 'iff' (brief): with H_bL = 0.5 != 0, R_F + R_S - R1 changes sign at g direction(s) t = [0.12845972 1.31796095] -> R_F + R_S = R1 holds there although H_bL != 0, so the converse of the stated 'if' is false (the paper states only 'if')
+Prop13: r_u = m b^2/2, r_v = L (b - 1)^2/2 with m=1, L=1: nominal(u) worst / minimax worst = 4.00  ((1 + sqrt(L/m))^2 = 4.00)
+Prop13: r_u = m b^2/2, r_v = L (b - 1)^2/2 with m=1, L=4: nominal(u) worst / minimax worst = 9.00  ((1 + sqrt(L/m))^2 = 9.00)
+Prop13: r_u = m b^2/2, r_v = L (b - 1)^2/2 with m=1, L=9: nominal(u) worst / minimax worst = 16.00  ((1 + sqrt(L/m))^2 = 16.00)
