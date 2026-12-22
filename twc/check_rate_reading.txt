@@ -1,0 +1,30 @@
+Post hoc (23 Dec 2026): collection age as a function of the access rate alone (DELIVERY_THEORY 10aq).
+
+1. nominal J_c against u at fixed K, all bands and budgets of an instance (medians over fleet sizes and seeds): sd of ln J_c, sd left after an increasing convex fit, rank corr
+   a cyc             sd  33.4%, left 3.30% (90th pct 4.50%), rank corr 0.960
+   a cluster_patrol  sd  34.0%, left 2.19% (90th pct 4.25%), rank corr 0.986
+   b cyc             sd  27.6%, left 3.42% (90th pct 5.89%), rank corr 0.977
+   b cluster_patrol  sd  27.7%, left 1.87% (90th pct 4.87%), rank corr 0.992
+
+2a. correlation over the grid of the channel's change of J_c with the rate reading (own / pooled), mean over seeds
+   a cyc             F3 0.19/0.19; F6 0.37/0.37; F10 0.64/0.65; R0 0.56/0.57; U6 0.72/0.73; IU 0.43/0.44
+   a cluster_patrol  F3 0.36/0.36; F6 0.55/0.57; F10 0.74/0.75; R0 0.70/0.71; U6 0.82/0.83; IU 0.58/0.58
+   b cyc             F3 0.21/0.18; F6 0.54/0.52; F10 0.91/0.91; R0 0.69/0.68; U6 0.86/0.86; IU 0.55/0.52
+   b cluster_patrol  F3 0.49/0.48; F6 0.72/0.70; F10 0.93/0.93; R0 0.83/0.80; U6 0.91/0.90; IU 0.73/0.71
+
+2b. mean regret in the channel (max): nominal design | rate reading, own curve | pooled curve | nominal fleet + split from own curve. No simulation beyond the nominal grid
+   tests 19-21 a cyc              480 pairs: 4.10% (26.7) | 3.78% (26.7) | 3.86% (26.7) | 3.80% (26.7); own by channel F3 3.25 F6 2.98 F10 3.85 R0 4.90 U6 4.46 IU 3.23
+   tests 19-21 a cluster_patrol   480 pairs: 1.46% (20.4) | 0.96% (14.6) | 1.19% (19.3) | 1.05% (19.3); own by channel F3 0.23 F6 0.80 F10 1.69 R0 0.93 U6 1.42 IU 0.71
+   tests 19-21 b cyc             1440 pairs: 6.27% (39.3) | 5.60% (36.8) | 5.79% (39.3) | 5.75% (36.8); own by channel F3 4.50 F6 5.27 F10 5.94 R0 6.63 U6 6.05 IU 5.22
+   tests 19-21 b cluster_patrol  1440 pairs: 3.61% (30.8) | 2.83% (20.8) | 2.88% (43.2) | 2.87% (24.2); own by channel F3 0.73 F6 2.93 F10 3.53 R0 3.92 U6 3.34 IU 2.51
+   test 22    a cyc               96 pairs: 4.32% (17.4) | 4.00% (16.8) | 4.15% (17.4) | 3.98% (16.8); own by channel F3 2.44 F6 1.83 F10 5.21 R0 6.38 U6 5.82 IU 2.32
+   test 22    a cluster_patrol    96 pairs: 0.85% (5.4) | 0.85% (5.4) | 0.83% (5.4) | 0.85% (5.4); own by channel F3 0.47 F6 0.81 F10 1.30 R0 0.46 U6 1.49 IU 0.56
+   test 22    b cyc              288 pairs: 5.43% (31.1) | 5.22% (27.8) | 5.36% (30.7) | 5.12% (28.3); own by channel F3 4.73 F6 5.20 F10 5.72 R0 5.96 U6 5.36 IU 4.34
+   test 22    b cluster_patrol   288 pairs: 3.18% (24.8) | 2.29% (15.7) | 2.39% (17.7) | 2.29% (15.7); own by channel F3 0.28 F6 2.17 F10 3.48 R0 3.10 U6 2.98 IU 1.76
+
+3a. condition u_w - u >= 0 and nonincreasing in the split: F3 100% / 100%; F6 100% / 100%; F10 100% / 100%; R0 100% / 100%; U6 100% / 100%; IU 100% / 100%
+3b. move of the optimal split at fixed fleet size, up / none / down (%): the channel; channel's J_c with the nominal penalty (access fading alone); rate reading
+   a cyc             4032: 39 / 30 / 32; 38 / 34 / 28; 8 / 92 / 0
+   a cluster_patrol  4032: 36 / 42 / 22; 36 / 45 / 19; 14 / 86 / 0
+   b cyc             15552: 35 / 31 / 35; 35 / 35 / 29; 7 / 93 / 0
+   b cluster_patrol  15552: 37 / 37 / 26; 38 / 40 / 22; 15 / 85 / 0

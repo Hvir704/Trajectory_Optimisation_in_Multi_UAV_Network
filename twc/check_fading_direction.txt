@@ -1,0 +1,16 @@
+Condition of the fading-direction proposition (DELIVERY_THEORY 10aq, prop:direction): delta(W) = u_w(W) - u(W), u = 1/C_1, is
+1. (1+x) ln^2(1+x)/x^2 decreasing: True; ln(1+x) - 2x/(2+x) >= 0: True
+2. shadowing  0 dB, Rayleigh       : holds for all mean SNR >=  -30.0 dB (whole range from -30 dB)
+2. shadowing  0 dB, Rician 10 dB   : holds for all mean SNR >=  -30.0 dB (whole range from -30 dB)
+2. shadowing  3 dB, no fast fading : holds for all mean SNR >=    3.8 dB
+2. shadowing  3 dB, Rayleigh       : holds for all mean SNR >=  -30.0 dB (whole range from -30 dB)
+2. shadowing  3 dB, Rician 10 dB   : holds for all mean SNR >=  -30.0 dB (whole range from -30 dB)
+2. shadowing  6 dB, no fast fading : holds for all mean SNR >=    4.2 dB
+2. shadowing  6 dB, Rayleigh       : holds for all mean SNR >=  -30.0 dB (whole range from -30 dB)
+2. shadowing  6 dB, Rician 10 dB   : holds for all mean SNR >=  -30.0 dB (whole range from -30 dB)
+2. shadowing 10 dB, no fast fading : holds for all mean SNR >=    4.8 dB
+2. shadowing 10 dB, Rayleigh       : holds for all mean SNR >=  -30.0 dB (whole range from -30 dB)
+2. shadowing 10 dB, Rician 10 dB   : holds for all mean SNR >=  -30.0 dB (whole range from -30 dB)
+3. part a: x from 20.5 to 47.0 dB
+3. part b: x from 10.5 to 47.0 dB
+3. part dev: x from 30.5 to 40.0 dB

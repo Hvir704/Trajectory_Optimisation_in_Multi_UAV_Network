@@ -1006,3 +1006,24 @@ simulator 0.11 / 0.48 / 0.82 / 0.63% with 17-19 runs, against 0.00-0.04% in the 
 possible); weakest C4 b F10 3.20%, max 19.2%. Nominal fleet + split from ten effective-rate runs: 0.61 / 0.48 / 0.65 / 0.63%.
 The margin as an advance test is weaker than on tests 19-21: >= 10% -> 0.03% mean (max 2.0%), below 5% only 0.30%; on part b the
 fleet moves in 4.6% at >= 10% and 1.1% at 5-10%, so a small margin does not predict a move there. Paper wording softened (draft 30).
+
+## 10aq. The split theory without kappa0/f, the direction of the split under fading, and the price of not simulating
+## (23 Dec 2026; check_rate_reading, check_fine_structure, check_model_floor, check_fading_direction .py/.txt; post hoc, tests 19-22)
+(1) Assumption (R): at fixed K, J_c = J(K, u), u = 1/C_1, J(K, .) increasing and convex. kappa0/f with any kappa0(K) is one case.
+    Proposition 5, Corollaries 1-2 and Proposition 6 need only (R), since 1/C_1 is strictly convex decreasing in beta. Propositions 8 and 9
+    (prop:below, prop:line) still use kappa0/f. Data: one increasing convex curve of u per fleet size leaves sd 1.9-3.4% of 28-34%.
+(2) Direction (prop:direction). If delta = u_w - u >= 0 is nonincreasing in beta, J(u + delta) - J(u) is nonincreasing, so with the same
+    penalty the optimal split cannot fall, for any J satisfying (R) and any penalty. Proved for a lower mean gain (needs only
+    ln(1+x) >= 2x/(2+x)); numerically for log-normal shadowing above 5 dB SNR and with fast fading from -30 dB; holds at all grid points of the
+    six channels. 20000 random objectives: 0 violations (run in the session, not a file).
+    WEAK in the data: the smooth trend moves up in 7-15% (never down), the channel up in 35-38% and DOWN in 19-29% at fixed fleet.
+(3) Why: fine structure. J_c = S(K, u) exp(eps), sd of eps 2-3% nominal, 3-5% in a channel. Correlation of eps with the channel's eps: nominal
+    run 0.05-0.26, effective-rate run 0.51-0.75. The nominal optimum partly fits deviations the channel does not share. Smoothing the nominal curves,
+    with no channel knowledge, lowers the mean loss 1.36/4.14/3.54/6.13 -> 1.04/3.44/2.06/4.87% (cp a, C4 a, cp b, C4 b).
+    NEGATIVE: reading the nominal curve at the channel's rate (no new runs) helps only slightly more: 0.86/3.15/1.55/4.44%.
+(4) Floor (prop:floor). A rule chosen independently of eps loses E ln(min S / min J) >= E max_A(-eps) - delta. The direct estimate of the
+    middle term (1.01/2.49/2.31/3.42%) is NOT used in the paper: the fit follows part of eps, and for cluster patrol designs that are only nearly blind
+    fall below it (e.g. smoothed at the channel's rate, 1.55 against 2.31 on b), so eps there is not independent of the nominal run.
+    Used instead: eps permuted within each curve, where blindness holds by construction: a perfect smooth model loses 0.75/1.84/2.17/2.65%.
+    The anchored model with the simulator's own penalty (sees eps only at 0.9) loses 1.49/2.35/2.18/3.44%.
+Limits: eps is measured against a ten-point convex fit, so it contains any systematic departure from (R); all post hoc on seen seeds.
