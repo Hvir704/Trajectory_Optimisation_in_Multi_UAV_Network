@@ -1,0 +1,13 @@
+cyc 48 questions; mean regret nominal / effective-rate / argmin J_E: 5.43 / 1.33 / 0.81; correlations F3 0.95/0.02 F6 0.91/0.19 F10 0.96/0.41 R0 0.94/0.23 U6 0.95/0.31 IU 0.90/0.18
+cluster_patrol 48 questions; mean regret nominal / effective-rate / argmin J_E: 3.18 / 0.84 / 0.63; correlations F3 0.68/0.21 F6 0.84/0.32 F10 0.95/0.46 R0 0.90/0.37 U6 0.95/0.44 IU 0.85/0.31
+  cyc             E1 PASS 1.33 agrees
+  cyc             E2 PASS 0.25 agrees
+  cyc             E3 PASS 6 agrees
+  cyc             E4 PASS 6 agrees
+  cyc             E5 PASS 0.07 agrees
+  cluster_patrol  E1 PASS 0.84 agrees
+  cluster_patrol  E2 PASS 0.26 agrees
+  cluster_patrol  E3 PASS 5 agrees
+  cluster_patrol  E4 PASS 6 agrees
+  cluster_patrol  E5 PASS 0.01 agrees
+10/10 verdicts and values agree with the registered scorer
