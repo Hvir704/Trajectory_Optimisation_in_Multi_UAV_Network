@@ -1,0 +1,5 @@
+Post hoc on test 22 (after scoring): the two-stage design with an on-site stage that knows only the channel's effective rate. Fleet = the
+   a cyc             96 pairs, mean (max) regret: nominal design 4.32% (17.4); nominal fleet + split from the effective rate 0.61% (11.6); nominal fleet + best split in the channel 0.45% (7.6)
+   a cluster_patrol  96 pairs, mean (max) regret: nominal design 0.85% (5.4); nominal fleet + split from the effective rate 0.48% (4.4); nominal fleet + best split in the channel 0.00% (0.0)
+   b cyc             288 pairs, mean (max) regret: nominal design 5.43% (31.1); nominal fleet + split from the effective rate 0.65% (12.7); nominal fleet + best split in the channel 0.11% (3.7)
+   b cluster_patrol  288 pairs, mean (max) regret: nominal design 3.18% (24.8); nominal fleet + split from the effective rate 0.63% (9.3); nominal fleet + best split in the channel 0.01% (1.0)

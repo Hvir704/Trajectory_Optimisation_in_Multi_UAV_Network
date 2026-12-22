@@ -988,3 +988,21 @@ profile. LP: release at t_a, completion >= that time. Equal share above Prop. 16
 scheduler above it 4.97 / 6.12% at 1e6 / 1e7. 15 of 72 cut loops stopped at 30 rounds (bound still valid). The edited code reproduces
 the 128 committed store-and-forward bounds exactly. Still assumed: the share W_b and the simulator's 2 s channel. The group MILP of
 10aj remains store and forward.
+
+## 10ap. Test 22 (registered 788e382, 22 Dec 2026; HELDOUT22_EFFRATE.md; seeds 260 a / 261 b; 20254 simulations): 19/20
+Design for a fading channel from deterministic runs at its effective rate (Jc_E + nominal penalty). Independent recompute
+(verify_heldout22.py, registered before the runs) agrees 20/20; manifest unchanged; no job missing or duplicated. The runs went through one
+worker restart without interruption.
+                                    C4 a    cluster a   C4 b    cluster b
+  nominal design, mean regret       4.32%   0.85%       5.43%   3.18%
+  E1 effective-rate design (<= 2%)  0.48%   0.48%       1.33%   0.84%
+  E2 ratio (<= 0.5)                 0.11    0.57 FAIL   0.25    0.26
+  E3 better in (>= 5 of 6)          6       5           6       5       (worse: cluster patrol, F3, both parts)
+  E4 correlation >= 0.6 in          6       5           6       6       (fixed-kappa0 model lower in all 24)
+  E5 loss at margin >= 10%          0.02%   0.00%       0.07%   0.01%
+  secondary argmin J_E (no bar)     0.11%   0.48%       0.81%   0.63%
+E2 failed where the nominal design loses little. Post hoc (posthoc_t22, posthoc_t22_twostage): Algorithm 2 run in the effective-rate
+simulator 0.11 / 0.48 / 0.82 / 0.63% with 17-19 runs, against 0.00-0.04% in the channel itself (so simulate the fading when
+possible); weakest C4 b F10 3.20%, max 19.2%. Nominal fleet + split from ten effective-rate runs: 0.61 / 0.48 / 0.65 / 0.63%.
+The margin as an advance test is weaker than on tests 19-21: >= 10% -> 0.03% mean (max 2.0%), below 5% only 0.30%; on part b the
+fleet moves in 4.6% at >= 10% and 1.1% at 5-10%, so a small margin does not predict a move there. Paper wording softened (draft 30).

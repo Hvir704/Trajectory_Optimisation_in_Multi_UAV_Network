@@ -1,0 +1,21 @@
+Post hoc on test 22's runs (seeds 260/261, after scoring). (1) Algorithm 2 (screen-10) run entirely in the effective-rate simulator,
+1. mean regret in the channel (max): Algorithm 2 in the effective-rate simulator | Algorithm 2 in the channel; runs
+   a cyc             96 pairs: 0.11% (1.8) | 0.00% (0.0); 17.0 / 17.0; by channel F3 0.11 F6 0.13 F10 0.15 R0 0.02 U6 0.00 IU 0.27
+   a cluster_patrol  96 pairs: 0.48% (4.4) | 0.00% (0.0); 17.0 / 17.0; by channel F3 0.65 F6 0.56 F10 0.82 R0 0.32 U6 0.33 IU 0.21
+   b cyc             288 pairs: 0.82% (19.2) | 0.04% (3.3); 19.0 / 19.0; by channel F3 0.13 F6 0.32 F10 3.20 R0 0.18 U6 0.94 IU 0.18
+   b cluster_patrol  288 pairs: 0.63% (9.3) | 0.02% (1.5); 19.0 / 19.0; by channel F3 0.37 F6 0.43 F10 1.08 R0 0.65 U6 0.77 IU 0.48
+2. nominal fleet margin on the new seeds: pairs, fleet moves, mean and max loss of the nominal fleet (split re-chosen)
+   a  margin 0-5%: 48; moves 33.3%; 0.76% / 7.59%
+   a  margin 5-10%: 24; moves 8.3%; 0.23% / 4.75%
+   a  margin 10-100%: 120; moves 0.8%; 0.00% / 0.53%
+   b  margin 0-5%: 156; moves 10.3%; 0.16% / 3.67%
+   b  margin 5-10%: 180; moves 1.1%; 0.01% / 0.72%
+   b  margin 10-100%: 240; moves 4.6%; 0.04% / 2.02%
+   ab margin 0-5%: 204; moves 15.7%; 0.30% / 7.59%
+   ab margin 5-10%: 204; moves 2.0%; 0.03% / 4.75%
+   ab margin 10-100%: 360; moves 3.3%; 0.03% / 2.02%
+3. sd of ln(Jc_w/Jc_E:w) over the grid
+   a cyc             F3 2.17% F6 3.66% F10 4.98% R0 4.29% U6 4.32% IU 3.95%
+   a cluster_patrol  F3 2.65% F6 3.39% F10 4.35% R0 3.57% U6 3.75% IU 3.67%
+   b cyc             F3 1.41% F6 2.27% F10 4.21% R0 2.40% U6 3.40% IU 2.34%
+   b cluster_patrol  F3 1.28% F6 2.25% F10 3.95% R0 2.71% U6 3.25% IU 2.13%
