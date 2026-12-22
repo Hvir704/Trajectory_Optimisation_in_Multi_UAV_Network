@@ -1,0 +1,8 @@
+Seed scan for held-out test 22 (2026-12-22T11:06Z): branches main, sim-v2, tvt, twc-explore, twc-check, wip-this-pc fetched explicitly and
+equal to git ls-remote; python twc/seedscan.py 260-263:
+9 refs, 324 CSV blobs, 241 with a seed column; seeds used: 1-9944578, 187 distinct; largest five [8372552, 9535879, 9758090, 9925823, 9944578]
+260 free
+261 free
+262 free
+263 free
+results_v2.zip: 88 CSVs with rows read, seeds 260-263 absent. Test 22 uses 260 (part a) and 261 (part b).

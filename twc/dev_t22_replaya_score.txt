@@ -1,0 +1,18 @@
+TWC held-out test 22a DEV REPLAY ON SEEN SEEDS (seed 252; cells [('paper', 100, 1500000.0)]). Regret in % of the channel's grid optimum.
+== cyc: 16 design questions x 6 faded channels
+   mean regret by channel (nominal design / effective-rate design / argmin J_E): F3 2.36/0.90/nan; F6 4.45/0.31/nan; F10 2.41/1.00/nan; R0 6.48/0.21/nan; U6 6.80/1.00/nan; IU 4.81/0.60/nan
+   all: nominal 4.55 (max 26.7), effective-rate 0.67 (max 6.5), argmin J_E nan (max nan); median 2.26 / 0.00 / nan
+   E1 PASS  cyc             effective-rate design mean regret 0.67% (<= 2.0%)
+   E2 PASS  cyc             ratio to the nominal design's mean regret 0.15 (<= 0.5)
+   E3 PASS  cyc             lower mean regret than the nominal design in 6 of 6 channels (>= 5)
+   E4 PASS  cyc             correlation of the collection-age change with the effective-rate run >= 0.6 in 6 of 6 (>= 5) and above the fixed-kappa0 model's in 6 of 6 (= 6): F3 0.86/0.19; F6 0.86/0.18; F10 0.84/0.30; R0 0.87/0.27; U6 0.93/0.37; IU 0.86/0.34
+   E5 PASS  cyc             nominal fleet margin >= 10% (60 of 96 pairs): blind-fleet mean loss 0.00% (<= 0.5%), moves 0.0%; margin below 10%: 0.68%, 25.0%
+== cluster_patrol: 16 design questions x 6 faded channels
+   mean regret by channel (nominal design / effective-rate design / argmin J_E): F3 0.02/0.01/nan; F6 0.84/0.67/nan; F10 1.82/0.56/nan; R0 1.95/0.22/nan; U6 3.48/0.97/nan; IU 0.80/0.28/nan
+   all: nominal 1.49 (max 19.0), effective-rate 0.45 (max 5.0), argmin J_E nan (max nan); median 0.39 / 0.00 / nan
+   E1 PASS  cluster_patrol  effective-rate design mean regret 0.45% (<= 2.0%)
+   E2 PASS  cluster_patrol  ratio to the nominal design's mean regret 0.30 (<= 0.5)
+   E3 PASS  cluster_patrol  lower mean regret than the nominal design in 6 of 6 channels (>= 5)
+   E4 PASS  cluster_patrol  correlation of the collection-age change with the effective-rate run >= 0.6 in 5 of 6 (>= 5) and above the fixed-kappa0 model's in 6 of 6 (= 6): F3 0.44/0.13; F6 0.71/0.27; F10 0.76/0.33; R0 0.80/0.34; U6 0.90/0.43; IU 0.77/0.35
+   E5 PASS  cluster_patrol  nominal fleet margin >= 10% (96 of 96 pairs): blind-fleet mean loss 0.00% (<= 0.5%), moves 0.0%; margin below 10%: nan%, nan%
+VERDICTS 10 of 10 passed
