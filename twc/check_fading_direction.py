@@ -32,5 +32,12 @@ def main():
         v = [ga / (b * W) for W in P["WTS"] for ga in P["GAS"] for b in t19.BETAS]
         print(f"3. part {part}: x from {10*np.log10(min(v)):.1f} to {10*np.log10(max(v)):.1f} dB")
 
+    rng = np.random.default_rng(5); bad = badc = up = 0
+    for _ in range(20000):                                                    # random increasing convex J, arbitrary common penalty, ten-point grids
+        W = np.arange(1, 10) / 10 * rng.choice([2e5, 1e6]); g = 10**rng.uniform(5.5, 9.5); s = 10**(-rng.uniform(0, 20) / 10)
+        a, b = 1 / (W * np.log2(1 + g / W)), 1 / (W * np.log2(1 + s * g / W)); k = np.quantile(np.r_[a, b], np.sort(rng.random(4))); c = rng.exponential(1, 5)
+        J = lambda y: (c[0] * y + sum(ci * np.maximum(y - q, 0) for ci, q in zip(c[1:], k))) / a.min(); P = rng.normal(0, rng.uniform(.1, 20), 9)
+        i, j = (J(a) + P).argmin(), (J(b) + P).argmin(); bad += j < i; up += j > i; badc += (np.diff(b - a) > 1e-18).any()
+    print(f"4. 20000 random objectives with a lower gain: split moved down {bad}, up {up}; condition violated {badc}")
 
 if __name__ == "__main__": main()

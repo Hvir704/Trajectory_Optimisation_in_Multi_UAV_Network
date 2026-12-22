@@ -1015,7 +1015,7 @@ fleet moves in 4.6% at >= 10% and 1.1% at 5-10%, so a small margin does not pred
 (2) Direction (prop:direction). If delta = u_w - u >= 0 is nonincreasing in beta, J(u + delta) - J(u) is nonincreasing, so with the same
     penalty the optimal split cannot fall, for any J satisfying (R) and any penalty. Proved for a lower mean gain (needs only
     ln(1+x) >= 2x/(2+x)); numerically for log-normal shadowing above 5 dB SNR and with fast fading from -30 dB; holds at all grid points of the
-    six channels. 20000 random objectives: 0 violations (run in the session, not a file).
+    six channels. 20000 random objectives: 0 violations (item 4).
     WEAK in the data: the smooth trend moves up in 7-15% (never down), the channel up in 35-38% and DOWN in 19-29% at fixed fleet.
 (3) Why: fine structure. J_c = S(K, u) exp(eps), sd of eps 2-3% nominal, 3-5% in a channel. Correlation of eps with the channel's eps: nominal
     run 0.05-0.26, effective-rate run 0.51-0.75. The nominal optimum partly fits deviations the channel does not share. Smoothing the nominal curves,

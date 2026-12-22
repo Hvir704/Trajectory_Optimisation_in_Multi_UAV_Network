@@ -14,3 +14,4 @@ Condition of the fading-direction proposition (DELIVERY_THEORY 10aq, prop:direct
 3. part a: x from 20.5 to 47.0 dB
 3. part b: x from 10.5 to 47.0 dB
 3. part dev: x from 30.5 to 40.0 dB
+4. 20000 random objectives with a lower gain: split moved down 0, up 2667; condition violated 0
