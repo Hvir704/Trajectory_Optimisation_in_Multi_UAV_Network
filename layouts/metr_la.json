@@ -1,0 +1,15 @@
+{
+ "name": "metr_la",
+ "L": 35828.2,
+ "M": 151,
+ "depot": "centre of the square",
+ "source": "metr_la_merged150.csv",
+ "selection": "valid lat/lon; status == 'Live' if a status column exists; duplicates once",
+ "centroid_lat": 34.138019,
+ "centroid_lon": -118.319385,
+ "dropped": {
+  "no coordinates": 0,
+  "status": 0,
+  "duplicate": 0
+ }
+}

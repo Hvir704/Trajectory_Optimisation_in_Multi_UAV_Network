@@ -1,0 +1,104 @@
+DEV, SEEN runs of test 22a
+== cyc: 96 (question, channel) pairs
+   N1 PASS  cyc             nominal collection curves replaced by their increasing convex fits, no channel knowledge: mean regret 4.28% < nominal design 4.32%
+   N2 PASS  cyc             fine structure: correlation with the channel's 0.63 for the effective-rate run (>= 0.4), 0.05 for the nominal run; higher for the effective-rate run in 6 of 6 (>= 5): F3 0.83/0.19; F6 0.67/0.06; F10 0.56/0.04; R0 0.62/-0.01; U6 0.63/0.03; IU 0.65/0.06; sd nominal/channel/effective-rate 2.61/4.82/3.70%
+   N3 PASS  cyc             choosing by the model surface without simulating its choice: mean regret 4.39% >= 0.75%, and above Algorithm 2 (same surface, ten best simulated) 0.00%
+   N4 PASS  cyc             nominal J_c at fixed fleet size as one increasing convex curve of 1/C1: median sd left 3.02% <= 5% (of 30.9%)
+== cluster_patrol: 96 (question, channel) pairs
+   N1 PASS  cluster_patrol  nominal collection curves replaced by their increasing convex fits, no channel knowledge: mean regret 0.75% < nominal design 0.85%
+   N2 PASS  cluster_patrol  fine structure: correlation with the channel's 0.50 for the effective-rate run (>= 0.4), 0.20 for the nominal run; higher for the effective-rate run in 6 of 6 (>= 5): F3 0.64/0.50; F6 0.52/0.25; F10 0.44/0.10; R0 0.52/0.10; U6 0.54/0.11; IU 0.44/0.26; sd nominal/channel/effective-rate 2.43/3.84/3.12%
+   N3 PASS  cluster_patrol  choosing by the model surface without simulating its choice: mean regret 1.01% >= 0.75%, and above Algorithm 2 (same surface, ten best simulated) 0.00%
+   N4 PASS  cluster_patrol  nominal J_c at fixed fleet size as one increasing convex curve of 1/C1: median sd left 2.43% <= 5% (of 33.1%)
+verdicts: 8/8 pass
+DEV, SEEN runs of test 22b
+== cyc: 288 (question, channel) pairs
+   N1 PASS  cyc             nominal collection curves replaced by their increasing convex fits, no channel knowledge: mean regret 3.89% < nominal design 5.43%
+   N2 PASS  cyc             fine structure: correlation with the channel's 0.77 for the effective-rate run (>= 0.4), 0.03 for the nominal run; higher for the effective-rate run in 6 of 6 (>= 5): F3 0.93/0.07; F6 0.84/0.06; F10 0.61/0.01; R0 0.83/-0.03; U6 0.74/0.03; IU 0.82/0.06; sd nominal/channel/effective-rate 2.95/4.38/3.75%
+   N3 PASS  cyc             choosing by the model surface without simulating its choice: mean regret 4.78% >= 0.75%, and above Algorithm 2 (same surface, ten best simulated) 0.04%
+   N4 PASS  cyc             nominal J_c at fixed fleet size as one increasing convex curve of 1/C1: median sd left 3.69% <= 5% (of 29.8%)
+== cluster_patrol: 288 (question, channel) pairs
+   N1 PASS  cluster_patrol  nominal collection curves replaced by their increasing convex fits, no channel knowledge: mean regret 1.76% < nominal design 3.18%
+   N2 PASS  cluster_patrol  fine structure: correlation with the channel's 0.62 for the effective-rate run (>= 0.4), 0.29 for the nominal run; higher for the effective-rate run in 6 of 6 (>= 5): F3 0.86/0.78; F6 0.71/0.42; F10 0.48/0.07; R0 0.62/0.23; U6 0.59/0.15; IU 0.71/0.41; sd nominal/channel/effective-rate 2.07/3.30/2.52%
+   N3 PASS  cluster_patrol  choosing by the model surface without simulating its choice: mean regret 2.73% >= 0.75%, and above Algorithm 2 (same surface, ten best simulated) 0.02%
+   N4 PASS  cluster_patrol  nominal J_c at fixed fleet size as one increasing convex curve of 1/C1: median sd left 2.31% <= 5% (of 29.9%)
+verdicts: 8/8 pass
+DEV, SEEN runs heldout19a_runs.csv (no effective-rate runs in this file: N1 and N4 only)
+== cyc: 96 (question, channel) pairs
+   N1 PASS  cyc             nominal collection curves replaced by their increasing convex fits, no channel knowledge: mean regret 3.89% < nominal design 5.90%
+   N4 PASS  cyc             nominal J_c at fixed fleet size as one increasing convex curve of 1/C1: median sd left 3.57% <= 5% (of 37.5%)
+== cluster_patrol: 96 (question, channel) pairs
+   N1 PASS  cluster_patrol  nominal collection curves replaced by their increasing convex fits, no channel knowledge: mean regret 1.14% < nominal design 1.16%
+   N4 PASS  cluster_patrol  nominal J_c at fixed fleet size as one increasing convex curve of 1/C1: median sd left 2.52% <= 5% (of 37.0%)
+verdicts: 4/4 pass
+DEV, SEEN runs heldout19b_runs.csv (no effective-rate runs in this file: N1 and N4 only)
+== cyc: 288 (question, channel) pairs
+   N1 PASS  cyc             nominal collection curves replaced by their increasing convex fits, no channel knowledge: mean regret 6.32% < nominal design 7.53%
+   N4 PASS  cyc             nominal J_c at fixed fleet size as one increasing convex curve of 1/C1: median sd left 3.38% <= 5% (of 28.0%)
+== cluster_patrol: 288 (question, channel) pairs
+   N1 PASS  cluster_patrol  nominal collection curves replaced by their increasing convex fits, no channel knowledge: mean regret 1.89% < nominal design 3.17%
+   N4 PASS  cluster_patrol  nominal J_c at fixed fleet size as one increasing convex curve of 1/C1: median sd left 1.74% <= 5% (of 28.3%)
+verdicts: 4/4 pass
+DEV, SEEN runs heldout20a_runs.csv (no effective-rate runs in this file: N1 and N4 only)
+== cyc: 96 (question, channel) pairs
+   N1 PASS  cyc             nominal collection curves replaced by their increasing convex fits, no channel knowledge: mean regret 3.19% < nominal design 4.55%
+   N4 PASS  cyc             nominal J_c at fixed fleet size as one increasing convex curve of 1/C1: median sd left 2.99% <= 5% (of 33.0%)
+== cluster_patrol: 96 (question, channel) pairs
+   N1 PASS  cluster_patrol  nominal collection curves replaced by their increasing convex fits, no channel knowledge: mean regret 1.06% < nominal design 1.49%
+   N4 PASS  cluster_patrol  nominal J_c at fixed fleet size as one increasing convex curve of 1/C1: median sd left 2.10% <= 5% (of 34.9%)
+verdicts: 4/4 pass
+DEV, SEEN runs heldout20b_runs.csv (no effective-rate runs in this file: N1 and N4 only)
+== cyc: 288 (question, channel) pairs
+   N1 PASS  cyc             nominal collection curves replaced by their increasing convex fits, no channel knowledge: mean regret 3.23% < nominal design 4.00%
+   N4 PASS  cyc             nominal J_c at fixed fleet size as one increasing convex curve of 1/C1: median sd left 2.91% <= 5% (of 27.2%)
+== cluster_patrol: 288 (question, channel) pairs
+   N1 PASS  cluster_patrol  nominal collection curves replaced by their increasing convex fits, no channel knowledge: mean regret 2.43% < nominal design 4.82%
+   N4 PASS  cluster_patrol  nominal J_c at fixed fleet size as one increasing convex curve of 1/C1: median sd left 2.03% <= 5% (of 27.1%)
+verdicts: 4/4 pass
+DEV, SEEN runs heldout21a_s254_runs.csv (no effective-rate runs in this file: N1 and N4 only)
+== cyc: 96 (question, channel) pairs
+   N1 PASS  cyc             nominal collection curves replaced by their increasing convex fits, no channel knowledge: mean regret 2.32% < nominal design 2.54%
+   N4 PASS  cyc             nominal J_c at fixed fleet size as one increasing convex curve of 1/C1: median sd left 3.96% <= 5% (of 40.6%)
+== cluster_patrol: 96 (question, channel) pairs
+   N1 PASS  cluster_patrol  nominal collection curves replaced by their increasing convex fits, no channel knowledge: mean regret 0.95% < nominal design 1.44%
+   N4 PASS  cluster_patrol  nominal J_c at fixed fleet size as one increasing convex curve of 1/C1: median sd left 2.83% <= 5% (of 39.2%)
+verdicts: 4/4 pass
+DEV, SEEN runs heldout21a_s255_runs.csv (no effective-rate runs in this file: N1 and N4 only)
+== cyc: 96 (question, channel) pairs
+   N1 PASS  cyc             nominal collection curves replaced by their increasing convex fits, no channel knowledge: mean regret 3.57% < nominal design 4.07%
+   N4 PASS  cyc             nominal J_c at fixed fleet size as one increasing convex curve of 1/C1: median sd left 2.45% <= 5% (of 32.6%)
+== cluster_patrol: 96 (question, channel) pairs
+   N1 FAIL  cluster_patrol  nominal collection curves replaced by their increasing convex fits, no channel knowledge: mean regret 1.18% < nominal design 0.78%
+   N4 PASS  cluster_patrol  nominal J_c at fixed fleet size as one increasing convex curve of 1/C1: median sd left 1.36% <= 5% (of 32.3%)
+verdicts: 3/4 pass
+DEV, SEEN runs heldout21a_s256_runs.csv (no effective-rate runs in this file: N1 and N4 only)
+== cyc: 96 (question, channel) pairs
+   N1 PASS  cyc             nominal collection curves replaced by their increasing convex fits, no channel knowledge: mean regret 3.35% < nominal design 3.45%
+   N4 PASS  cyc             nominal J_c at fixed fleet size as one increasing convex curve of 1/C1: median sd left 3.32% <= 5% (of 34.0%)
+== cluster_patrol: 96 (question, channel) pairs
+   N1 PASS  cluster_patrol  nominal collection curves replaced by their increasing convex fits, no channel knowledge: mean regret 1.18% < nominal design 2.45%
+   N4 PASS  cluster_patrol  nominal J_c at fixed fleet size as one increasing convex curve of 1/C1: median sd left 2.69% <= 5% (of 32.1%)
+verdicts: 4/4 pass
+DEV, SEEN runs heldout21b_s257_runs.csv (no effective-rate runs in this file: N1 and N4 only)
+== cyc: 288 (question, channel) pairs
+   N1 PASS  cyc             nominal collection curves replaced by their increasing convex fits, no channel knowledge: mean regret 5.87% < nominal design 7.71%
+   N4 PASS  cyc             nominal J_c at fixed fleet size as one increasing convex curve of 1/C1: median sd left 3.53% <= 5% (of 24.3%)
+== cluster_patrol: 288 (question, channel) pairs
+   N1 PASS  cluster_patrol  nominal collection curves replaced by their increasing convex fits, no channel knowledge: mean regret 1.80% < nominal design 2.64%
+   N4 PASS  cluster_patrol  nominal J_c at fixed fleet size as one increasing convex curve of 1/C1: median sd left 1.71% <= 5% (of 25.1%)
+verdicts: 4/4 pass
+DEV, SEEN runs heldout21b_s258_runs.csv (no effective-rate runs in this file: N1 and N4 only)
+== cyc: 288 (question, channel) pairs
+   N1 PASS  cyc             nominal collection curves replaced by their increasing convex fits, no channel knowledge: mean regret 4.25% < nominal design 4.63%
+   N4 PASS  cyc             nominal J_c at fixed fleet size as one increasing convex curve of 1/C1: median sd left 3.46% <= 5% (of 26.5%)
+== cluster_patrol: 288 (question, channel) pairs
+   N1 PASS  cluster_patrol  nominal collection curves replaced by their increasing convex fits, no channel knowledge: mean regret 2.01% < nominal design 3.78%
+   N4 PASS  cluster_patrol  nominal J_c at fixed fleet size as one increasing convex curve of 1/C1: median sd left 1.61% <= 5% (of 27.1%)
+verdicts: 4/4 pass
+DEV, SEEN runs heldout21b_s259_runs.csv (no effective-rate runs in this file: N1 and N4 only)
+== cyc: 288 (question, channel) pairs
+   N1 PASS  cyc             nominal collection curves replaced by their increasing convex fits, no channel knowledge: mean regret 5.68% < nominal design 7.48%
+   N4 PASS  cyc             nominal J_c at fixed fleet size as one increasing convex curve of 1/C1: median sd left 4.39% <= 5% (of 29.6%)
+== cluster_patrol: 288 (question, channel) pairs
+   N1 PASS  cluster_patrol  nominal collection curves replaced by their increasing convex fits, no channel knowledge: mean regret 2.46% < nominal design 3.67%
+   N4 PASS  cluster_patrol  nominal J_c at fixed fleet size as one increasing convex curve of 1/C1: median sd left 1.63% <= 5% (of 29.5%)
+verdicts: 4/4 pass
