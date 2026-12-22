@@ -24,7 +24,7 @@ from check_delivery_converse import lower_bound_deliveries
 from check_delivery_converse2 import sim_trace, penalty_weights, linear_penalty, relay_wspt, SLOT
 
 
-def lp_poly(sim, Wb, s1, env, slot=SLOT, max_rounds=30, tol=1e-6, BS=1e6):
+def lp_poly(sim, Wb, s1, env, slot=SLOT, max_rounds=30, tol=1e-6, BS=1e6, causal=False):
     import delivery as dv
     from scipy.optimize import linprog
     from scipy.sparse import coo_matrix
@@ -53,7 +53,8 @@ def lp_poly(sim, Wb, s1, env, slot=SLOT, max_rounds=30, tol=1e-6, BS=1e6):
         capS[a:a + 64] = np.stack([np.bincount(sidx, weights=row, minlength=nslot) for row in rate])
     lands = {k: np.array(sorted(r.t_land for r in recs_s if r.drone == k)) for k in range(K)}
     vis = dv.visits(tr); v = penalty_weights(vis, w, Tb, T)
-    lb1_list = lower_bound_deliveries(tr, recs, Wb, s1, env, home)
+    # causal=True: bits may leave as soon as their upload starts (release t_a, completion >= t_u; 10ao)
+    lb1_list = lower_bound_deliveries(tr, recs, Wb, s1, env, home, causal=causal)
     eq = dv.relay(tr, recs, Wb, s1, env, home=home)
     Jc = dv.age_J(dv.collect(tr), F.M, w, Tb, T); Jeq = dv.age_J(eq, F.M, w, Tb, T)
     cost = []; nvar = 0; A_r = []; A_c = []; A_v = []; b_ub = []; E_r = []; E_c = []; E_v = []; b_eq = []
@@ -63,7 +64,8 @@ def lp_poly(sim, Wb, s1, env, slot=SLOT, max_rounds=30, tol=1e-6, BS=1e6):
     for i, (k, j, ta, tu, bits) in enumerate(vis):
         if v[i] <= 0 or ta < Tb or ta >= T or tu >= T: continue
         L = lands.get(k); li = np.searchsorted(L, tu - 1e-9); tl = float(L[li]) if li < len(L) else T_end
-        b = max(bits, 1.0) / BS; s0 = int(tu // slot); s1i = int(tl // slot)
+        rel = ta if causal else tu
+        b = max(bits, 1.0) / BS; s0 = int(rel // slot); s1i = int(tl // slot)
         # the landing slot is included when the UAV is airborne in part of it (fix 20 Dec: it was left out, which
         # forbade backhaul in the last partial slot before each landing and could overstate the bound)
         xs = (list(range(s0, s1i + 1)) if tl > s1i * slot else list(range(s0, max(s0, s1i)))) if k in kpos else []
@@ -75,7 +77,7 @@ def lp_poly(sim, Wb, s1, env, slot=SLOT, max_rounds=30, tol=1e-6, BS=1e6):
         r = len(b_eq); E_r += [r] * (len(xs) + 1); E_c += list(range(start, start + len(xs))) + [yv]
         E_v += [1.0] * (len(xs) + 1); b_eq.append(b)
         r = len(b_ub); A_r += [r] * (len(xs) + 2); A_c += list(range(start, start + len(xs))) + [yv, z]
-        A_v += [(min(max(s_ * slot, tu), T) - Tb) / b for s_ in xs] + [(min(tl, T) - Tb) / b, -1.0]; b_ub.append(0.0)
+        A_v += [(min(max(s_ * slot, rel), T) - Tb) / b for s_ in xs] + [(min(tl, T) - Tb) / b, -1.0]; b_ub.append(0.0)
         keep.append((i, z, min(lb1_list[i][1], T), ta, k, b, start, xs, yv, tl))
     base_rows = len(b_ub)
     # initial capacity rows: singletons and the full set in each slot (as in converse2)

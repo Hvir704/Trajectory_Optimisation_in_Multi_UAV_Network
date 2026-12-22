@@ -1,0 +1,24 @@
+Post hoc (22 Dec 2026): fleet stability from the nominal run's own margins, without a power law (DELIVERY_THEORY 10an).
+1. random kappa0 (20000 models, 6 channels each): max |exact loss - max(s - m)^+| = 5.6e-16; wrong sign of s: 0; optimal set of u not an interval: 0; optimum moving down as u grows under the condition of (2): 0 of 16994
+
+2. tests 19-21, collection age at fixed split: 5792 (instance, split, faded world) cases with f > 0.05
+  a cyc             1171 cases: fleet moves 9.1%, predicted to move 0.9%; among predicted moves 60% move; share of moves predicted 6%; moves upward 50%; condition of (2) holds in 0%
+      loss of the nominal fleet: simulated mean 0.57%, 95th pct 3.84%, max 19.31%; predicted mean 0.016%, max 7.67%; kappa0-free bound max_K s: median 0.02%, max 27.78%; simulated loss within it in 92%
+      ranking of moves (AUC): s - m 0.83, margin alone 0.83, shift alone 0.68; median smallest margin 13.88%; relative change between fleets, simulated median |.| 4.73%, model 0.18%, residual 5.09%
+  a cluster_patrol  1171 cases: fleet moves 3.1%, predicted to move 0.3%; among predicted moves 0% move; share of moves predicted 0%; moves upward 28%; condition of (2) holds in 0%
+      loss of the nominal fleet: simulated mean 0.12%, 95th pct 0.00%, max 24.63%; predicted mean 0.000%, max 0.04%; kappa0-free bound max_K s: median 0.02%, max 27.78%; simulated loss within it in 97%
+      ranking of moves (AUC): s - m 0.97, margin alone 0.97, shift alone 0.35; median smallest margin 18.34%; relative change between fleets, simulated median |.| 2.29%, model 0.18%, residual 2.49%
+  b cyc             1725 cases: fleet moves 29.4%, predicted to move 1.6%; among predicted moves 54% move; share of moves predicted 3%; moves upward 37%; condition of (2) holds in 0%
+      loss of the nominal fleet: simulated mean 1.72%, 95th pct 9.94%, max 25.89%; predicted mean 0.019%, max 5.60%; kappa0-free bound max_K s: median 0.00%, max 7.36%; simulated loss within it in 71%
+      ranking of moves (AUC): s - m 0.58, margin alone 0.57, shift alone 0.60; median smallest margin 7.18%; relative change between fleets, simulated median |.| 5.49%, model 1.06%, residual 7.08%
+  b cluster_patrol  1725 cases: fleet moves 25.4%, predicted to move 5.0%; among predicted moves 30% move; share of moves predicted 6%; moves upward 35%; condition of (2) holds in 0%
+      loss of the nominal fleet: simulated mean 1.21%, 95th pct 7.46%, max 28.74%; predicted mean 0.194%, max 20.45%; kappa0-free bound max_K s: median 0.00%, max 24.28%; simulated loss within it in 76%
+      ranking of moves (AUC): s - m 0.64, margin alone 0.71, shift alone 0.53; median smallest margin 5.46%; relative change between fleets, simulated median |.| 2.80%, model 1.06%, residual 4.01%
+
+   by world (all parts and planners): moves %, predicted %, median smallest margin of the moved cases / of the others
+   F3   12.0   0.2   3.59% / 9.91%
+   F6   16.3   0.9   3.74% / 10.59%
+   F10  24.2   5.3   4.68% / 11.24%
+   R0   18.8   1.9   3.72% / 11.01%
+   U6   25.7   4.1   5.04% / 12.01%
+   IU   16.0   0.9   3.66% / 10.53%

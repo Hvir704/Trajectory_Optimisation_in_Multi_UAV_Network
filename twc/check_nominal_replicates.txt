@@ -1,0 +1,5 @@
+Post hoc (22 Dec 2026): run-specific variation of the nominal channel, and what averaging nominal runs buys (10an).
+  part b cyc            : 57 (rate, band) cases, 4 replicates: nominal optimum changes in 11.8% of replicates; relative change between fleets std 5.20% (median |.| 1.65%) nominal -> replicate, 8.42% (5.12%) nominal -> channel
+       342 (case, channel) pairs: single-run fleet differs from the channel's in 32.2%, averaged fleet in 31.6%; loss mean 1.62% -> 1.54%, max 27.8% -> 27.8%; averaged != single in 10.5%
+  part b cluster_patrol : 57 (rate, band) cases, 4 replicates: nominal optimum changes in 0.9% of replicates; relative change between fleets std 0.67% (median |.| 0.01%) nominal -> replicate, 6.34% (2.91%) nominal -> channel
+       342 (case, channel) pairs: single-run fleet differs from the channel's in 25.4%, averaged fleet in 25.4%; loss mean 1.35% -> 1.35%, max 33.3% -> 33.3%; averaged != single in 0.0%

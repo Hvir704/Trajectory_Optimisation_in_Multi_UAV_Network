@@ -1,0 +1,9 @@
+Post hoc (22 Dec 2026): the delivery converse for ANY causal scheme (DELIVERY_THEORY 10ao).
+
+SUMMARY
+128 questions; causal bound <= store-and-forward bound <= equal share in 128; median upload 5 s
+  g_b 1e+04 (8): equal share above Prop. 16, store-and-forward median 1.18% max 4.62%; any causal scheme median 1.18% max 4.63% | LP (8): store-and-forward 0.96% / 1.87%, causal 0.96% / 1.87%; best scheduler above causal LP 0.67% / 0.84% (min 0.42%); stopped at 30 rounds 8
+  g_b 1e+06 (32): equal share above Prop. 16, store-and-forward median 12.24% max 23.71%; any causal scheme median 12.35% max 24.32% | LP (32): store-and-forward 6.89% / 11.83%, causal 6.94% / 12.13%; best scheduler above causal LP 4.97% / 7.08% (min 2.73%); stopped at 30 rounds 0
+  g_b 1e+07 (24): equal share above Prop. 16, store-and-forward median 14.05% max 21.31%; any causal scheme median 14.60% max 21.91% | LP (24): store-and-forward 9.00% / 13.54%, causal 9.36% / 13.98%; best scheduler above causal LP 6.12% / 7.79% (min 4.33%); stopped at 30 rounds 3
+  g_b 1e+08 (32): equal share above Prop. 16, store-and-forward median 2.72% max 13.79%; any causal scheme median 2.98% max 15.09%
+  g_b 1e+10 (32): equal share above Prop. 16, store-and-forward median 0.53% max 4.56%; any causal scheme median 0.95% max 5.26% | LP (8): store-and-forward 0.41% / 1.49%, causal 0.91% / 2.09%; best scheduler above causal LP 0.80% / 1.51% (min 0.26%); stopped at 30 rounds 4

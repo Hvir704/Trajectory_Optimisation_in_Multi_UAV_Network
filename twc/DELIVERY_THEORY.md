@@ -943,7 +943,8 @@ second-order term <= 0 in 28/33 paper fits; text rewritten). F3 the factor four 
 the factor is at most (1 + sqrt(L/m))^2 (re-derived: regrets (L/2)(x-x1)^2 and (m/2)(x2-x)^2 give nominal/minimax =
 (1 + sqrt(L/m))^2 or (1 + sqrt(m/L))^2 by which channel is nominal; fixed). F4/F9 Prop. 16 assumes store and forward,
 the share W_b and the simulator's 2 s channel; "nor before" read as the later time (fixed; the checker's cut-through
-numbers are not in the paper because its scripts are not in the repo). F5 abstract "all results" (fixed). F6 under the
+numbers are not in the paper; CORRECTION 22 Dec: this said its scripts were not in the repo, which was wrong - they are on
+branch twc-check, f4ed3be, and only my local clone had not fetched it; superseded by 10ao). F5 abstract "all results" (fixed). F6 under the
 first-draft bars test 20 fails 3 (T2 cp a 1.82%, T5 F10 b 57%, T5 U6 b 60%) and test 21 fails 3 (T2 cp a 1.49%, T5
 F10 b 68%, U6 b 62%) - verified from the score files; added. F7 LP paragraph not labelled post hoc, cut loop stopped in
 14 of 72, finer-slot sentence had no committed output (removed), group extrapolation qualified; converse3 docstring
@@ -953,3 +954,37 @@ and 1e10, 13.8% at 1e8; recomputed) (all fixed). F13 step wording, Prop. 8 uploa
 multi-UAV list (it is a survey), xu2022 description reduced to what its abstract says, alavicheh2024 "closed-form split"
 kept: Eq. (25c) of arXiv 2407.15463 gives mu_a* in closed form at the active backhaul constraint (read through a fetch
 tool's account of the PDF, not checked against the published version).
+
+## 10an. Why the fleet survives a channel change and the split does not; the mean rate explains the moves (22 Dec 2026; post hoc)
+Files: check_fleet_margin, check_fleet_noise, check_decision_margin, nominal_replicates + check_nominal_replicates,
+mean_rate_runs + check_mean_rate (.py/.txt, rows/runs CSVs). Seen seeds only; nothing here is registered.
+(1) Proposition (prop:margin). For J_N, J_w > 0 on a finite set, margin m, effect d = ln J_w/J_N:
+    ln J_w(x_N)/min J_w = max_x [d(x_N) - d(x) - m(x)] <= max_x [d(x_N) - d(x)]. For J_c = kappa0(K)/f with ANY kappa0 the
+    effect is free of kappa0, and K_N stays optimal exactly on an interval of access rates. 20000 random models: 0 violations.
+(2) Both decisions on one scale (tests 19-21, 3840 pairs): unevenness between neighbours 1.42% (fleet) vs 4.26% (split); nominal
+    margin 11.42% vs 1.80%; loss 0.28% vs 3.56%. Step-free (local parabola) median loss 0.02% vs 0.24%: integrality is part of
+    the fleet's margin, not all. The nominal margin is an advance test: >= 10% -> fleet moves in 2.9%, mean loss 0.11%.
+(3) What moves the fleet where it moves? Three hypotheses, two rejected:
+    - NEGATIVE: the f model (fixed kappa0) predicts 0-6% of the moves.
+    - NEGATIVE: single-run variation. Two shadowing realisations agree (72-94% of the variance of the change between fleets
+      repeats), and nominal replicates (band x 1 +- 0.1-0.2%) move the optimum in 0.9% (cluster patrol) / 11.8% (C4) of the runs.
+      Averaging nominal runs does not help (loss 1.62 -> 1.54%).
+    - CONFIRMED: the mean rate through the real planner and simulator. Deterministic runs at C1_eff reproduce 69-91% of the moves
+      exactly and explain 50-82% of the variance between fleets.
+    Not separated: re-planning at the lower rate against longer hovers under the same plan (the run contains both).
+(4) CORRECTION of 10z addendum 1 and of the paper (sec:fadetheory, conclusion): "it must come from how the planners respond to
+    random hover times" was inferred by elimination and is wrong. Over the (split, fleet) grid the effective-rate run correlates
+    0.71-0.96 with the channel's change of J_c in 23 of 24 cells (0.44 in the last, a / cluster patrol / F3, the smallest effect);
+    kappa0/f only 0.00-0.46. The failing part is the fixed kappa0, not the effective rate of Prop. 12.
+(5) Design without fading simulation: argmin of J_c(effective-rate run) + (J_N - Jc_N): mean regret 0.67 / 0.45 / 1.06 / 1.49%
+    (C4 a, cp a, C4 b, cp b) against 4.55 / 1.49 / 4.00 / 4.82% for the nominal design; better in 23 of 24 cells (worse: b cp F3,
+    1.38 vs 1.24%). Candidate for a registered test 22 on new seeds.
+
+## 10ao. The delivery converse for any causal scheme (22 Dec 2026; check_delivery_converse4.py/.txt/_rows.csv; post hoc)
+Removes the store-and-forward assumption found by the independent check (F4). No bit leaves before the upload starts (t_a), the
+chunk is complete no earlier than the upload ends (t_u): D >= min{landing, max(t_u, t_a + tau_a)}, whatever the upload's rate
+profile. LP: release at t_a, completion >= that time. Equal share above Prop. 16: 1.18 / 12.35 / 14.60 / 2.98 / 0.95% median at
+1e4 / 1e6 / 1e7 / 1e8 / 1e10 (store and forward: 1.18 / 12.24 / 14.05 / 2.72 / 0.53). Above the LP: 0.96 / 6.94 / 9.36 / 0.91%; best
+scheduler above it 4.97 / 6.12% at 1e6 / 1e7. 15 of 72 cut loops stopped at 30 rounds (bound still valid). The edited code reproduces
+the 128 committed store-and-forward bounds exactly. Still assumed: the share W_b and the simulator's 2 s channel. The group MILP of
+10aj remains store and forward.

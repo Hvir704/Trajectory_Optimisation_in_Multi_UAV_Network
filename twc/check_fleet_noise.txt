@@ -1,0 +1,11 @@
+Post hoc (22 Dec 2026): are the fleet moves of tests 18-21 channel effects or single-run variation? (DELIVERY_THEORY 10an)
+layout, planner: cases; optimal fleet differs N vs F1 / N vs F2 / F1 vs F2; both realisations agree on a fleet other than N's;
+   cost in F1 of N's fleet / of F2's fleet; std of the relative change between fleets N->F1, F1->F2; share of var(N->F) that repeats
+  core              cluster_patrol    40:   7.5% /   7.5% /   0.0%; agree on another fleet   7.5%; cost 0.06% / 0.00%; std 4.34%, 1.89%; repeating share 0.94; median smallest margin 0.8%
+  core              cyc               40:   2.5% /   0.0% /   2.5%; agree on another fleet   0.0%; cost 0.00% / 0.00%; std 6.40%, 2.78%; repeating share 0.93; median smallest margin 5.7%
+  paper             cluster_patrol    40:  20.0% /  17.5% /  12.5%; agree on another fleet  12.5%; cost 0.33% / 0.27%; std 3.54%, 2.53%; repeating share 0.78; median smallest margin 5.6%
+  paper             cyc               40:   5.0% /   5.0% /   0.0%; agree on another fleet   5.0%; cost 1.03% / 0.00%; std 9.75%, 4.57%; repeating share 0.89; median smallest margin 11.5%
+  real:chicago_aot  cluster_patrol    60:  26.7% /  26.7% /  13.3%; agree on another fleet  20.0%; cost 0.98% / 0.40%; std 4.87%, 3.65%; repeating share 0.72; median smallest margin 5.5%
+  real:chicago_aot  cyc               60:  31.7% /  35.0% /  10.0%; agree on another fleet  28.3%; cost 1.83% / 0.12%; std 7.97%, 4.14%; repeating share 0.86; median smallest margin 7.7%
+  ring              cluster_patrol    40:   7.5% /  10.0% /   7.5%; agree on another fleet   5.0%; cost 0.22% / 0.20%; std 6.42%, 2.67%; repeating share 0.92; median smallest margin 16.4%
+  ring              cyc               40:   7.5% /   5.0% /   2.5%; agree on another fleet   5.0%; cost 0.48% / 0.09%; std 8.44%, 3.41%; repeating share 0.93; median smallest margin 9.7%

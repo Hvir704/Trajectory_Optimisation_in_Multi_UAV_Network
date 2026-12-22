@@ -19,7 +19,9 @@ for d in (HERE, ROOT):
 import heldout19_channels as t19
 
 
-def lower_bound_deliveries(trace, records, Wb, snr_1km_db, env, home, dt=2.0):
+def lower_bound_deliveries(trace, records, Wb, snr_1km_db, env, home, dt=2.0, causal=False):
+    """causal=False: store and forward (sending starts when the upload ends, t_u). causal=True: any causal scheme (bits may
+    leave from the start of their upload, t_a; the chunk is complete at the GS no earlier than t_u) (10ao, 22 Dec)."""
     import delivery as dv
     recs = sorted(records, key=lambda r: r.t_launch); K = 1 + max(r.drone for r in recs)
     T_end = max(r.t_land for r in recs); grid = np.arange(0.0, T_end + dt, dt)
@@ -40,9 +42,10 @@ def lower_bound_deliveries(trace, records, Wb, snr_1km_db, env, home, dt=2.0):
         L = lands.get(k); i = np.searchsorted(L, tu - 1e-9); tl = float(L[i]) if i < len(L) else T_end
         c = cum.get(k)
         if c is None: out.append((j, tl, ta)); continue
-        c0 = np.interp(tu, grid, c); need = c0 + max(bits, 1.0)
+        c0 = np.interp(ta if causal else tu, grid, c); need = c0 + max(bits, 1.0)
         # earliest time the cumulative single-user capacity reaches the chunk (linear within a step, no rounding up)
         t_alone = float(np.interp(need, c, grid)) if need <= c[-1] else math.inf
+        if causal: t_alone = max(t_alone, tu)
         out.append((j, min(tl, t_alone, T_end), ta))
     return out
 

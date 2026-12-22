@@ -1,0 +1,49 @@
+Post hoc (22 Dec 2026): one identity for both decisions - which of fleet and split survives a channel change (10an).
+identity: max |loss - max(d(x_N) - d(x) - m(x))^+| = 4.0e-16
+medians in % (log units): level = how much the channel raises the age at x_N; unevenness = max over candidates within 50% / over the
+neighbours; margin = smallest neighbour margin; loss mean / 95th pct / max
+  part planner decision
+   a cluster_patrol fleet         480: level   0.72; unevenness  0.03 /  0.01; margin 13.38; optimum moves   3.3%; loss  0.10 /  0.00 / 13.67
+   a cluster_patrol split         480: level   1.35; unevenness  2.54 /  1.71; margin  1.11; optimum moves  52.7%; loss  1.34 /  5.92 / 17.39
+   a cyc fleet                    480: level   1.52; unevenness  1.12 /  1.40; margin 12.84; optimum moves   2.5%; loss  0.06 /  0.00 /  4.26
+   a cyc split                    480: level   4.85; unevenness  9.99 /  5.26; margin  2.90; optimum moves  72.1%; loss  3.61 / 11.39 / 19.54
+   b cluster_patrol fleet        1440: level   1.98; unevenness  0.96 /  0.97; margin 10.71; optimum moves   8.5%; loss  0.20 /  1.32 /  8.13
+   b cluster_patrol split        1440: level   5.46; unevenness  5.82 /  3.11; margin  1.17; optimum moves  62.6%; loss  2.99 / 11.62 / 25.20
+   b cyc fleet                   1440: level   3.22; unevenness  3.46 /  3.70; margin 11.31; optimum moves  10.3%; loss  0.50 /  3.10 / 18.20
+   b cyc split                   1440: level   8.60; unevenness 12.21 /  7.42; margin  3.21; optimum moves  73.2%; loss  4.85 / 15.54 / 28.90
+  channel decision
+   F10 fleet                      640: level   5.06; unevenness  3.54 /  3.65; margin 11.42; optimum moves  14.5%; loss  0.56 /  4.11 / 18.20
+   F10 split                      640: level   9.10; unevenness  9.85 /  5.72; margin  1.80; optimum moves  73.6%; loss  4.13 / 14.60 / 24.87
+   F3 fleet                       640: level   0.33; unevenness  0.33 /  0.38; margin 11.42; optimum moves   4.4%; loss  0.20 /  0.00 / 18.20
+   F3 split                       640: level   1.15; unevenness  4.42 /  1.60; margin  1.80; optimum moves  44.1%; loss  2.07 / 10.99 / 22.13
+   F6 fleet                       640: level   0.94; unevenness  1.26 /  1.25; margin 11.42; optimum moves   5.8%; loss  0.15 /  0.44 /  8.09
+   F6 split                       640: level   3.24; unevenness  6.63 /  3.52; margin  1.80; optimum moves  62.5%; loss  3.08 / 11.95 / 20.81
+   IU fleet                       640: level   0.80; unevenness  1.22 /  1.14; margin 11.42; optimum moves   5.9%; loss  0.19 /  0.91 /  8.12
+   IU split                       640: level   3.44; unevenness  6.54 /  3.40; margin  1.80; optimum moves  65.2%; loss  2.97 / 11.75 / 22.19
+   R0 fleet                       640: level   2.46; unevenness  1.74 /  1.80; margin 11.42; optimum moves   7.8%; loss  0.23 /  1.59 / 10.87
+   R0 split                       640: level   6.96; unevenness  9.80 /  5.66; margin  1.80; optimum moves  75.5%; loss  4.23 / 13.91 / 26.02
+   U6 fleet                       640: level   7.07; unevenness  1.14 /  1.61; margin 11.42; optimum moves   8.3%; loss  0.35 /  1.61 / 11.78
+   U6 split                       640: level  13.44; unevenness 10.43 /  6.19; margin  1.80; optimum moves  78.4%; loss  4.88 / 15.55 / 28.90
+  all fleet: level median 2.01%, neighbour unevenness median 1.42%, neighbour margin median 11.42%, ratio unevenness/margin median 0.13, loss mean 0.28%
+  all split: level median 5.43%, neighbour unevenness median 4.26%, neighbour margin median 1.80%, ratio unevenness/margin median 1.89, loss mean 3.56%
+
+step-free second-order loss g^2/(2H) from a local parabola (interior optima), against the loss on the grid
+   fleet: 3840 of 3840 pairs; step-free median 0.02%, mean 0.11%, 90th pct 0.27%; grid loss of the same pairs mean 0.28%
+   split: 3396 of 3840 pairs; step-free median 0.24%, mean 0.80%, 90th pct 1.69%; grid loss of the same pairs mean 3.73%
+
+nominal margin as an advance test of a blind fleet: pairs by smallest neighbour margin (known from nominal runs only)
+   part a  margin 0-2%:    42 pairs; fleet moves  11.9%; loss mean 0.11%, 95th pct 1.01%, max 1.79%
+   part a  margin 2-5%:    60 pairs; fleet moves  30.0%; loss mean 1.07%, 95th pct 4.28%, max 13.67%
+   part a  margin 5-10%:   216 pairs; fleet moves   1.4%; loss mean 0.03%, 95th pct 0.00%, max 2.83%
+   part a  margin 10-20%:   450 pairs; fleet moves   0.4%; loss mean 0.00%, 95th pct 0.00%, max 0.94%
+   part a  margin 20-100%:   192 pairs; fleet moves   0.0%; loss mean 0.00%, 95th pct 0.00%, max 0.00%
+   part b  margin 0-2%:   204 pairs; fleet moves  35.3%; loss mean 1.41%, 95th pct 8.46%, max 18.20%
+   part b  margin 2-5%:   300 pairs; fleet moves  19.3%; loss mean 0.79%, 95th pct 4.87%, max 18.20%
+   part b  margin 5-10%:   702 pairs; fleet moves  10.7%; loss mean 0.32%, 95th pct 2.20%, max 16.96%
+   part b  margin 10-20%:  1530 pairs; fleet moves   4.3%; loss mean 0.17%, 95th pct 0.00%, max 11.78%
+   part b  margin 20-100%:   144 pairs; fleet moves   0.0%; loss mean 0.00%, 95th pct 0.00%, max 0.00%
+   part ab margin 0-2%:   246 pairs; fleet moves  31.3%; loss mean 1.18%, 95th pct 8.19%, max 18.20%
+   part ab margin 2-5%:   360 pairs; fleet moves  21.1%; loss mean 0.84%, 95th pct 4.80%, max 18.20%
+   part ab margin 5-10%:   918 pairs; fleet moves   8.5%; loss mean 0.25%, 95th pct 1.73%, max 16.96%
+   part ab margin 10-20%:  1980 pairs; fleet moves   3.4%; loss mean 0.13%, 95th pct 0.00%, max 11.78%
+   part ab margin 20-100%:   336 pairs; fleet moves   0.0%; loss mean 0.00%, 95th pct 0.00%, max 0.00%
