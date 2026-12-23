@@ -1050,3 +1050,21 @@ Repair (post hoc, check_fleet_upto): the inventory belongs to the fleet, so a UA
   choice made from effective-rate runs instead of fading simulation: 2.15 / 0.96% on LA, so without fading simulation the repair gains
   nothing over the effective-rate design itself (1.79 / 0.92%). Needs a registered
   test on new seeds before it is claimed as a rule.
+
+## 10as. Research on the failed blind fleet and its repair (23 Dec 2026, post hoc on tests 19-23; check_reach, check_fleet_direction, check_fleet_slope)
+(1) Why the nominal fleet becomes too large on LA: NOT explained. Four explanations tested, none usable as a rule.
+  a. Energy reach. A sensor at r is served with a full buffer iff 2 Pf r/v + Ph B u <= U/K, so r_reach(K, u) = v (U/K - Ph B u)/(2 Pf) shrinks with K and u.
+     REJECTED for the down-moves: no weight is stranded at K_N or K_N - 1 in any test-23 pair (added stranding < 0.5 points in all 5184 pairs of tests 19-23).
+     It does describe the upper side: at K = 5 sensors start to drop out in every layout (1.4-4.1% of the weight even at an unlimited rate).
+  b. Commute share. For J_c = kappa0(K)/f and ANY kappa0(K): d2 ln J_c/dK du = (h/(K u f^2)) [a(2 + b') - 1], a = t_c K Pf/U, b' = a(Ph - Pf)/Pf: a slower rate pushes
+     the fleet down iff a > 1/(2 + b') (0.464 here). Identity checked on 20000 random sets. NEGATIVE as a predictor: right sign in 54% of the 89 clear slopes; correlation
+     of measured and model slope -0.44 (0.15 without stranded sensors).
+  c. The same with one term per k-means territory (own commute, load, hull area): correlation 0.10 over all K, 0.51 at 3->4. NEGATIVE.
+  d. The slope gamma_K of ln J_c(K+1)/J_c(K) in ln u repeats across seeds on Chicago (cluster patrol 3->4: +3.4..+4.3 per 100 ln u from nominal runs, six seeds) and is
+     largest at 3->4 on LA (+4.9, both planners): a property of layout and planner. As an advance test (fits of nominal curves read at u_w): correlation 0.63 with
+     the simulated worst case, 85% of flagged questions are bad, but only 25% of the bad ones are flagged. Not usable as a guarantee.
+(2) The repair has a guarantee that needs none of this (cor:upper). Buy a limit Kb >= K_N, fly any K <= Kb with its best split. With d, m of prop:margin for the
+     fleet (split re-optimised): ln loss <= max_{K > Kb} [d(K_N) - d(K) - m(K)]^+, and the loss is zero iff a best fleet of the channel is <= Kb.
+     Proof: the rule does at least as well as K_N; ln V_w(K_N) - ln V_w(K) = d(K_N) - d(K) - m(K); fleets <= Kb are available. Only margins ABOVE the limit matter.
+     Seen data: median nominal margin of one UAV more is 35.1 / 40.4% on LA (one fewer 12.3 / 5.5%), 8.3-61.1% on the other layouts.
+(3) Test 24 registers it (a0b4892; dev_t24.txt).

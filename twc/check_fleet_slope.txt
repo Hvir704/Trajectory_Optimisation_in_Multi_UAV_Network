@@ -1,0 +1,39 @@
+Post hoc (23 Dec 2026): the fleet's sensitivity to the access rate, read from nominal runs (DELIVERY_THEORY 10as).
+1. gamma_K x100 (per unit of ln u), median over seeds (range): measured | territory model
+   paper            cyc             2->3: -1.6 (-5.2..+4.4) | -5.9  3->4: -0.7 (-8.7..+1.3) | -10.1  4->5: -0.0 (-4.2..+3.2) | +3.1  5->6: -9.9 (-14.1..+5.2) | +4.1
+   paper            cluster_patrol  2->3: +4.1 (-4.8..+7.9) | -5.9  3->4: -5.1 (-6.8..+4.7) | -10.1  4->5: -0.9 (-7.1..+8.5) | +3.1  5->6: -7.7 (-13.3..+3.5) | +4.1
+   real:chicago_aot cyc             2->3: -0.9 (-3.4..+0.0) | -21.7  3->4: -1.2 (-3.3..+0.0) | +0.7  4->5: -8.7 (-13.6..-3.8) | +7.7  5->6: -9.7 (-13.5..-7.4) | -9.9
+   real:chicago_aot cluster_patrol  2->3: -3.4 (-4.1..-2.8) | -21.7  3->4: +4.1 (+3.4..+4.3) | +0.7  4->5: -6.1 (-8.4..-3.4) | +7.7  5->6: -7.6 (-10.7..-5.8) | -9.9
+   real:metr_la     cyc             2->3: +3.2 (+3.2..+3.2) | -23.2  3->4: +4.9 (+4.9..+4.9) | -4.9  4->5: -15.6 (-15.6..-15.6) | -6.1  5->6: -14.5 (-14.5..-14.5) | -45.2
+   real:metr_la     cluster_patrol  2->3: +1.5 (+1.5..+1.5) | -23.2  3->4: +4.9 (+4.9..+4.9) | -4.9  4->5: -11.6 (-11.6..-11.6) | -6.1  5->6: -15.2 (-15.2..-15.2) | -45.2
+   all K: n 104, correlation 0.10, same sign 56%
+   3->4: n 26, correlation 0.51, same sign 65%
+2. advance test (worst case over the six channels per question, % ; mean): predicted | simulated; flagged = predicted worst case > 1%
+   paper            cluster_patrol  s250: 0.00 | 0.00; flagged 0% of 16, simulated worst case if flagged nan, if not 0.00
+   paper            cluster_patrol  s252: 0.00 | 0.00; flagged 0% of 16, simulated worst case if flagged nan, if not 0.00
+   paper            cluster_patrol  s254: 0.70 | 1.13; flagged 12% of 16, simulated worst case if flagged 9.05, if not 0.00
+   paper            cluster_patrol  s255: 0.00 | 0.00; flagged 0% of 16, simulated worst case if flagged nan, if not 0.00
+   paper            cluster_patrol  s256: 0.00 | 0.41; flagged 0% of 16, simulated worst case if flagged nan, if not 0.41
+   paper            cluster_patrol  s260: 0.00 | 0.00; flagged 0% of 16, simulated worst case if flagged nan, if not 0.00
+   paper            cyc             s250: 0.00 | 0.00; flagged 0% of 16, simulated worst case if flagged nan, if not 0.00
+   paper            cyc             s252: 0.30 | 0.52; flagged 12% of 16, simulated worst case if flagged 4.17, if not 0.00
+   paper            cyc             s254: 0.00 | 0.24; flagged 0% of 16, simulated worst case if flagged nan, if not 0.24
+   paper            cyc             s255: 0.00 | 0.00; flagged 0% of 16, simulated worst case if flagged nan, if not 0.00
+   paper            cyc             s256: 0.00 | 0.00; flagged 0% of 16, simulated worst case if flagged nan, if not 0.00
+   paper            cyc             s260: 0.03 | 1.47; flagged 0% of 16, simulated worst case if flagged nan, if not 1.47
+   real:chicago_aot cluster_patrol  s251: 0.03 | 0.50; flagged 0% of 48, simulated worst case if flagged nan, if not 0.50
+   real:chicago_aot cluster_patrol  s253: 0.19 | 0.58; flagged 8% of 48, simulated worst case if flagged 0.00, if not 0.64
+   real:chicago_aot cluster_patrol  s257: 0.05 | 0.67; flagged 4% of 48, simulated worst case if flagged 4.18, if not 0.51
+   real:chicago_aot cluster_patrol  s258: 0.55 | 0.85; flagged 12% of 48, simulated worst case if flagged 3.47, if not 0.48
+   real:chicago_aot cluster_patrol  s259: 0.28 | 1.18; flagged 8% of 48, simulated worst case if flagged 6.94, if not 0.65
+   real:chicago_aot cluster_patrol  s261: 0.00 | 0.07; flagged 0% of 48, simulated worst case if flagged nan, if not 0.07
+   real:chicago_aot cyc             s251: 1.93 | 2.97; flagged 17% of 48, simulated worst case if flagged 15.73, if not 0.42
+   real:chicago_aot cyc             s253: 1.05 | 1.18; flagged 12% of 48, simulated worst case if flagged 6.64, if not 0.40
+   real:chicago_aot cyc             s257: 0.00 | 1.63; flagged 0% of 48, simulated worst case if flagged nan, if not 1.63
+   real:chicago_aot cyc             s258: 0.00 | 0.31; flagged 0% of 48, simulated worst case if flagged nan, if not 0.31
+   real:chicago_aot cyc             s259: 0.77 | 2.71; flagged 12% of 48, simulated worst case if flagged 10.23, if not 1.63
+   real:chicago_aot cyc             s261: 0.00 | 0.44; flagged 0% of 48, simulated worst case if flagged nan, if not 0.44
+   real:metr_la     cluster_patrol  s262: 0.40 | 3.23; flagged 12% of 48, simulated worst case if flagged 8.29, if not 2.50
+   real:metr_la     cyc             s262: 0.44 | 6.09; flagged 12% of 48, simulated worst case if flagged 12.82, if not 5.13
+   all 864 questions: correlation 0.63; simulated loss > 1% in 20%; flagged 6%; of the bad ones flagged 25%, of the flagged ones bad 85%; mean simulated worst case flagged 8.41%, not flagged 0.86%
+   per instance (layout, planner, seed), n 26: correlation of mean predicted and mean simulated worst case 0.53
