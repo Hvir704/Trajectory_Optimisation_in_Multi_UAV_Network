@@ -1,0 +1,38 @@
+Post hoc on test 24 (24 Dec 2026): where the upper-limit rule loses. Loss of the rule with K <= K_A and K <= K_A + 1 against the nominal margin of one UAV more
+== u1 cyc
+   all                                          n   576: limit 0.05% (max 5.0; grid 0.03); with a spare 0.03% (max 3.3; grid 0.00); fixed 1.32%; larger fleet wanted by one 0.7%, by two or more 0.0%
+   K_A - K_reach = -1                           n    48: limit 0.34% (max 5.0; grid 0.34); with a spare 0.14% (max 3.3; grid 0.00); fixed 0.34%; larger fleet wanted by one 8.3%, by two or more 0.0%
+   K_A - K_reach = 0                            n   528: limit 0.02% (max 3.1; grid 0.00); with a spare 0.02% (max 3.1; grid 0.00); fixed 1.40%; larger fleet wanted by one 0.0%, by two or more 0.0%
+   g_a 1e+07                                    n   192: limit 0.07% (max 5.0; grid 0.05); with a spare 0.05% (max 3.3; grid 0.00); fixed 2.11%; larger fleet wanted by one 1.0%, by two or more 0.0%
+   g_a 1e+08                                    n   192: limit 0.03% (max 3.1; grid 0.00); with a spare 0.03% (max 3.1; grid 0.00); fixed 1.46%; larger fleet wanted by one 0.0%, by two or more 0.0%
+   g_a 1e+09                                    n   192: limit 0.05% (max 3.4; grid 0.03); with a spare 0.02% (max 1.8; grid 0.00); fixed 0.38%; larger fleet wanted by one 1.0%, by two or more 0.0%
+== u1 cluster_patrol
+   all                                          n   576: limit 0.05% (max 3.7; grid 0.02); with a spare 0.03% (max 3.0; grid 0.00); fixed 1.83%; larger fleet wanted by one 1.0%, by two or more 0.0%
+   K_A - K_reach = -1                           n    36: limit 0.33% (max 3.7; grid 0.33); with a spare 0.00% (max 0.0; grid 0.00); fixed 0.33%; larger fleet wanted by one 16.7%, by two or more 0.0%
+   K_A - K_reach = 0                            n   540: limit 0.03% (max 3.0; grid 0.00); with a spare 0.03% (max 3.0; grid 0.00); fixed 1.93%; larger fleet wanted by one 0.0%, by two or more 0.0%
+   g_a 1e+07                                    n   192: limit 0.04% (max 3.0; grid 0.01); with a spare 0.03% (max 3.0; grid 0.00); fixed 4.43%; larger fleet wanted by one 1.0%, by two or more 0.0%
+   g_a 1e+08                                    n   192: limit 0.00% (max 0.0; grid 0.00); with a spare 0.00% (max 0.0; grid 0.00); fixed 1.00%; larger fleet wanted by one 0.0%, by two or more 0.0%
+   g_a 1e+09                                    n   192: limit 0.10% (max 3.7; grid 0.05); with a spare 0.05% (max 1.2; grid 0.00); fixed 0.06%; larger fleet wanted by one 2.1%, by two or more 0.0%
+== u2 cyc
+   all                                          n   288: limit 0.17% (max 5.7; grid 0.07); with a spare 0.23% (max 5.7; grid 0.00); fixed 2.10%; larger fleet wanted by one 3.8%, by two or more 0.0%
+   K_A - K_reach = -1                           n   252: limit 0.20% (max 5.7; grid 0.08); with a spare 0.26% (max 5.7; grid 0.00); fixed 0.61%; larger fleet wanted by one 4.4%, by two or more 0.0%
+   K_A - K_reach = 0                            n    36: limit 0.00% (max 0.0; grid 0.00); with a spare 0.00% (max 0.0; grid 0.00); fixed 12.56%; larger fleet wanted by one 0.0%, by two or more 0.0%
+   g_a 1e+07                                    n    96: limit 0.23% (max 5.7; grid 0.08); with a spare 0.30% (max 5.7; grid 0.00); fixed 1.04%; larger fleet wanted by one 2.1%, by two or more 0.0%
+   g_a 1e+08                                    n    96: limit 0.04% (max 2.2; grid 0.00); with a spare 0.24% (max 5.5; grid 0.00); fixed 4.57%; larger fleet wanted by one 0.0%, by two or more 0.0%
+   g_a 1e+09                                    n    96: limit 0.25% (max 5.1; grid 0.14); with a spare 0.15% (max 5.1; grid 0.00); fixed 0.70%; larger fleet wanted by one 9.4%, by two or more 0.0%
+== u2 cluster_patrol
+   all                                          n   288: limit 0.97% (max 29.5; grid 0.88); with a spare 0.29% (max 6.2; grid 0.02); fixed 1.61%; larger fleet wanted by one 13.9%, by two or more 1.0%
+   K_A - K_reach = -3                           n    42: limit 4.85% (max 29.5; grid 4.85); with a spare 0.19% (max 3.1; grid 0.14); fixed 4.85%; larger fleet wanted by one 35.7%, by two or more 7.1%
+   K_A - K_reach = -2                           n    24: limit 0.00% (max 0.1; grid 0.00); with a spare 0.40% (max 2.6; grid 0.00); fixed 0.10%; larger fleet wanted by one 4.2%, by two or more 0.0%
+   K_A - K_reach = -1                           n   168: limit 0.37% (max 6.2; grid 0.30); with a spare 0.30% (max 6.2; grid 0.00); fixed 0.87%; larger fleet wanted by one 14.3%, by two or more 0.0%
+   K_A - K_reach = 0                            n    54: limit 0.28% (max 5.5; grid 0.00); with a spare 0.28% (max 5.5; grid 0.00); fixed 2.06%; larger fleet wanted by one 0.0%, by two or more 0.0%
+   g_a 1e+07                                    n    96: limit 2.24% (max 29.5; grid 2.19); with a spare 0.23% (max 3.2; grid 0.06); fixed 3.33%; larger fleet wanted by one 16.7%, by two or more 3.1%
+   g_a 1e+08                                    n    96: limit 0.07% (max 2.9; grid 0.05); with a spare 0.02% (max 1.4; grid 0.00); fixed 1.07%; larger fleet wanted by one 4.2%, by two or more 0.0%
+   g_a 1e+09                                    n    96: limit 0.61% (max 6.2; grid 0.41); with a spare 0.63% (max 6.2; grid 0.00); fixed 0.44%; larger fleet wanted by one 20.8%, by two or more 0.0%
+   K_A differs from the nominal optimum's fleet n    30: limit 1.42% (max 6.2; grid 1.30); with a spare 1.13% (max 6.2; grid 0.00); fixed 1.30%; larger fleet wanted by one 60.0%, by two or more 0.0%
+== both parts, by the nominal margin of the best larger fleet
+   margin <-2%                                  n   192: limit 1.56% (max 29.5; grid 1.51); with a spare 0.45% (max 6.2; grid 0.03); fixed 1.60%; larger fleet wanted by one 28.1%, by two or more 1.6%
+   margin 2-5%                                  n    72: limit 0.39% (max 5.7; grid 0.19); with a spare 0.27% (max 5.7; grid 0.00); fixed 0.31%; larger fleet wanted by one 9.7%, by two or more 0.0%
+   margin 5-10%                                 n    96: limit 0.04% (max 2.2; grid 0.00); with a spare 0.14% (max 2.6; grid 0.00); fixed 0.00%; larger fleet wanted by one 0.0%, by two or more 0.0%
+   margin 10-20%                                n   162: limit 0.07% (max 5.1; grid 0.00); with a spare 0.07% (max 5.1; grid 0.00); fixed 0.88%; larger fleet wanted by one 0.0%, by two or more 0.0%
+   margin 20-999%                               n  1206: limit 0.04% (max 5.5; grid 0.00); with a spare 0.04% (max 5.5; grid 0.00); fixed 2.00%; larger fleet wanted by one 0.0%, by two or more 0.0%

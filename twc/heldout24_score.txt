@@ -1,0 +1,27 @@
+== TWC held-out test 24, part u1 (seeds [263, 264]; ('real:metr_la', 151, 3040000.0)); 192 design questions, six faded channels
+   U1 PASS  cyc             nominal fleet as upper limit, Algorithm 2 on site with K <= K_A: mean loss 0.05% <= 0.75% (max 5.0%, 13-14 runs)
+   U2 PASS  cyc             at most half the loss of the fixed fleet K_A with its best split, or 0.5% if that is more: 0.05% against 1.32% (max 17.7%)
+   U3 PASS  cyc             one spare UAV, K <= K_A + 1: mean loss 0.03% <= 0.30% (max 3.3%)
+   U4 PASS  cyc             the channel's best fleet exceeds K_A in 0.7% <= 10% of the pairs (is below it in 25.5%)
+      reported: any K <= K_A and split (grid) 0.03% (max 5.0); nominal design 6.38%; K_A = K_N in 100%; K_A counts {3: 8, 4: 88}; median nominal margin one UAV fewer / more 7.9 / 41.0%; optimum at the grid's end 0.0%
+      by channel, upper limit / fixed: F3 0.08/1.30; F6 0.10/1.04; F10 0.00/1.49; R0 0.13/2.07; U6 0.00/0.73; IU 0.00/1.26; by seed: 263 0.04/1.06; 264 0.06/1.57
+   U1 PASS  cluster_patrol  nominal fleet as upper limit, Algorithm 2 on site with K <= K_A: mean loss 0.05% <= 0.75% (max 3.7%, 13-14 runs)
+   U2 PASS  cluster_patrol  at most half the loss of the fixed fleet K_A with its best split, or 0.5% if that is more: 0.05% against 1.83% (max 20.2%)
+   U3 PASS  cluster_patrol  one spare UAV, K <= K_A + 1: mean loss 0.03% <= 0.30% (max 3.0%)
+   U4 PASS  cluster_patrol  the channel's best fleet exceeds K_A in 1.0% <= 10% of the pairs (is below it in 31.4%)
+      reported: any K <= K_A and split (grid) 0.02% (max 3.7); nominal design 5.54%; K_A = K_N in 100%; K_A counts {3: 6, 4: 90}; median nominal margin one UAV fewer / more 11.0 / 41.9%; optimum at the grid's end 0.0%
+      by channel, upper limit / fixed: F3 0.06/0.18; F6 0.02/1.89; F10 0.02/3.79; R0 0.12/1.70; U6 0.00/1.27; IU 0.06/2.15; by seed: 263 0.05/2.18; 264 0.05/1.48
+== TWC held-out test 24, part u2 (seeds [265]; ('real:metr_la', 151, 4390000.0)); 96 design questions, six faded channels
+   U1 PASS  cyc             nominal fleet as upper limit, Algorithm 2 on site with K <= K_A: mean loss 0.17% <= 0.75% (max 5.7%, 14-15 runs)
+   U2 PASS  cyc             at most half the loss of the fixed fleet K_A with its best split, or 0.5% if that is more: 0.17% against 2.10% (max 24.2%)
+   U3 PASS  cyc             one spare UAV, K <= K_A + 1: mean loss 0.23% <= 0.30% (max 5.7%)
+   U4 PASS  cyc             the channel's best fleet exceeds K_A in 3.8% <= 10% of the pairs (is below it in 19.8%)
+      reported: any K <= K_A and split (grid) 0.07% (max 3.7); nominal design 6.77%; K_A = K_N in 100%; K_A counts {5: 42, 6: 6}; median nominal margin one UAV fewer / more 13.9 / 12.1%; optimum at the grid's end 0.0%
+      by channel, upper limit / fixed: F3 0.16/1.64; F6 0.15/2.03; F10 0.29/2.57; R0 0.13/1.90; U6 0.09/2.63; IU 0.21/1.83; by seed: 265 0.17/2.10
+   U1 FAIL  cluster_patrol  nominal fleet as upper limit, Algorithm 2 on site with K <= K_A: mean loss 0.97% <= 0.75% (max 29.5%, 12-15 runs)
+   U2 FAIL  cluster_patrol  at most half the loss of the fixed fleet K_A with its best split, or 0.5% if that is more: 0.97% against 1.61% (max 29.5%)
+   U3 PASS  cluster_patrol  one spare UAV, K <= K_A + 1: mean loss 0.29% <= 0.30% (max 6.2%)
+   U4 FAIL  cluster_patrol  the channel's best fleet exceeds K_A in 14.9% <= 10% of the pairs (is below it in 18.4%)
+      reported: any K <= K_A and split (grid) 0.88% (max 29.5); nominal design 4.00%; K_A = K_N in 90%; K_A counts {3: 7, 4: 4, 5: 28, 6: 9}; median nominal margin one UAV fewer / more 4.9 / 14.1%; optimum at the grid's end 0.0%
+      by channel, upper limit / fixed: F3 0.33/0.31; F6 0.32/0.49; F10 2.60/4.62; R0 0.28/0.43; U6 1.91/3.05; IU 0.41/0.77; by seed: 265 0.97/1.61
+verdicts: 13/16 pass

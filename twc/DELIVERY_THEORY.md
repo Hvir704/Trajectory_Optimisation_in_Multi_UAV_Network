@@ -1068,3 +1068,15 @@ Repair (post hoc, check_fleet_upto): the inventory belongs to the fleet, so a UA
      Proof: the rule does at least as well as K_N; ln V_w(K_N) - ln V_w(K) = d(K_N) - d(K) - m(K); fleets <= Kb are available. Only margins ABOVE the limit matter.
      Seen data: median nominal margin of one UAV more is 35.1 / 40.4% on LA (one fewer 12.3 / 5.5%), 8.3-61.1% on the other layouts.
 (3) Test 24 registers it (a0b4892; dev_t24.txt).
+
+## 10at. Test 24 (registered a0b4892, 23 Dec 2026; HELDOUT24_UPPER.md and HELDOUT24_ERRATUM.md; Los Angeles layout, seeds 263, 264 at 3.04 MJ (u1), 265 at 4.39 MJ
+## (u2); 21546 simulations): 13/16. The nominal fleet as an upper limit
+Raw runs committed (e9ef46f) before scoring; no job missing or duplicated; manifest unchanged; recompute verify_heldout24.txt.
+  u1: C4 0.05%, cluster patrol 0.05% (bar 0.75) against 1.32 / 1.83% for the fixed nominal fleet; with a spare 0.03 / 0.03%; larger fleet wanted in 0.7 / 1.0%. 8/8.
+  u2: C4 0.17% against 2.10%, spare 0.23%, larger wanted 3.8%: 4/4. Cluster patrol FAILED U1 (0.97%, max 29.5%), U2 (against 1.61%), U4 (14.9% > 10); spare 0.29% <= 0.30: 1/4.
+The fixed fleet of test 23 fails again on two of three new fields' averages (1.06-2.18% per seed and planner), so its failure is not one seed's accident.
+Where the limit binds (posthoc_t24): u2 cluster patrol with K_A three below K_reach (7 of 48 questions) loses 4.85%; K_A = K_reach never wanted a larger fleet (1158 pairs), as the
+  reach argument of 10as (1a) says: beyond K_reach sensors drop out, so the margin above is large.
+Advance test (check_upward_margin). Nominal margin of the best larger fleet; larger fleet wanted in: below 5% 22% of 612 pairs, 5-20% 3.2% of 1500, from 20% 0 of 4800 (tests 19-24).
+  A 5% threshold read off test 24 alone (0 of 1494) did NOT hold on tests 19-23 (48 of 4806). Recommendation: one spare unless the margin is large.
+Not tested: the spare rule on other layouts with registered verdicts (seen data only: 0.001% mean on the grid, tests 19-23); its cost; inventories that cannot be pooled.
