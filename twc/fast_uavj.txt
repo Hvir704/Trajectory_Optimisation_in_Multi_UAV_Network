@@ -1,0 +1,3 @@
+python twc/fast_uavj.py test (23 Dec 2026, 18:45 IST)
+surrogate evaluations compared: 72934, different: 0
+whole jobs compared with the stored rows: 60, different: 0; the 20 jobs of test 24: 190 s before, 96 s now

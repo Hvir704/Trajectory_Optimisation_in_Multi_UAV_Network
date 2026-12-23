@@ -4,7 +4,7 @@ registered job list and runner (heldout24_upper.PART, heldout19_channels.jobs / 
   python twc/heldout24_launch.py u1 u2 --procs 2        python twc/heldout24_launch.py check"""
 import collections, csv, io, os, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.dirname(HERE)]
-import heldout19_channels as t19, heldout24_upper as h
+import heldout19_channels as t19, heldout24_upper as h, fast_uavj
 key = lambda r: (r["world"], r["planner"], r["layout"], int(r["M"]), float(r["Emax"]), int(r["K"]), int(r["seed"]), round(float(r["Wa"]), 1), float(r["ga"]))
 
 
@@ -24,6 +24,7 @@ if __name__ == "__main__":
         for x, P in h.PART.items(): print(x, "complete, incomplete jobs:", state(P, h.f_(x + "_runs.csv"), False), "of", len(t19.jobs(P)))
         sys.exit()
     procs = int(sys.argv[sys.argv.index("--procs") + 1]) if "--procs" in sys.argv else 2
+    fast_uavj.install()                                    # C version of the C4 planner's surrogate, bit-identical (fast_uavj.txt)
     for x in [a for a in sys.argv[1:] if a in h.PART]:
         fn = h.f_(x + "_runs.csv"); print(x, "complete jobs kept, incomplete dropped:", state(h.PART[x], fn, True), flush=True); t0 = time.time()
         t19.run_all(t19.jobs(h.PART[x]), fn, procs); print(f"RUN COMPLETE {x} {(time.time() - t0) / 60:.0f} min", flush=True)
