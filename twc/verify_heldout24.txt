@@ -1,0 +1,17 @@
+part u1 cyc             U1 PASS mean loss 0.05% <= agrees
+part u1 cyc             U2 PASS 0.05% against 1.32% agrees
+part u1 cyc             U3 PASS mean loss 0.03% <= agrees
+part u1 cyc             U4 PASS in 0.7% <= agrees
+part u1 cluster_patrol  U1 PASS mean loss 0.05% <= agrees
+part u1 cluster_patrol  U2 PASS 0.05% against 1.83% agrees
+part u1 cluster_patrol  U3 PASS mean loss 0.03% <= agrees
+part u1 cluster_patrol  U4 PASS in 1.0% <= agrees
+part u2 cyc             U1 PASS mean loss 0.17% <= agrees
+part u2 cyc             U2 PASS 0.17% against 2.10% agrees
+part u2 cyc             U3 PASS mean loss 0.23% <= agrees
+part u2 cyc             U4 PASS in 3.8% <= agrees
+part u2 cluster_patrol  U1 FAIL mean loss 0.97% <= agrees
+part u2 cluster_patrol  U2 FAIL 0.97% against 1.61% agrees
+part u2 cluster_patrol  U3 PASS mean loss 0.29% <= agrees
+part u2 cluster_patrol  U4 FAIL in 14.9% <= agrees
+16/16 verdicts and values agree with the registered scorer
