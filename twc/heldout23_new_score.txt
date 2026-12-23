@@ -1,0 +1,13 @@
+TWC held-out test 23, new verdicts N1-N4 (seed 262; ('real:metr_la', 151, 3040000.0))
+== cyc: 288 (question, channel) pairs
+   N1 PASS  cyc             nominal collection curves replaced by their increasing convex fits, no channel knowledge: mean regret 5.26% < nominal design 6.04%
+   N2 PASS  cyc             fine structure: correlation with the channel's 0.82 for the effective-rate run (>= 0.4), 0.16 for the nominal run; higher for the effective-rate run in 6 of 6 (>= 5): F3 0.96/0.33; F6 0.86/0.18; F10 0.72/0.05; R0 0.80/0.19; U6 0.82/0.08; IU 0.83/0.18; sd nominal/channel/effective-rate 3.19/5.14/4.25%
+   N3 PASS  cyc             choosing by the model surface without simulating its choice: mean regret 5.47% >= 0.75%, and above Algorithm 2 (same surface, ten best simulated) 0.00%
+   N4 PASS  cyc             nominal J_c at fixed fleet size as one increasing convex curve of 1/C1: median sd left 4.57% <= 5% (of 36.8%)
+== cluster_patrol: 288 (question, channel) pairs
+   N1 PASS  cluster_patrol  nominal collection curves replaced by their increasing convex fits, no channel knowledge: mean regret 3.25% < nominal design 5.20%
+   N2 PASS  cluster_patrol  fine structure: correlation with the channel's 0.64 for the effective-rate run (>= 0.4), 0.23 for the nominal run; higher for the effective-rate run in 6 of 6 (>= 5): F3 0.87/0.70; F6 0.68/0.28; F10 0.47/0.06; R0 0.68/0.16; U6 0.62/0.06; IU 0.67/0.33; sd nominal/channel/effective-rate 2.18/3.50/2.30%
+   N3 PASS  cluster_patrol  choosing by the model surface without simulating its choice: mean regret 2.46% >= 0.75%, and above Algorithm 2 (same surface, ten best simulated) 0.02%
+   N4 PASS  cluster_patrol  nominal J_c at fixed fleet size as one increasing convex curve of 1/C1: median sd left 3.56% <= 5% (of 35.1%)
+verdicts: 8/8 pass
+optimum at the end of the fleet grid (reported): cluster_patrol F10 0/48; cluster_patrol F3 0/48; cluster_patrol F6 0/48; cluster_patrol IU 0/48; cluster_patrol N 0/48; cluster_patrol R0 0/48; cluster_patrol U6 0/48; cyc F10 0/48; cyc F3 0/48; cyc F6 0/48; cyc IU 0/48; cyc N 0/48; cyc R0 0/48; cyc U6 0/48

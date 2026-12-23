@@ -1,0 +1,51 @@
+== H (test 19's verdicts)
+Independent recompute of test 19c (verify_heldout19.py; own loader).
+design questions 96; mismatches 0
+cluster_patrol  H4      PASS
+cluster_patrol  H5      FAIL
+verdicts recomputed 40, passed 37, agree with score file 40/40; mismatches 0
+
+== T (test 20's verdicts)
+Independent recompute of test 20c from heldout23_runs.csv: 96 questions
+cyc             T1     FAIL  value 0.019770
+cyc             T2     PASS  value 0.103436
+cyc             T3     FAIL  value 0.791667
+cyc             T4     PASS  value -0.030759
+cluster_patrol  T1     FAIL  value 0.015469
+cluster_patrol  T2     PASS  value 0.034015
+cluster_patrol  T3     FAIL  value 0.833333
+cluster_patrol  T4     PASS  value -0.046556
+both            T5 F3  PASS  value 0.783333
+both            T5 F6  PASS  value 0.766667
+both            T5 F10 PASS  value 0.750000
+both            T5 R0  PASS  value 0.741667
+both            T5 U6  PASS  value 0.741667
+both            T5 IU  PASS  value 0.733333
+verdicts: 10/14 pass
+registered scorer: 14/14 verdicts agree; questions compared 96, mismatches 0
+
+== E (test 22's verdicts)
+cyc 48 questions; mean regret nominal / effective-rate / argmin J_E: 6.04 / 1.79 / 1.51; correlations F3 0.96/0.11 F6 0.93/0.23 F10 0.98/0.55 R0 0.94/0.32 U6 0.98/0.41 IU 0.92/0.22
+cluster_patrol 48 questions; mean regret nominal / effective-rate / argmin J_E: 5.20 / 0.92 / 1.01; correlations F3 0.79/0.19 F6 0.90/0.30 F10 0.98/0.58 R0 0.94/0.37 U6 0.98/0.45 IU 0.89/0.27
+  cyc             E1 PASS 1.79 agrees
+  cyc             E2 PASS 0.30 agrees
+  cyc             E3 PASS 6 agrees
+  cyc             E4 PASS 6 agrees
+  cyc             E5 FAIL 1.32 agrees
+  cluster_patrol  E1 PASS 0.92 agrees
+  cluster_patrol  E2 PASS 0.18 agrees
+  cluster_patrol  E3 PASS 6 agrees
+  cluster_patrol  E4 PASS 6 agrees
+  cluster_patrol  E5 FAIL 1.43 agrees
+10/10 verdicts and values agree with the registered scorer
+
+== N (new verdicts)
+  cyc             N1 PASS 5.26% < nominal design 6.04% agrees
+  cyc             N2 PASS channel's 0.82 for the effective-rate run (>= 0.4), 0.16 for agrees
+  cyc             N3 PASS mean regret 5.47% >= 0.75% agrees
+  cyc             N4 PASS median sd left 4.57% <= agrees
+  cluster_patrol  N1 PASS 3.25% < nominal design 5.20% agrees
+  cluster_patrol  N2 PASS channel's 0.64 for the effective-rate run (>= 0.4), 0.23 for agrees
+  cluster_patrol  N3 PASS mean regret 2.46% >= 0.75% agrees
+  cluster_patrol  N4 PASS median sd left 3.56% <= agrees
+8/8 new verdicts and values agree

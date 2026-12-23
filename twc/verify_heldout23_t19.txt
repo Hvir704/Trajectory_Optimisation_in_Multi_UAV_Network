@@ -1,0 +1,43 @@
+Independent recompute of test 19c (verify_heldout19.py; own loader).
+design questions 96; mismatches 0
+cyc             H1 F3   PASS
+cyc             H2 F3   PASS
+cyc             H3 F3   PASS
+cyc             H1 F6   PASS
+cyc             H2 F6   PASS
+cyc             H3 F6   PASS
+cyc             H1 F10  PASS
+cyc             H2 F10  PASS
+cyc             H3 F10  PASS
+cyc             H1 R0   PASS
+cyc             H2 R0   PASS
+cyc             H3 R0   PASS
+cyc             H1 U6   PASS
+cyc             H2 U6   PASS
+cyc             H3 U6   PASS
+cyc             H1 IU   PASS
+cyc             H2 IU   PASS
+cyc             H3 IU   PASS
+cyc             H4      PASS
+cyc             H5      FAIL
+cluster_patrol  H1 F3   PASS
+cluster_patrol  H2 F3   PASS
+cluster_patrol  H3 F3   FAIL
+cluster_patrol  H1 F6   PASS
+cluster_patrol  H2 F6   PASS
+cluster_patrol  H3 F6   PASS
+cluster_patrol  H1 F10  PASS
+cluster_patrol  H2 F10  PASS
+cluster_patrol  H3 F10  PASS
+cluster_patrol  H1 R0   PASS
+cluster_patrol  H2 R0   PASS
+cluster_patrol  H3 R0   PASS
+cluster_patrol  H1 U6   PASS
+cluster_patrol  H2 U6   PASS
+cluster_patrol  H3 U6   PASS
+cluster_patrol  H1 IU   PASS
+cluster_patrol  H2 IU   PASS
+cluster_patrol  H3 IU   PASS
+cluster_patrol  H4      PASS
+cluster_patrol  H5      FAIL
+verdicts recomputed 40, passed 37, agree with score file 40/40; mismatches 0
