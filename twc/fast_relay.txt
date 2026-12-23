@@ -1,0 +1,3 @@
+python twc/fast_relay.py test (23 Dec 2026, 19:00 IST)
+faded backhaul runs compared: 344 (419000 deliveries), different: 0; 44 s in Python, 22 s with the C loop
+whole jobs compared with the stored rows of test 23: 100, different: 0; 2.15 s per job
