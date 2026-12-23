@@ -1,0 +1,30 @@
+Post hoc (22 Dec 2026): one identity for both decisions - which of fleet and split survives a channel change (10an).
+identity: max |loss - max(d(x_N) - d(x) - m(x))^+| = 3.2e-16
+medians in % (log units): level = how much the channel raises the age at x_N; unevenness = max over candidates within 50% / over the
+neighbours; margin = smallest neighbour margin; loss mean / 95th pct / max
+  part planner decision
+   c cluster_patrol fleet         288: level   3.53; unevenness  1.27 /  1.50; margin  4.32; optimum moves  28.1%; loss  1.48 /  9.70 / 13.42
+   c cluster_patrol split         288: level   7.15; unevenness  6.08 /  2.37; margin  1.53; optimum moves  59.7%; loss  2.67 / 11.86 / 18.94
+   c cyc fleet                    288: level   7.87; unevenness  4.95 /  7.30; margin  7.37; optimum moves  34.0%; loss  1.90 / 10.51 / 13.99
+   c cyc split                    288: level  11.16; unevenness  8.83 /  5.18; margin  3.08; optimum moves  57.3%; loss  3.47 / 11.69 / 22.99
+  channel decision
+   F10 fleet                       96: level  14.44; unevenness  5.25 /  5.25; margin  7.05; optimum moves  37.5%; loss  2.56 /  9.61 / 13.42
+   F10 split                       96: level  16.66; unevenness  9.46 /  5.33; margin  2.01; optimum moves  61.5%; loss  3.58 / 10.32 / 22.99
+   F3 fleet                        96: level   1.29; unevenness  0.83 /  0.62; margin  7.05; optimum moves  16.7%; loss  0.23 /  1.90 /  4.71
+   F3 split                        96: level   1.35; unevenness  3.25 /  1.26; margin  2.01; optimum moves  35.4%; loss  1.90 /  9.08 / 13.62
+   F6 fleet                        96: level   5.41; unevenness  2.64 /  3.15; margin  7.05; optimum moves  36.5%; loss  2.40 / 12.08 / 12.79
+   F6 split                        96: level   3.91; unevenness  5.52 /  3.53; margin  2.01; optimum moves  55.2%; loss  1.47 /  5.92 / 11.99
+   IU fleet                        96: level   4.38; unevenness  1.41 /  3.70; margin  7.05; optimum moves  39.6%; loss  2.20 / 10.47 / 12.08
+   IU split                        96: level   4.63; unevenness  6.85 /  1.87; margin  2.01; optimum moves  51.0%; loss  2.28 / 11.65 / 22.12
+   R0 fleet                        96: level   6.85; unevenness  4.14 /  3.89; margin  7.05; optimum moves  33.3%; loss  1.50 /  9.70 / 13.99
+   R0 split                        96: level  13.42; unevenness  9.01 /  6.04; margin  2.01; optimum moves  72.9%; loss  5.01 / 15.04 / 19.44
+   U6 fleet                        96: level  16.14; unevenness  4.76 /  7.22; margin  7.05; optimum moves  22.9%; loss  1.24 /  8.25 / 12.23
+   U6 split                        96: level  21.30; unevenness  8.67 /  4.06; margin  2.01; optimum moves  75.0%; loss  4.16 / 13.30 / 18.94
+  all fleet: level median 5.81%, neighbour unevenness median 3.72%, neighbour margin median 7.05%, ratio unevenness/margin median 0.50, loss mean 1.69%
+  all split: level median 9.58%, neighbour unevenness median 3.83%, neighbour margin median 2.01%, ratio unevenness/margin median 1.64, loss mean 3.07%
+
+nominal fleet margin as an advance test on test 23
+   margin 0-2%: 72 pairs; fleet moves 50.0%; loss mean 3.15%, max 13.99%
+   margin 2-5%: 156 pairs; fleet moves 31.4%; loss mean 1.43%, max 11.21%
+   margin 5-10%: 132 pairs; fleet moves 43.9%; loss mean 1.83%, max 9.73%
+   margin 10-20%: 216 pairs; fleet moves 16.7%; loss mean 1.30%, max 13.42%

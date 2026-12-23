@@ -1,0 +1,22 @@
+Post hoc (23 Dec 2026, after scoring test 23): one fleet chosen before the channel is known, from effective-rate runs over the possible channels.
+mean loss over (question, faded channel) / mean over questions of the worst channel (max), %: K_N | K_R | K_A | K_2 oracle | K_w channel known; K_R = K_N, K_R = K_2
+   252 a  cyc             0.26 / 0.52 (4.3) | 0.26 / 0.52 (4.3) | 0.26 / 0.52 (4.3) | 0.15 / 0.44 (4.3) | 0.11 / 0.36 (3.0); 100%, 94%
+           fleet moves 9%; fixed-kappa0 model predicts a move in 0%, right fleet in 0% of the moves; median f nominal/channel 0.58/0.57, one UAV fewer 0.67
+   252 a  cluster_patrol  0.00 / 0.00 (0.0) | 0.00 / 0.00 (0.0) | 0.00 / 0.00 (0.0) | 0.00 / 0.00 (0.0) | 0.00 / 0.00 (0.0); 100%, 100%
+           fleet moves 0%; fixed-kappa0 model predicts a move in 0%, right fleet in nan% of the moves; median f nominal/channel 0.58/0.56, one UAV fewer 0.67
+   253 b  cyc             0.20 / 1.18 (8.9) | 0.34 / 0.92 (6.9) | 0.34 / 0.92 (6.9) | 0.34 / 0.92 (6.9) | 0.01 / 0.09 (1.2); 92%, 100%
+           fleet moves 7%; fixed-kappa0 model predicts a move in 2%, right fleet in 26% of the moves; median f nominal/channel 0.57/0.55, one UAV fewer 0.66
+   253 b  cluster_patrol  0.20 / 0.58 (5.8) | 0.16 / 0.58 (5.8) | 0.16 / 0.58 (5.8) | 0.13 / 0.47 (4.3) | 0.05 / 0.24 (1.6); 96%, 94%
+           fleet moves 9%; fixed-kappa0 model predicts a move in 0%, right fleet in 0% of the moves; median f nominal/channel 0.57/0.51, one UAV fewer 0.66
+   260 a  cyc             0.45 / 1.47 (7.6) | 0.45 / 1.47 (7.6) | 0.23 / 1.00 (6.0) | 0.19 / 0.68 (4.7) | 0.14 / 0.49 (3.2); 100%, 81%
+           fleet moves 20%; fixed-kappa0 model predicts a move in 3%, right fleet in 11% of the moves; median f nominal/channel 0.64/0.63, one UAV fewer 0.69
+   260 a  cluster_patrol  0.00 / 0.00 (0.0) | 0.00 / 0.00 (0.0) | 0.00 / 0.00 (0.0) | 0.00 / 0.00 (0.0) | 0.00 / 0.00 (0.0); 100%, 100%
+           fleet moves 0%; fixed-kappa0 model predicts a move in 0%, right fleet in nan% of the moves; median f nominal/channel 0.58/0.58, one UAV fewer 0.69
+   261 b  cyc             0.11 / 0.44 (3.7) | 0.11 / 0.44 (3.7) | 0.11 / 0.44 (3.7) | 0.11 / 0.44 (3.7) | 0.13 / 0.66 (6.3); 100%, 100%
+           fleet moves 8%; fixed-kappa0 model predicts a move in 0%, right fleet in 0% of the moves; median f nominal/channel 0.55/0.54, one UAV fewer 0.63
+   261 b  cluster_patrol  0.01 / 0.07 (1.0) | 0.01 / 0.07 (1.0) | 0.01 / 0.07 (1.0) | 0.01 / 0.07 (1.0) | 0.01 / 0.07 (1.0); 100%, 100%
+           fleet moves 2%; fixed-kappa0 model predicts a move in 0%, right fleet in 0% of the moves; median f nominal/channel 0.52/0.51, one UAV fewer 0.59
+   262 LA cyc             1.98 / 6.09 (15.0) | 1.37 / 4.76 (13.6) | 1.53 / 5.11 (13.6) | 1.34 / 4.65 (13.6) | 0.68 / 3.48 (12.9); 83%, 96%
+           fleet moves 34%; fixed-kappa0 model predicts a move in 4%, right fleet in 0% of the moves; median f nominal/channel 0.51/0.48, one UAV fewer 0.58
+   262 LA cluster_patrol  1.55 / 3.23 (14.4) | 1.29 / 2.72 (14.4) | 0.74 / 2.16 (11.9) | 0.56 / 1.32 (14.4) | 0.30 / 1.22 (7.8); 96%, 88%
+           fleet moves 28%; fixed-kappa0 model predicts a move in 6%, right fleet in 0% of the moves; median f nominal/channel 0.48/0.44, one UAV fewer 0.55

@@ -1,0 +1,42 @@
+Post hoc (23 Dec 2026, after scoring test 23): where does fixing the fleet before the channel is known fail? (DELIVERY_THEORY 10ar)
+== tests 19-22: 4608 pairs, blind-fleet loss mean 0.26%, moves 8%, median h_N 0.06, median extra share 0.005, median margin 11.1%
+   rank correlation of the loss with h_N, h_w, extra share, -margin: -0.01 0.03 0.04 0.09
+   by nominal hover share h_N
+      0.00- 0.05: n  2106; loss mean 0.16% max 14.6%; fleet moves 6%
+      0.05- 0.10: n  1674; loss mean 0.30% max 20.0%; fleet moves 6%
+      0.10- 0.20: n   828; loss mean 0.45% max 12.3%; fleet moves 14%
+   by extra hover share
+     -1.00- 0.01: n  2176; loss mean 0.11% max 20.0%; fleet moves 3%
+      0.01- 0.01: n   663; loss mean 0.16% max 7.3%; fleet moves 5%
+      0.01- 0.02: n   957; loss mean 0.33% max 11.5%; fleet moves 12%
+      0.02- 0.05: n   428; loss mean 0.49% max 12.3%; fleet moves 13%
+      0.05- 0.10: n   192; loss mean 0.63% max 12.5%; fleet moves 16%
+      0.10- 9.00: n   192; loss mean 1.14% max 20.0%; fleet moves 26%
+   by g_a: 1e+07 0.62%; 1e+08 0.19%; 1e+09 0.09%
+   by W_t: 2e+05 0.23%; 1e+06 0.29%
+   by g_b: 1e+04 0.08%; 1e+06 0.07%; 1e+07 0.27%; 1e+08 0.32%; 1e+10 0.42%
+   by channel: F10 0.50%; F3 0.18%; F6 0.15%; IU 0.19%; R0 0.22%; U6 0.32%
+   by planner: cluster_patrol 0.15%; cyc 0.37%
+   (nominal fleet -> channel's fleet): 3->3 132; 3->4 80; 3->5 4; 4->3 214; 4->4 4008; 4->5 32; 5->4 17; 5->5 121
+== test 23: 576 pairs, blind-fleet loss mean 1.76%, moves 31%, median h_N 0.09, median extra share 0.009, median margin 7.1%
+   rank correlation of the loss with h_N, h_w, extra share, -margin: 0.38 0.44 0.37 0.30
+   by nominal hover share h_N
+      0.00- 0.05: n   156; loss mean 0.00% max 0.0%; fleet moves 0%
+      0.05- 0.10: n   144; loss mean 2.73% max 15.0%; fleet moves 44%
+      0.10- 0.20: n   264; loss mean 2.36% max 13.6%; fleet moves 44%
+      0.20- 0.30: n    12; loss mean 0.00% max 0.0%; fleet moves 0%
+   by extra hover share
+     -1.00- 0.01: n   198; loss mean 0.21% max 4.8%; fleet moves 9%
+      0.01- 0.01: n   104; loss mean 1.60% max 13.6%; fleet moves 25%
+      0.01- 0.02: n    54; loss mean 1.69% max 13.3%; fleet moves 26%
+      0.02- 0.05: n   138; loss mean 2.57% max 15.0%; fleet moves 46%
+      0.05- 0.10: n    32; loss mean 2.96% max 13.0%; fleet moves 75%
+      0.10- 9.00: n    50; loss mean 5.33% max 14.4%; fleet moves 68%
+   by g_a: 1e+07 3.77%; 1e+08 0.89%; 1e+09 0.62%
+   by W_t: 2e+05 2.21%; 1e+06 1.31%
+   by g_b: 1e+06 1.38%; 1e+07 1.78%; 1e+08 1.76%; 1e+10 2.13%
+   by channel: F10 2.67%; F3 0.24%; F6 2.52%; IU 2.29%; R0 1.56%; U6 1.29%
+   by planner: cluster_patrol 1.55%; cyc 1.98%
+   (nominal fleet -> channel's fleet): 3->3 38; 3->4 22; 4->3 157; 4->4 359
+t22: split re-chosen in the channel, mean loss with the nominal fleet 0.10%, with the fleet from the effective-rate runs 0.07% (max 6.3%); nominal design 3.87%
+t23: split re-chosen in the channel, mean loss with the nominal fleet 1.76%, with the fleet from the effective-rate runs 0.49% (max 12.9%); nominal design 5.62%

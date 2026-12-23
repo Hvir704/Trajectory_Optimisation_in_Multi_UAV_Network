@@ -1027,3 +1027,26 @@ fleet moves in 4.6% at >= 10% and 1.1% at 5-10%, so a small margin does not pred
     Used instead: eps permuted within each curve, where blindness holds by construction: a perfect smooth model loses 0.75/1.84/2.17/2.65%.
     The anchored model with the simulator's own penalty (sees eps only at 0.9) loses 1.49/2.35/2.18/3.44%.
 Limits: eps is measured against a ten-point convex fit, so it contains any systematic departure from (R); all post hoc on seen seeds.
+
+## 10ar. Test 23 (registered 37ef061, 23 Dec 2026; HELDOUT23_LAYOUT.md; second measured layout, 151 Los Angeles highway detectors; seed 262;
+## 13338 simulations): 63/72. The search holds; the blind fleet does NOT.
+Raw runs committed (cc87725) before scoring; no job missing or duplicated; manifest unchanged; independent
+recompute (verify_heldout23.txt) agrees 72/72.
+  H (test 19's bars) 37/40: screened search 0.00-0.09% in all 12 comparisons, 19 runs; <= coordinate descent 12/12, <= BO-20 11/12 (FAIL cluster patrol F3, 0.09 vs
+    0.06%). FAIL H5 both planners: fleet the same with and without urban interference in 83.3 / 89.6% (bar 90%).
+  T (test 20's) 10/14: FAIL T1 1.98 / 1.55% (bar 1.5; max 15.0 / 14.4%), FAIL T3 79 / 83% (bar 85). T2 10.3 / 3.4%, T4 6.1 < 9.2, 3.2 < 7.9, T5 73-78% pass.
+  E (test 22's) 8/10: effective-rate design 1.79 / 0.92% against 6.04 / 5.20%; ratio 0.30 / 0.18; correlations 0.79-0.98. FAIL E5 1.32 / 1.43% (bar 0.5).
+  N (new) 8/8: N1 5.26 < 6.04, 3.25 < 5.20%; N2 0.82 vs 0.16, 0.64 vs 0.23; N3 5.47 / 2.46%; N4 4.57 / 3.56%.
+CORRECTION of the paper's claim (abstract, conclusion, contribution 5): "in the tested cases the fleet can be chosen before the channel is known" is false
+since test 23. The claim now reads: 0.00-0.45% on two layouts, 1.6-2.0% (bar failed) on a third.
+Why (post hoc; check_margin_t23, check_fleet_scope, check_robust_fleet): prop:margin holds as an identity, but the channel's effect on the neighbouring fleets
+  is less even (median 3.7% vs 1.4%) and the margins are smaller (7.1 vs 11.4%); the fleet moves in 31% of the pairs (8% before), 157 of 179 moves from 4 to 3.
+  NEGATIVE: the nominal margin does not predict it (10-20% margin: still 16.7% moves, 1.3% loss). NEGATIVE: hover share and extra hover share correlate with
+  the loss at only 0.37-0.44 here and about 0 before. NEGATIVE: the fixed-kappa0 model predicts none of the moves. NEGATIVE: a robust fleet from
+  effective-rate runs over the seven channels helps little (1.37 / 1.29%), and even the oracle's single fleet (smallest worst case) loses 1.34 / 0.56%.
+  Not known: which property of the layout makes the effect uneven. One seed, one inventory.
+Repair (post hoc, check_fleet_upto): the inventory belongs to the fleet, so a UAV can stay on the ground. Nominal fleet as an upper limit, number flown and split
+  chosen in the channel: 0.36 / 0.00% on LA (max 13.3%), 0.00-0.32% on tests 19-22; one spare UAV: 0.00% on average everywhere (max 2.2%). With the
+  choice made from effective-rate runs instead of fading simulation: 2.15 / 0.96% on LA, so without fading simulation the repair gains
+  nothing over the effective-rate design itself (1.79 / 0.92%). Needs a registered
+  test on new seeds before it is claimed as a rule.
