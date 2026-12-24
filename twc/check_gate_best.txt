@@ -1,0 +1,25 @@
+Post hoc (24 Dec 2026), after test 25's two failures: the additional purchase judged by the BEST larger fleet instead of by K_N + 1 (the quantity in cor:upper).
+tests 19-24: 1152 questions; loss mean (max), UAVs bought beyond K_N on average: K_N 0.136 (25.9), 0.00; K_N + 1 0.002 (3.1), 1.00; gate-1 0.032 (17.0), 0.09; gate-best 0.032 (17.0), 0.09
+test 25: 320 questions; loss mean (max), UAVs bought beyond K_N on average: K_N 0.202 (16.4), 0.00; K_N + 1 0.056 (16.4), 1.00; gate-1 0.084 (16.4), 0.08; gate-best 0.027 (13.8), 0.11
+test 25 a1 cyc: 32 questions; loss mean (max), UAVs bought beyond K_N on average: K_N 0.049 (4.7), 0.00; K_N + 1 0.000 (0.0), 1.00; gate-1 0.000 (0.0), 0.06; gate-best 0.000 (0.0), 0.06
+test 25 a1 cluster_patrol: 32 questions; loss mean (max), UAVs bought beyond K_N on average: K_N 0.000 (0.1), 0.00; K_N + 1 0.000 (0.0), 1.00; gate-1 0.000 (0.0), 0.25; gate-best 0.000 (0.0), 0.25
+test 25 a2 cyc: 32 questions; loss mean (max), UAVs bought beyond K_N on average: K_N 0.606 (15.0), 0.00; K_N + 1 0.000 (0.0), 1.00; gate-1 0.000 (0.0), 0.16; gate-best 0.000 (0.0), 0.16
+test 25 a2 cluster_patrol: 32 questions; loss mean (max), UAVs bought beyond K_N on average: K_N 0.000 (0.0), 0.00; K_N + 1 0.000 (0.0), 1.00; gate-1 0.000 (0.0), 0.00; gate-best 0.000 (0.0), 0.00
+test 25 b1 cyc: 48 questions; loss mean (max), UAVs bought beyond K_N on average: K_N 0.000 (0.0), 0.00; K_N + 1 0.000 (0.0), 1.00; gate-1 0.000 (0.0), 0.00; gate-best 0.000 (0.0), 0.00
+test 25 b1 cluster_patrol: 48 questions; loss mean (max), UAVs bought beyond K_N on average: K_N 0.000 (0.0), 0.00; K_N + 1 0.000 (0.0), 1.00; gate-1 0.000 (0.0), 0.00; gate-best 0.000 (0.0), 0.00
+test 25 b2 cyc: 48 questions; loss mean (max), UAVs bought beyond K_N on average: K_N 0.518 (13.8), 0.00; K_N + 1 0.000 (0.0), 1.00; gate-1 0.167 (13.8), 0.21; gate-best 0.167 (13.8), 0.21
+test 25 b2 cluster_patrol: 48 questions; loss mean (max), UAVs bought beyond K_N on average: K_N 0.391 (16.4), 0.00; K_N + 1 0.376 (16.4), 1.00; gate-1 0.391 (16.4), 0.00; gate-best 0.015 (2.3), 0.21
+tests 19-25: 1472 questions; loss mean (max), UAVs bought beyond K_N on average: K_N 0.151 (25.9), 0.00; K_N + 1 0.014 (16.4), 1.00; gate-1 0.043 (17.0), 0.09; gate-best 0.031 (17.0), 0.10
+tests 19-24: last UAV of K_N worth 12.05, one more 0.135 (max 25.9); a larger fleet is best in 2.7% of the pairs, a smaller one in 12.1%
+   best larger fleet 0-5% worse in the nominal channel: 102 questions, 612 pairs; a larger fleet wanted in 136 (22.2%); loss of K_N 1.193 (max 25.9)
+   best larger fleet 5-20% worse in the nominal channel: 250 questions, 1500 pairs; a larger fleet wanted in 48 (3.2%); loss of K_N 0.141 (max 17.0)
+   best larger fleet 20-% worse in the nominal channel: 800 questions, 4800 pairs; a larger fleet wanted in 0 (0.0%); loss of K_N 0.000 (max 0.0)
+test 25: last UAV of K_N worth 10.74, one more 0.146 (max 15.0); a larger fleet is best in 4.0% of the pairs, a smaller one in 7.7%
+   best larger fleet 0-5% worse in the nominal channel: 30 questions, 180 pairs; a larger fleet wanted in 70 (38.9%); loss of K_N 1.862 (max 16.4)
+   best larger fleet 5-20% worse in the nominal channel: 103 questions, 618 pairs; a larger fleet wanted in 6 (1.0%); loss of K_N 0.085 (max 13.8)
+   best larger fleet 20-% worse in the nominal channel: 187 questions, 1122 pairs; a larger fleet wanted in 0 (0.0%); loss of K_N 0.000 (max 0.0)
+tests 19-25: last UAV of K_N worth 11.77, one more 0.137 (max 25.9); a larger fleet is best in 2.9% of the pairs, a smaller one in 11.2%
+   best larger fleet 0-5% worse in the nominal channel: 132 questions, 792 pairs; a larger fleet wanted in 206 (26.0%); loss of K_N 1.345 (max 25.9)
+   best larger fleet 5-20% worse in the nominal channel: 353 questions, 2118 pairs; a larger fleet wanted in 54 (2.5%); loss of K_N 0.125 (max 17.0)
+   best larger fleet 20-% worse in the nominal channel: 987 questions, 5922 pairs; a larger fleet wanted in 0 (0.0%); loss of K_N 0.000 (max 0.0)
+m_best < 5 in 132 questions; the best larger fleet is K_N + {1: 124, 2: 8}

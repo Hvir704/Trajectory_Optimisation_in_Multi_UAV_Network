@@ -1,0 +1,57 @@
+part a1 cyc             P1 PASS mean loss 0.09 <= 0.30 (max 4.4); without it 0.05  agrees
+part a1 cyc             P2 PASS mean loss 0.09 <= 0.30 agrees
+part a1 cyc             P3 PASS is worth 0.049 on average agrees
+part a1 cyc             P4 PASS (30 questions) it is worth 0.000 <= agrees
+part a1 cyc             P5 PASS is worth 9.18 on average agrees
+part a1 cyc             P6 PASS : 0.21 <= 1.0 (by rho 0.09/0.20/0.33/0.21) agrees
+part a1 cyc             P7 PASS for K_rho 0.21: at most that of K_A 0.88 + 0.10, and below that of K_A + 1 5.29 agrees
+part a1 cluster_patrol  P1 PASS mean loss 0.00 <= 0.30 (max 0.0); without it 0.00  agrees
+part a1 cluster_patrol  P2 PASS mean loss 0.00 <= 0.30 agrees
+part a1 cluster_patrol  P3 PASS is worth 0.000 on average agrees
+part a1 cluster_patrol  P4 PASS (17 questions) it is worth 0.000 <= agrees
+part a1 cluster_patrol  P5 PASS is worth 13.14 on average agrees
+part a1 cluster_patrol  P6 PASS : 0.04 <= 1.0 (by rho 0.12/0.00/0.00/0.05) agrees
+part a1 cluster_patrol  P7 PASS for K_rho 0.04: at most that of K_A 0.33 + 0.10, and below that of K_A + 1 4.70 agrees
+part a2 cyc             P1 PASS mean loss 0.06 <= 0.30 (max 4.6); without it 0.62  agrees
+part a2 cyc             P2 PASS mean loss 0.06 <= 0.30 agrees
+part a2 cyc             P3 PASS is worth 0.562 on average agrees
+part a2 cyc             P4 PASS (14 questions) it is worth 0.000 <= agrees
+part a2 cyc             P5 PASS is worth 9.13 on average agrees
+part a2 cyc             P6 PASS : 0.24 <= 1.0 (by rho 0.14/0.41/0.25/0.18) agrees
+part a2 cyc             P7 PASS for K_rho 0.24: at most that of K_A 1.65 + 0.10, and below that of K_A + 1 5.46 agrees
+part a2 cluster_patrol  P1 PASS mean loss 0.00 <= 0.30 (max 0.0); without it 0.00  agrees
+part a2 cluster_patrol  P2 PASS mean loss 0.00 <= 0.30 agrees
+part a2 cluster_patrol  P3 PASS is worth 0.000 on average agrees
+part a2 cluster_patrol  P4 PASS (21 questions) it is worth 0.000 <= agrees
+part a2 cluster_patrol  P5 PASS is worth 19.70 on average agrees
+part a2 cluster_patrol  P6 PASS : 0.12 <= 1.0 (by rho 0.00/0.00/0.16/0.30) agrees
+part a2 cluster_patrol  P7 PASS for K_rho 0.12: at most that of K_A 0.60 + 0.10, and below that of K_A + 1 4.98 agrees
+part b1 cyc             P1 PASS mean loss 0.02 <= 0.30 (max 1.9); without it 0.02  agrees
+part b1 cyc             P2 PASS mean loss 0.02 <= 0.30 agrees
+part b1 cyc             P3 PASS is worth 0.000 on average agrees
+part b1 cyc             P4 PASS (26 questions) it is worth 0.000 <= agrees
+part b1 cyc             P5 PASS is worth 9.78 on average agrees
+part b1 cyc             P6 PASS : 0.62 <= 1.0 (by rho 0.02/0.20/0.55/1.70) agrees
+part b1 cyc             P7 PASS for K_rho 0.62: at most that of K_A 0.58 + 0.10, and below that of K_A + 1 4.96 agrees
+part b1 cluster_patrol  P1 PASS mean loss 0.05 <= 0.30 (max 2.3); without it 0.05  agrees
+part b1 cluster_patrol  P2 PASS mean loss 0.05 <= 0.30 agrees
+part b1 cluster_patrol  P3 PASS is worth 0.000 on average agrees
+part b1 cluster_patrol  P4 PASS (32 questions) it is worth 0.000 <= agrees
+part b1 cluster_patrol  P5 PASS is worth 9.42 on average agrees
+part b1 cluster_patrol  P6 PASS : 0.27 <= 1.0 (by rho 0.05/0.08/0.28/0.66) agrees
+part b1 cluster_patrol  P7 PASS for K_rho 0.27: at most that of K_A 0.86 + 0.10, and below that of K_A + 1 5.24 agrees
+part b2 cyc             P1 PASS mean loss 0.08 <= 0.30 (max 4.4); without it 0.52  agrees
+part b2 cyc             P2 PASS mean loss 0.24 <= 0.30 agrees
+part b2 cyc             P3 PASS is worth 0.486 on average agrees
+part b2 cyc             P4 PASS (26 questions) it is worth 0.000 <= agrees
+part b2 cyc             P5 PASS is worth 7.65 on average agrees
+part b2 cyc             P6 PASS : 0.29 <= 1.0 (by rho 0.22/0.38/0.29/0.28) agrees
+part b2 cyc             P7 PASS for K_rho 0.29: at most that of K_A 1.16 + 0.10, and below that of K_A + 1 5.10 agrees
+part b2 cluster_patrol  P1 FAIL mean loss 0.38 <= 0.30 (max 16.4); without it 0.39  agrees
+part b2 cluster_patrol  P2 FAIL mean loss 0.39 <= 0.30 agrees
+part b2 cluster_patrol  P3 PASS is worth 0.015 on average agrees
+part b2 cluster_patrol  P4 PASS (22 questions) it is worth 0.000 <= agrees
+part b2 cluster_patrol  P5 PASS is worth 9.69 on average agrees
+part b2 cluster_patrol  P6 PASS : 0.30 <= 1.0 (by rho 0.45/0.33/0.34/0.08) agrees
+part b2 cluster_patrol  P7 PASS for K_rho 0.30: at most that of K_A 3.15 + 0.10, and below that of K_A + 1 7.51 agrees
+56/56 verdicts and values agree with the registered scorer

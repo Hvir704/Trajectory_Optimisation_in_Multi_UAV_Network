@@ -1100,3 +1100,18 @@ margin is below 5. For K = 4 one UAV is 25% more fleet, so the owner would have 
 against a rare large loss (max 25.9), not a saving on average.
 Pricing the nominal age (K_rho) is the useful rule for higher prices: mean excess cost 0.14-0.62 for rho 0.1-10 against 0.13-2.76 for K_N and 0.10-12.6 for K_N + 1.
 Limits: channels weighted equally; hardware life, crew and charging not modelled; if each UAV brought its own batteries the question would be a different one (inventory grows with K).
+
+## 10av. Test 25 (registered c1c3ca2, 24 Dec 2026; HELDOUT25_PRICE.md; paper layout 1.5 / 2.17 MJ, seeds 266-269; Chicago 3.46 / 5.00 MJ, seeds 270, 271; 31388
+## simulations): 54/56. One additional UAV on the other layouts, and its value
+Raw runs committed before scoring; no job missing or duplicated; manifest unchanged; recompute verify_heldout25.txt.
+P1 (K_A + 1, number flown and split on site; 100 ln, bar 0.30): a1 0.09 / 0.00, a2 0.06 / 0.00, b1 0.02 / 0.05, b2 0.08 (C4) and FAILED cluster patrol 0.38 (max 16.4). P2 (bought only
+where ITS margin < 5): same, FAILED there with 0.39. P3 the additional UAV is worth 0.00-0.56 (bar 1.0). P4 0.000 where its margin is >= 20. P5 the last UAV of K_A 7.65-19.70 (bar 5).
+P6 K_rho 0.04-0.62 (bar 1.0). P7 K_rho below K_A in 7 of 8 (b1 C4 0.62 against 0.58, inside the 0.10 tolerance), K_A + 1 4.70-7.51.
+CAUSE of the two failures: the rule, not the search. In all 20 losses above 0.04 K_A = 4 and the channel's best fleet is 6. The nominal age of cluster patrol has two minima there: K = 6 is 0.3-2.5
+worse than K = 4, K = 5 about 20 worse (g_a >= 1e8, 200 kHz, g_b 1e8 or 1e10). A rule that looks one UAV ahead cannot see it. cor:upper has the max over ALL larger fleets, so the
+right quantity is the margin of the best larger fleet; the registered simplification to K_A + 1 was mine and was wrong. (My first reading, a miss of the ten-point screen, was also
+wrong: the loss on the grid is the same, 0.376.)
+CORRECTED RULE (post hoc, check_gate_best): if the best larger fleet is < 5 worse in the nominal channel, buy up to it. Grid loss 0.015 in that cell; tests 19-25 (1472 questions) 0.031
+against 0.151 for K_N, 0.014 for K_N + 1 and 0.043 for the registered gate, with 0.10 UAVs bought per design instead of 1.00. The best larger fleet is K_N + 1 in 124 and K_N + 2 in 8 of the
+132 questions with a margin below 5. Not tested on new seeds. Worst case left 17.0.
+Tests 19-25: larger fleet wanted in 26.0 / 2.5 / 0.0% of 792 / 2118 / 5922 pairs (best larger fleet < 5, 5-20, >= 20 worse in the nominal channel). Last UAV of K_N worth 11.77, one more 0.137.
