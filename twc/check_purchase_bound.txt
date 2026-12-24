@@ -1,0 +1,7 @@
+Numerical check of the purchase-cost propositions (DELIVERY_THEORY 10au; paper prop:buy), on random ages and on the seen grids of tests 19-24.
+random ages: 200000 cases, smallest slack of (b) -8.88e-16, violations of (a), (c) 0; excess cost positive in 65731
+tests 19-24, 1152 questions, rho  0.5: excess cost mean 0.14 max 7.3; bound mean 0.75 max 18.5; smallest slack 0.00e+00; violations 0; bound zero in 62%
+tests 19-24, 1152 questions, rho  1.0: excess cost mean 0.14 max 6.8; bound mean 0.79 max 19.0; smallest slack 0.00e+00; violations 0; bound zero in 61%
+tests 19-24, 1152 questions, rho  2.0: excess cost mean 0.16 max 5.8; bound mean 0.80 max 20.0; smallest slack -4.30e-14; violations 0; bound zero in 60%
+tests 19-24, 1152 questions, rho  5.0: excess cost mean 0.39 max 12.4; bound mean 1.00 max 20.5; smallest slack -1.07e-13; violations 0; bound zero in 56%
+tests 19-24, 1152 questions, rho 10.0: excess cost mean 0.62 max 17.4; bound mean 1.11 max 17.4; smallest slack -1.41e-13; violations 0; bound zero in 55%
