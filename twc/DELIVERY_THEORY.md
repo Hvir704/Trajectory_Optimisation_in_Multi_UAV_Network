@@ -1080,3 +1080,23 @@ Where the limit binds (posthoc_t24): u2 cluster patrol with K_A three below K_re
 Advance test (check_upward_margin). Nominal margin of the best larger fleet; larger fleet wanted in: below 5% 22% of 612 pairs, 5-20% 3.2% of 1500, from 20% 0 of 4800 (tests 19-24).
   A 5% threshold read off test 24 alone (0 of 1494) did NOT hold on tests 19-23 (48 of 4806). Recommendation: one spare unless the margin is large.
 Not tested: the spare rule on other layouts with registered verdicts (seen data only: 0.001% mean on the grid, tests 19-23); its cost; inventories that cannot be pooled.
+
+## 10au. What a purchased UAV is worth (24 Dec 2026; check_spare_value, check_purchase_bound; test 25 registers it, c1c3ca2)
+Setting: the energy inventory is fixed, so a UAV more brings no energy; only purchase is priced. Price rho = relative age increase (in ln) that the owner accepts to save one
+UAV. Limit Kb: any K <= Kb may fly on site. v_w(Kb) = ln[min_{K<=Kb} V_w / min V_w]; purchase cost C(Kb) = rho Kb + E_w v_w(Kb).
+(1) The UAV that raises the limit from Kb-1 to Kb is worth s_w = [min_{K<Kb} ln V_w(K) - ln V_w(Kb)]^+, zero unless a best fleet of channel w is >= Kb.
+(2) K_rho = argmin ln V_N(K) + rho K, m_rho its margins (>= 0). Then C(K_rho) - min C <= E_w max_K [d(K_rho) - d(K) - m_rho(K)]^+.
+    Proof. Let K' minimise C. If K' > K_rho: C(K_rho) - C(K') = -rho (K' - K_rho) + E[v(K_rho) - v(K')]. In a channel where v differs, K* in (K_rho, K'] attains min_{K<=K'} and
+    v(K_rho) - v(K') <= ln V_w(K_rho) - ln V_w(K*) = d(K_rho) - d(K*) - m_rho(K*) + rho (K* - K_rho), and rho (K* - K_rho) <= rho (K' - K_rho). If K' < K_rho:
+    C(K_rho) - C(K') = rho (K_rho - K') - E[v(K') - v(K_rho)]; with K1 the best fleet <= K' in w, v(K') - v(K_rho) >= ln V_w(K1) - ln V_w(K_rho)
+    = d(K1) - d(K_rho) + m_rho(K1) + rho (K_rho - K1) >= d(K1) - d(K_rho) + m_rho(K1) + rho (K_rho - K'). Both cases give the bound. QED
+(3) One UAV more than K_rho is worth its price only if rho < E_w [d(K_rho) - d(K_rho + 1) - ln(V_N(K_rho + 1)/V_N(K_rho))]^+ (from (1), dropping the other fleets).
+Checked: 200000 random cases, slack >= 0 to rounding; 1152 seen questions at five prices, no violation; the bound is 0 in 55-62% of them and loose elsewhere (mean 0.75-1.11
+against 0.14-0.62).
+Seen data (tests 19-24, 6912 pairs, 100 ln): second-last UAV of K_N worth 34.1, last 12.05, one more 0.13 (positive in 2.6% of the pairs; 5.1 there; max 25.9), two more 0.00.
+By nominal margin of the larger fleets: below 5: 1.17 (102 questions); 5-20: 0.14 (250); from 20: 0.000 (800).
+CONSEQUENCE: draft 33's advice "buy one UAV more unless the margin is large" is wrong for an owner who pays for it at more than about 0.1 (100 ln age per UAV) on average, 1.2 where the
+margin is below 5. For K = 4 one UAV is 25% more fleet, so the owner would have to value 1% of age at about 20% of the fleet's price even in the second case. It is insurance
+against a rare large loss (max 25.9), not a saving on average.
+Pricing the nominal age (K_rho) is the useful rule for higher prices: mean excess cost 0.14-0.62 for rho 0.1-10 against 0.13-2.76 for K_N and 0.10-12.6 for K_N + 1.
+Limits: channels weighted equally; hardware life, crew and charging not modelled; if each UAV brought its own batteries the question would be a different one (inventory grows with K).
