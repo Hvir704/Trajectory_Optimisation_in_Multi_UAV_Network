@@ -1122,3 +1122,19 @@ model rank 11-14.
 Yes, for the problem as posed (two scalars). With the C loops, C4, one core: 100 sensors 70 points 0.4 min; 200: 150, 2.6 min; 400: 310, 21 min; 800: 630, 181 min (plain Python 2.4 min to 9.3 h).
 The screened search takes 0.1 / 0.5 / 3.1 / 23 min: 3.5 to 8 times less, and the factor stays below 10 because the search still needs one collection run per fleet size and the grid has ten splits.
 Grid points are independent, so they also run in parallel. The paper must not claim that the model is needed for computational reasons.
+
+## 10ax. Which extension makes the design problem too large for a grid AND has something to gain? (25 Dec 2026; all exploratory, seen seeds and layouts, nothing registered)
+New coupled probe simulator dyn/coupled.c (collection and delivery together, 2 s step, fixed cyclic tours per k-means territory, about 5 ms a run); against cluster patrol of the main simulator on 12 cases its
+collection age is within about 1-13%, its GS-side age similar. It is a probe, not a replacement.
+(1) SPLIT THAT CHANGES WHILE FLYING. Genie (whole band for both links, main simulator, seeds 252, 253): headroom median 3.6%, mean 4.4%, up to 20%; 200 kHz with g_b 1e7-1e10 mostly 5-19%, 1 MHz mostly 0-9%
+(check_dynamic_headroom). Probe, 384 settings (check_dynamic_policies): against the best fixed split, idle rule (an idle link's band goes to the other link; fixed split when both are active) -5.0 on average (-9.8 at
+100 kHz, -0.8 at 1 MHz), genie -9.1. NEGATIVE: the price rule from our own formulas (value of a second of hover J_k(1+b')/f_k, of a queued chunk w x gap) -2.9 untuned, -4.1 with its weight tuned; it is better
+than the idle rule in only 12% of the settings and worst at low g_b, where chunks that will not finish before landing are worth nothing and the rule ignores it. The idle rule has two numbers (split, fleet), so
+a changing split does NOT make the grid infeasible. (The idle rule was tuned on the runs it is scored on; part of its lead is selection.)
+(2) SEVERAL GROUND STATIONS sharing one band and one energy inventory: shares u_g, w_g, split beta_g, fleet K_g: 4G - 2 decisions. 12 settings (3 layouts, G = 3, 4, 200 kHz / 1 MHz, g_a = g_b = 1e8), shares in twelfths;
+choices on two replicates, scores on two others (check_multicell_headroom). Against load-proportional shares: optimum of the full table -8.6 on average, down to -28.6; the better of equal and load-proportional -3.6.
+Formulas alone (check_multicell_model): correlation with the simulated ln J over the shares 0.92-0.99, but the design they pick is WORSE than load-proportional, +4.8. Formulas + simulation (check_multicell_budget):
+dynamic programming on the model, simulate the proposed cell designs, correct, repeat with optimism: -1.1 / -4.7 / -6.7 / -6.7 after 12 / 24 / 48 / 96 runs; local search without a model +26.5 / +14.5 / +0.2 / -4.1; same loop with a flat
+model +92 / +34 / +21 / +14. The table takes 7290-9720 runs.
+CAUTION: with orthogonal bands the cells are independent given their shares, so the full table grows only linearly with G and is hours, not years; the local search starts from a poor split and fleet
+(0.65, 2); one or two layouts drive the largest gains; shares in twelfths make load-proportional rounding matter; cluster patrol only; the loop's allowance (1% steps) was chosen here.
