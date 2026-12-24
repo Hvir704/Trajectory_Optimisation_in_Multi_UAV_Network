@@ -1,0 +1,69 @@
+== TWC held-out test 25, part a1 (seeds [266, 267]; ('paper', 100, 1500000.0)); 64 design questions, six faded channels; ages in 100 ln
+   P1 PASS  cyc             one additional UAV, K <= K_A + 1: mean loss 0.09 <= 0.30 (max 4.4); without it 0.05 (max 4.7)
+   P2 PASS  cyc             bought only where its nominal margin is below 5: mean loss 0.09 <= 0.30 (max 4.4); bought in 6% of the questions
+   P3 PASS  cyc             the additional UAV is worth 0.049 on average <= 1.0 (max 4.7; wanted in 1.0% of the pairs)
+   P4 PASS  cyc             where its nominal margin is at least 20 (30 questions) it is worth 0.000 <= 0.05
+   P5 PASS  cyc             the last UAV of K_A is worth 9.18 on average >= 5.0
+   P6 PASS  cyc             priced purchase K_rho: mean excess cost over the best purchase in hindsight, averaged over rho = 0.5/2/5/10: 0.21 <= 1.0 (by rho 0.09/0.20/0.33/0.21)
+   P7 PASS  cyc             the same average for K_rho 0.21: at most that of K_A 0.88 + 0.10, and below that of K_A + 1 5.29
+      reported: K_A {4: 2, 5: 30}; mean K bought at each rho 5.00/4.91/4.72/4.22 (K_A 4.94); margin of the additional UAV median 82.5, below 5 in 6%; excess cost of K_A 0.02/0.06/0.43/3.02, of K_A + 1 0.56/2.10/5.46/13.06
+   P1 PASS  cluster_patrol  one additional UAV, K <= K_A + 1: mean loss 0.00 <= 0.30 (max 0.0); without it 0.00 (max 0.1)
+   P2 PASS  cluster_patrol  bought only where its nominal margin is below 5: mean loss 0.00 <= 0.30 (max 0.0); bought in 25% of the questions
+   P3 PASS  cluster_patrol  the additional UAV is worth 0.000 on average <= 1.0 (max 0.1; wanted in 0.5% of the pairs)
+   P4 PASS  cluster_patrol  where its nominal margin is at least 20 (17 questions) it is worth 0.000 <= 0.05
+   P5 PASS  cluster_patrol  the last UAV of K_A is worth 13.14 on average >= 5.0
+   P6 PASS  cluster_patrol  priced purchase K_rho: mean excess cost over the best purchase in hindsight, averaged over rho = 0.5/2/5/10: 0.04 <= 1.0 (by rho 0.12/0.00/0.00/0.05)
+   P7 PASS  cluster_patrol  the same average for K_rho 0.04: at most that of K_A 0.33 + 0.10, and below that of K_A + 1 4.70
+      reported: K_A {4: 15, 5: 17}; mean K bought at each rho 4.75/4.50/4.47/4.31 (K_A 4.53); margin of the additional UAV median 56.8, below 5 in 25%; excess cost of K_A 0.01/0.06/0.16/1.07, of K_A + 1 0.51/2.06/5.15/11.07
+== TWC held-out test 25, part a2 (seeds [268, 269]; ('paper', 100, 2170000.0)); 64 design questions, six faded channels; ages in 100 ln
+   P1 PASS  cyc             one additional UAV, K <= K_A + 1: mean loss 0.06 <= 0.30 (max 4.6); without it 0.62 (max 15.0)
+   P2 PASS  cyc             bought only where its nominal margin is below 5: mean loss 0.06 <= 0.30 (max 4.6); bought in 19% of the questions
+   P3 PASS  cyc             the additional UAV is worth 0.562 on average <= 1.0 (max 15.0; wanted in 7.8% of the pairs)
+   P4 PASS  cyc             where its nominal margin is at least 20 (14 questions) it is worth 0.000 <= 0.05
+   P5 PASS  cyc             the last UAV of K_A is worth 9.13 on average >= 5.0
+   P6 PASS  cyc             priced purchase K_rho: mean excess cost over the best purchase in hindsight, averaged over rho = 0.5/2/5/10: 0.24 <= 1.0 (by rho 0.14/0.41/0.25/0.18)
+   P7 PASS  cyc             the same average for K_rho 0.24: at most that of K_A 1.65 + 0.10, and below that of K_A + 1 5.46
+      reported: K_A {5: 4, 6: 23, 7: 5}; mean K bought at each rho 6.22/5.75/5.75/5.38 (K_A 6.03); margin of the additional UAV median 18.4, below 5 in 19%; excess cost of K_A 0.61/0.61/1.29/4.09, of K_A + 1 0.55/2.04/5.73/13.53
+   P1 PASS  cluster_patrol  one additional UAV, K <= K_A + 1: mean loss 0.00 <= 0.30 (max 0.0); without it 0.00 (max 0.0)
+   P2 PASS  cluster_patrol  bought only where its nominal margin is below 5: mean loss 0.00 <= 0.30 (max 0.0); bought in 0% of the questions
+   P3 PASS  cluster_patrol  the additional UAV is worth 0.000 on average <= 1.0 (max 0.0; wanted in 0.0% of the pairs)
+   P4 PASS  cluster_patrol  where its nominal margin is at least 20 (21 questions) it is worth 0.000 <= 0.05
+   P5 PASS  cluster_patrol  the last UAV of K_A is worth 19.70 on average >= 5.0
+   P6 PASS  cluster_patrol  priced purchase K_rho: mean excess cost over the best purchase in hindsight, averaged over rho = 0.5/2/5/10: 0.12 <= 1.0 (by rho 0.00/0.00/0.16/0.30)
+   P7 PASS  cluster_patrol  the same average for K_rho 0.12: at most that of K_A 0.60 + 0.10, and below that of K_A + 1 4.98
+      reported: K_A {6: 32}; mean K bought at each rho 6.00/6.00/6.00/5.25 (K_A 6.00); margin of the additional UAV median 22.9, below 5 in 0%; excess cost of K_A 0.00/0.00/0.16/2.25, of K_A + 1 0.50/2.00/5.16/12.25
+== TWC held-out test 25, part b1 (seeds [270]; ('real:chicago_aot', 93, 3460000.0)); 96 design questions, six faded channels; ages in 100 ln
+   P1 PASS  cyc             one additional UAV, K <= K_A + 1: mean loss 0.02 <= 0.30 (max 1.9); without it 0.02 (max 1.9)
+   P2 PASS  cyc             bought only where its nominal margin is below 5: mean loss 0.02 <= 0.30 (max 1.9); bought in 0% of the questions
+   P3 PASS  cyc             the additional UAV is worth 0.000 on average <= 1.0 (max 0.0; wanted in 0.0% of the pairs)
+   P4 PASS  cyc             where its nominal margin is at least 20 (26 questions) it is worth 0.000 <= 0.05
+   P5 PASS  cyc             the last UAV of K_A is worth 9.78 on average >= 5.0
+   P6 PASS  cyc             priced purchase K_rho: mean excess cost over the best purchase in hindsight, averaged over rho = 0.5/2/5/10: 0.62 <= 1.0 (by rho 0.02/0.20/0.55/1.70)
+   P7 PASS  cyc             the same average for K_rho 0.62: at most that of K_A 0.58 + 0.10, and below that of K_A + 1 4.96
+      reported: K_A {4: 48}; mean K bought at each rho 4.00/3.96/3.88/3.71 (K_A 4.00); margin of the additional UAV median 22.8, below 5 in 0%; excess cost of K_A 0.02/0.02/0.29/2.00, of K_A + 1 0.52/2.02/5.29/12.00
+   P1 PASS  cluster_patrol  one additional UAV, K <= K_A + 1: mean loss 0.05 <= 0.30 (max 2.3); without it 0.05 (max 2.3)
+   P2 PASS  cluster_patrol  bought only where its nominal margin is below 5: mean loss 0.05 <= 0.30 (max 2.3); bought in 0% of the questions
+   P3 PASS  cluster_patrol  the additional UAV is worth 0.000 on average <= 1.0 (max 0.0; wanted in 0.0% of the pairs)
+   P4 PASS  cluster_patrol  where its nominal margin is at least 20 (32 questions) it is worth 0.000 <= 0.05
+   P5 PASS  cluster_patrol  the last UAV of K_A is worth 9.42 on average >= 5.0
+   P6 PASS  cluster_patrol  priced purchase K_rho: mean excess cost over the best purchase in hindsight, averaged over rho = 0.5/2/5/10: 0.27 <= 1.0 (by rho 0.05/0.08/0.28/0.66)
+   P7 PASS  cluster_patrol  the same average for K_rho 0.27: at most that of K_A 0.86 + 0.10, and below that of K_A + 1 5.24
+      reported: K_A {4: 48}; mean K bought at each rho 4.00/3.96/3.79/3.67 (K_A 4.00); margin of the additional UAV median 25.6, below 5 in 0%; excess cost of K_A 0.05/0.11/0.67/2.63, of K_A + 1 0.55/2.11/5.67/12.63
+== TWC held-out test 25, part b2 (seeds [271]; ('real:chicago_aot', 93, 5000000.0)); 96 design questions, six faded channels; ages in 100 ln
+   P1 PASS  cyc             one additional UAV, K <= K_A + 1: mean loss 0.08 <= 0.30 (max 4.4); without it 0.52 (max 13.8)
+   P2 PASS  cyc             bought only where its nominal margin is below 5: mean loss 0.24 <= 0.30 (max 13.8); bought in 17% of the questions
+   P3 PASS  cyc             the additional UAV is worth 0.486 on average <= 1.0 (max 13.8; wanted in 10.1% of the pairs)
+   P4 PASS  cyc             where its nominal margin is at least 20 (26 questions) it is worth 0.000 <= 0.05
+   P5 PASS  cyc             the last UAV of K_A is worth 7.65 on average >= 5.0
+   P6 PASS  cyc             priced purchase K_rho: mean excess cost over the best purchase in hindsight, averaged over rho = 0.5/2/5/10: 0.29 <= 1.0 (by rho 0.22/0.38/0.29/0.28)
+   P7 PASS  cyc             the same average for K_rho 0.29: at most that of K_A 1.16 + 0.10, and below that of K_A + 1 5.10
+      reported: K_A {5: 10, 6: 38}; mean K bought at each rho 5.96/5.67/5.54/5.25 (K_A 5.79); margin of the additional UAV median 22.7, below 5 in 17%; excess cost of K_A 0.41/0.30/0.71/3.23, of K_A + 1 0.47/1.86/5.26/12.79
+   P1 FAIL  cluster_patrol  one additional UAV, K <= K_A + 1: mean loss 0.38 <= 0.30 (max 16.4); without it 0.39 (max 16.4)
+   P2 FAIL  cluster_patrol  bought only where its nominal margin is below 5: mean loss 0.39 <= 0.30 (max 16.4); bought in 0% of the questions
+   P3 PASS  cluster_patrol  the additional UAV is worth 0.015 on average <= 1.0 (max 2.3; wanted in 7.6% of the pairs)
+   P4 PASS  cluster_patrol  where its nominal margin is at least 20 (22 questions) it is worth 0.000 <= 0.05
+   P5 PASS  cluster_patrol  the last UAV of K_A is worth 9.69 on average >= 5.0
+   P6 PASS  cluster_patrol  priced purchase K_rho: mean excess cost over the best purchase in hindsight, averaged over rho = 0.5/2/5/10: 0.30 <= 1.0 (by rho 0.45/0.33/0.34/0.08)
+   P7 PASS  cluster_patrol  the same average for K_rho 0.30: at most that of K_A 3.15 + 0.10, and below that of K_A + 1 7.51
+      reported: K_A {4: 5, 6: 43}; mean K bought at each rho 5.75/5.71/4.83/4.00 (K_A 5.79); margin of the additional UAV median 18.6, below 5 in 0%; excess cost of K_A 0.31/0.29/2.37/9.64, of K_A + 1 0.80/2.27/7.36/19.63
+verdicts: 54/56 pass
