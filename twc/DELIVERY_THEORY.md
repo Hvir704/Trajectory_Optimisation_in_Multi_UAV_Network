@@ -1115,3 +1115,5 @@ CORRECTED RULE (post hoc, check_gate_best): if the best larger fleet is < 5 wors
 against 0.151 for K_N, 0.014 for K_N + 1 and 0.043 for the registered gate, with 0.10 UAVs bought per design instead of 1.00. The best larger fleet is K_N + 1 in 124 and K_N + 2 in 8 of the
 132 questions with a margin below 5. Not tested on new seeds. Worst case left 17.0.
 Tests 19-25: larger fleet wanted in 26.0 / 2.5 / 0.0% of 792 / 2118 / 5922 pairs (best larger fleet < 5, 5-20, >= 20 worse in the nominal channel). Last UAV of K_N worth 11.77, one more 0.137.
+The search in test 25 without a fleet limit (posthoc_t25): 0.00-0.09 in all eight cells, 0.000 in the failed one; with 15 points instead of ten 0.00-0.005. Every large search loss had its optimum at
+model rank 11-14.
