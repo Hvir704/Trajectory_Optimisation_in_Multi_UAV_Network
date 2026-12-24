@@ -1117,3 +1117,8 @@ against 0.151 for K_N, 0.014 for K_N + 1 and 0.043 for the registered gate, with
 Tests 19-25: larger fleet wanted in 26.0 / 2.5 / 0.0% of 792 / 2118 / 5922 pairs (best larger fleet < 5, 5-20, >= 20 worse in the nominal channel). Last UAV of K_N worth 11.77, one more 0.137.
 The search in test 25 without a fleet limit (posthoc_t25): 0.00-0.09 in all eight cells, 0.000 in the failed one; with 15 points instead of ten 0.00-0.005. Every large search loss had its optimum at
 model rank 11-14.
+
+## 10aw. Is the full grid a sustainable alternative? (25 Dec 2026; check_grid_scaling, timing only, seed 1, rough: two timing jobs shared the two cores)
+Yes, for the problem as posed (two scalars). With the C loops, C4, one core: 100 sensors 70 points 0.4 min; 200: 150, 2.6 min; 400: 310, 21 min; 800: 630, 181 min (plain Python 2.4 min to 9.3 h).
+The screened search takes 0.1 / 0.5 / 3.1 / 23 min: 3.5 to 8 times less, and the factor stays below 10 because the search still needs one collection run per fleet size and the grid has ten splits.
+Grid points are independent, so they also run in parallel. The paper must not claim that the model is needed for computational reasons.

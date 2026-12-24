@@ -1,0 +1,9 @@
+How the cost of one design question grows with the number of sensors M (25 Dec 2026; timing only, used seed 1, nominal channel, one core). | C loops
+M  100 K   4 cyc                0.35 s per grid point; grid   70 points      0.4 min; screened  17 runs     0.1 min (model   1.1 s); ratio  3.5
+M  100 K   4 cluster_patrol     0.17 s per grid point; grid   70 points      0.2 min; screened  17 runs     0.1 min (model   1.1 s); ratio  3.0
+M  200 K   8 cyc                1.02 s per grid point; grid  150 points      2.6 min; screened  25 runs     0.5 min (model   3.1 s); ratio  5.4
+M  200 K   8 cluster_patrol     0.57 s per grid point; grid  150 points      1.4 min; screened  25 runs     0.3 min (model   3.1 s); ratio  4.9
+M  400 K  16 cyc                4.14 s per grid point; grid  310 points     21.4 min; screened  41 runs     3.1 min (model  13.5 s); ratio  7.0
+M  400 K  16 cluster_patrol     2.76 s per grid point; grid  310 points     14.3 min; screened  41 runs     2.1 min (model  13.5 s); ratio  6.8
+M  800 K  32 cyc               17.22 s per grid point; grid  630 points    180.8 min; screened  73 runs    22.7 min (model 102.1 s); ratio  8.0
+M  800 K  32 cluster_patrol    10.62 s per grid point; grid  630 points    111.5 min; screened  73 runs    14.6 min (model 102.1 s); ratio  7.6
