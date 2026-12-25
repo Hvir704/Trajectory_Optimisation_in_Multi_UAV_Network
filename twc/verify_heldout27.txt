@@ -1,0 +1,2 @@
+32 settings; 352 network designs, largest relative difference 2.2e-16; 32 event-simulator rows, largest 0.0e+00; service flags that differ 0
+verdicts pass pass pass pass pass pass pass pass pass pass pass pass pass -> 13 of 13

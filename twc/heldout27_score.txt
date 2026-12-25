@@ -1,0 +1,29 @@
+32 settings
+  V1 mid 40 - grey 40                                       -7.49 (<= -3) pass
+  V2 mid 40 - grey 80                                       -4.30 (<= 0) pass
+  V3 light 10 - grey 40                                     -5.22 (<= 0) pass
+  V4 noT 40 - mid 40                                        +5.79 (>= 3) pass
+  V5 noQ 40 - mid 40                                        +8.45 (>= 3) pass
+  V6 noI 40 - mid 40                                        +7.13 (>= 3) pass
+  V7 noP 40 - mid 40                                       +11.19 (>= 3) pass
+  V8 cluster_patrol: mid 40 - reference                    -14.84 (<= -5) pass
+  V9 cluster_patrol: share worse by more than 1             +0.09 (<= 0.25) pass
+  V10 cluster_patrol: settings with unserved sensors        +0.00 (<= 0) pass
+  V11 cyc: mid 40 - reference                              -12.50 (<= -5) pass
+  V12 cyc: share worse by more than 1                       +0.09 (<= 0.25) pass
+  V13 cyc: settings with unserved sensors                   +0.00 (<= 0) pass
+verdicts: 13 of 13
+No verdict, against the better of C and C2 of the same simulator: mean, median, parts a b c d, worse by more than 1, settings with every sensor served, seconds
+  network        light 10   -12.8  -10.9 |  -10.3  -22.2  -16.1   -5.7 | 3 | 32 | 0.7
+  network        mid 40     -15.1  -13.0 |  -13.7  -22.9  -17.9   -8.1 | 1 | 32 | 8.1
+  network        noT 40      -9.3   -5.9 |   -7.1  -16.9  -11.4   -4.0 | 2 | 32 | 8.8
+  network        noQ 40      -6.7   -4.4 |   -5.3   -9.5   -6.8   -5.7 | 3 | 32 | 8.2
+  network        noI 40      -8.0   -7.4 |   -8.5   -7.4   -9.5   -7.0 | 2 | 29 | 8.5
+  network        noP 40      -3.9   -2.5 |   -1.9   -5.1   -7.3   -4.1 | 6 | 32 | 7.2
+  network        grey 40     -7.6   -4.7 |   -7.5  -11.2   -9.9   -3.0 | 2 | 29 | 11.9
+  network        grey 80    -10.8   -9.3 |  -10.8  -13.5  -12.7   -7.2 | 1 | 30 | 25.7
+  network        grey 160   -12.4   -9.2 |  -12.1  -15.4  -14.1   -9.0 | 1 | 30 | 60.1
+  cluster_patrol mid 40     -14.8  -13.5 |  -13.7  -20.5  -18.8   -8.8 | 3 | 32 | 11.6
+  cluster_patrol grey 160   -11.1   -8.7 |  -11.5  -11.7  -14.2   -8.4 | 2 | 30 | 11.7
+  cyc            mid 40     -12.5   -9.4 |  -11.7  -20.2  -15.6   -4.4 | 3 | 32 | 15.1
+  cyc            grey 160    -8.1   -5.2 |   -8.9  -10.3  -10.3   -3.5 | 6 | 30 | 15.3

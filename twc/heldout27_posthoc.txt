@@ -1,0 +1,15 @@
+Post hoc on test 27 (not registered)
+network: mid 40 against the reference at 200 kHz mean -23.3 median -21.7; 1 MHz -6.9 / -5.7
+cluster_patrol: mid 40 against the reference at 200 kHz mean -23.0 median -22.9; 1 MHz -6.7 / -4.6
+cyc: mid 40 against the reference at 200 kHz mean -20.0 median -18.8; 1 MHz -5.0 / -3.8
+grey40 - mid 40: mean +7.49, standard error 1.86, median +4.98, mid better in 24 of 32; 200 kHz +11.4, 1 MHz +3.6
+grey80 - mid 40: mean +4.30, standard error 1.64, median +2.79, mid better in 22 of 32; 200 kHz +6.0, 1 MHz +2.6
+grey160 - mid 40: mean +2.73, standard error 1.27, median +1.45, mid better in 19 of 32; 200 kHz +3.3, 1 MHz +2.1
+noT40 - mid 40: mean +5.79, standard error 1.08, median +4.63, mid better in 27 of 32; 200 kHz +9.0, 1 MHz +2.6
+noQ40 - mid 40: mean +8.45, standard error 1.86, median +3.23, mid better in 26 of 32; 200 kHz +16.2, 1 MHz +0.7
+noI40 - mid 40: mean +7.13, standard error 2.52, median +1.69, mid better in 22 of 32; 200 kHz +13.6, 1 MHz +0.6
+noP40 - mid 40: mean +11.19, standard error 2.29, median +5.34, mid better in 30 of 32; 200 kHz +19.7, 1 MHz +2.7
+cluster_patrol: grey 160 - mid 40 mean +3.72, standard error 1.32
+cyc: grey 160 - mid 40 mean +4.40, standard error 1.32
+C4 against cluster patrol at our designs: mean -13.4
+event simulator with cluster patrol against network.c at our designs: mean -2.1, sd 3.2

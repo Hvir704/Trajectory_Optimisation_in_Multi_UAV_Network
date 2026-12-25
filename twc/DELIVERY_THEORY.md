@@ -1173,3 +1173,28 @@ LIMITS. (1) The gain is small with a wide band. (2) Part d has old sensor positi
 model; the event-driven simulator, C4 and other planners are not tried. (4) Competitors are plain evolutionary search and tuned common splits; no surrogate-based optimiser yet, which a reviewer will ask for. (5) The simulator takes about 14 ms, so
 fewer runs matter in practice only where a run is expensive (event-driven simulation, real flights). (6) No optimality bound. (7) Bars were set after a replay that passed them.
 NEXT: Bayesian optimisation with per-station outputs as competitor; ablation (planner without the prices); transfer of designs to the event-driven simulator; test of the untested consequences of (A).
+
+## 10ba. Competitor, ablation, transfer: development on 28 seen settings (25 Dec 2026; check_log_ablation, _transfer_dev, _ours3; exploratory). 100 ln against the better of C and C2
+ABLATION, 40 runs: full method -14.3; without time-share prices -7.5; without the queue price -5.2; without interference in the recomputed rates -7.4; without all three -3.1; only the log of the best design (first version) -7.9.
+NEGATIVE: the average of the two nearest logs per station is no better than the nearest one (-14.3 against -14.4). What matters is that every station may use another log. The paper can describe the simpler form ("nearest log per station") only after a test
+of that form; tests 26 and 27 used two.
+BAYESIAN OPTIMISATION (bo_stations.py): one Gaussian process per station -8.2 / -12.1 / -14.0 at 40 / 80 / 160 runs; one for the sum -1.2 / -6.6 at 40 / 80. So the per-station version is the competitor to report.
+NEGATIVE: ours3 (Gaussian process on the error of the log-priced prediction) -14.3 / -15.8 at 40 / 80 runs; Bayesian optimisation started from our first ten runs, without the prediction, -14.5 / -16.4. The prediction adds nothing once statistics
+take over: its value lies in the first 10 to 40 runs. For budgets of 80 and more the better procedure is ours first, then Bayesian optimisation (not tested on new seeds).
+EVENT SIMULATOR (event_stations.py + dyn/evtnet.c): each station flies its own dyn_env.DynSim; unknown data rates 0.5-1.5 x the mean; separately written interference and delivery code. Ages with cluster patrol differ from dyn/network.c by -3.6 on average
+(sd 5.6) over 168 designs, with C4 by -16.4 (C4 collects better). Stored designs, not re-tuned: ours -12.3 (cluster patrol) and -13.0 (C4) against -14.3 in network.c; evolutionary search, 640 runs, -7.5 and -6.0 against -10.3, i.e. more of its gain is
+specific to the simulator it was tuned in.
+
+## 10bb. Test 27 (registered 5d5fa8f, 25 Dec 2026; HELDOUT27_COMPETITOR.md; seeds 286-293, 32 settings; raw runs 65d20b9 committed before scoring): 13/13
+Manifest unchanged; verify_heldout27: 352 network designs again (2e-16), 32 of 256 event-simulator rows again (identical).
+  mean / median, 100 ln      network.c         event simulator, cluster patrol    event simulator, C4
+  ours, 40 runs            -15.1 / -13.0            -14.8 / -13.5                    -12.5 / -9.4
+  ours, 10 runs            -12.8 / -10.9
+  Bayesian opt. 40 / 80 / 160   -7.6 / -10.8 / -12.4 (means)    160: -11.1            160: -8.1
+  without T / Q / I / all three  -9.3 / -6.7 / -8.0 / -3.9
+Differences to ours at 40 runs (standard error): Bayesian optimisation 40: 7.5 (1.9), 80: 4.3 (1.6), 160: 2.7 (1.3; medians 5.0, 2.8, 1.5). Ablations 5.8 (1.1), 8.5 (1.9), 7.1 (2.5), 11.2 (2.3). Settings share layouts and seeds (G, band), so
+these standard errors are too small if read as from 32 independent fields.
+Our designs served every sensor in 32 of 32 settings in all three simulations; Bayesian optimisation at 160 runs in 30.
+Narrow band carries the result: 200 kHz -23.3 / -23.0 / -20.0 (network / cluster patrol / C4), 1 MHz -6.9 / -6.7 / -5.0. At 1 MHz the queue price and the interference contribute only 0.7 and 0.6.
+LIMITS. Bayesian optimisation is our own implementation with one seed; a reviewer may ask for a published package. The reference designs were tuned in network.c, not in the event simulator, as were ours. Interference model (path loss, no fading, ground path
+extra loss 0.01) is common to both simulators. No optimality bound. Fleet and energy consequences of the prices still untested. Station places are given.
