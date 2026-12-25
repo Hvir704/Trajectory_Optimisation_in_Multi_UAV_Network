@@ -132,3 +132,36 @@ allocation in persistent monitoring; multi-fidelity simulation optimisation). RE
 METHOD IS NOT NEW: ranking designs by a cheap (often queueing) model and simulating few of them is established: MO2TOS / ordinal transformation (Xu, Zhang, Huang et al.; e.g. doi 10.1109/COASE.2016.7743467), multi-fidelity
 budget allocation (M/M/1 as the cheap model). The guided search must be presented as an application of it (new part at most: separable structure + dynamic programming) and compared with it. This also applies to
 Algorithm 2 of the current draft, which cites none of it: add the reference.
+
+## 25 Dec 2026 (second search, with OpenAlex, Consensus and SciSpace): the several-ground-stations problem again
+Searched: 9 OpenAlex searches (5 keyword, 4 meaning-based runs incl. retries; the free daily allowance ran out several times and was waited for), citation lists of Deng 2025, Zhan 2024, Gao 2023 (filtered), Roy 2025
+and the MO2TOS paper, 4 Consensus searches (220 results, overlapping), 13 SciSpace searches. Titles screened by hand; abstracts read for the candidates.
+Counts worth keeping (OpenAlex, title/abstract/keywords): UAV + age + any of {multi-cell, multiple base stations / ground stations / depots / data centers / sinks / gateways}: 4 works, all looked at. UAV + age + {fleet
+size, number of UAVs, minimum number} + {bandwidth, spectrum, energy}: 18 works. UAV + age + {backhaul, bandwidth/spectrum allocation or split}: 34 works.
+RESULT: still no paper that chooses band share, energy share, access-backhaul split and fleet size per ground station for age. The absence is from abstracts and titles, not from full texts.
+NEW, IMPORTANT FOR THE CURRENT DRAFT (not only for the new problem):
+- Roy, Mazumdar, Pamula, "A multi-depot provisioned UAV swarm trajectory optimization scheme ...", Ad Hoc Netw. 178:103974, 2025, doi 10.1016/j.adhoc.2025.103974. PREVIEW ONLY (tool account of the publisher page).
+  Particle swarm chooses the number of UAVs, their depots and the hover-point association; ant colony builds routes that lower average age; the abstract says data freshness is preserved at the UAV depots. No bandwidth
+  or channel model beyond a range threshold, no energy shared between depots, on the visible page. The count is described as something to REDUCE (cost against coverage), not as the minimiser of age.
+  -> Section II of draft 34 says that apart from Gao 2023 fleet size is a parameter, swept, or minimised for deadlines "rather than age". This paper is an exception and must be cited. The note of 13 Dec ("no prior work
+  chooses the fleet for GS-side age") is no longer safe as worded; safe wording: no paper found that chooses the fleet to minimise GS-side age when access and backhaul share a band. FULL TEXT NEEDED before submission.
+- Geng, Wei, Zhao, Shen, Joung, Sun, "Joint deployment and resource allocation for service provision in multi-UAV-assisted wireless networks", IEEE IoT-J 2024, doi 10.1109/JIOT.2024.3443125. ABSTRACT ONLY. One ground
+  BS, in-band wireless backhaul; chooses which UAVs to deploy (deployment cost), locations, association, radio resources; system cost or utility, not age. Closest to "fleet + in-band backhaul"; add to the
+  access/backhaul paragraph.
+- Huang, Cui, Zhang et al., IEEE Access 2020, doi 10.1109/ACCESS.2020.2986075. ABSTRACT ONLY. One UAV-BS, backhaul and access share the spectrum, bandwidths + power + trajectory, max-min rate. Same paragraph.
+- Xu, Zhang, Huang, Chen, Lee, Celik, "MO2TOS", Asia-Pac. J. Oper. Res. 33(3):1650017, 2016, doi 10.1142/S0217595916500172. ABSTRACT ONLY. The journal reference for "rank designs with a cheap model, simulate a few".
+  Cite with Algorithm 2.
+FOR THE NEW PROBLEM (if taken up):
+- Lee, Friderikos, IEEE IoT-J 2023, doi 10.1109/JIOT.2023.3233984. ABSTRACT ONLY. Flying base stations from several macro-BS depots, adjustable cell boundaries, total travel time.
+- Chiaraviglio et al., IEEE TMC 2021 (multi-area throughput and energy). Tool account: macro cells divide bandwidth over areas; ground sites with their own energy; fleet given; throughput revenue and energy cost.
+- Asghar, Sundaram, Smith, IEEE T-RO 41:236-252, 2025, doi 10.1109/TRO.2024.3502497. ABSTRACT ONLY. Minimum number of robots under revisit-latency limits with one recharging depot; also min-max weighted latency for a fixed
+  number. The robotics counterpart of our collection side.
+- Chen, Fang, Tian et al., IEEE TVT 2023, doi 10.1109/TVT.2022.3221452. ABSTRACT ONLY. Bandwidth division between devices for age (OFDM). Prior art for any "divide the band for age" rule: a sharing rule between stations must
+  be compared with this line of work.
+- Lei, Xu, Zhou et al., IEEE TMC 2026, doi 10.1109/TMC.2026.3765591 (= arXiv 2612.26360). ABSTRACT ONLY (full text blocked twice more by the fetch limit). Peak age; topology, spectrum, power, offloading, trajectories. The
+  abstract mentions no choice of the number of UAVs and no access/backhaul split.
+- Sabzehali et al., IEEE IoT-J 2022, doi 10.1109/JIOT.2022.3184323. ABSTRACT ONLY. Minimum number of UAVs with backhaul connectivity; coverage.
+- Badel, M.Sc./thesis, UiT 2026 (NVA). ABSTRACT. Sweeps fleet size for age; diminishing returns beyond 8-10 UAVs.
+CLEARED from the earlier to-read list (abstracts now read, none matches): Zhou/Wei/Leng ICCT 2024 (institutions cooperate, trajectories only); Hu et al. ICC 2020 (one aerial + one ground BS, bandwidth split, sensor
+energy, not age); Han, Electronics 2023 (several BSs send to one UAV relay, throughput); BigDIA 2026 (charging-aware task allocation); Betti Sorbelli 2025 (minimum number of tours, no age).
+STILL UNREAD IN FULL AND NEEDED: Roy 2025, Deng 2025, Geng 2024. DOIs of all papers above checked on Crossref (25 Dec); none retracted. Chiaraviglio 2021 and Badel 2026: DOI not checked.
