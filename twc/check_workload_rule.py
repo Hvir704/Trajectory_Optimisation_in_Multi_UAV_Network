@@ -30,4 +30,7 @@ if __name__ == "__main__":
     for nm, q in (("all 96", W > 0), ("200 kHz", W == 2e5), ("1 MHz", W == 1e6)):
         print(f"{nm}: ours (40 runs) against the rule mean {(m-R)[q].mean():+.1f}, median {np.median((m-R)[q]):+.1f}, ours better in {int((m<R)[q].sum())} of {int(q.sum())}; the rule against the better of C and C2 mean {(R-ref)[q].mean():+.1f}, median {np.median((R-ref)[q]):+.1f}, better in {int((R<ref)[q].sum())}")
     print(f"settings with every sensor served: rule {sum(z[2] for z in Z)}, C {int(sum(S[z[0]]['C0'][1] for z in Z))}, ours {int(sum(S[z[0]]['mid40'][1] for z in Z))} of {len(Z)}; worst for ours {(m-R).max():+.1f}, best {(m-R).min():+.1f}; mean total fleet of the rule {np.mean([sum(z[3]) for z in Z]):.1f}")
+    best3 = np.minimum(ref, R)
+    for nm, q in (("all 96", W > 0), ("200 kHz", W == 2e5), ("1 MHz", W == 1e6)): print(f"{nm}: ours against the best of C, C2 and the rule: mean {(m-best3)[q].mean():+.1f}, median {np.median((m-best3)[q]):+.1f} (without the rule {(m-ref)[q].mean():+.1f}, {np.median((m-ref)[q]):+.1f}); worse by more than 1 in {int((m-best3 > 1)[q].sum())}")
+    json.dump([[list(z[0]), z[1], z[2], z[3], z[4]] for z in Z], open(os.path.join(HERE, "check_workload_rule_data.json"), "w"))
     ok = np.array([bool(z[2]) for z in Z]); print(f"only where the rule serves every sensor ({int(ok.sum())}): ours mean {(m-R)[ok].mean():+.1f}, median {np.median((m-R)[ok]):+.1f}")

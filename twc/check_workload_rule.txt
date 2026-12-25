@@ -6,4 +6,7 @@ all 96: ours (40 runs) against the rule mean -21.3, median -18.1, ours better in
 200 kHz: ours (40 runs) against the rule mean -28.0, median -22.6, ours better in 48 of 48; the rule against the better of C and C2 mean +5.2, median +4.8, better in 16
 1 MHz: ours (40 runs) against the rule mean -14.6, median -11.2, ours better in 45 of 48; the rule against the better of C and C2 mean +8.4, median +5.9, better in 8
 settings with every sensor served: rule 84, C 84, ours 96 of 96; worst for ours +0.6, best -97.5; mean total fleet of the rule 12.1
+all 96: ours against the best of C, C2 and the rule: mean -13.6, median -9.8 (without the rule -14.5, -12.2); worse by more than 1 in 3
+200 kHz: ours against the best of C, C2 and the rule: mean -21.6, median -18.9 (without the rule -22.8, -20.9); worse by more than 1 in 0
+1 MHz: ours against the best of C, C2 and the rule: mean -5.5, median -2.5 (without the rule -6.3, -3.9); worse by more than 1 in 3
 only where the rule serves every sensor (84): ours mean -18.0, median -17.0

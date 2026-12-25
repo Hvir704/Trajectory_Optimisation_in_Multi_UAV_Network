@@ -237,3 +237,5 @@ CONSEQUENCES FOR THE SEVERAL-STATIONS PROBLEM
 4. Tested, POST HOC (check_workload_rule.py/.txt, the 96 settings of tests 26 and 27; whole band at every station, equal energy per UAV; total fleet and split TUNED in favour of the rule; not their trajectories or moving vehicles): ours at 40 runs -21.3 mean,
    -18.1 median, better in 93 of 96, worst +0.6; where the rule serves every sensor (84 of 96) -18.0 / -17.0. The rule is weaker than our reference (better of C and C2) by 6.8 on average, but better than it in 24 of 96, so it belongs in the next
    registered reference set.
+5. With the rule added to the reference (best of C, C2 and the rule, setting by setting, 96 settings, post hoc): ours -13.6 mean / -9.8 median, against -14.5 / -12.2 without it; 200 kHz -21.6 / -18.9, 1 MHz -5.5 / -2.5; worse by more than 1 in 3 of 96.
+   Use this as the more careful headline until a registered test has the rule in its reference.
