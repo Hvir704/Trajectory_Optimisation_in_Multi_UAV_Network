@@ -165,3 +165,23 @@ FOR THE NEW PROBLEM (if taken up):
 CLEARED from the earlier to-read list (abstracts now read, none matches): Zhou/Wei/Leng ICCT 2024 (institutions cooperate, trajectories only); Hu et al. ICC 2020 (one aerial + one ground BS, bandwidth split, sensor
 energy, not age); Han, Electronics 2023 (several BSs send to one UAV relay, throughput); BigDIA 2026 (charging-aware task allocation); Betti Sorbelli 2025 (minimum number of tours, no age).
 STILL UNREAD IN FULL AND NEEDED: Roy 2025, Deng 2025, Geng 2024. DOIs of all papers above checked on Crossref (25 Dec); none retracted. Chiaraviglio 2021 and Badel 2026: DOI not checked.
+
+## SLIM+ read in full (25 Dec 2026; PDF supplied by Harshvir; replaces the "ABSTRACT ONLY" entries above)
+Huang, Shan, Luo, "SLIM+: jointly optimizing EIV placement and UAV fleet sizing for deadline-driven tasks", IEEE TMC 25(10):17210-17225, Oct. 2026, doi 10.1109/TMC.2026.3690854.
+- Problem: n tasks on a straight route, each served once, all present at time 0 (proof of Lemma 1), each with a hard deadline. Choose the locations of ground vehicles (EIVs, a subset of the task locations), and per route
+  segment the number of UAVs and one common speed. Minimise EIV cost + UAV cost (w_u per UAV). Age appears only in their related work; no repeated visits, no age objective.
+- Radio: data are acquired by an onboard sensor and offloaded to the nearest EIV at B log2(1 + SNR) (eq. 1), B a fixed 10 MHz per EIV. No access link from ground sensors, so no access/backhaul split. The rate does not
+  depend on how many UAVs offload at once, although an EIV may support up to 20 UAVs (eq. 8, Sec. VI-A): no contention. No bandwidth shared between EIVs, no interference.
+- Energy: a budget per UAV (eq. 11), not one inventory for the fleet or for several stations.
+- Method: outer dynamic program over segment boundaries, F_i = min_j {F_(j-1) + C_(j,i)} (eq. 24); inner fleet-size solver per segment (exact DP, or a 2(2 alpha + 1)-approximation, Theorem 3). The outer recursion
+  works because the segments are independent and their costs add. O(n^4) times the number of speeds (Theorem 4).
+- Results: total cost, simulation; route case study from Shenzhen bus stops and traffic lights. Do not quote "21.9%" without care: the abstract says "an average of", Sec. VI-B.3 and the conclusion say "up to".
+- Inconsistency noticed: hover energy counts acquisition time only in eq. (9), but the whole service time (acquisition + offloading + processing) in eq. (12). Conservative, not our concern.
+CONSEQUENCES
+1. Not a match for the several-stations problem and no threat to draft 34: no age, no shared band, no shared energy. It supports Section II's sentence that fleets are minimised for deadlines: add it there next to ghdiri2020, xu2022.
+2. Its structure (outer DP over ground stations, inner solver per station) is the same as that of our guided search: "a two-layer dynamic programme" cannot be claimed as new. What differs in our problem: the shares of one
+   band and one energy inventory tie the stations together, so the DP must carry the remaining band and energy as state; with interference between stations the costs no longer add even given the shares.
+3. If station LOCATIONS become a decision, this paper is the main comparison (it claims the first joint optimisation of vehicle placement and fleet size); keep locations given unless that is wanted.
+4. Its cost model (linear price per UAV) agrees with the price chi of prop:buy.
+Found through its reference list: Zhao, Xiao, Yao, Wang, Lee, Quek, "Up-downlink AoI-driven multi-source data collection in UAV-assisted WSNs", IEEE TWC 24(2):1178-1192, 2025, doi 10.1109/TWC.2024.3506121. ABSTRACT ONLY. One UAV
+carries sensor data to a data center, which sends results to users; age at the users. Not in draft 34; belongs in the destination-age paragraph (same journal as our target).
