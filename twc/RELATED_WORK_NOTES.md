@@ -185,3 +185,19 @@ CONSEQUENCES
 4. Its cost model (linear price per UAV) agrees with the price chi of prop:buy.
 Found through its reference list: Zhao, Xiao, Yao, Wang, Lee, Quek, "Up-downlink AoI-driven multi-source data collection in UAV-assisted WSNs", IEEE TWC 24(2):1178-1192, 2025, doi 10.1109/TWC.2024.3506121. ABSTRACT ONLY. One UAV
 carries sensor data to a data center, which sends results to users; age at the users. Not in draft 34; belongs in the destination-age paragraph (same journal as our target).
+
+## Geng et al. read in full (25 Dec 2026; PDF supplied by Harshvir; replaces the "ABSTRACT ONLY" entry above)
+Geng, Wei, Zhao, Shen, Joung, Sun, "Joint deployment and resource allocation for service provision in multi-UAV-assisted wireless networks", IEEE IoT-J 11(22):37269-37286, Nov. 2024, doi 10.1109/JIOT.2024.3443125.
+- Problem: one ground BS with 64 antennas, downlink to users through hovering UAVs. Chooses which of at most J UAVs are switched on, their 3-D positions, user association, transmit powers and each user's bandwidth fraction.
+  Two objectives: transmit power + lambda_1 x number of UAVs under rate requirements (eq. 5), or sum rate - lambda_4 x number of UAVs (eq. 32). No age, no moving UAVs, no propulsion energy or battery.
+- THE SPLIT IS NOT OPTIMISED. One band B, share beta to backhaul and 1 - beta to access (Sec. II-A; the opposite of our convention), but beta is not among the variables of (5) or (32) and is fixed at 0.5 (Table II).
+- Backhaul: zero-forcing to all active UAVs over the whole share beta B, gain (N_T + 1)/(number of active UAVs) - 1 (eqs. 1-2), so it falls with the fleet; a capacity constraint, no queue, no delay. Access: all UAVs reuse the
+  access band, with interference between them at the users (eq. 3).
+- Method: block coordinate descent + successive convex approximation, stationary point only. Their claim: no earlier solution of the joint deployment and resource problem with fleet cost and backhaul limits.
+CONSEQUENCES
+1. No threat to draft 34. It supports the claim: fleet size and in-band backhaul are chosen together there, but with the split fixed at one half and without age. Safe sentence for Section II: "Geng et al. choose the number,
+   positions and powers of hovering UAVs under an in-band backhaul with a fixed equal split, for cost or sum rate."
+2. Not a match for the several-stations problem: one BS, no shared energy. Its access reuse with interference is a precedent for the interference model, so reuse with interference is not new by itself.
+Found through its reference list (ABSTRACT start only / as described by Geng): Hu, Wang, Chen, Cui, Chen, IEEE IoT-J 9(6):4291-4302, 2022, doi 10.1109/JIOT.2021.3103892: ONE UAV, UPLINK relaying, altitude, power and the bandwidth between
+backhaul and access, throughput. Same link direction as ours: add to the access/backhaul paragraph. Qiu, Wei, Yuan, Feng, Zhang, IEEE TCOM 68(9):5864-5877, 2020, doi 10.1109/TCOMM.2020.3001136: several UAV base stations,
+limited backhaul, throughput with fairness: optional.
