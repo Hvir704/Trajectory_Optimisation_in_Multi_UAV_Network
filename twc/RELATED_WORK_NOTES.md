@@ -134,8 +134,8 @@ budget allocation (M/M/1 as the cheap model). The guided search must be presente
 Algorithm 2 of the current draft, which cites none of it: add the reference.
 
 ## 25 Dec 2026 (second search, with OpenAlex, Consensus and SciSpace): the several-ground-stations problem again
-Searched: 9 OpenAlex searches (5 keyword, 4 meaning-based runs incl. retries; the free daily allowance ran out several times and was waited for), citation lists of Deng 2025, Zhan 2024, Gao 2023 (filtered), Roy 2025
-and the MO2TOS paper, 4 Consensus searches (220 results, overlapping), 13 SciSpace searches. Titles screened by hand; abstracts read for the candidates.
+Searched: 9 OpenAlex searches (6 keyword, 3 meaning-based; the free allowance ran out several times and was waited for), citation lists of Deng 2025, Zhan 2024, Gao 2023 (filtered), Roy 2025
+and the MO2TOS paper, 4 Consensus searches (220 results, overlapping), 12 SciSpace searches. Titles screened by hand; abstracts read for the candidates.
 Counts worth keeping (OpenAlex, title/abstract/keywords): UAV + age + any of {multi-cell, multiple base stations / ground stations / depots / data centers / sinks / gateways}: 4 works, all looked at. UAV + age + {fleet
 size, number of UAVs, minimum number} + {bandwidth, spectrum, energy}: 18 works. UAV + age + {backhaul, bandwidth/spectrum allocation or split}: 34 works.
 RESULT: still no paper that chooses band share, energy share, access-backhaul split and fleet size per ground station for age. The absence is from abstracts and titles, not from full texts.
