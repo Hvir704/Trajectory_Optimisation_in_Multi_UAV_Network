@@ -1,0 +1,23 @@
+What do the prices, the interference and the use of all logs contribute, and does Bayesian optimisation do as well? (25 Dec 2026, exploratory: the 28 seen settings of the replay of test 26, dev_t26_runs.csv, from which ours, evolutionary
+search and the conventional designs are taken.) Scores: tour starts 1-7, 100 ln against the better of C and C2.
+  noT: no time-share prices (energy, access, fleet have no predicted effect)   noQ: no queue price   noI: rates recomputed without interference   noP: neither prices nor interference (interpolation and allowance only)
+  one: only the nearest log per station   last: first version, only the log of the best design so far      BO: bo_stations.py, grey (per station) and black (sum).      python twc/check_log_ablation.py
+copy of the planner with all switches on equals the original: 0.0
+light 10   mean  -10.9 median   -8.0 | parts a b c d   -8.5  -19.7  -14.1   -2.8 | mid 40 is better in 21, by more than 1 in 13, worse by more than 1 in 2 | serves all 28 | 0.7 s
+mid 40     mean  -14.3 median  -11.1 | parts a b c d  -10.6  -25.7  -15.9   -5.6 | mid 40 is better in 0, by more than 1 in 0, worse by more than 1 in 0 | serves all 28 | 9.3 s
+noT 40     mean   -7.5 median   -5.7 | parts a b c d   -4.9  -18.5   -7.1   +0.7 | mid 40 is better in 23, by more than 1 in 22, worse by more than 1 in 3 | serves all 28 | 9.5 s
+noQ 40     mean   -5.2 median   -5.2 | parts a b c d   -3.5   -8.6   -5.5   -3.2 | mid 40 is better in 23, by more than 1 in 18, worse by more than 1 in 2 | serves all 28 | 8.0 s
+noI 40     mean   -7.4 median   -8.1 | parts a b c d   -6.6   -9.7   -8.3   -5.6 | mid 40 is better in 17, by more than 1 in 12, worse by more than 1 in 3 | serves all 26 | 8.0 s
+noP 40     mean   -3.1 median   -1.8 | parts a b c d   -1.5   -7.7   -3.3   +0.0 | mid 40 is better in 22, by more than 1 in 18, worse by more than 1 in 3 | serves all 28 | 7.8 s
+one 40     mean  -14.4 median  -10.9 | parts a b c d  -10.9  -25.8  -16.1   -5.8 | mid 40 is better in 14, by more than 1 in 5, worse by more than 1 in 5 | serves all 28 | 6.9 s
+last 40    mean   -7.9 median   -4.7 | parts a b c d   -9.7  -14.8  -10.2   +2.0 | mid 40 is better in 20, by more than 1 in 20, worse by more than 1 in 7 | serves all 28 | 0.0 s
+grey 10    mean   -0.3 median   +0.1 | parts a b c d   -1.5   -4.6   -1.3   +5.5 | mid 40 is better in 27, by more than 1 in 25, worse by more than 1 in 0 | serves all 27 | 4.1 s
+grey 20    mean   -3.7 median   -2.0 | parts a b c d   -4.6   -9.2   -4.4   +3.0 | mid 40 is better in 25, by more than 1 in 24, worse by more than 1 in 2 | serves all 26 | 13.6 s
+grey 40    mean   -8.2 median   -4.8 | parts a b c d   -8.2  -16.6   -4.5   -1.5 | mid 40 is better in 21, by more than 1 in 19, worse by more than 1 in 4 | serves all 26 | 29.5 s
+grey 80    mean  -12.1 median   -9.4 | parts a b c d  -10.1  -21.7   -8.2   -6.5 | mid 40 is better in 17, by more than 1 in 13, worse by more than 1 in 7 | serves all 26 | 67.7 s
+grey 160   mean  -14.0 median   -9.5 | parts a b c d  -11.6  -24.6   -9.5   -8.1 | mid 40 is better in 11, by more than 1 in 11, worse by more than 1 in 14 | serves all 26 | 186.3 s
+black 10   mean   +1.8 median   +0.2 | parts a b c d   +0.9   -3.0   -0.4   +8.7 | mid 40 is better in 28, by more than 1 in 27, worse by more than 1 in 0 | serves all 27 | 3.0 s
+black 20   mean   +0.9 median   +0.1 | parts a b c d   +0.2   -3.6   -0.7   +6.9 | mid 40 is better in 28, by more than 1 in 27, worse by more than 1 in 0 | serves all 27 | 10.6 s
+black 40   mean   -1.2 median   -1.2 | parts a b c d   -0.2   -6.1   -2.1   +3.0 | mid 40 is better in 27, by more than 1 in 25, worse by more than 1 in 1 | serves all 26 | 23.7 s
+black 80   mean   -6.6 median   -3.3 | parts a b c d   -5.3  -14.7   -3.2   -1.7 | mid 40 is better in 24, by more than 1 in 21, worse by more than 1 in 3 | serves all 26 | 57.0 s
+evolutionary search 40 / 640 runs: -3.0 / -10.3

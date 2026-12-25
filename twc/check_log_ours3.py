@@ -1,6 +1,6 @@
 """ours3 (learned error of the log-priced prediction) against ours2, Bayesian optimisation without the log (grey) and with only the first phase of ours (noprior), on the 28 seen settings of check_log_ablation (25 Dec 2026, exploratory).
   python twc/check_log_ours3.py"""
-import json, os, sys, time; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(HERE, "dyn"), HERE, os.path.dirname(HERE)]
+import json, os, sys, time; os.environ.update(OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1"); HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(HERE, "dyn"), HERE, os.path.dirname(HERE)]
 import numpy as np, network as nw
 from multiprocessing import Pool
 from check_log_design import start, enc
