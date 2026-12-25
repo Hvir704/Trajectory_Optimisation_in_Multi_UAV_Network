@@ -1250,3 +1250,15 @@ Paired, one minus: mid -0.5 (se 0.3), no prices -10.4 (2.2), BO 40 -5.3 (1.2), B
 CONSEQUENCES. (1) The paper describes the simple form, nearest log per station. (2) Fading does not remove the gain. (3) The honest claim against Bayesian optimisation is runs: 40 of ours equal 160, 10 of ours equal 80. With 160 runs it is slightly better.
 (4) At 500 kHz and more the gain is small or absent; four settings are worse than the reference by 1.5 to 2.2, all at 1 or 2 MHz. (5) The published packages, given only the total and the categorical map, do not beat tuned conventional designs with 160 runs: weak
 competitors here, so they show the size of the space, not the strength of our method.
+
+## 10bg. The bound of 10be on 20 settings of tests 26 and 27 (25-26 Dec 2026; check_gap_bound.txt; 10 per bandwidth drawn at random with seed 0; no fading; tour start 0, the start every method chooses on). Post hoc.
+Age above the interference-free bound, 100 ln, mean / median / largest:
+                          200 kHz               1 MHz
+  ours, 40 runs       15.9 / 14.7 / 28.4     2.3 / 2.2 / 4.8
+  ours, 10 runs       20.1 / 16.8 / 57.7     3.3 / 3.0 / 7.5
+  C, tuned            47.6 / 38.0 / 89.2     9.6 / 9.9 / 29.0
+  C2, tuned           45.8 / 37.7 / 91.4     9.5 / 6.8 / 28.3
+The cautious bound (upload rate free between 50 and 100%) is lower by at most 0.7. Single stations are younger with interference than without (J < L) in 27 of 327 station cases, by at most 4% here and by 13% once in the first trial (seed 291): this is where the
+assumption on uploads fails in the simulator.
+READING. (1) At 1 MHz the small gain is not a weakness of the method: at most about 2% on average is left for ANY design. (2) At 200 kHz at most 16% on average is left, part of it the bound's own slack, because it ignores interference; conventional designs are 46-48 above
+the bound. (3) The bound costs about two minutes, whatever G. LIMITS: simulated model without fading; assumption on uploads; in-sample tour start.

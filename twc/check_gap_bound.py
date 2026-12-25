@@ -2,7 +2,7 @@
 LOWER BOUND. Station g with a access and b backhaul slices, energy share u and K UAVs is simulated without any disturbance from other stations (dyn/network_i.c): L_g(a, b, u, K). Interference only lowers rates, so the age of g in any joint design is at least
 L_g(a_g, b_g, u_g, K_g) if a higher rate never raises the age. Slices are free of charge there, so b = S - a. The energy couples the stations: bound = min over shares summing to 1 of sum_g min_{a,K} L_g(a, S - a, u_g, K), by dynamic programming over 0.02 steps.
 "If": exact for the backhaul rate (queues empty earlier, flights unchanged); not exact for the upload rate, because shorter hovers change the sorties. So every stored design is also simulated without interference and the cases with J < L are counted.
-CAUTIOUS BOUND. The same with the upload rate free as well: every (a, K) within 25% of the best of its station and share is simulated again with the upload rate multiplied by 0.95, 0.9, 0.8, 0.7, 0.6, 0.5, and the smallest age counts. It no longer needs a monotone effect of a
+CAUTIOUS BOUND. The same with the upload rate free as well: every (a, K) within 10% of the best of its station and share is simulated again with the upload rate multiplied by 0.95, 0.9, 0.8, 0.7, 0.6, 0.5, and the smallest age counts. It no longer needs a monotone effect of a
 constant upload rate; what remains assumed is that a rate that changes over time does no better than the best of these constant ones.
 python twc/check_gap_bound.py [settings per bandwidth, drawn at random with seed 0]"""
 import csv, ctypes, json, os, sys, time; os.environ.update(OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1"); HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(HERE, "dyn"), HERE, os.path.dirname(HERE)]
@@ -16,10 +16,10 @@ class NetI(nw.Net):
         try: return super().run(d, rep, **kw)
         finally: nw.L = old
 MA = (.95, .9, .8, .7, .6, .5)
-def bound(n, S=12, H=50):
+def bound(n, S=12, H=50, KM=8):
     T = np.full((n.G, H + 1), np.inf); Z = {}; des = lambda a, h, k: (np.tile([1] * a + [2] * (S - a), (n.G, 1)), np.full(n.G, h / H), k)
     for h in range(1, H):
-        for K in range(1, 9):
+        for K in range(1, KM + 1):
             for a in range(1, S): Z[h, K, a] = J = n.run(des(a, h, np.minimum(K, np.minimum(n.m, 8))))[0][:, 0]; T[:, h] = np.minimum(T[:, h], J)
     def dp(T):
         B = T[0].copy()
@@ -27,7 +27,7 @@ def bound(n, S=12, H=50):
         return B[H]
     C = T.copy()
     for (h, K, a), J in Z.items():
-        if (J <= 1.25 * T[:, h]).any():
+        if (J <= 1.10 * T[:, h]).any():
             for x in MA: C[:, h] = np.minimum(C[:, h], n.run(des(a, h, np.minimum(K, np.minimum(n.m, 8))), ma=x)[0][:, 0])
     return dp(T), dp(C)
 def job(z):
