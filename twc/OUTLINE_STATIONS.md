@@ -10,7 +10,7 @@ Several ground stations collect sensor data with UAV fleets. They reuse one band
 
 ## 2. Decisions for you
 1. **What happens to the single-station work (draft 34)?** Recommended: this paper keeps only what it needs from it (the split of age into collection and delivery, and the delay idea). The rest stays unused for now and could later become a separate paper. The alternative, moving all of it to a supplement, would ask reviewers to read about 20 pages on another problem.
-2. **Narrow band as the stated scope?** Recommended: yes. The gain is large at 200 kHz and small at 1 MHz, so the title page should say "narrow band" instead of leaving a reviewer to find it.
+2. **Narrow band as the stated scope?** Recommended: yes. The gain is large at 200 kHz and small at 1 MHz, so the abstract should say "narrow band" instead of leaving a reviewer to find it.
 3. **C4 or cluster patrol as the main planner?** Recommended: cluster patrol for the method, C4 in the event simulator as the stronger result. Making C4 the main planner needs the method to run directly on the event simulator, which has not been done.
 4. **Venue:** TWC, 13 pages for a new submission (our note of 27 Nov; to be checked again before submission).
 
