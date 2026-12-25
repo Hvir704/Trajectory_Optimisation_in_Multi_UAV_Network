@@ -1,0 +1,181 @@
+% NEW TWC paper (several stations), text v1, 25 Dec 2026, FOR HARSHVIR'S APPROVAL. Only Sections III-V are written. Draft 34 and main.tex are not changed.
+% Every number carries a "src:" comment with the committed file it comes from (branch twc-explore, folder twc/).
+\documentclass[journal]{IEEEtran}
+\usepackage{amsmath,amssymb,amsthm,booktabs,cite,algorithm,algpseudocode,url}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+\title{Age of Information in Multi-Station UAV Data Collection: Pricing Band Reuse and Energy From a Single Run}
+\author{Harshvir~Singh, Yug~Savalia, and Manish~Kumar\thanks{Text v1, 25 December 2026: Sections III to V only.}}
+\maketitle
+
+\setcounter{section}{2}
+\section{System Model and Design Problem}\label{sec:model}
+\subsection{Stations, sensors and flights}
+$M$ sensors lie in a field with $G$ ground stations at given positions. Sensor $i$ generates data at $\lambda$~b/s into a buffer of $B$~bits, has weight $w_i$, and belongs to its nearest cluster centre, where a station stands; $\mathcal M_g$ is the
+set of sensors of station $g$. Station $g$ keeps $K_g$ rotary-wing UAVs in the air, each with its own territory and a fixed cyclic tour. A UAV flies at speed $v$ with power $P_f$ and hovers with power $P_h$ while a sensor uploads its buffer.
+All stations draw on one energy inventory: of the usable energy $U$, station $g$ holds the share $u_g$, $\sum_g u_g=1$, so a sortie of one of its UAVs has the energy $E_g=u_gU/K_g$. A UAV returns to its station when the energy left allows no
+further visit; a charged one replaces it at once and continues the tour where it stopped.
+
+\subsection{One band, reused by all stations}
+The band $W$ is divided into $S$ slices of width $\delta=W/S$. Station $g$ uses slice $s$ for uploads ($a_{gs}=1$), for the links from its UAVs to the station, called backhaul ($a_{gs}=2$), or not at all ($a_{gs}=0$). The matrix $a$ is the
+\emph{band map}. The map of one station does not restrict that of another, so a slice can carry uploads at one station and backhaul at the next; the price is interference. With $S^{\mathrm a}_g$ and $S^{\mathrm b}_g$ upload and backhaul slices, a hovering
+UAV of station $g$ receives at
+\begin{equation}\label{eq:c}
+C(t)=\delta\sum_{s:a_{gs}=1}\log_2\Bigl(1+\frac{g_a/(S^{\mathrm a}_g\delta)}{1+I_s(t)}\Bigr),
+\end{equation}
+where $g_a$ (Hz) is the received sensor power over the noise density and $I_s(t)$ the interference on slice $s$ over the noise: backhaul transmissions of UAVs of other stations and uploads to any other UAV, at the positions they have at time $t$.
+If $n$ UAVs of station $g$ have queued data, they share its backhaul slices equally and UAV $k$ at horizontal distance $d_k$ sends at
+\begin{equation}\label{eq:r}
+r_k(t)=\frac{\delta}{n}\sum_{s:a_{gs}=2}\log_2\Bigl(1+\frac{n\,g_b\,\ell(d_k)/(S^{\mathrm b}_g\delta)}{1+I_{gs}(t)}\Bigr),
+\end{equation}
+with $\ell(d)=(10^6+\Delta h^2)/(d^2+\Delta h^2)$, the budget $g_b$ (Hz) at 1~km and $I_{gs}(t)$ the interference at station $g$. A UAV sends first in, first out, also while it flies and hovers; what is still queued at landing is delivered at landing.
+Path loss is line of sight here; the tests add fading.
+
+\subsection{Age at the stations and the design problem}
+Let $V_i(t)$ be the time of the latest visit to sensor $i$ whose data have reached the station by time $t$. The age of sensor $i$ at the station is $t-V_i(t)$, and the age of station $g$ is
+$J_g=\sum_{i\in\mathcal M_g}w_i\langle t-V_i(t)\rangle$, with $\langle\cdot\rangle$ the mean over a long window of length $H$. We choose the band map, the energy shares and the fleets together:
+\begin{equation}\label{eq:prob}
+\min_{a,\,u,\,K}\ J=\sum_{g=1}^{G}J_g(a,u,K).
+\end{equation}
+The shares move in steps of 0.02 and $K_g\le 8$. The stations are coupled in two ways: through the energy, and through the interference that one station's map causes at another. Slices are interchangeable, so the number of different band maps is
+$\binom{3^G+S-1}{S}$ less those that leave a station without uploads: for $S=12$, about $2.6\times10^{9}$ for three stations, $3.5\times10^{14}$ for four and $1.1\times10^{20}$ for five. A table of all designs, which is
+practical for one station with a single split, is out of reach.
+% src: stations_numbers.py (inclusion-exclusion over stations without uploads; without that condition 2.7e9, 3.6e14, 1.2e20 as in OUTLINE_STATIONS.md)
+
+\section{What One Run Reveals}\label{sec:price}
+A simulation, or a day of real operation, returns more than the value of $J$. It records how each UAV spent its time, what its queue did, and who transmitted from where. This section turns that record, the \emph{log}, into the effect of any change of
+the design on every $J_g$, without another run.
+
+\subsection{Collection age and delivery penalty}
+Let $J^{\mathrm c}_g$ be the age of station $g$ if every visit were delivered at once, and $R_g=J_g-J^{\mathrm c}_g$ the delivery penalty. $R_g=R^{\mathrm L}_g+R^{\mathrm F}_g$, where $R^{\mathrm L}_g$ belongs to data delivered by landing. For one UAV, let
+$f$, $h$ and $c$ be the shares of time spent touring, hovering and commuting between tour and station, $f+h+c=1$; the commute is counted less the tour legs that it replaces. The tour is passed through at the rate $f$, so
+\begin{equation}\label{eq:jc}
+J^{\mathrm c}=\kappa/f,
+\end{equation}
+with $\kappa$ the collection age of the same tour flown without a stop.
+
+\begin{proposition}[prices of upload rate and energy]\label{prop:time}
+Let $\omega=(P_h-P_f)/P_f$, let the data collected per unit time and the commute per sortie be fixed, and let every UAV spend its sortie energy in full. If the upload time per bit changes by the factor $x$ and the sortie energy by the factor $1/y$, then
+\begin{equation}\label{eq:finite}
+h'=xh,\qquad c'=y\,c\,\frac{1+\omega h'}{1+\omega h},\qquad J^{\mathrm c\prime}=J^{\mathrm c}\,\frac{f}{1-h'-c'} .
+\end{equation}
+For small changes, with $C$ the upload rate and $E$ the sortie energy,
+\begin{equation}\label{eq:prices}
+\frac{\partial\ln J^{\mathrm c}}{\partial\ln E}=-\frac cf,\qquad
+\frac{\partial\ln J^{\mathrm c}}{\partial\ln C}=-\frac1f\Bigl(h+\frac{\omega h\,c}{1+\omega h}\Bigr).
+\end{equation}
+\end{proposition}
+\begin{proof}
+The hover share is the collected data rate over $C$, hence $h'=xh$. The mean power is $P_f(1+\omega h)$, so a sortie lasts $T=E/(P_f(1+\omega h))$, and $c$ is the fixed commute over $T$; this gives $c'$. Equation \eqref{eq:jc} gives $J^{\mathrm c\prime}$.
+With $x=1$, $\mathrm dc/\mathrm d\ln E=-c$ and $\mathrm d\ln J^{\mathrm c}=-\mathrm d\ln f=\mathrm dc/f$. With $y=1$, $\mathrm dh/\mathrm d\ln C=-h$ and $\mathrm dc/\mathrm d\ln C=-\omega hc/(1+\omega h)$, and again $\mathrm d\ln J^{\mathrm c}=(\mathrm dh+\mathrm dc)/f$.
+\end{proof}
+The two prices are read from three numbers in the log. A station whose UAVs commute much gains most from energy, one whose UAVs hover much from upload slices. The model behind them ignores that sorties consist of whole visits, which matters
+most for the energy: against measured changes the upload price has a correlation of 0.81 to 0.94, depending on the step, the energy price only 0.42 to 0.69.
+% src: DELIVERY_THEORY.md 10ay (check_log_prices.txt, check_log_prices2.txt)
+
+\subsection{The price of backhaul rate}
+Multiply all backhaul rates by $e^{\theta}$. The queues of different UAVs are coupled: a queue that empties earlier leaves its share of the band to the others and stops disturbing the neighbouring stations. Let chunk $n$ of UAV $k$, with weight $w_n$, be
+delivered in flight at $D_n$ and lower the age of its sensor by $\alpha_n\ge0$ at that moment. Let $X_n$ be the bits that $k$ has sent since the start of its current busy period up to the end of the chunk, and write $r_k(t;\mathcal B)$ for its rate when
+$\mathcal B$ is the set of UAVs with queued data.
+\begin{proposition}[price of backhaul rate]\label{prop:queue}
+Let visits, uploads and landings not depend on the backhaul, and let no two events coincide. Then
+\begin{equation}\label{eq:queue}
+-\frac{\partial J}{\partial\theta}=\frac1H\sum_{n}w_n\alpha_n\,\frac{X_n+Q_k(D_n)}{r_k(D_n)},
+\end{equation}
+where the sum is over the chunks delivered in flight and
+\begin{equation}\label{eq:couple}
+Q_k(t)=\sum_{m:\,t_m<t}\frac{X_m+Q_m(t_m)}{r_m(t_m)}\bigl[r_k(t_m;\mathcal B\setminus m)-r_k(t_m;\mathcal B)\bigr]
+\end{equation}
+collects the other UAVs $m$ whose queues ran empty at times $t_m$ within the current busy period of $k$, with $X_m$ the bits that $m$ sent in the busy period that ended there.
+\end{proposition}
+\begin{proof}
+Lowering $D_n$ by $\epsilon$ lowers the time integral of the age of its sensor by $\alpha_n\epsilon$; data delivered by landing do not move. In flight, $\int_{s}^{D_n}r_k\,\mathrm dt=X_n$, where the start $s$ of the busy period is the end of an upload and does not
+move. Differentiating in $\theta$ gives $r_k(D_n)D_n'+X_n+(\text{jumps})=0$, because the rate itself has the derivative $r_k$. The set $\mathcal B$ changes at ends of uploads and at landings, which do not move, and where a queue $m$ runs empty. The
+same equation for the last chunk of $m$ shows that $t_m$ moves by $-(X_m+Q_m(t_m))/r_m(t_m)$; over that interval $r_k$ takes its value without $m$, which adds the corresponding term of \eqref{eq:couple}. Emptying times are ordered, so the recursion is well defined.
+\end{proof}
+\begin{corollary}\label{cor:lower}
+If no rate rises when a further UAV has queued data, then $Q\ge0$, and the price with $Q=0$ never exceeds the true one.
+\end{corollary}
+The condition holds for \eqref{eq:r}: $n^{-1}\log(1+n z)$ decreases in $n$, and a further transmitter adds interference. The derivation follows infinitesimal perturbation analysis, which is known for queues, including events that pass a
+perturbation on to other queues \cite{hocao,cassandras}, and has been used to share bandwidth between them \cite{xiao}; what is specific here is the coupling through a shared band and through interference between stations. Against finite differences, \eqref{eq:queue} has a ratio of 1.003 where stations
+use separate slices and 1.017 where all reuse the whole band; without the coupling the ratios are 0.88 and 0.75.
+% src: check_queue_price.txt (108 and 48 cases; ratios of sums P1 1.003, 1.017; P0 0.884, 0.752)
+
+We use the price as an elasticity: if all backhaul rates of station $g$ change by the factor $\varphi$, the penalty in flight and by landing is scaled by $\varphi^{-e_g}$ with $e_g=P_g/R_g$ and $P_g$ the station's part of \eqref{eq:queue} with $Q=0$. The coupling enters
+through the rates themselves, which are recomputed with the changed activity of the other UAVs as described next; using $Q$ as well would count it twice.
+
+\subsection{The value of a change of the band map}
+From the log we keep $N$ snapshots at equal intervals: the position of every UAV, whether it hovers, and whether it has queued data. For a candidate map we recompute \eqref{eq:c} and \eqref{eq:r} in every snapshot, with the interference
+that the candidate implies. This gives, for each station, the mean upload time per bit and the mean of $n/r$ under the old and the new map, hence $x_g$ and $\varphi_g$. A faster backhaul empties queues sooner, so the UAVs of that station transmit
+for less time; their contribution to the interference is scaled by the ratio of old to new rate, and the rates are computed once more. The predicted age of station $g$ is
+\begin{gather}
+J_g'=J^{\mathrm c\prime}_g+\min\{R'_g,\ \tfrac12 W_gT'_g\},\label{eq:pred}\\
+R'_g=\Bigl[R^{\mathrm L}_g\frac{T'_g}{T_g}+R^{\mathrm F}_g\frac{J^{\mathrm c\prime}_g}{J^{\mathrm c}_g}\Bigr]\varphi_g^{-e_g},\nonumber
+\end{gather}
+applied to each UAV and summed over the station, with $W_g$ the weight of its territory and $T'/T=(1+\omega h)/(y(1+\omega h'))$ the change of the sortie time. The limit $W_gT'_g/2$ is the penalty when everything is carried home. A change of the fleet replaces
+$\kappa$ by that of the new partition and moves the shares $h$ and $c$ by $K_g/K_g'$ and $K_g'/K_g$. The prediction equals the measured age at the design of the log and is an approximation elsewhere.
+
+\section{Design Method and Certificate}\label{sec:method}
+\subsection{Design from the logs of a few runs}
+One log predicts well near its own design and worse far from it, and it can be near for one station and far for another. We therefore keep the logs of all runs and let every station use the log that is nearest \emph{for that station}. The distance of station $g$ between a
+candidate and a finished run is
+\begin{equation}\label{eq:dist}
+\Delta_g=N^{\mathrm{own}}_g+\tfrac14N^{\mathrm{oth}}_g+\frac{|\Delta u_g|}{0.02}+3\,|\Delta K_g|,
+\end{equation}
+where $N^{\mathrm{own}}_g$ counts the slices whose use at $g$ differs and $N^{\mathrm{oth}}_g$ the differences at other stations on slices that $g$ uses. Three consequences follow. A good setting that one run found for one station is combined with that of another station from another run. A
+run that turned out worse than predicted corrects the next plan, because its log is now the nearest one there. And at every design already simulated the prediction is exact.
+
+Algorithm~\ref{alg:design} states the method. The plan is a greedy descent on the predicted sum: the best of all changes of one slice at one station, of transfers of 1, 2 or 4 energy steps between two stations with or without one UAV more or less at either, and
+of fleet changes by one, until none lowers it. It is repeated from two randomly changed copies of the incumbent. The predicted age of each station is multiplied by $\exp(-0.025\,\gamma\sqrt{\Delta_g})$, with $\gamma$ running through 0, 1, 2, so that some
+plans prefer designs about which little is known. A design counts as feasible when every sensor can be reached, visited and left within the sortie energy; where a run has shown a tighter case to work, that case is the limit. The constants were set on
+development fields before the tests, whose seeds are new.
+\begin{algorithm}[t]
+\caption{Log-priced design}\label{alg:design}
+\begin{algorithmic}[1]
+\Require field, stations, budget of $L$ runs
+\State $d\gets$ start: all stations 8 upload and 4 backhaul slices, energy in steps to the station where \eqref{eq:jc} falls most
+\State simulate $d$; store its log; $d^\star\gets d$
+\While{fewer than $L$ runs}
+\State plan: minimise $\sum_gJ'_g$ from $d^\star$, each $J'_g$ from the log with the smallest $\Delta_g$
+\If{the planned design is new}
+\State simulate it and store its log
+\If{its age is below that of $d^\star$} it becomes $d^\star$ \EndIf
+\Else\ change $\gamma$ and the random copies; stop after 12 failures in a row
+\EndIf
+\EndWhile
+\State \Return $d^\star$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{A bound on what any design can reach}
+The best design of \eqref{eq:prob} is unknown, so a comparison with other methods does not show how much is left to gain. A bound does. Let $L_g(S^{\mathrm a},u,K)$ be the age of station $g$ when no other station disturbs it, with $S^{\mathrm a}$ slices for uploads, the other
+$S-S^{\mathrm a}$ for backhaul, energy share $u$ and $K$ UAVs.
+\begin{lemma}\label{lem:mono}
+For given visits, uploads and landings, let two systems have rates $r^{(2)}_k(t;\mathcal B)\ge r^{(1)}_k(t;\mathcal B)$ for all $k$, $t$, $\mathcal B$, neither rising when $\mathcal B$ grows. Then the age of every sensor is at every time at most as large in the second system as in the first.
+\end{lemma}
+\begin{proof}
+Suppose no queue is longer in system 2 up to time $t$. Then $\mathcal B^{(2)}\subseteq\mathcal B^{(1)}$, and a queue that is equally long in both drains at $r^{(2)}_k(\mathcal B^{(2)})\ge r^{(2)}_k(\mathcal B^{(1)})\ge r^{(1)}_k(\mathcal B^{(1)})$ in system 2, so it cannot become the
+longer one there. Data arrive and land at the same times. With first in, first out and the same chunks, a shorter queue has delivered at least as many of them.
+\end{proof}
+\begin{proposition}[bound without interference]\label{prop:bound}
+If a higher upload rate does not raise the age, every design has
+\begin{equation}\label{eq:bound}
+J\ \ge\ \underline J=\min_{\sum_gu_g=1}\ \sum_{g=1}^{G}\ \min_{S^{\mathrm a},\,K}L_g(S^{\mathrm a},u_g,K).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Remove the interference between stations, first from the uploads and then from the backhaul. All rates rise, and the age falls or stays, by assumption in the first step and by Lemma~\ref{lem:mono} in the second. Give unused slices to the backhaul: with the power spread over $n$ slices, $n\log(1+z/n)$ increases in $n$, so the same
+lemma applies. Every station now has a design with $S$ slices and no neighbours; only the energy still couples them.
+\end{proof}
+The bound needs $11\times8\times49=4312$ runs, each of which simulates all stations at once, and a dynamic programme over the energy steps, whatever the number of stations. The assumption on the upload rate holds in the model of Proposition~\ref{prop:time}
+but not always in simulation, because shorter hovers change where sorties end. We therefore also compute a \emph{cautious} bound, in which the upload rate of the undisturbed station may take any of seven values from 50\% to 100\% of its own and the best one counts.
+% src: check_gap_bound.py. RESULTS OF THE BOUND: Section VII, from check_gap_bound.txt (not yet inserted)
+
+\begin{thebibliography}{3}
+\bibitem{hocao} Y.~C. Ho and X.~Cao, ``Perturbation analysis and optimization of queueing networks,'' \emph{J. Optim. Theory Appl.}, vol.~40, no.~4, pp. 559--582, 1983.
+\bibitem{cassandras} C.~G. Cassandras, Y.~Wardi, B.~Melamed, G.~Sun, and C.~G. Panayiotou, ``Perturbation analysis for online control and optimization of stochastic fluid models,'' \emph{IEEE Trans. Autom. Control}, vol.~47, no.~8, pp. 1234--1248, Aug. 2002.
+\bibitem{xiao} N.~Xiao, F.~F. Wu, and S.-M. Lun, ``Dynamic bandwidth allocation using infinitesimal perturbation analysis,'' in \emph{Proc. IEEE INFOCOM}, 1994, pp. 383--389.
+\end{thebibliography}
+\end{document}

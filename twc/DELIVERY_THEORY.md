@@ -1227,3 +1227,15 @@ dyn/network_f.c (generated from network.c) and event_stations_f.py + dyn/evtnet_
 also acts on its interference at other stations; interference onto UAVs and from uploads at mean power). Checks (check_network_f*.txt): fading off = network.c in 24 of 24 runs at strict rounding; hover share at 1 MHz 1.129 times that without fading, 1.121 from
 the harmonic-mean rate; first version treated the first partial step of a hover at the mean rate and missed half of the effect there, fixed. The two simulators agree within -1.2 to +0.1 (100 ln) with cluster patrol in 6 cases. Fading raises the age by 3-6 at
 200 kHz and by -0.4 to +0.9 at 1 MHz at the start designs.
+
+## 10be. How far can a design be from the best one? An interference-free bound (25 Dec 2026; check_gap_bound.py, dyn/network_i.c)
+L_g(a, b, u, K): age of station g ALONE (no other station disturbs it) with a access and b backhaul slices, energy share u and K UAVs.
+LEMMA M (backhaul). Same flights, visits and uploads; FIFO queues; rates r_k(t; B), B = set of UAVs with queued data, not increasing when B grows. If r2_k(t; B) >= r1_k(t; B) for all k, t, B, then every queue is at every time at most as long under r2, every chunk
+is delivered no later, and the age of every sensor is at every time at most as large. Proof. Suppose the queues are ordered up to time t. Then B2 is contained in B1, so a queue k that is equally long in both systems drains at rate r2_k(B2) >= r2_k(B1) >= r1_k(B1): it
+cannot become longer under r2. Arrivals and landings are the same in both. So the order is kept; with FIFO and equal chunks a shorter queue has delivered at least the same chunks, and the age falls in what has been delivered. QED  The argument also holds step by
+step in network.c (rates fixed within a step from the queues at its start).
+ASSUMPTION A (uploads). A higher upload rate does not raise the age. True in the time-share model; not always in the simulator, where shorter hovers change where the sorties end.
+PROPOSITION G. Under A, every joint design has age at least  LB = min over energy shares (sum 1) of sum_g min over (a, K) of L_g(a, S - a, u_g, K).  Proof. Drop the interference: all rates rise. Turn unused slices into backhaul: the backhaul rate rises (n log2(1 + c/n) increases
+in n) and nothing else changes. Only the energy still couples the stations. QED   Cost: 11 splits x 8 fleets x 49 shares = 4312 runs that simulate all G stations at once, then dynamic programming over the shares: 2-3 minutes, for ANY number of stations,
+while the joint problem has 1e9 to 1e20 band maps. J / LB - 1 bounds the loss of any design against the best one, without knowing the best one.
+What it is not: a bound for real systems (it holds for the simulated model), nor exact because of A; the script counts the stored designs with J < L and their size. Dropping the interference to get a bound is a standard step; new is only its use as a certificate for age here.
