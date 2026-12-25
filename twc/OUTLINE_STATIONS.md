@@ -1,0 +1,87 @@
+# Outline for the TWC paper: several ground stations sharing one band and one energy inventory
+
+Version 1, 25 Dec 2026, for Harshvir's approval. **No paper text has been changed.** Draft 34 stays as it is.
+Gains are 100 x the log ratio of age, so -10 means about 10% lower age. "Reference" = the better of two tuned conventional designs in which every station uses the whole band with one common split.
+
+## 1. The paper in five sentences
+Several ground stations collect sensor data with UAV fleets. They reuse one band and draw on one energy inventory. We choose, for every station and band slice, whether it serves uploads, backhaul or nothing, together with the energy shares and the fleets, so that the age of the data at the stations is lowest. A single run already records how each UAV spends its time and what its queue does; we turn that record into prices for energy, upload rate, backhaul rate and any change of the band map. A planner that uses these prices needs about 10 to 40 runs where Bayesian optimisation needs 160, and its designs keep their gain in an independent simulator.
+
+**Working title:** Age of Information in Multi-Station UAV Data Collection: Pricing Band Reuse and Energy From a Single Run
+
+## 2. Decisions for you
+1. **What happens to the single-station work (draft 34)?** Recommended: this paper keeps only what it needs from it (the split of age into collection and delivery, and the delay idea). The rest stays unused for now and could later become a separate paper. The alternative, moving all of it to a supplement, would ask reviewers to read about 20 pages on another problem.
+2. **Narrow band as the stated scope?** Recommended: yes. The gain is large at 200 kHz and small at 1 MHz, so the title page should say "narrow band" instead of leaving a reviewer to find it.
+3. **C4 or cluster patrol as the main planner?** Recommended: cluster patrol for the method, C4 in the event simulator as the stronger result. Making C4 the main planner needs the method to run directly on the event simulator, which has not been done.
+4. **Venue:** TWC, 13 pages for a new submission (our note of 27 Nov; to be checked again before submission).
+
+## 3. Contributions as the introduction would state them
+1. **Problem.** Band map with reuse, energy shares and fleets chosen together for age at several stations. *Safe wording: "to the best of our knowledge"; our searches read abstracts, and the closest papers in full.*
+2. **Prices from one run.** Closed forms for energy and upload rate from the shares of time spent touring, hovering and commuting; a backhaul price from the queue record; the value of any band-map change, with interference, from the same record.
+3. **Design method.** Runs of all designs are kept, and each station uses the run closest to its own situation.
+4. **Evidence.** Registered tests, a strong competitor, an ablation, and a second simulator with different flight and interference code.
+
+**Not claimed:** several bases with age at the base, or dividing UAVs over bases (Deng 2025); band reuse with interference by itself (Geng 2024 and others); the queue price as a technique (perturbation analysis); the use of per-station outputs by itself (grey-box Bayesian optimisation).
+
+## 4. Sections and page budget (13 pages)
+
+| Section | Pages | Content | Source |
+|---|---|---|---|
+| I. Introduction | 1.25 | Why stations compete for band and energy; contributions; scope | New |
+| II. Related work | 1.0 | Age in UAV collection; several bases (Roy, Deng, SLIM+); access/backhaul (Geng, Hu, Huang); simulation-based design | Draft 34 shortened, plus new papers |
+| III. System model | 1.5 | Stations, slices, interference, energy inventory, age at the station, the design problem and its size | Draft 34 for sensors, flight, age; rest new |
+| IV. What one run reveals | 2.5 | Age split; energy and upload prices; queue price; value of a band-map change; where the prices fail | New; age split from draft 34 |
+| V. Design method | 1.25 | Algorithm; which run each station uses; reach rule; cost per run | New |
+| VI. Test protocol | 0.75 | Settings, references, competitors, what was fixed before the runs | Draft 34 shortened |
+| VII. Results | 3.25 | Section 6 below | New |
+| VIII. Limits and conclusion | 0.75 | Section 8 below | New |
+| References | 0.75 | About 45 | Mixed |
+
+Supplement: proofs, parameters, the full list of registered verdicts, development record including failures.
+
+## 5. Theory: what is proved and what is not
+
+| Statement | State |
+|---|---|
+| Age at a station = collection age + mean delivery delay | Proved in draft 34; to be restated per station |
+| Energy and upload prices, small and finite changes | Derived; formulas checked against numerical derivatives. Exact only within the time-share model, which ignores that sorties are whole |
+| Queue price | Known technique; the version for weighted age needs a written proof |
+| Best simulated design never gets worse; predictions are exact at designs already run | Simple, holds by construction |
+| Rule for the best fleet and for sharing energy | Derived, **not tested**: test or leave out |
+| How far a design can be from the best one | **Nothing proved.** The largest theory gap |
+
+Size of the problem: slices are interchangeable, so there are 2.7e9 different band maps for three stations, 3.6e14 for four and 1.2e20 for five, times energy shares and fleets. *This replaces the 3^(12G) of our notes, which counts identical maps several times.*
+
+## 6. Results section: claims and their evidence
+
+| Claim | Numbers | Evidence |
+|---|---|---|
+| Better than tuned conventional designs | 96 settings: -14.5 mean, -12.2 median. With Deng's workload rule added to the reference: **-13.6 mean, -9.8 median** | Tests 26, 27 (registered); the version with the rule is after the fact |
+| Where the gain is | Same, with the rule: 200 kHz -21.6 mean, 1 MHz -5.5 mean and -2.5 median | As above |
+| Fewer runs than the competitor | Ours -12.8 at 10 runs, -15.1 at 40; Bayesian optimisation -7.6, -10.8, -12.4 at 40, 80, 160 | Test 27 |
+| Every ingredient counts | Without time-share prices -9.3, without queue price -6.7, without interference -8.0, without all three -3.9 | Test 27 |
+| Holds in the second simulator | -14.8 with cluster patrol, -12.5 with C4 | Test 27 |
+| All sensors served | 96 of 96 settings; the conventional load-proportional design 84 of 96 | Tests 26, 27 |
+
+**Figures (4):** (1) stations, slices and one designed band map; (2) predicted against simulated change of age, with the energy price shown as the weak one; (3) age against number of runs for ours, Bayesian optimisation and evolutionary search, the main figure; (4) gain against bandwidth.
+**Tables (3):** parameters; gain by layout and simulator; ablation.
+
+## 7. Work needed before writing
+1. **Registered test 28**, new seeds from 294: Deng's rule in the reference; a published Bayesian optimisation package beside our own; several bandwidths between 100 kHz and 2 MHz (needed for figure 4); fading.
+2. **Fading in the several-station simulators.** Neither has it. For TWC this is the most important missing piece.
+3. **Proof of the queue price** for weighted age, and a decision on the fleet and energy rules.
+4. **Attempt at a bound** on the distance to the best design, at least for small cases where all maps can be tried.
+5. Simplify the method to "nearest run per station" only if test 28 confirms it (equal on old seeds).
+
+Independent check: later, as you decided.
+
+## 8. Weak points a reviewer will raise
+- Gain is small in a wide band.
+- Simulation only; both simulators are ours and share the path-loss model.
+- The energy price is the least accurate one (correlation 0.42 to 0.69 with measured changes).
+- Our simulator takes 14 ms a run, so saving runs matters mainly where a run is expensive (event simulation, real flights). The paper must say so.
+- Station places are given, not chosen.
+- No optimality guarantee.
+- Overlap with the TVT paper: that one sizes one fleet at one depot; it is cited and its results are not repeated.
+
+## 9. What leaves the paper compared with draft 34
+The split rules, screened search, fleet purchase and two-stage results, most of the 20 propositions, and tests 3 to 25. Their 44 failed verdicts concern claims this paper no longer makes. Nothing is deleted: drafts, tests and reports stay in the repository.
