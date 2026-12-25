@@ -1239,3 +1239,14 @@ PROPOSITION G. Under A, every joint design has age at least  LB = min over energ
 in n) and nothing else changes. Only the energy still couples the stations. QED   Cost: 11 splits x 8 fleets x 49 shares = 4312 runs that simulate all G stations at once, then dynamic programming over the shares: 2-3 minutes, for ANY number of stations,
 while the joint problem has 1e9 to 1e20 band maps. J / LB - 1 bounds the loss of any design against the best one, without knowing the best one.
 What it is not: a bound for real systems (it holds for the simulated model), nor exact because of A; the script counts the stored designs with J < L and their size. Dropping the interference to get a bound is a standard step; new is only its use as a certificate for age here.
+
+## 10bf. Test 28 (registered f0e7786, 25 Dec 2026; HELDOUT28_FADING.md; seeds 294-303, 41 settings WITH FADING; raw runs 15f86f8 committed before scoring): 15/15
+Manifest unchanged; verify_heldout28: 656 network designs simulated again (2.2e-16), 40 event-simulator rows identical, no service flag differs, 15/15 verdicts by separate code. 100 ln, against the best of C, C2 and Deng's workload rule; "one" = nearest log per station.
+  one, 40 runs: mean -12.6, median -7.9; light, 10 runs: -10.8 / -6.9; two logs (mid) -12.0 / -8.0; without prices and interference -2.2 / -1.4
+  Bayesian optimisation per station 40 / 80 / 160 runs: -7.2 / -10.9 / -13.4;  TPE (Optuna) +6.0 / +5.1 / +3.0;  SMAC3 +5.4 / +4.0 / +0.4
+  event simulator with fading: cluster patrol -12.7 / -7.5, C4 -11.7 / -8.8 (32 settings); every sensor served by "one" in 41 / 32 / 32 settings
+  by bandwidth (all settings): 100 kHz -10.9, 200 kHz -25.0, 500 kHz -3.5, 1 MHz -4.4, 2 MHz -0.3; part b (same three fields at every width) -10.9, -16.0, -3.5, -0.6, -0.3
+Paired, one minus: mid -0.5 (se 0.3), no prices -10.4 (2.2), BO 40 -5.3 (1.2), BO 80 -1.6 (0.8), BO 160 +0.8 (0.8), light -1.7 (0.4), TPE 160 -15.5 (2.1), SMAC 160 -13.0 (2.2). Settings share fields, so the se are too small if read as from 41 independent fields.
+CONSEQUENCES. (1) The paper describes the simple form, nearest log per station. (2) Fading does not remove the gain. (3) The honest claim against Bayesian optimisation is runs: 40 of ours equal 160, 10 of ours equal 80. With 160 runs it is slightly better.
+(4) At 500 kHz and more the gain is small or absent; four settings are worse than the reference by 1.5 to 2.2, all at 1 or 2 MHz. (5) The published packages, given only the total and the categorical map, do not beat tuned conventional designs with 160 runs: weak
+competitors here, so they show the size of the space, not the strength of our method.
