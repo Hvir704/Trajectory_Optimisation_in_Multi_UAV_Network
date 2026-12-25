@@ -1,0 +1,19 @@
+Checks of dyn/network_f.c (25 Dec 2026). (1) fading off = network.c bit for bit; (2) mean upload time per bit without interference against the harmonic-mean rate of channel_fade.c1_eff_F; (3) mean of log2(1+S) of the backhaul; (4) effect on the age; speed.   python twc/check_network_f.py
+paper             G 3 W  200: age with fading against without +4.4 (100 ln); spread over 8 starts/draws 0.2 (without fading 0.1); unserved sensors 0
+paper             G 3 W 1000: age with fading against without +0.2 (100 ln); spread over 8 starts/draws 0.2 (without fading 0.6); unserved sensors 0
+paper             G 4 W  200: age with fading against without +6.0 (100 ln); spread over 8 starts/draws 0.3 (without fading 0.1); unserved sensors 0
+paper             G 4 W 1000: age with fading against without +0.6 (100 ln); spread over 8 starts/draws 0.3 (without fading 0.4); unserved sensors 0
+real:chicago_aot  G 3 W  200: age with fading against without +3.2 (100 ln); spread over 8 starts/draws 0.4 (without fading 0.2); unserved sensors 0
+real:chicago_aot  G 3 W 1000: age with fading against without +0.7 (100 ln); spread over 8 starts/draws 0.1 (without fading 1.2); unserved sensors 0
+real:chicago_aot  G 4 W  200: age with fading against without +4.6 (100 ln); spread over 8 starts/draws 0.7 (without fading 0.5); unserved sensors 0
+real:chicago_aot  G 4 W 1000: age with fading against without +0.9 (100 ln); spread over 8 starts/draws 0.3 (without fading 0.6); unserved sensors 0
+real:metr_la      G 3 W  200: age with fading against without +4.0 (100 ln); spread over 8 starts/draws 0.6 (without fading 0.3); unserved sensors 0
+real:metr_la      G 3 W 1000: age with fading against without -0.4 (100 ln); spread over 8 starts/draws 0.3 (without fading 0.4); unserved sensors 0
+real:metr_la      G 4 W  200: age with fading against without +4.7 (100 ln); spread over 8 starts/draws 0.4 (without fading 0.1); unserved sensors 0
+real:metr_la      G 4 W 1000: age with fading against without +0.4 (100 ln); spread over 8 starts/draws 0.2 (without fading 0.2); unserved sensors 0
+fading off equals network.c: 6 of 24 largest relative difference 2.2e-16 | mean change of the age 2.4
+W 50 kHz, one station, one UAV: hover share fading / no fading 1.0173; from the harmonic-mean rate 1.0413 (hover shares 0.5105, 0.5018)
+W 200 kHz, one station, one UAV: hover share fading / no fading 1.0415; from the harmonic-mean rate 1.0634 (hover shares 0.2457, 0.2359)
+W 1000 kHz, one station, one UAV: hover share fading / no fading 1.1289; from the harmonic-mean rate 1.1211 (hover shares 0.0778, 0.0689)
+network.c 32.6 ms a run
+network_f.c 75.7 ms a run

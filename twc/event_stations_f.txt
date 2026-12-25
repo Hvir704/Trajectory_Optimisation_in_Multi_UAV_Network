@@ -1,0 +1,15 @@
+Several ground stations WITH FADING in the main event simulator (new code, 25 Dec 2026; without fading: event_stations.py, frozen by test 27). As there, but every hover has its own log-normal shadowing (6 dB) and upload rate, so upload times differ
+from visit to visit and the planner knows only the mean rate; backhaul with path-correlated shadowing and elevation-dependent Rician fading (dyn/evtnet_f.c). Interference on the uploads enters the flights through one mean interference level per
+station, found by iteration: fly, average the interfered rates on the laid-over traces, solve for the level that gives the same upload time, fly again (3 flights after the first).
+paper             W  200 cluster_patrol: event simulator against network_f.c +0.1; effect of fading: event +5.9, network +4.4; last rate change 0.0027, unserved 0, 19.6 s
+paper             W  200 cyc           : event simulator against network_f.c -26.8; effect of fading: event +6.6, network +4.4; last rate change 0.0014, unserved 0, 26.3 s
+paper             W 1000 cluster_patrol: event simulator against network_f.c -0.7; effect of fading: event +1.0, network +0.2; last rate change 0.0008, unserved 0, 19.0 s
+paper             W 1000 cyc           : event simulator against network_f.c -25.5; effect of fading: event -1.0, network +0.2; last rate change 0.0043, unserved 0, 28.1 s
+real:chicago_aot  W  200 cluster_patrol: event simulator against network_f.c -1.0; effect of fading: event +3.0, network +3.2; last rate change 0.0001, unserved 0, 5.1 s
+real:chicago_aot  W  200 cyc           : event simulator against network_f.c -21.4; effect of fading: event +7.7, network +3.2; last rate change 0.0005, unserved 0, 6.9 s
+real:chicago_aot  W 1000 cluster_patrol: event simulator against network_f.c -1.2; effect of fading: event +2.1, network +0.7; last rate change 0.0003, unserved 0, 5.4 s
+real:chicago_aot  W 1000 cyc           : event simulator against network_f.c -22.9; effect of fading: event +0.5, network +0.7; last rate change 0.0001, unserved 0, 7.0 s
+real:metr_la      W  200 cluster_patrol: event simulator against network_f.c -1.1; effect of fading: event +4.4, network +4.0; last rate change 0.0002, unserved 0, 5.8 s
+real:metr_la      W  200 cyc           : event simulator against network_f.c -19.1; effect of fading: event -2.0, network +4.0; last rate change 0.0039, unserved 0, 8.6 s
+real:metr_la      W 1000 cluster_patrol: event simulator against network_f.c -0.5; effect of fading: event +0.9, network -0.4; last rate change 0.0000, unserved 0, 6.4 s
+real:metr_la      W 1000 cyc           : event simulator against network_f.c -11.2; effect of fading: event +2.9, network -0.4; last rate change 0.0000, unserved 0, 9.2 s
