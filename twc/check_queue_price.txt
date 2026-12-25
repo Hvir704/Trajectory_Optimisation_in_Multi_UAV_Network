@@ -1,0 +1,9 @@
+Why is the queue price 19% too low, and is the derivative with coupling exact? (25 Dec 2026, seen seeds.) d J / d ln(backhaul rate) of a station run alone (3 stations on separate slices, hover interference off, as check_log_prices.py), averaged over 8 tour
+starts: finite differences with all backhaul rates of the band times (1 +- e); P0: price of network.c (rates of the others unchanged); P1: price with coupling (network_q.c: a queue that empties earlier gives its share to the others for that time).
+stations that reuse the whole band, aligned slices: n 48; measured mean 10.48%; ratio of sums P0 0.752, P1 1.017; correlation P0 0.970, P1 1.000; mean |error| P0 2.60, P1 0.19; P0 <= P1 in 48
+separate slices, all: n 108; measured (step 3% / 10%) mean 6.61 / 6.65%; ratio of sums to the 3% differences: P0 0.884, P1 1.003; correlation P0 0.987, P1 1.000; mean |error| P0 0.79, P1 0.06; P0 <= P1 in 108
+one UAV per station (no coupling): n 36; measured (step 3% / 10%) mean 7.35 / 7.46%; ratio of sums to the 3% differences: P0 1.003, P1 1.003; correlation P0 1.000, P1 1.000; mean |error| P0 0.07, P1 0.07; P0 <= P1 in 36
+two: n 36; measured (step 3% / 10%) mean 8.75 / 8.77%; ratio of sums to the 3% differences: P0 0.853, P1 1.001; correlation P0 0.994, P1 1.000; mean |error| P0 1.29, P1 0.06; P0 <= P1 in 36
+four: n 36; measured (step 3% / 10%) mean 3.73 / 3.73%; ratio of sums to the 3% differences: P0 0.725, P1 1.009; correlation P0 0.994, P1 1.000; mean |error| P0 1.02, P1 0.04; P0 <= P1 in 36
+200 kHz: n 54; measured (step 3% / 10%) mean 11.30 / 11.32%; ratio of sums to the 3% differences: P0 0.880, P1 1.004; correlation P0 0.980, P1 1.000; mean |error| P0 1.41, P1 0.10; P0 <= P1 in 54
+1 MHz: n 54; measured (step 3% / 10%) mean 1.92 / 1.99%; ratio of sums to the 3% differences: P0 0.909, P1 0.999; correlation P0 0.992, P1 1.000; mean |error| P0 0.18, P1 0.01; P0 <= P1 in 54

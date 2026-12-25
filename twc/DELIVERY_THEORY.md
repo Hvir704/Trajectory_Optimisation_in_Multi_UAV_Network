@@ -1198,3 +1198,32 @@ Our designs served every sensor in 32 of 32 settings in all three simulations; B
 Narrow band carries the result: 200 kHz -23.3 / -23.0 / -20.0 (network / cluster patrol / C4), 1 MHz -6.9 / -6.7 / -5.0. At 1 MHz the queue price and the interference contribute only 0.7 and 0.6.
 LIMITS. Bayesian optimisation is our own implementation with one seed; a reviewer may ask for a published package. The reference designs were tuned in network.c, not in the event simulator, as were ours. Interference model (path loss, no fading, ground path
 extra loss 0.01) is common to both simulators. No optimality bound. Fleet and energy consequences of the prices still untested. Station places are given.
+
+## 10bc. The queue price, corrected and proved (25 Dec 2026; check_queue_price.py/.txt, dyn/network_q.c)
+CORRECTION OF 10ay (B). The derivative was written as "time since the start of the queue's busy period". That holds only for a constant rate. The code always used (bits sent since the start of the busy period) / (current rate), which is the right form
+of the part WITHOUT coupling; no result changes. The part was also said to be 19% low for unknown reasons; the reason is the coupling below.
+SETTING. Visits, upload ends and landings are given (they do not depend on the backhaul; true when no slice carries access at one station and backhaul at another). UAV k sends its chunks first in, first out at rate r_k(t) = e^th rho_k(t, B(t)), B(t) the set
+of UAVs with queued data, rho_k piecewise continuous in t; landing delivers what is left. Chunk n of UAV k has generation time v_n; its delivery at D_n lowers the age of its sensor by a_n = [v_n - g(D_n-)]^+. J = (1/H) sum_i w_i integral of the age over the
+window of length H. W_n: bits sent by k from the start s of the current busy period up to the end of chunk n.
+PROPOSITION Q (price of the backhaul rate). Where no two events coincide,
+    - dJ/dth = (1/H) sum over chunks delivered in flight, inside the window, of  w a_n (W_n + Q_k(D_n)) / r_k(D_n),
+    Q_k(t) = sum over the busy periods of other UAVs m that end by emptying at a time t_m in (s, t) of  z_m [r_k(t_m; B without m) - r_k(t_m; B)],      z_m = (W_m + Q_m(t_m)) / r_m(t_m).
+Proof. Between events J is a smooth function of the delivery times, and d(age integral)/dD_n = w a_n, since between D_n and the next delivery the age is lower by a_n. Chunks delivered by landing do not move. In flight D_n solves int_s^{D_n} r_k dt = W_n with s
+fixed (the busy period starts at an upload end). Differentiate in th: r_k(D_n) D_n' + int_s^{D_n} (d/dth) r_k dt + sum of jump terms = 0. The integrand's explicit derivative is r_k, which gives W_n. The set B changes at upload ends and landings, which do not
+move, and where another queue empties: t_m moves by t_m' = -z_m, and on that interval r_k takes the value for B without m instead of B, which adds z_m [r_k(t_m; B without m) - r_k(t_m; B)]. So D_n' = -(W_n + Q_k)/r_k(D_n). The same equation for the last chunk
+of a busy period of m gives z_m. Emptying times are ordered and finitely many, so the recursion is well defined. QED
+COROLLARY (the simple price is a lower bound). If r_k(t; B) does not increase when a UAV is added to B, then Q >= 0 and the price with Q = 0 is at most -dJ/dth. The condition holds here: (1/n) log(1 + n S) falls in n, and a further interferer lowers the SINR.
+So a UAV that empties its queue earlier always helps the others, at its own station (sharing) and elsewhere (interference).
+CHECK against finite differences of +-3% (8 tour starts): separate slices, 108 stations: ratio of sums 0.884 without and 1.003 with coupling, correlation 0.987 and 1.000; one / two / four UAVs per station 1.003 / 0.853 / 0.725 without, 1.003 / 1.001 / 1.009 with.
+Stations reusing the whole band, 48 cases: 0.752 without, 1.017 with, correlation 1.000. The simple price is the smaller one in 156 of 156 cases, as the corollary says.
+WHAT IS KNOWN AND WHAT IS NOT. Perturbation analysis of queues, including events that pass a perturbation on to other queues, is known (Cassandras and others). The formula for the age with band sharing and interference between stations was not found in our
+abstract-level searches; claim it as an application with a new coupling term, not as a new technique.
+USE IN THE PLANNER. The planner keeps the simple price: it recomputes the rates with the changed activity of the other UAVs, which already carries the coupling, so the full price would count it twice. Whether the full price without that step is better: not tested.
+LIMIT. In our designs 58% of the slices carry access at one station and backhaul at another; there the backhaul also disturbs uploads and so moves the flights, which the proposition excludes.
+SIZE OF THE PROBLEM, correction of 10ay: slices are interchangeable; distinct band maps 2.7e9 / 3.6e14 / 1.2e20 for G = 3 / 4 / 5, not 3^(SG).
+
+## 10bd. Fading for several stations: simulators (25 Dec 2026)
+dyn/network_f.c (generated from network.c) and event_stations_f.py + dyn/evtnet_f.c (written separately): channel law of tests 18-19 (uploads 6 dB per hover, Rician 15 dB; backhaul 6 dB correlated over 50 m, Rician 5-15 dB by elevation; the shadowing of a UAV
+also acts on its interference at other stations; interference onto UAVs and from uploads at mean power). Checks (check_network_f*.txt): fading off = network.c in 24 of 24 runs at strict rounding; hover share at 1 MHz 1.129 times that without fading, 1.121 from
+the harmonic-mean rate; first version treated the first partial step of a hover at the mean rate and missed half of the effect there, fixed. The two simulators agree within -1.2 to +0.1 (100 ln) with cluster patrol in 6 cases. Fading raises the age by 3-6 at
+200 kHz and by -0.4 to +0.9 at 1 MHz at the start designs.
