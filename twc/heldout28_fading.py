@@ -47,7 +47,13 @@ def tables(S):
         for m in ms: x = g(m) - ref; print(f"  {m:9s} {x.mean():+6.1f} {np.median(x):+6.1f} | " + " ".join(f"{int(v/1e3)}: {x[w == v].mean():+.1f}" for v in sorted(set(w))) + f" | {int((x > 1).sum())} | {sum(S[k][s, m][1] for k in q)} | {np.mean([S[k][s, m][2] for k in q]):.1f}")
     q = [k for k in ks if k[0] == "b"]; g = lambda m: np.array([S[k]["network", m][0] for k in q]); ref = np.min([g("C 0"), g("C2 0"), g("rule 0")], 0); w = np.array([float(k[6]) for k in q])
     print("part b (same fields at every width), mid 40:", " ".join(f"{int(v/1e3)} kHz {(g('mid 40')-ref)[w == v].mean():+.1f}" for v in sorted(set(w))))
-def verdicts(S): raise SystemExit("bars not registered yet")
+def verdicts(S):
+    ks = sorted(S); a = lambda s, m: np.array([S[k][s, m][0] for k in ks if (s, m) in S[k]]); W = np.array([float(k[6]) for k in ks]); o = a("network", "one 40"); R = lambda s: np.min([a(s, m) for m in ("C 0", "C2 0", "rule 0")], 0); x = o - R("network"); V = []
+    def v(n, val, bar): V.append(val <= bar); print(f"V{len(V)} {n}: {val:+.2f} (bar {bar:+g}) {'pass' if V[-1] else 'FAIL'}")
+    v("one 40 minus reference, mean", x.mean(), -5); v("share worse than the reference by more than 1", np.mean(x > 1), .15); v("one 40 minus reference at 200 kHz", x[W == 2e5].mean(), -9); v("light 10 minus reference", (a("network", "light 10") - R("network")).mean(), -3)
+    for m, b in (("mid 40", 1), ("noP 40", -4), ("grey 40", -2), ("grey 160", 1.5), ("tpe 160", -5), ("smac 160", -4)): v(f"one 40 minus {m}", (o - a("network", m)).mean(), b)
+    for s, b in zip(PL, (-5, -3.5)): y = a(s, "one 40") - R(s); v(f"{s}: one 40 minus reference", y.mean(), b); v(f"{s}: share worse by more than 1", np.mean(y > 1), .25)
+    v("settings with an unserved sensor (one 40, any simulator)", sum(any(not S[k][s, "one 40"][1] for s in ("network",) + PL if (s, "one 40") in S[k]) for k in ks), 0); print(f"{sum(V)} of {len(V)} pass, {len(ks)} settings")
 if __name__ == "__main__":
     md = sys.argv[1]; f = {"smoke": "/home/claude/out/t28_smoke.csv", "dev": os.path.join(HERE, "dev_t28_runs.csv")}.get("dev" if "dev" in sys.argv else md, os.path.join(HERE, "heldout28_runs.csv"))
     if md != "score":
@@ -57,5 +63,5 @@ if __name__ == "__main__":
             for R in p.imap_unordered(job, J, chunksize=1):
                 with open(f, "a", newline="") as fh: csv.writer(fh).writerows(R)
         print(f"{md}: finished, {time.time() - t:.0f} s")
-    if md in ("smoke", "dev") or "dev" in sys.argv: tables(load(f)) if md != "smoke" else print(*(r[8:15] for r in list(csv.reader(open(f)))), sep="\n")
+    if md in ("smoke", "dev") or "dev" in sys.argv: (tables(load(f)), verdicts(load(f))) if md != "smoke" else print(*(r[8:15] for r in list(csv.reader(open(f)))), sep="\n")
     elif md == "score": verdicts(load(f)); tables(load(f))
