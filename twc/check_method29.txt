@@ -1,0 +1,7 @@
+Development of method29.run on the 18 seen settings of dev_t28 (26 Dec 2026).   python twc/check_method29.py
+   4 runs   +3.3   +0.5 | 100: +0.4 200: +2.8 500: +6.3 1000: +2.8 2000: +6.0 | worse by more than 1: 7 | all served 16 | 1 s | against the old reference -1.7
+  10 runs   -2.5   -1.4 | 100: -4.7 200: -3.1 500: -2.5 1000: -1.6 2000: -0.7 | worse by more than 1: 1 | all served 17 | 1 s | against the old reference -7.4
+  20 runs   -3.4   -2.8 | 100: -4.9 200: -4.7 500: -2.5 1000: -2.7 2000: -1.1 | worse by more than 1: 1 | all served 17 | 2 s | against the old reference -8.4
+  40 runs   -3.6   -2.8 | 100: -5.0 200: -4.7 500: -3.3 1000: -2.9 2000: -1.1 | worse by more than 1: 1 | all served 17 | 6 s | against the old reference -8.5
+  80 runs   -4.5   -4.0 | 100: -6.5 200: -5.9 500: -3.8 1000: -3.6 2000: -2.0 | worse by more than 1: 0 | all served 18 | 18 s | against the old reference -9.5
+ 160 runs   -4.9   -4.1 | 100: -8.2 200: -6.3 500: -3.7 1000: -3.7 2000: -2.1 | worse by more than 1: 0 | all served 18 | 50 s | against the old reference -9.8

@@ -1268,3 +1268,25 @@ Two stations, four slices, energy steps of 0.1, up to 5 UAVs per station: 278 ba
   one 10 / 20 / 40 runs: 4.55 (3) / 2.38 (4) / 0.60 (5);  light 1.22 (4) / 0.60 (5) / 0.60 (5);  per-station Bayesian optimisation 7.88 (0) / 2.74 (1) / 1.93 (3);  start design 11.7 (0)
 The one miss is 3.6 (Los Angeles, 1 MHz), and 40 runs of Bayesian optimisation end at the same design. The bound of 10be lies below the true best in 6 of 6, by 2.7 on average and 1.0 in the median (0.04 to about 12); most of its slack is in the 200 kHz paper case.
 LIMITS: six small cases on seen fields; two stations only.
+
+## 10bi. NEGATIVE FOR THE HEADLINE: the staggered split was missing from every reference (26 Dec 2026; check_staggered.txt; post hoc on test 28)
+Our designs put the backhaul slices of one station where the other stations upload. This can be written down without a search: b backhaul slices per station, side by side, everybody uploads on all others (form T; form X leaves the others' backhaul slices empty). Tuned like C and C2 (b, three energy
+rules, fleets: 606 to 644 simulator runs per setting), on the 41 settings of test 28 (100 ln, mean / median):
+  staggered minus old reference (best of C, C2, workload rule): -9.4 / -2.0;  200 kHz -21.8, 100 kHz -5.0, 500 kHz -2.7, 1 MHz -0.8, 2 MHz -0.2;  better in 40 of 41;  T better than X in 39
+  against the reference WITH it: one 40 -3.1 / -3.0 (worse by more than 1 in 10 of 41), light 10 -1.4 / -1.5, Bayesian optimisation 40 / 80 / 160: +2.2 / -1.5 / -4.0
+So about three quarters of the gain of test 28 is one simple pattern. The registered verdicts of tests 26 to 28 stand for the references that they name, but -12.6, -14.2 and -15.1 must not be quoted as the gain over what a careful designer could do.
+WHY THE PATTERN WORKS. Four kinds of disturbance on a slice (gains of 1e8 Hz): (i) UAV -> foreign station, backhaul on both sides: same order as the wanted signal, because both paths are line of sight over a kilometre or more; (ii) sensor -> foreign station: ground path, about 1e4 Hz, near the noise;
+(iii) UAV -> foreign hovering UAV: strong, but the wanted upload crosses only 100 m and has 9 to 10 bit/s/Hz, so its rate falls and does not vanish; (iv) sensor -> foreign hovering UAV: medium. Aligned maps meet (i), staggered maps (ii) on the slow link and (iii) on the fast one.
+PRIOR ART. The same idea is known in two-tier cellular networks as reverse time-division duplexing with in-band backhaul (Sanguinetti, Moustakas, Debbah, IEEE JSAC 2015, arXiv 1407.6481; found by abstract, not read in full). Cite it; claim only its use for age and what is added here.
+METHOD FROM NOW ON (method29.py): staggered maps with energy and fleets from the collection model (3-4 runs, no tuning), then prices (to 40 runs), then per-station statistics. Development on 18 seen settings (check_method29.txt), against the reference WITH the tuned staggered split:
+  4 / 10 / 20 / 40 / 80 / 160 runs: +3.3 / -2.5 / -3.4 / -3.6 / -4.5 / -4.9;  per-station Bayesian optimisation from the same staggered runs (check_stag_start.txt): 10 / 20 / 40 / 80 / 160 runs: +2.7 / +2.1 / -0.6 / -4.0 / -4.3
+The prices matter for 10 to 40 runs; beyond 80 the two are close.
+
+## 10bj. NEGATIVE: the bound's solution is not a design (26 Dec 2026; check_bound_design.txt)
+Idea: take split, energy and fleet of every station from the bound of 10be and lay the backhaul slices side by side. It fails: alone, a station takes 3 to 6 backhaul slices and little energy, because uploads on the rest are fast; with the others present the upload rate falls to 0.3 - 0.8 of that, sorties
+no longer reach the far sensors, and the age is 33 to 419 (100 ln) above the bound, against 11 to 28 for our searched designs (9 settings at 200 kHz, then stopped; 1 MHz not run). A guarantee for the staggered map does not follow this way.
+
+## 10bk. An independent simulator on ns-3 (26 Dec 2026; ns3sim/stations_ns3.cc, stations_ns3.py)
+ns-3 3.44 from the Python package index supplies events, mobility, the spectrum channel, loss, Nakagami fading, the interference sums and the Shannon error model; flights, buffers, ages and a DIFFERENT access scheme (stations poll their UAVs in turn, packets of 0.5 s, rate from the last packet, losses sent
+again) are written afresh. Channel 0: free space; channel 1: distance exponent 2.2 (3GPP TR 36.777, UMa-AV, line of sight) with Nakagami fading per packet. First comparisons with network.c on seen seeds: collection age within 7% per station, total age 1 to 13% higher; one staggered design, two starts:
+200 kHz 767939 (free space) and 832473 (channel 1) against 705075 (own, no fading) and 736552 (own, fading); 1 MHz 517360 and 521935 against 520563 and 518399. A run takes 2 to 11 s, network.c 0.03 to 0.13 s.
