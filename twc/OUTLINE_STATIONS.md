@@ -1,6 +1,6 @@
 # Outline for the TWC paper: several ground stations sharing one band and one energy inventory
 
-Version 1, 25 Dec 2026, for Harshvir's approval. **No paper text has been changed.** Draft 34 stays as it is.
+Version 2, 26 Dec 2026. **Approved by Harshvir on 25 Dec, 19:13, with the four recommendations of section 2.** Draft 34 stays as it is. New text goes to twc/paper/stations/.
 Gains are 100 x the log ratio of age, so -10 means about 10% lower age. "Reference" = the better of two tuned conventional designs in which every station uses the whole band with one common split.
 
 ## 1. The paper in five sentences
@@ -44,10 +44,10 @@ Supplement: proofs, parameters, the full list of registered verdicts, developmen
 |---|---|
 | Age at a station = collection age + mean delivery delay | Proved in draft 34; to be restated per station |
 | Energy and upload prices, small and finite changes | Derived; formulas checked against numerical derivatives. Exact only within the time-share model, which ignores that sorties are whole |
-| Queue price | Known technique; the version for weighted age needs a written proof |
+| Queue price | Proved, now with the coupling between queues (theory 10bc); checked to 0.3 to 1.7% against finite differences |
 | Best simulated design never gets worse; predictions are exact at designs already run | Simple, holds by construction |
 | Rule for the best fleet and for sharing energy | Derived, **not tested**: test or leave out |
-| How far a design can be from the best one | **Nothing proved.** The largest theory gap |
+| How far a design can be from the best one | Bound proved for the backhaul; for uploads it rests on an assumption that fails for single stations in 27 of 327 cases, by at most 4% (13% once in an earlier trial; theory 10be, 10bg) |
 
 Size of the problem: slices are interchangeable, so there are 2.7e9 different band maps for three stations, 3.6e14 for four and 1.2e20 for five, times energy shares and fleets. *This replaces the 3^(12G) of our notes, which counts identical maps several times.*
 
@@ -65,7 +65,20 @@ Size of the problem: slices are interchangeable, so there are 2.7e9 different ba
 **Figures (4):** (1) stations, slices and one designed band map; (2) predicted against simulated change of age, with the energy price shown as the weak one; (3) age against number of runs for ours, Bayesian optimisation and evolutionary search, the main figure; (4) gain against bandwidth.
 **Tables (3):** parameters; gain by layout and simulator; ablation.
 
-## 7. Work needed before writing
+## 6a. New since the approval (26 Dec)
+| Claim | Numbers | Evidence |
+|---|---|---|
+| Holds with fading and the stronger reference | 41 new settings: **-12.6 mean, -7.9 median** at 40 runs, -10.8 at 10 runs. *Quote these as the headline; they are registered, those of section 6 with the rule are not* | Test 28 (15 of 15) |
+| By bandwidth | 100 kHz -10.9, 200 kHz -25.0, 500 kHz -3.5, 1 MHz -4.4, 2 MHz -0.3 (3, 16, 3, 16, 3 settings) | Test 28 |
+| Runs needed | Bayesian optimisation -7.2 / -10.9 / -13.4 at 40 / 80 / 160 runs: 40 of ours equal about 160. *Not "better designs"* | Test 28 |
+| Second simulator with fading | -12.7 cluster patrol, -11.7 C4 | Test 28 |
+| Simple form is enough | nearest log only: 0.5 better than two logs | Test 28 |
+| **Distance to the best possible design** | Above a bound no design can beat (assumption on uploads): **ours 2.3 at 1 MHz, 15.9 at 200 kHz; tuned conventional designs 9.5 and 46** | check_gap_bound (post hoc, 20 settings, no fading) |
+| **True best design found** | 5 of 6 small cases with all 62550 designs tried | check_small_exact (seen fields) |
+
+The bound also answers the "small gain in a wide band" criticism: at 1 MHz about 2% is left for any method.
+
+## 7. Work needed before writing (items 1, 2, 3, 4 and 5 done on 26 Dec; the fleet and energy rules are left out of the paper)
 1. **Registered test 28**, new seeds from 294: Deng's rule in the reference; a published Bayesian optimisation package beside our own; several bandwidths between 100 kHz and 2 MHz (needed for figure 4); fading.
 2. **Fading in the several-station simulators.** Neither has it. For TWC this is the most important missing piece.
 3. **Proof of the queue price** for weighted age, and a decision on the fleet and energy rules.
@@ -80,7 +93,7 @@ Independent check: later, as you decided.
 - The energy price is the least accurate one (correlation 0.42 to 0.69 with measured changes).
 - Our simulator takes 14 ms a run, so saving runs matters mainly where a run is expensive (event simulation, real flights). The paper must say so.
 - Station places are given, not chosen.
-- No optimality guarantee.
+- The bound rests on an assumption for the uploads and has slack of unknown size at 200 kHz.
 - Overlap with the TVT paper: that one sizes one fleet at one depot; it is cited and its results are not repeated.
 
 ## 9. What leaves the paper compared with draft 34

@@ -1,0 +1,25 @@
+How far are our designs from the TRUE best? (25 Dec 2026, seen seeds, no fading.) Two stations, four slices, energy in steps of 0.1, 1-5 UAVs per station: 278 different band maps (slices interchangeable; those without uploads at a station left
+out) x 9 energy splits x 25 fleets. Every design is simulated (tour start 0) and the best is known. Our method and the per-station Bayesian optimisation get 10, 20 and 40 runs on the same grid; gaps in 100 ln on tour start 0, the start they are chosen on.
+Same method and settings as in tests 26 to 28 (one = nearest log only; start design: 3 access, 1 backhaul slice). The interference-free bound of check_gap_bound.py is computed on the same grid, so that its distance to the true best is known.   python twc/check_small_exact.py
+278 band maps with uploads at both stations
+paper             W  200: 62550 designs, best ([[1, 1, 1, 2], [1, 1, 2, 1]], [0.6, 0.4], [4, 4]); gap (rank): start 27.62 (488), light 10 3.28 (3), light 20 0.00 (0), light 40 0.00 (0), mid 10 13.07 (48), mid 20 0.00 (0), mid 40 0.00 (0), one 10 13.07 (48), one 20 0.00 (0), one 40 0.00 (0), grey 10 5.97 (7), grey 20 5.97 (7), grey 40 4.21 (5), bound -12.20 (0), cautious bound -12.20 (0); 773 s
+paper             W 1000: 62550 designs, best ([[1, 1, 1, 2], [1, 1, 2, 1]], [0.5, 0.5], [4, 5]); gap (rank): start 2.68 (36), light 10 0.00 (0), light 20 0.00 (0), light 40 0.00 (0), mid 10 0.00 (0), mid 20 0.00 (0), mid 40 0.00 (0), one 10 0.00 (0), one 20 0.00 (0), one 40 0.00 (0), grey 10 2.68 (36), grey 20 2.68 (36), grey 40 0.00 (0), bound -0.76 (0), cautious bound -0.76 (0); 596 s
+real:chicago_aot  W  200: 62550 designs, best ([[1, 1, 1, 2], [1, 2, 2, 1]], [0.3, 0.7], [2, 5]); gap (rank): start 14.17 (83), light 10 0.00 (0), light 20 0.00 (0), light 40 0.00 (0), mid 10 0.00 (0), mid 20 0.00 (0), mid 40 0.00 (0), one 10 0.00 (0), one 20 0.00 (0), one 40 0.00 (0), grey 10 13.15 (65), grey 20 0.00 (0), grey 40 0.00 (0), bound -1.30 (0), cautious bound -1.77 (0); 563 s
+real:chicago_aot  W 1000: 62550 designs, best ([[1, 1, 1, 2], [1, 1, 2, 1]], [0.3, 0.7], [2, 5]); gap (rank): start 0.15 (1), light 10 0.00 (0), light 20 0.00 (0), light 40 0.00 (0), mid 10 0.00 (0), mid 20 0.00 (0), mid 40 0.00 (0), one 10 0.00 (0), one 20 0.00 (0), one 40 0.00 (0), grey 10 0.15 (1), grey 20 0.15 (1), grey 40 0.00 (0), bound -0.04 (0), cautious bound -0.04 (0); 406 s
+real:metr_la      W  200: 62550 designs, best ([[1, 1, 1, 2], [1, 1, 2, 1]], [0.4, 0.6], [3, 3]); gap (rank): start 21.13 (184), light 10 0.00 (0), light 20 0.00 (0), light 40 0.00 (0), mid 10 10.63 (31), mid 20 0.00 (0), mid 40 0.00 (0), one 10 10.63 (31), one 20 10.63 (31), one 40 0.00 (0), grey 10 20.83 (174), grey 20 3.75 (4), grey 40 3.75 (4), bound -2.09 (0), cautious bound -2.09 (0); 688 s
+real:metr_la      W 1000: 62550 designs, best ([[1, 1, 1, 2], [1, 1, 2, 2]], [0.4, 0.6], [3, 3]); gap (rank): start 4.52 (150), light 10 4.07 (93), light 20 3.63 (65), light 40 3.63 (65), mid 10 3.63 (65), mid 20 3.63 (65), mid 40 3.63 (65), one 10 3.63 (65), one 20 3.63 (65), one 40 3.63 (65), grey 10 4.52 (150), grey 20 3.88 (73), grey 40 3.63 (65), bound -0.08 (0), cautious bound -0.71 (0); 578 s
+start     mean gap 11.71, median 9.35, worst 27.62, exact optimum found in 0 of 6
+light 10  mean gap 1.22, median 0.00, worst 4.07, exact optimum found in 4 of 6
+light 20  mean gap 0.60, median 0.00, worst 3.63, exact optimum found in 5 of 6
+light 40  mean gap 0.60, median 0.00, worst 3.63, exact optimum found in 5 of 6
+mid 10    mean gap 4.55, median 1.81, worst 13.07, exact optimum found in 3 of 6
+mid 20    mean gap 0.60, median 0.00, worst 3.63, exact optimum found in 5 of 6
+mid 40    mean gap 0.60, median 0.00, worst 3.63, exact optimum found in 5 of 6
+one 10    mean gap 4.55, median 1.81, worst 13.07, exact optimum found in 3 of 6
+one 20    mean gap 2.38, median 0.00, worst 10.63, exact optimum found in 4 of 6
+one 40    mean gap 0.60, median 0.00, worst 3.63, exact optimum found in 5 of 6
+grey 10   mean gap 7.88, median 5.24, worst 20.83, exact optimum found in 0 of 6
+grey 20   mean gap 2.74, median 3.22, worst 5.97, exact optimum found in 1 of 6
+grey 40   mean gap 1.93, median 1.81, worst 4.21, exact optimum found in 3 of 6
+bound     mean gap -2.74, median -1.03, worst -0.04, exact optimum found in 6 of 6
+cautious bound mean gap -2.93, median -1.27, worst -0.04, exact optimum found in 6 of 6

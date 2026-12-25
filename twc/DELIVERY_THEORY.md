@@ -1262,3 +1262,9 @@ The cautious bound (upload rate free between 50 and 100%) is lower by at most 0.
 assumption on uploads fails in the simulator.
 READING. (1) At 1 MHz the small gain is not a weakness of the method: at most about 2% on average is left for ANY design. (2) At 200 kHz at most 16% on average is left, part of it the bound's own slack, because it ignores interference; conventional designs are 46-48 above
 the bound. (3) The bound costs about two minutes, whatever G. LIMITS: simulated model without fading; assumption on uploads; in-sample tour start.
+
+## 10bh. Small cases in which every design can be tried (26 Dec 2026; check_small_exact.txt; seen fields, no fading)
+Two stations, four slices, energy steps of 0.1, up to 5 UAVs per station: 278 band maps x 9 x 25 = 62550 designs, all simulated; paper, Chicago, Los Angeles layouts at 200 kHz and 1 MHz. Distance to the true best in 100 ln, mean over the 6 cases (best found in):
+  one 10 / 20 / 40 runs: 4.55 (3) / 2.38 (4) / 0.60 (5);  light 1.22 (4) / 0.60 (5) / 0.60 (5);  per-station Bayesian optimisation 7.88 (0) / 2.74 (1) / 1.93 (3);  start design 11.7 (0)
+The one miss is 3.6 (Los Angeles, 1 MHz), and 40 runs of Bayesian optimisation end at the same design. The bound of 10be lies below the true best in 6 of 6, by 2.7 on average and 1.0 in the median (0.04 to about 12); most of its slack is in the 200 kHz paper case.
+LIMITS: six small cases on seen fields; two stations only.

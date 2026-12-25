@@ -171,7 +171,7 @@ lemma applies. Every station now has a design with $S$ slices and no neighbours;
 \end{proof}
 The bound needs $11\times8\times49=4312$ runs, each of which simulates all stations at once, and a dynamic programme over the energy steps, whatever the number of stations. The assumption on the upload rate holds in the model of Proposition~\ref{prop:time}
 but not always in simulation, because shorter hovers change where sorties end. We therefore also compute a \emph{cautious} bound, in which the upload rate of the undisturbed station may take any of seven values from 50\% to 100\% of its own and the best one counts.
-% src: check_gap_bound.py. RESULTS OF THE BOUND: Section VII, from check_gap_bound.txt (not yet inserted)
+% src: check_gap_bound.py. For Section VII: check_gap_bound.txt (theory 10bg), check_small_exact.txt (theory 10bh), test 28 (theory 10bf); not yet inserted
 
 \begin{thebibliography}{3}
 \bibitem{hocao} Y.~C. Ho and X.~Cao, ``Perturbation analysis and optimization of queueing networks,'' \emph{J. Optim. Theory Appl.}, vol.~40, no.~4, pp. 559--582, 1983.
