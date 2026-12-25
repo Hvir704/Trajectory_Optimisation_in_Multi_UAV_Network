@@ -1,0 +1,6 @@
+Prediction of the gain of staggering from ONE aligned run, with the queue REPLAYED instead of priced (26 Dec 2026, post hoc, pairs of check_stag_value.py). In an aligned map no slice carries uploads at one station and backhaul at another, so the backhaul never touches the flights: visits, uploads and landings
+of the log stay as they are, and the logged queues can be served again at phi times the logged rates. (Implemented as a run of the same design with all backhaul rates times phi, which does exactly that.) phi and the change of the upload time come from the logged positions, as in dyn/planner.c.
+Compared: power law R phi^(-P/R) of the planner; replay. 100 ln.   python twc/check_stag_replay.py
+all: n 241; simulated mean -15.1; price: mean -7.0, correlation 0.78, mean |error| 8.2, sign right 0.93; replay: mean -17.7, correlation 0.95, mean |error| 3.1, sign right 0.94; median phi 4.4
+200 kHz: n 110; simulated mean -21.6; price: mean -7.1, correlation 0.62, mean |error| 14.5, sign right 0.96; replay: mean -26.8, correlation 0.80, mean |error| 6.0, sign right 0.99; median phi 5.6
+1 MHz: n 131; simulated mean -9.5; price: mean -7.0, correlation 0.98, mean |error| 2.9, sign right 0.91; replay: mean -10.0, correlation 1.00, mean |error| 0.7, sign right 0.90; median phi 3.4

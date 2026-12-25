@@ -1,0 +1,7 @@
+Does ONE run of an aligned design predict what staggering will gain? (26 Dec 2026, settings of tests 26 and 27, no fading, post hoc.) Aligned map: every station b backhaul slices, the same ones; staggered map: the same b, energy and fleets, slices side by side (stag.smap). From the log of the aligned run
+the planner predicts the age of the staggered map (network.predict); then it is simulated. b = 1 .. S // G, energy and fleets from the collection model. 100 ln of the summed age, tour start 0.   python twc/check_stag_value.py
+96 settings, 318 pairs of maps; no prediction (called out of reach) in 77
+all: n 241; gain of staggering, simulated: mean -15.1, median -14.5, range -44.3 to +1.3; predicted from the aligned run: mean -7.0, median -5.7; correlation 0.78; mean |error| 8.2; sign right in 0.93; staggering helps in 229
+every sensor served in both runs: n 241; gain of staggering, simulated: mean -15.1, median -14.5, range -44.3 to +1.3; predicted from the aligned run: mean -7.0, median -5.7; correlation 0.78; mean |error| 8.2; sign right in 0.93; staggering helps in 229
+200 kHz, served: n 110; gain of staggering, simulated: mean -21.6, median -21.9, range -44.3 to -0.5; predicted from the aligned run: mean -7.1, median -7.3; correlation 0.62; mean |error| 14.5; sign right in 0.96; staggering helps in 110
+1 MHz, served: n 131; gain of staggering, simulated: mean -9.5, median -3.4, range -42.7 to +1.3; predicted from the aligned run: mean -7.0, median -3.2; correlation 0.98; mean |error| 2.9; sign right in 0.91; staggering helps in 119
