@@ -214,3 +214,26 @@ interference; (3) combining station settings from different logs in this way for
 Searches added today on OpenAlex: "perturbation analysis / sensitivity analysis / gradient estimation" AND "age of information": 9 hits, none on UAV design from a log. Semantic search on prices of age from a flight log: nothing on the method. A third
 (several stations, reuse, shared energy, surrogate per cell) did not run: the daily budget was used up. New to look at: Yu, Lee, "Optimized multi-UAV data collection method for IoT considering age of information and energy constraints", Computer Networks 2026,
 doi 10.1016/j.comnet.2026.112538 (title only); Zhan et al., IEEE TMC 2023, doi 10.1109/tmc.2023.3267656 (one sensing UAV over a multi-cell network, age against operation time; abstract start only).
+
+## Roy et al. and Deng et al. read in full (25 Dec 2026; PDFs supplied by Harshvir; replace the two "PREVIEW ONLY" entries above)
+Roy, Mazumdar, Pamula, "A multi-depot provisioned UAV swarm trajectory optimization scheme for collaborative data acquisition in a large-scale IoT environment", Ad Hoc Netw. 178:103974, 2025, doi 10.1016/j.adhoc.2025.103974.
+- Objective: P2 (eq. 12a) minimises total flight distance; the swarm's fitness (eqs. 15, 17, 18) weighs the number of UAVs, residual energy, collected data and unserved hover points. AGE IS NOT IN THE OBJECTIVE. It is computed afterwards (Lemma 1, Fig. 8):
+  mean age of one round's data at the moment each UAV returns, not a time average over repeated rounds.
+- Exactly one UAV per depot (eq. 12b): the number of UAVs IS the number of depots. No fleet per station. Depot places are chosen (ours are given).
+- Energy: capacity per UAV (12g), nothing shared between depots. Radio: fixed 200 kbit/s per sensor, orthogonal FDMA; no band shared, no interference, no backhaul; data are offloaded at the depot (constant time).
+- Method: distributed choice of hover points, variable-dimensional particle swarm, ant colony. 400 sensors, 1.5 x 1.5 km.
+CORRECTION of our earlier note: the paper is NOT an exception to "fleet size is ... minimised ... rather than age"; it minimises the count for cost and coverage. Draft 34's sentence stays true if "deadlines" becomes "deadlines or coverage", with this citation.
+Their claim that no earlier study optimises the number of UAVs is wrong (Ghdiri 2020, Xu 2022, Gao 2023); do not repeat it.
+Deng, Fu, Savaglio, Fortino, "Low-AoI data collection for multi-UAVs-UGVs assisted large-scale IoT systems based on workload balancing", Ad Hoc Netw. 174:103844, 2025, doi 10.1016/j.adhoc.2025.103844.
+- P1 (eq. 8) minimises average age over the TRAJECTORIES of ground vehicles and UAVs. The totals N and M are given (swept in Fig. 10). The N UAVs are divided over the M regions by Algorithm 2 so that each UAV has about ceil(sensors/N) sensors: a
+  workload rule, not an age optimisation.
+- Age at the ground vehicle (upload when the UAV lands on it): a base-side age. The vehicle's own link to the user is not modelled. The bases move; ours are fixed.
+- Radio: B = 1 MHz for every link, no sharing between links, no interference, no relaying in flight, so no access/backhaul split. Energy: threshold per UAV, nothing shared between regions. Each subnet is collected once.
+- Method: Gaussian mixture regions, workload rule, multi-agent reinforcement learning (MADDPG). 240 sensors, 10 x 10 km, up to 4 vehicles and 6 UAVs.
+CONSEQUENCES FOR THE SEVERAL-STATIONS PROBLEM
+1. Neither is a match: no reused band, no split, no interference, no common energy inventory, no fleet per station chosen for age. The two closest unread papers are now cleared.
+2. NOT claimable: several bases with age at the base; dividing UAVs over several bases (Deng does both). Claimable, as far as searched: band map with reuse, energy shares and fleets per station chosen together for age at the stations.
+3. Deng's rule is a published counterpart of our load-proportional baselines: cite it there.
+4. Tested, POST HOC (check_workload_rule.py/.txt, the 96 settings of tests 26 and 27; whole band at every station, equal energy per UAV; total fleet and split TUNED in favour of the rule; not their trajectories or moving vehicles): ours at 40 runs -21.3 mean,
+   -18.1 median, better in 93 of 96, worst +0.6; where the rule serves every sensor (84 of 96) -18.0 / -17.0. The rule is weaker than our reference (better of C and C2) by 6.8 on average, but better than it in 24 of 96, so it belongs in the next
+   registered reference set.

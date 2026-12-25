@@ -1,0 +1,9 @@
+The workload rule of Deng et al. (Ad Hoc Netw. 174:103844, 2025), adapted, against our designs (25 Dec 2026; POST HOC on the 96 settings of tests 26 and 27, stored designs of ours and of C, C2 not re-run).
+Their rule: a given total of N identical UAVs is divided over the bases in proportion to the number of sensors. Adapted here: every station uses the whole band with one common split; every UAV gets the same energy, so the energy of a station follows its UAVs.
+Their paper has no band split and takes N as given, so both are TUNED here in favour of the rule: N from G to 6G (at least one UAV per station, largest remainder), split 1-11 slices, best summed age on tour start 0. Score: tour starts 1-7, 100 ln.
+Not their trajectories (deep reinforcement learning) and not their moving ground vehicles.   python twc/check_workload_rule.py
+all 96: ours (40 runs) against the rule mean -21.3, median -18.1, ours better in 93 of 96; the rule against the better of C and C2 mean +6.8, median +5.0, better in 24
+200 kHz: ours (40 runs) against the rule mean -28.0, median -22.6, ours better in 48 of 48; the rule against the better of C and C2 mean +5.2, median +4.8, better in 16
+1 MHz: ours (40 runs) against the rule mean -14.6, median -11.2, ours better in 45 of 48; the rule against the better of C and C2 mean +8.4, median +5.9, better in 8
+settings with every sensor served: rule 84, C 84, ours 96 of 96; worst for ours +0.6, best -97.5; mean total fleet of the rule 12.1
+only where the rule serves every sensor (84): ours mean -18.0, median -17.0
