@@ -112,3 +112,23 @@ backhaul fleet size, recent arXiv)
   10.1109/WCNC57260.2024.10571111 (MAPPO for multi-UAV AoI); Wang et al., IEEE IoT-J 9(5):3899-3912, 2022, doi
   10.1109/JIOT.2021.3102185 (TD3 trajectory design with imperfect CSI; not cited in the draft).
 All seven DOIs resolved (verify_dois, 19 Dec): titles, authors and years match; none retracted, no notices.
+
+## 25 Dec 2026: is "several ground stations sharing one band and one energy inventory, GS-side age" already published?
+Searched: ten web searches and about twenty Crossref queries (UAV + age with multiple base stations / cells / depots / data centers; fleet sizing; drone stations; access-backhaul split across cells; team
+allocation in persistent monitoring; multi-fidelity simulation optimisation). RESULT: no paper found that chooses band share, energy share, access-backhaul split and fleet size per ground station for age. Parts exist:
+- Deng, Fu, Savaglio, Fortino, "Low-AoI data collection for multi-UAVs-UGVs ... based on workload balancing", Ad Hoc Netw. 174:103844, 2025, doi 10.1016/j.adhoc.2025.103844. PREVIEW ONLY. GMM regions, one ground vehicle each,
+  number of UAVs per region by its workload; DRL for age; nothing on band or energy shared between regions in the preview. CLOSEST; its rule is the kind our load-proportional baseline stands for. Must be read in full.
+- Huang, Shan, Luo, "SLIM+", IEEE TMC 25(10):17210-17225, 2026, doi 10.1109/TMC.2026.3690854. ABSTRACT ONLY. Placement of ground vehicles + UAV fleet size, minimum deployment cost under deadlines; not age.
+- Betti Sorbelli, Ghobadi, Pinotti, ACM TOSN 2025, doi 10.1145/3704810. ABSTRACT. Single/multi-depot, minimum number of UAV tours to collect all data; no age, no radio resources in the abstract.
+- Zhan, Hu, Wang et al., IEEE TMC 23(4), 2024, doi 10.1109/TMC.2023.3267656. Read (tool account of the author PDF). ONE UAV, 7 BSs, no inter-cell interference, bandwidth fixed; age against operation time.
+- Hao, Kua, Drones 10(10):741, 2026, doi 10.3390/drones10100741. First third of the page read. Multi-cell, UAVs as relays, peak age; number of UAVs an input; no band split between cells or access/backhaul described.
+- Zheng et al., Appl. Sci. 2025 (already cited): depots + fleets, delivery logistics.
+- Lee et al., survey on age in UAV networks, Drones 10(10):771, 2026, doi 10.3390/drones10100771. Up to character 200000 of 227366: no fleet-sizing method, no band sharing between cells or access/backhaul, energy per UAV and not
+  per fleet, no depot placement optimised. Supports the gap; cite it.
+- "Peak AoI-Aware Resource Allocation for Non-Uniform Multi-UAV Cooperative Computing Networks", arXiv:2612.26360 (Dec 2026). SNIPPET ONLY (fetch limited twice). Association, spectrum, power, offloading, positions. READ before writing.
+- By title only, to read: Zhou, Wei, Leng, ICCT 2024, 10.1109/ICCT62411.2024.10946555 (multi-party, overlapping areas); "Co-deployment of UAV and ground base station for data collection", ICC 2020, 10.1109/ICC40277.2020.9149102;
+  "Resource allocation of multiple base stations ... UAV relay networks", Electronics 2023, 10.3390/electronics12194053.
+- Robotics: robots allocated to regions by region size exists (two-layer persistent monitoring framework, 2023-24; snippet only).
+METHOD IS NOT NEW: ranking designs by a cheap (often queueing) model and simulating few of them is established: MO2TOS / ordinal transformation (Xu, Zhang, Huang et al.; e.g. doi 10.1109/COASE.2016.7743467), multi-fidelity
+budget allocation (M/M/1 as the cheap model). The guided search must be presented as an application of it (new part at most: separable structure + dynamic programming) and compared with it. This also applies to
+Algorithm 2 of the current draft, which cites none of it: add the reference.
