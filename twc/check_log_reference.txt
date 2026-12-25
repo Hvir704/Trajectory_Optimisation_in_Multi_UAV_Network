@@ -1,0 +1,68 @@
+Stronger conventional reference (25 Dec 2026, exploratory, seen seeds). C2: every station uses the whole band with one common split, energy NOT by load but by the start rule (every station reaches its farthest sensor, the rest where
+the collection model gains most), split and fleets tuned as for C. Compared with C (energy by load), light 10 and mid 40 on the 12 settings of check_log_search.py and the 48 of check_log_links.py.   python twc/check_log_reference.py
+12 settings of the development: C2 against C mean -1.3, better in 7; serves all: C 11, C2 8
+  light 10: against C2 -6.8; against the better of C and C2 mean -5.5, median -4.0, best -22.9, worst +2.8, worse by more than 1 in 2 of 12
+  mid 40: against C2 -9.1; against the better of C and C2 mean -7.8, median -4.6, best -23.5, worst +0.5, worse by more than 1 in 0 of 12
+48 settings at other link budgets: C2 against C mean -0.7, better in 29; serves all: C 42, C2 32
+  light 10: against C2 -7.0; against the better of C and C2 mean -5.2, median -3.8, best -31.7, worst +11.8, worse by more than 1 in 12 of 48
+  mid 40: against C2 -9.0; against the better of C and C2 mean -7.2, median -4.6, best -31.7, worst +4.9, worse by more than 1 in 6 of 48
+paper             G 3 W  200 ga 1e+08 gb 1e+08: C2   -2.6, light 10  -25.5, mid 40  -26.0 against C
+paper             G 3 W 1000 ga 1e+08 gb 1e+08: C2   -3.3, light 10   -8.1, mid 40  -15.2 against C
+paper             G 4 W  200 ga 1e+08 gb 1e+08: C2   +4.4, light 10   -7.3, mid 40  -16.3 against C
+paper             G 4 W 1000 ga 1e+08 gb 1e+08: C2   -3.1, light 10   -7.1, mid 40   -7.0 against C
+real:chicago_aot  G 3 W  200 ga 1e+08 gb 1e+08: C2   +0.5, light 10   -8.5, mid 40   -8.5 against C
+real:chicago_aot  G 3 W 1000 ga 1e+08 gb 1e+08: C2   -3.7, light 10   -7.7, mid 40   -7.7 against C
+real:chicago_aot  G 4 W  200 ga 1e+08 gb 1e+08: C2   -7.9, light 10   -9.3, mid 40  -13.1 against C
+real:chicago_aot  G 4 W 1000 ga 1e+08 gb 1e+08: C2   +1.2, light 10   +2.4, mid 40   +0.5 against C
+real:metr_la      G 3 W  200 ga 1e+08 gb 1e+08: C2   +0.4, light 10   -1.7, mid 40   -2.0 against C (C2 leaves sensors unserved)
+real:metr_la      G 3 W 1000 ga 1e+08 gb 1e+08: C2   -0.2, light 10   +2.7, mid 40   -1.5 against C (C2 leaves sensors unserved)
+real:metr_la      G 4 W  200 ga 1e+08 gb 1e+08: C2   -9.6, light 10  -24.9, mid 40  -25.0 against C (C leaves sensors unserved) (C2 leaves sensors unserved)
+real:metr_la      G 4 W 1000 ga 1e+08 gb 1e+08: C2   +8.6, light 10   -1.7, mid 40   -2.5 against C (C2 leaves sensors unserved)
+paper             G 3 W  200 ga 1e+07 gb 1e+08: C2   -5.1, light 10  -15.6, mid 40  -19.4 against C
+paper             G 3 W 1000 ga 1e+07 gb 1e+08: C2   +0.8, light 10  -11.4, mid 40  -11.4 against C
+paper             G 4 W  200 ga 1e+07 gb 1e+08: C2  +11.5, light 10   -3.5, mid 40  -10.2 against C
+paper             G 4 W 1000 ga 1e+07 gb 1e+08: C2   -0.4, light 10   -4.7, mid 40   -3.8 against C
+real:chicago_aot  G 3 W  200 ga 1e+07 gb 1e+08: C2   +5.7, light 10   -0.1, mid 40   -6.0 against C
+real:chicago_aot  G 3 W 1000 ga 1e+07 gb 1e+08: C2   -3.1, light 10   -8.3, mid 40   -8.4 against C
+real:chicago_aot  G 4 W  200 ga 1e+07 gb 1e+08: C2   -2.1, light 10  -10.8, mid 40  -11.0 against C
+real:chicago_aot  G 4 W 1000 ga 1e+07 gb 1e+08: C2   +0.8, light 10   +2.0, mid 40   +4.9 against C
+real:metr_la      G 3 W  200 ga 1e+07 gb 1e+08: C2  +11.8, light 10  +11.8, mid 40   -5.6 against C (C2 leaves sensors unserved)
+real:metr_la      G 3 W 1000 ga 1e+07 gb 1e+08: C2   -1.4, light 10   +0.0, mid 40   +0.1 against C (C2 leaves sensors unserved)
+real:metr_la      G 4 W  200 ga 1e+07 gb 1e+08: C2   -2.7, light 10  -15.5, mid 40  -16.4 against C (C leaves sensors unserved) (C2 leaves sensors unserved)
+real:metr_la      G 4 W 1000 ga 1e+07 gb 1e+08: C2   +4.6, light 10   -5.6, mid 40   -3.3 against C (C leaves sensors unserved) (C2 leaves sensors unserved)
+paper             G 3 W  200 ga 1e+08 gb 1e+07: C2   -2.4, light 10  -24.0, mid 40  -25.3 against C
+paper             G 3 W 1000 ga 1e+08 gb 1e+07: C2   -3.3, light 10   -8.1, mid 40  -14.7 against C
+paper             G 4 W  200 ga 1e+08 gb 1e+07: C2   +3.7, light 10  -16.9, mid 40  -17.2 against C
+paper             G 4 W 1000 ga 1e+08 gb 1e+07: C2   -3.1, light 10   -7.1, mid 40   -7.1 against C
+real:chicago_aot  G 3 W  200 ga 1e+08 gb 1e+07: C2   -0.4, light 10   -9.8, mid 40   -9.8 against C
+real:chicago_aot  G 3 W 1000 ga 1e+08 gb 1e+07: C2   -3.7, light 10   -6.6, mid 40   -7.3 against C
+real:chicago_aot  G 4 W  200 ga 1e+08 gb 1e+07: C2   -6.8, light 10  -10.5, mid 40  -10.1 against C
+real:chicago_aot  G 4 W 1000 ga 1e+08 gb 1e+07: C2   +1.2, light 10   +0.7, mid 40   +0.2 against C
+real:metr_la      G 3 W  200 ga 1e+08 gb 1e+07: C2   +0.4, light 10   +2.8, mid 40   -2.1 against C (C2 leaves sensors unserved)
+real:metr_la      G 3 W 1000 ga 1e+08 gb 1e+07: C2   -1.6, light 10   +1.8, mid 40   -4.0 against C (C2 leaves sensors unserved)
+real:metr_la      G 4 W  200 ga 1e+08 gb 1e+07: C2   -9.1, light 10  -21.2, mid 40  -19.0 against C (C leaves sensors unserved) (C2 leaves sensors unserved)
+real:metr_la      G 4 W 1000 ga 1e+08 gb 1e+07: C2   +9.4, light 10   -2.4, mid 40   -2.8 against C (C leaves sensors unserved) (C2 leaves sensors unserved)
+paper             G 3 W  200 ga 1e+09 gb 1e+08: C2   -2.4, light 10  -34.1, mid 40  -34.1 against C (C2 leaves sensors unserved)
+paper             G 3 W 1000 ga 1e+09 gb 1e+08: C2   -1.1, light 10   -4.7, mid 40  -12.3 against C
+paper             G 4 W  200 ga 1e+09 gb 1e+08: C2   -0.5, light 10  -17.2, mid 40  -19.6 against C
+paper             G 4 W 1000 ga 1e+09 gb 1e+08: C2   -4.4, light 10  -10.3, mid 40   -8.0 against C
+real:chicago_aot  G 3 W  200 ga 1e+09 gb 1e+08: C2   +0.6, light 10   -8.8, mid 40   -8.0 against C
+real:chicago_aot  G 3 W 1000 ga 1e+09 gb 1e+08: C2   -3.1, light 10   -6.4, mid 40   -6.4 against C
+real:chicago_aot  G 4 W  200 ga 1e+09 gb 1e+08: C2  -13.2, light 10  -11.9, mid 40  -10.3 against C
+real:chicago_aot  G 4 W 1000 ga 1e+09 gb 1e+08: C2   +3.0, light 10   +3.0, mid 40   +2.1 against C
+real:metr_la      G 3 W  200 ga 1e+09 gb 1e+08: C2   -6.2, light 10   -4.5, mid 40  -11.2 against C (C2 leaves sensors unserved)
+real:metr_la      G 3 W 1000 ga 1e+09 gb 1e+08: C2   +2.0, light 10   +1.1, mid 40   +0.7 against C (C2 leaves sensors unserved)
+real:metr_la      G 4 W  200 ga 1e+09 gb 1e+08: C2  -11.2, light 10  -15.8, mid 40  -25.5 against C (C leaves sensors unserved) (C2 leaves sensors unserved)
+real:metr_la      G 4 W 1000 ga 1e+09 gb 1e+08: C2  +12.1, light 10   +0.1, mid 40   +1.1 against C
+paper             G 3 W  200 ga 1e+08 gb 1e+09: C2   -2.8, light 10  -27.3, mid 40  -28.9 against C
+paper             G 3 W 1000 ga 1e+08 gb 1e+09: C2   -3.3, light 10   -8.0, mid 40  -14.1 against C
+paper             G 4 W  200 ga 1e+08 gb 1e+09: C2   +4.6, light 10  -17.1, mid 40  -17.5 against C
+paper             G 4 W 1000 ga 1e+08 gb 1e+09: C2   -3.0, light 10   -7.1, mid 40   -7.2 against C
+real:chicago_aot  G 3 W  200 ga 1e+08 gb 1e+09: C2   +0.6, light 10   -8.2, mid 40   -8.2 against C
+real:chicago_aot  G 3 W 1000 ga 1e+08 gb 1e+09: C2   -3.2, light 10   -6.1, mid 40   -7.1 against C
+real:chicago_aot  G 4 W  200 ga 1e+08 gb 1e+09: C2   -8.6, light 10   -9.8, mid 40  -10.8 against C
+real:chicago_aot  G 4 W 1000 ga 1e+08 gb 1e+09: C2   +1.0, light 10   +3.3, mid 40   +2.1 against C
+real:metr_la      G 3 W  200 ga 1e+08 gb 1e+09: C2   -0.5, light 10   +7.8, mid 40   -2.9 against C (C2 leaves sensors unserved)
+real:metr_la      G 3 W 1000 ga 1e+08 gb 1e+09: C2   +0.2, light 10   +2.8, mid 40   -1.4 against C (C2 leaves sensors unserved)
+real:metr_la      G 4 W  200 ga 1e+08 gb 1e+09: C2   -9.7, light 10  -24.7, mid 40  -25.1 against C (C leaves sensors unserved) (C2 leaves sensors unserved)
+real:metr_la      G 4 W 1000 ga 1e+08 gb 1e+09: C2   +8.7, light 10   -3.1, mid 40   -2.9 against C (C2 leaves sensors unserved)

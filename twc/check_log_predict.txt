@@ -1,0 +1,18 @@
+How well does the log of one run predict the ages of OTHER designs, with interference between the stations? (25 Dec 2026, exploratory, seen seeds.)
+From a base design, random designs 1, 4, 10 and 20 elementary moves away (slice uses, energy steps of 0.02, one UAV); predicted against simulated change of ln J (sum over the stations), same tour start.
+paper             G 3 W  200: self-prediction 1.0000; corr 0.99; called infeasible 0.01
+paper             G 3 W 1000: self-prediction 1.0000; corr 0.99; called infeasible 0.01
+paper             G 4 W  200: self-prediction 1.0000; corr 0.98; called infeasible 0.26
+paper             G 4 W 1000: self-prediction 1.0000; corr 0.98; called infeasible 0.10
+real:chicago_aot  G 3 W  200: self-prediction 1.0000; corr 0.96; called infeasible 0.09
+real:chicago_aot  G 3 W 1000: self-prediction 1.0000; corr 0.97; called infeasible 0.09
+real:chicago_aot  G 4 W  200: self-prediction 1507978416050.1287; corr 0.66; called infeasible 0.89
+real:chicago_aot  G 4 W 1000: self-prediction 1.0000; corr 0.98; called infeasible 0.24
+real:metr_la      G 3 W  200: self-prediction 1.0000; corr 0.97; called infeasible 0.29
+real:metr_la      G 3 W 1000: self-prediction 1.0000; corr 0.97; called infeasible 0.28
+real:metr_la      G 4 W  200: self-prediction 1092643024967.2799; corr 0.94; called infeasible 0.79
+real:metr_la      G 4 W 1000: self-prediction 1475132333423.0627; corr 0.91; called infeasible 0.79
+ 1 moves: n 358, sd of the simulated change   5.9, error of the prediction sd   2.6 bias  +0.2, corr 0.90, sign right 0.59; infeasible 122 (their simulated change, median +0)
+ 4 moves: n 339, sd of the simulated change   9.2, error of the prediction sd   4.6 bias  +0.3, corr 0.87, sign right 0.79; infeasible 141 (their simulated change, median +1)
+10 moves: n 299, sd of the simulated change  13.9, error of the prediction sd   6.9 bias  +1.1, corr 0.87, sign right 0.84; infeasible 181 (their simulated change, median +11)
+20 moves: n 310, sd of the simulated change  19.8, error of the prediction sd  10.6 bias  +3.1, corr 0.85, sign right 0.85; infeasible 170 (their simulated change, median +19)

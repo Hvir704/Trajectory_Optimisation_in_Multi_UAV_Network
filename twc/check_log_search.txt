@@ -1,0 +1,40 @@
+Log-priced design with all logs kept (check_log_design.ours2) against evolutionary search and conventional designs (25 Dec 2026, exploratory, seen seeds; the variant "mid" was chosen among several on these same 12 settings,
+so its lead is partly selection; a test on new seeds is still to be done). 12 settings: 3 layouts x 3 or 4 stations x 200 kHz or 1 MHz, g_a = g_b = 1e8. Scores on tour starts 1-7, 100 ln of the summed age against conventional design D.
+D: orthogonal bands and energy in proportion to load, best common split, best fleets. C: every station uses the whole band with one common split, energy by load, best split and fleets (both tuned with several hundred runs).
+Evolutionary search: 2 seeds, up to 5120 runs, same start. "Best known": the best of everything run, including 2000 evolutionary runs continued from an earlier version of our result.
+light: one plan per run, 2 nearest logs, no allowance; mid: 2 shaken restarts per plan, 2 nearest logs, allowance 0/1/2. Times: seconds on one of two busy cores, simulator plus planner.
+  python twc/check_log_search.py           (long: runs everything)      python twc/check_log_search.py ours   (keeps the stored evolutionary runs)
+paper             G 3 W  200: C  -26.5 | light -42.8/-51.9/-52.1/-51.8/-51.8 | mid -48.8/-51.1/-52.1/-52.5/-52.5 | evo 80/640/5120 -43.0/-46.9/-50.7 | best known -55.1
+paper             G 3 W 1000: C   -9.0 | light -17.0/-17.1/-17.1/-17.1/-17.1 | mid -17.0/-23.3/-23.9/-24.2/-24.2 | evo 80/640/5120 -16.3/-16.5/-16.6 | best known -24.2
+paper             G 4 W  200: C -123.5 | light -125.0/-130.9/-135.0/-135.2/-135.2 | mid -135.8/-135.8/-135.8/-139.8/-139.8 | evo 80/640/5120 -134.2/-138.7/-139.7 | best known -140.2
+paper             G 4 W 1000: C   -7.3 | light -14.4/-14.4/-14.4/-14.4/-14.4 | mid -9.7/-14.3/-14.3/-14.3/-14.3 | evo 80/640/5120 -14.4/-14.6/-16.0 | best known -16.5
+real:chicago_aot  G 3 W  200: C  -24.1 | light -32.6/-32.7/-32.9/-32.9/-32.9 | mid -32.6/-32.6/-32.7/-32.7/-32.7 | evo 80/640/5120 -29.7/-30.5/-33.8 | best known -34.2
+real:chicago_aot  G 3 W 1000: C   -8.2 | light -15.9/-15.9/-15.9/-16.4/-16.4 | mid -11.9/-14.9/-15.3/-15.9/-15.9 | evo 80/640/5120 -15.5/-16.2/-15.9 | best known -16.4
+real:chicago_aot  G 4 W  200: C  -48.2 | light -57.5/-57.5/-57.5/-57.5/-57.5 | mid -57.5/-57.5/-57.4/-61.3/-61.3 | evo 80/640/5120 -64.0/-65.4/-65.7 | best known -66.8
+real:chicago_aot  G 4 W 1000: C  -17.5 | light -14.0/-15.1/-15.1/-15.1/-15.1 | mid -9.6/-11.9/-16.9/-17.0/-17.0 | evo 80/640/5120 -15.6/-16.8/-17.7 | best known -17.8
+real:metr_la      G 3 W  200: C  -39.0 | light -40.7/-40.7/-41.3/-41.4/-41.4 | mid -40.9/-40.9/-41.0/-41.0/-41.0 | evo 80/640/5120 -49.0/-49.8/-50.9 | best known -52.1
+real:metr_la      G 3 W 1000: C   -9.8 | light -6.3/-7.2/-7.2/-7.2/-7.2 | mid -6.9/-6.9/-6.9/-11.3/-11.3 | evo 80/640/5120 -9.9/-9.9/-9.9 | best known -13.1
+real:metr_la      G 4 W  200: C  -60.5 | light -83.2/-85.4/-85.7/-85.8/-85.8 | mid -84.5/-84.5/-84.6/-85.5/-85.5 | evo 80/640/5120 -72.1/-81.4/-85.8 | best known -87.0
+real:metr_la      G 4 W 1000: C  -20.3 | light -18.0/-22.1/-22.1/-22.4/-22.4 | mid -16.6/-16.6/-21.3/-22.9/-22.9 | evo 80/640/5120 -11.5/-14.9/-20.8 | best known -22.9
+mean over the 12 settings: start -26.6, C -32.8, best known -45.5
+  light    5 runs  -39.0    0.41 s; better than C in 9 of 12, mean -6.1; within 2 of the best known in 2
+  light   10 runs  -40.9    0.32 s; better than C in 10 of 12, mean -8.1; within 2 of the best known in 4
+  light   20 runs  -41.4    0.71 s; better than C in 10 of 12, mean -8.5; within 2 of the best known in 4
+  light   40 runs  -41.4    1.60 s; better than C in 10 of 12, mean -8.6; within 2 of the best known in 4
+  light   64 runs  -41.4    3.17 s; better than C in 10 of 12, mean -8.6; within 2 of the best known in 4
+  mid      5 runs  -39.3    0.31 s; better than C in 9 of 12, mean -6.5; within 2 of the best known in 1
+  mid     10 runs  -40.9    0.87 s; better than C in 9 of 12, mean -8.0; within 2 of the best known in 3
+  mid     20 runs  -41.8    2.27 s; better than C in 10 of 12, mean -9.0; within 2 of the best known in 5
+  mid     40 runs  -43.2    7.64 s; better than C in 11 of 12, mean -10.3; within 2 of the best known in 8
+  mid     64 runs  -43.2   18.43 s; better than C in 11 of 12, mean -10.3; within 2 of the best known in 8
+  evo      5 runs  -28.1    0.09 s
+  evo     10 runs  -31.5    0.19 s
+  evo     20 runs  -35.1    0.37 s
+  evo     40 runs  -37.3    0.74 s
+  evo     80 runs  -39.6    1.47 s
+  evo    160 runs  -40.9    2.96 s
+  evo    320 runs  -41.4    5.93 s
+  evo    640 runs  -41.8   12.09 s
+  evo   1280 runs  -42.9   23.65 s
+  evo   2560 runs  -43.3   46.93 s
+  evo   5120 runs  -43.6   94.82 s

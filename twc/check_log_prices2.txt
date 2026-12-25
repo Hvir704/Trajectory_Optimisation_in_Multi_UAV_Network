@@ -1,0 +1,15 @@
+Prices of energy and access band read from one run, per territory (25 Dec 2026, exploratory, seen seeds): why does the station-average version fail? Finite differences of size e (ln steps +-e) averaged over 8 tour starts,
+against sum_k J_c,k c_k/f_k (energy) and sum_k J_c,k (h_k + c_k s_k)/f_k (access); c_k = commute time LESS the tour legs skipped by going home, f_k = 1 - h_k - c_k. Split by whether every sensor stays within reach (sortie energy >= 2 r_max P_f/v + P_h B/C_1) over the whole step.
+step +-0.08 all in reach      n 127 energy: measured median   33.7, price   25.9, ratio of sums  0.74, corr  0.42, mean |diff|  51.2
+step +-0.08 all in reach      n 127 access: measured median   13.3, price   15.7, ratio of sums  1.04, corr  0.81, mean |diff|  19.1
+step +-0.08 some out of reach n  17 energy: measured median  156.6, price    nan, ratio of sums   nan, corr   nan, mean |diff|   nan
+step +-0.08 some out of reach n  17 access: measured median   20.4, price    nan, ratio of sums   nan, corr   nan, mean |diff|   nan
+step +-0.20 all in reach      n 117 energy: measured median   21.9, price   24.5, ratio of sums  0.88, corr  0.69, mean |diff|  19.4
+step +-0.20 all in reach      n 117 access: measured median   18.7, price   14.5, ratio of sums  0.94, corr  0.91, mean |diff|  14.3
+step +-0.20 some out of reach n  27 energy: measured median  212.9, price    nan, ratio of sums   nan, corr   nan, mean |diff|   nan
+step +-0.20 some out of reach n  27 access: measured median   30.9, price    nan, ratio of sums   nan, corr   nan, mean |diff|   nan
+step +-0.35 all in reach      n 100 energy: measured median   18.2, price   19.8, ratio of sums  0.88, corr  0.54, mean |diff|  15.7
+step +-0.35 all in reach      n 100 access: measured median   15.9, price   14.8, ratio of sums  0.85, corr  0.94, mean |diff|  13.7
+step +-0.35 some out of reach n  44 energy: measured median  251.4, price    nan, ratio of sums   nan, corr   nan, mean |diff|   nan
+step +-0.35 some out of reach n  44 access: measured median   21.8, price    nan, ratio of sums   nan, corr   nan, mean |diff|   nan
+energy left at landing, median share 0.05
