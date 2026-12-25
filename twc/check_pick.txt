@@ -1,0 +1,7 @@
+Does a final selection on fresh draws help, also in the simulators in which nothing was chosen? (26 Dec 2026, the 12 settings of parts a of dev_t28, seen, fading.) Search as method29.run; then the m best designs are simulated again on q further tour starts and channel draws
+(11, 12, ...; never used for scores) and the best mean over all their draws is returned. Same total number of runs: 40 = 40 + 0, 28 + 4 x 3, 25 + 5 x 3; 160 = 160 + 0, 130 + 10 x 3, 110 + 10 x 5. Designs in which a sensor was not served in any draw go last.
+Scores: network_f, draws 1-7; event simulator with cluster patrol and C4 (100 ln).   python twc/check_pick.py
+28+4x3 minus 40+0x0: network +0.05 (better in 3, worse in 3 of 12), cluster patrol -0.22, C4 -0.04
+25+5x3 minus 40+0x0: network +0.08 (better in 3, worse in 4 of 12), cluster patrol -0.09, C4 +0.68
+130+10x3 minus 160+0x0: network -0.05 (better in 5, worse in 2 of 12), cluster patrol -0.18, C4 +0.34
+110+10x5 minus 160+0x0: network -0.03 (better in 7, worse in 2 of 12), cluster patrol -0.48, C4 +0.38
