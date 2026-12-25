@@ -1,0 +1,7 @@
+Post hoc on test 26 (not registered)
+all 64: mid against the better of C and C2 mean -14.2 median -9.1, worse in 4, by more than 1 in 2, max 1.7; light mean -12.2 median -7.7
+W 200: mid mean -22.5 median -19.6 worse by >1 0 of 32
+W 1000: mid mean -5.9 median -3.3 worse by >1 2 of 32
+mid 40 against evo: 10 runs -15.8 (better in 62), 40 runs -10.6 (better in 60), 80 runs -7.9 (better in 57), 320 runs -4.2 (better in 47), 640 runs -3.0 (better in 41)
+reference restricted to designs that serve all where one does: mean -14.2 median -9.1
+our designs: stations active per slice 3.45 of 3.69, slices used per station 0.94, slices that carry access at one station and backhaul at another 0.58

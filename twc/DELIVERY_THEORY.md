@@ -1138,3 +1138,38 @@ dynamic programming on the model, simulate the proposed cell designs, correct, r
 model +92 / +34 / +21 / +14. The table takes 7290-9720 runs.
 CAUTION: with orthogonal bands the cells are independent given their shares, so the full table grows only linearly with G and is hours, not years; the local search starts from a poor split and fleet
 (0.65, 2); one or two layouts drive the largest gains; shares in twelfths make load-proportional rounding matter; cluster patrol only; the loop's allowance (1% steps) was chosen here.
+
+## 10ay. Several ground stations that reuse one band: the log-priced design method (25 Dec 2026; exploratory part, seen seeds)
+PROBLEM. G stations at given places, band of S = 12 slices, one energy inventory. Station g uses slice s for access, for backhaul or not at all (a_gs), gets the energy share u_g (steps of 0.02) and flies K_g UAVs. Stations may use the same
+slice and then interfere (dyn/network.c: instantaneous interference, all stations simulated together, 2 s step; equal to dyn/coupled.c bit for bit for one station, 3 cases). Minimise J = sum_g J_g. 3^(SG) band maps: no table.
+METHOD. One run is one log per UAV: shares of time touring f, hovering h, commuting c (f + h + c = 1; c is commute time LESS the tour legs skipped by going home), age at collection, queue record, snapshots of who sends where.
+(A) Time-share prices. With sortie time T = E/(P_f (1 + om h)), c = t_c/T, h = Lambda/C_1, om = (P_h - P_f)/P_f and J_c = kappa/f: d ln J_c/d ln E = -c/f; d ln J_c/d ln C_1 = -(h + c om h/(1 + om h))/f. For finite changes
+    h' = h x, c' = c y (1 + om h')/(1 + om h), J_c' = J_c f/f' (x, y: relative change of upload time and of 1/energy).
+(B) Queue price. d J/d ln C_2 = -sum over chunks of w x (age drop at delivery) x (time since the queue's busy period began); 0 for chunks delivered by landing. THIS IS INFINITESIMAL PERTURBATION ANALYSIS, not new (RELATED_WORK_NOTES).
+(C) Band map. The rates of every UAV under another map are computed on the logged snapshots, with interference and with the other stations' activity rescaled; (A) and the scaled delivery penalty then give all J_g.
+(D) All logs are kept. Station g's age at a new design is interpolated in ln over the nearest logs, nearness counting only what matters to station g; so a good setting of one station found in one run is combined with that of another
+    station from another run, and a failed run corrects the next plan. Greedy planner over single moves and energy + fleet pairs; the best simulated design never gets worse.
+(E) Reach test, corrected today: the first version called the log's OWN design infeasible in 6 of 12 settings (check_log_stuck) and was blind around it. Now a station whose run served all its sensors is feasible at that design.
+From (A), derived, NOT tested: K stationary iff c/(1 + om h) = h + p f with p = -d ln kappa/d ln K; at an interior energy optimum of the collection age u_g is proportional to J_c,g c_g/f_g.
+HOW GOOD ARE THE PRICES (check_log_prices, _prices2, _predict): backhaul 0.99 correlation with finite differences, ratio of sums 0.81. Access 0.81 / 0.91 / 0.94 at steps of 8 / 20 / 35%. ENERGY ONLY 0.42 / 0.69 / 0.54 (whole sorties make the
+age jump). Read per station instead of per UAV both fail (0.20, 0.23). Other designs 1 / 4 / 10 / 20 moves away: correlation 0.90 / 0.87 / 0.87 / 0.85, error sd 2.6 / 4.6 / 6.9 / 10.6 (100 ln).
+DEVELOPMENT (check_log_search, 12 settings; the variant "mid" was chosen on them): 10 runs = 160 evolutionary runs (-40.9 both), 40 runs -43.2 against -43.3 for 2560; best known -45.5.
+OTHER LINK BUDGETS (check_log_links, 48 seen settings, frozen settings): 40 runs -45.5, evolutionary search with 640 runs -45.0; every sensor served in 48 against 39 of 48.
+REFERENCE CORRECTED (check_log_reference). Design D (orthogonal bands, energy by load) leaves sensors unserved in 16 of those 48 settings, so scores against it overstate gains. Against the better of two tuned conventional reuse designs, C (energy by
+load) and C2 (energy by our start rule), 40 runs give -7.8 / -7.2 on average, -4.6 in the median (12 / 48 settings), and are worse by more than 1 in 0 / 6. Quote gains against that reference only.
+Before the correction (E) the method lost to evolutionary search beyond about 12 s of computing and to C in 2 of 12 settings.
+
+## 10az. Test 26 (registered d7d3a50, 25 Dec 2026; HELDOUT26_STATIONS.md; seeds 272-285, 64 settings, raw runs eaac860 committed before scoring): 24/24
+Manifest unchanged; verify_heldout26 simulated all 1024 stored designs again (largest relative difference 2e-16). 100 ln of the summed age, tour starts not used for any choice; reference = better of C and C2, setting by setting.
+  part                       n   mid (40 runs)  median   light (10)   evo 40 / 320 / 640       mid - evo at 320
+  a paper, new positions    24      -13.4       -14.4     -11.3       -5.2 / -11.0 / -11.8         -2.4
+  b ring and core layouts   16      -24.9       -20.8     -21.4       -8.5 / -18.6 / -20.7         -6.3
+  c five stations            8      -10.0        -7.7      -8.7       -1.5 /  -5.1 /  -6.4         -4.9
+  d Chicago, Los Angeles    16       -6.9        -2.8      -6.2       +2.7 /  -2.2 /  -3.4         -4.7
+All sensors served by ours in 64 of 64. P2: worse than the reference by more than 1 in 2 of 64 (both Chicago, 4 stations, 1 MHz: +1.4, +1.7).
+Post hoc (heldout26_posthoc.txt): all 64: mean -14.2, median -9.1 (13% and 9% lower age). 200 kHz: -22.5 (median -19.6); 1 MHz: -5.9 (median -3.3). In our designs 58% of the slices carry access at one station and backhaul at another; a common split
+cannot do this. Seconds (one of two busy cores): light 0.6-0.8, mid 6-21, 640 evolutionary runs 14-31.
+LIMITS. (1) The gain is small with a wide band. (2) Part d has old sensor positions (new priorities only). (3) One simulator, ours, with fixed cyclic tours; the planner shares its physics, so the test shows efficiency of the search, not truth of the
+model; the event-driven simulator, C4 and other planners are not tried. (4) Competitors are plain evolutionary search and tuned common splits; no surrogate-based optimiser yet, which a reviewer will ask for. (5) The simulator takes about 14 ms, so
+fewer runs matter in practice only where a run is expensive (event-driven simulation, real flights). (6) No optimality bound. (7) Bars were set after a replay that passed them.
+NEXT: Bayesian optimisation with per-station outputs as competitor; ablation (planner without the prices); transfer of designs to the event-driven simulator; test of the untested consequences of (A).

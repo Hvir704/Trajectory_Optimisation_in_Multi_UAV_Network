@@ -201,3 +201,16 @@ CONSEQUENCES
 Found through its reference list (ABSTRACT start only / as described by Geng): Hu, Wang, Chen, Cui, Chen, IEEE IoT-J 9(6):4291-4302, 2022, doi 10.1109/JIOT.2021.3103892: ONE UAV, UPLINK relaying, altitude, power and the bandwidth between
 backhaul and access, throughput. Same link direction as ours: add to the access/backhaul paragraph. Qiu, Wei, Yuan, Feng, Zhang, IEEE TCOM 68(9):5864-5877, 2020, doi 10.1109/TCOMM.2020.3001136: several UAV base stations,
 limited backhaul, throughput with fairness: optional.
+
+## Prior art of the log-priced design method (25 Dec 2026; abstracts only unless stated; must be cited)
+- Queue price = infinitesimal perturbation analysis. Xiao, Wu, Lun, "Dynamic bandwidth allocation using infinitesimal perturbation analysis", INFOCOM 1994, doi 10.1109/infcom.1994.337596: derivatives from one sample path used to share bandwidth.
+  Cassandras, Lin, Ding, "An optimal control approach to the multi-agent persistent monitoring problem", IEEE TAC 2013 (online 2012), doi 10.1109/tac.2012.2225539: the same tool for agents that revisit places.
+- Using each station's own output instead of the sum: grey-box Bayesian optimisation; Astudillo, Frazier, "Thinking inside the box: a tutorial on grey-box Bayesian optimization", WSC 2021, doi 10.1109/wsc52266.2021.9715343. Closest general family; needed
+  as an experimental competitor, not only as a citation.
+- Ranking many designs with a cheap model, then simulating few: MO2TOS, Xu et al. 2016, doi 10.1142/S0217595916500172.
+- Reuse of the band by access or backhaul with interference: Nikooroo 2023, Fouda 2019, Nguyen 2022/2024, Geng 2024 (above). Reuse is not a claim.
+WHAT NO SEARCH HAS FOUND (abstract-level, so absence is not proven): (1) energy and access prices of the age read from the shares of touring, hovering and commuting time; (2) the value of EVERY change of a reused access/backhaul map from one log with
+interference; (3) combining station settings from different logs in this way for UAV fleets that share band and energy.
+Searches added today on OpenAlex: "perturbation analysis / sensitivity analysis / gradient estimation" AND "age of information": 9 hits, none on UAV design from a log. Semantic search on prices of age from a flight log: nothing on the method. A third
+(several stations, reuse, shared energy, surrogate per cell) did not run: the daily budget was used up. New to look at: Yu, Lee, "Optimized multi-UAV data collection method for IoT considering age of information and energy constraints", Computer Networks 2026,
+doi 10.1016/j.comnet.2026.112538 (title only); Zhan et al., IEEE TMC 2023, doi 10.1109/tmc.2023.3267656 (one sensing UAV over a multi-cell network, age against operation time; abstract start only).

@@ -1,0 +1,6 @@
+1024 designs simulated again in 64 settings; largest relative difference of the age 2.2e-16; service flags that differ 0
+a 24 {'P1': (-13.4, 'pass'), 'P2': (0.0, 'pass'), 'P3': (-8.23, 'pass'), 'P4': (-2.36, 'pass'), 'P5': (-3.28, 'pass'), 'P6': (0.0, 'pass')}
+b 16 {'P1': (-24.9, 'pass'), 'P2': (0.0, 'pass'), 'P3': (-16.36, 'pass'), 'P4': (-6.28, 'pass'), 'P5': (-8.89, 'pass'), 'P6': (0.0, 'pass')}
+c 8 {'P1': (-10.02, 'pass'), 'P2': (0.0, 'pass'), 'P3': (-8.49, 'pass'), 'P4': (-4.91, 'pass'), 'P5': (-6.16, 'pass'), 'P6': (0.0, 'pass')}
+d 16 {'P1': (-6.91, 'pass'), 'P2': (0.12, 'pass'), 'P3': (-9.63, 'pass'), 'P4': (-4.69, 'pass'), 'P5': (-6.87, 'pass'), 'P6': (0.0, 'pass')}
+verdicts 24 of 24
