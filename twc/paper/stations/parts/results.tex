@@ -7,22 +7,22 @@ Gains are $100\ln$ of the ratio of ages; negative is better. Table~\ref{tab:main
 \begin{tabular}{@{}lrr@{}}\toprule
  & against aligned & against full reference\\\midrule
 \multicolumn{3}{@{}l}{\emph{Own simulator, 30 settings}}\\
-Staggered, tuned ($\approx$620 runs) & $-9.8$ & --\\
-Ours, 4 runs & $-5.8$ & $+3.9$ ($+2.8$)\\
-Ours, 10 runs & $-11.7$ & $-2.0$ ($-1.4$)\\
-Ours, 40 runs & $-14.2$ & $-4.4$ ($-3.0$)\\
-Ours, 160 runs & $-17.7$ & $-7.9$ ($-6.5$)\\
-Bayesian opt., 40 runs & $-9.6$ & $+0.2$ ($-0.9$)\\
-Bayesian opt., 160 runs & $-15.9$ & $-6.1$ ($-4.6$)\\\midrule
+Staggered, tuned ($\approx$620 runs) & $-9.8$ ($-3.7$) & --\\
+Ours, 4 runs & $-5.8$ ($-4.1$) & $+3.9$ ($+2.8$)\\
+Ours, 10 runs & $-11.7$ ($-8.7$) & $-2.0$ ($-1.4$)\\
+Ours, 40 runs & $-14.2$ ($-10.0$) & $-4.4$ ($-3.0$)\\
+Ours, 160 runs & $-17.7$ ($-11.6$) & $-7.9$ ($-6.5$)\\
+Bayesian opt., 40 runs & $-9.6$ ($-6.6$) & $+0.2$ ($-0.9$)\\
+Bayesian opt., 160 runs & $-15.9$ ($-11.6$) & $-6.1$ ($-4.6$)\\\midrule
 \multicolumn{3}{@{}l}{\emph{Designs of our simulator, scored elsewhere, 22 settings}}\\
-Ours, 40 runs, cluster patrol & $-15.4$ & $-5.2$ ($-3.9$)\\
-Ours, 40 runs, C4 & $-14.7$ & $-3.6$ ($-3.8$)\\
-Ours, 40 runs, ns-3 & $-14.4$ & $+3.6$ ($-3.0$)\\\midrule
+Ours, 40 runs, cluster patrol & $-15.4$ ($-9.4$) & $-5.2$ ($-3.9$)\\
+Ours, 40 runs, C4 & $-14.7$ ($-10.2$) & $-3.6$ ($-3.8$)\\
+Ours, 40 runs, ns-3 & $-14.4$ ($-11.1$) & $+3.6$ ($-3.0$)\\\midrule
 \multicolumn{3}{@{}l}{\emph{Designed on ns-3, 6 settings}}\\
-Ours, 40 runs & $-11.4$ & $-5.3$ ($-5.3$)\\
-Bayesian opt., 40 runs & $-8.7$ & $-2.6$ ($-3.4$)\\\bottomrule
+Ours, 40 runs & $-11.4$ ($-10.4$) & $-5.3$ ($-5.3$)\\
+Bayesian opt., 40 runs & $-8.7$ ($-8.8$) & $-2.6$ ($-3.4$)\\\bottomrule
 \end{tabular}\end{table}
-% src: heldout29_score.txt
+% src: heldout29_score.txt; results_numbers.txt
 
 \begin{figure*}[t]\centering\includegraphics[width=\textwidth]{fig_design}
 \caption{One setting of the main test (three stations, 200~kHz). Left: sensors, by the station that serves them, and stations. Right: the best aligned map and the map that our method found with 40 runs; its age is 25\% lower ($-28.6$). Slices are interchangeable and are sorted here by the station that uses them for backhaul.}\label{fig:design}\end{figure*}
@@ -31,9 +31,9 @@ Bayesian opt., 40 runs & $-8.7$ & $-2.6$ ($-3.4$)\\\bottomrule
 \subsection{What staggering gives and what is left}
 Fig.~\ref{fig:design} shows a typical case. In the aligned design all stations send on the same seven slices. The designed map gives each station two or three backhaul slices of its own, where the others upload, and changes energy and fleets.
 
-Over the 30 settings the tuned staggered split alone lowers the age by 9.8 against the best aligned design, in 29 of them. This is the larger part of the total gain, and it needs no new method, only the pattern. Our method finds a design as good as the tuned staggered one within 10 runs and goes on: 4.4 better with 40 runs (standard error 1.5) and 7.9 better with 160
+Over the 30 settings the tuned staggered split alone lowers the age by 9.8 against the best aligned design, in 29 of them; the median is 3.7, because the gain is concentrated where the band is narrow (Fig.~\ref{fig:band}). This is the larger part of the total gain, and it needs no new method, only the pattern. Our method finds a design as good as the tuned staggered one within 10 runs and goes on: 4.4 better with 40 runs (standard error 1.5) and 7.9 better with 160
 (1.3; better in 29 of 30 settings).
-% src: heldout29_score.txt; standard errors: make_figs_stations.py printout and paper/stations/results_numbers.py
+% src: heldout29_score.txt; standard errors: make_figs_stations.py printout and results_numbers.txt
 
 \begin{figure}[t]\centering\includegraphics[width=\columnwidth]{fig_band}
 \caption{Change of the age against the best aligned design, by bandwidth. Bars: means; markers: single settings.}\label{fig:band}\end{figure}
@@ -46,8 +46,8 @@ from the energy shares and the fleets: the best reference map with our energy an
 \begin{figure}[t]\centering\includegraphics[width=\columnwidth]{fig_runs}
 \caption{Change of the age against the best aligned design by the number of simulator runs, mean and standard error over the settings (left 30, right 6). Both methods start from the same staggered maps. The dashed line is the staggered map tuned with about 620 runs of our simulator.}\label{fig:runs}\end{figure}
 
-Fig.~\ref{fig:runs} compares our method with per-station Bayesian optimisation from the same first runs. Ours is better by 8.7 at 10 runs (standard error 1.8), 4.6 at 40 (1.9) and 1.8 at 160 (0.9). The prices matter while there are few data: from the same start, Bayesian optimisation needs about 40 runs to reach the tuned staggered design, ours fewer than 10. Beyond 40 runs both methods learn at the same rate, since our third
-phase is the competitor's model, started from better designs. The BoTorch package, tried in 16 settings, is 8.4 behind at 40 runs and 7.4 at 80. On ns-3, where a run takes about 4~s instead of 0.1~s, the ranking is the same.
+Fig.~\ref{fig:runs} compares our method with per-station Bayesian optimisation from the same first runs. Ours is better by 8.7 on average at 10 runs (standard error 1.8, median 6.1), 4.6 at 40 (1.9, median 1.9) and 1.8 at 160 (0.9, median 0.3). The prices matter while there are few data: from the same start, Bayesian optimisation needs about 40 runs to reach the tuned staggered design, ours fewer than 10. Beyond 40 runs both methods learn at the same rate, since our third
+phase is the competitor's model, started from better designs. The BoTorch package, tried in 16 settings, is 8.4 behind at 40 runs and 7.4 at 80. On ns-3, where a run takes about 4~s instead of 0.1~s, ours leads by 4.4, 4.5 and 2.7 at 10, 20 and 40 runs, but six settings do not resolve this (standard errors 2.0 to 2.4).
 % src: heldout29_score.txt (V6-V10, part n); paired standard errors 1.76, 1.88, 0.86; ns-3: 10 to 11 s for three draws, heldout29_score.txt, part n
 
 Which part of the method matters was tested earlier (32 settings, no fading, start from aligned maps, two nearest logs per station). Without the prices of energy and upload rate the gain at 40 runs fell from 15.1 to 9.3, without the queue price to 6.7, without interference in the recomputed rates to 8.0, and without all three to 3.9. The use of all logs matters as much: with the log of the
@@ -55,9 +55,9 @@ best design alone the gain on 28 development settings was 7.9 instead of 14.4.
 % src: heldout27_score.txt; check_log_ablation.txt (last 40 -7.9, one 40 -14.4)
 
 \subsection{Other simulators}\label{sec:transfer}
-In the event-driven simulator the designs keep their gain with both planners, and staggering is worth more than in our own ($-10.2$ and $-11.1$ against aligned). On ns-3 staggering gives $-18.0$. Our 40-run designs, however, are on average 3.6 \emph{worse} there than the tuned staggered ones, although better in the median. The reason is a single one. In 18 of the 22 settings every sensor is
+In the event-driven simulator staggering is worth as much as in our own on the same 22 settings ($-10.2$ and $-11.1$ with the two planners, $-11.3$ in ours), and our designs keep their lead. Under C4, however, the designs after 160 runs are no better than those after 40 ($-3.7$ and $-3.6$): what the later runs gain there is specific to the simulator of the search. On ns-3 staggering gives $-18.0$ on average and $-6.2$ in the median. Our 40-run designs, however, are on average 3.6 \emph{worse} there than the tuned staggered ones, although better in the median. The reason is a single one. In 18 of the 22 settings every sensor is
 served and our designs are 7.5 better; in the other four a distant sensor is out of reach on ns-3, and the age of an unserved sensor grows without limit. The search had used up the reach: in 20 of the 22 designs the sortie energy exceeds the need of the farthest sensor by less than 10\%, and uploads on ns-3 are slower than in the simulator that the search used.
-% src: heldout29_score.txt; DELIVERY_THEORY.md 10bm
+% src: heldout29_score.txt; results_numbers.txt; DELIVERY_THEORY.md 10bm
 
 @@T30@@
 

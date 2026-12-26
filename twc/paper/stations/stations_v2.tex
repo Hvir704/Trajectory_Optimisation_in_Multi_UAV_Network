@@ -1,0 +1,395 @@
+% NEW TWC paper (several stations), text v2, 26 Dec 2026, FOR HARSHVIR'S APPROVAL. Sections III-V follow v1 with marked changes (stations_v2_diff.pdf); the rest is new. Draft 34 and main.tex are not changed.
+% Every number carries a "src:" comment with the committed file it comes from (branch twc-explore, folder twc/). Gains are 100 x ln of the ratio of ages.
+\documentclass[journal]{IEEEtran}
+\usepackage{amsmath,amssymb,amsthm,booktabs,cite,algorithm,algpseudocode,url,graphicx}
+\graphicspath{{figs/}}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+\title{Age of Information in Multi-Station UAV Data Collection: Staggered Band Reuse and Design From a Few Runs}
+\author{Harshvir~Singh, Yug~Savalia, and Manish~Kumar\thanks{Text v2, 26 December 2026. Affiliations to be added.}}
+\maketitle
+\begin{abstract}
+Several ground stations collect sensor data with UAV fleets that share one radio band and one energy inventory. Each slice of the band can serve sensor uploads or UAV-to-station backhaul at each station, and reuse causes interference. We choose the band map, the energy shares and the fleets for the lowest age of information at the stations; three stations and
+twelve slices already allow billions of maps, and each design needs a simulation. Staggering, that is, placing the backhaul of one station on slices where the others upload, is known from cellular networks. We show that one simulation of an unstaggered design predicts its value for age when the logged queues are served again at the new rates. We derive prices of energy, upload
+rate, backhaul rate and any map change from the record of one simulation, including the coupling of queues through a shared band, and build a design method on them. A bound limits what any design can gain. In a registered test on 30 new settings with fading, tuned staggering lowers the age by 9\% on average against the best unstaggered design, at a cost of about 620
+simulations; our method matches this within 10 simulations and reaches 13\% with 40 and 16\% with 160, more than Bayesian optimisation from the same start at every budget. @@ABST30@@
+% src: heldout29_score.txt: 1 - exp(-0.0975) = 9.3%, 1 - exp(-0.142) = 13.2%, 1 - exp(-0.177) = 16.2% (geometric means)
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+UAVs that collect data from ground sensors are often served by more than one ground station, because a battery limits how far a UAV can fly from its base. The stations compete for two things. They share the energy that charges the fleets, and they share the radio band, which
+carries two kinds of links: from the sensors to the hovering UAVs (uploads) and from the UAVs to their station (backhaul). If the data are to be fresh where they are used, at the station, both links matter. A slow upload keeps a UAV hovering and
+lengthens its tour; a slow backhaul lets data wait on board. Every hertz given to one is taken from the other, and every station that reuses it disturbs its neighbours.
+
+We ask how to divide the band and the energy among several stations, and how many UAVs to fly at each, so that the age of information \cite{kaul2012,yates2021} at the stations is lowest. For every station and every slice of the band we decide whether it carries uploads, backhaul or nothing. Three stations
+and twelve slices already allow $2.6\times10^{9}$ different band maps, before energy and fleets are chosen, and the age of a design is known only after a simulation of the flights. Listing all designs is out of the question, and a search that treats the simulator as a black box needs many runs.
+
+This paper makes four contributions.
+\begin{enumerate}
+\item \emph{When staggering pays.} Placing the backhaul of one station on slices where the other stations upload is a known remedy in cellular networks with in-band backhaul \cite{sanguinetti2015,wang2016}. We show how much it is worth for age, and that one run of an \emph{aligned} design, in which all stations use the same
+slices for the same purpose, predicts it: the logged queues are served again at the rates of the staggered map (Section~\ref{sec:replay}).
+\item \emph{Prices from one run.} We give closed forms for the value of upload rate and sortie energy, and the exact derivative of the age with respect to the backhaul rate when queues are coupled by a shared band and by interference. With them one run prices every change of the band map, the energy and the fleets (Section~\ref{sec:price}).
+\item \emph{A design method and a certificate.} The method starts from staggered maps, follows the prices, and hands over to a statistical model when prices no longer help. A bound that needs one run per single-station setting tells how far any design can be from the best one (Section~\ref{sec:method}).
+\item \emph{Evidence on data the method has not seen.} All claims were fixed before the runs. The reference includes a fully tuned staggered design, the competitors include a published Bayesian optimisation package, and the designs are checked in an event-driven simulator with two planners and in one built on ns-3 (Sections~\ref{sec:protocol} and~\ref{sec:results}).
+\end{enumerate}
+
+\section{Related Work}\label{sec:related}
+\emph{Age in UAV data collection.} UAVs are an established tool for collecting sensor data \cite{zeng2016}. Age-optimal collection was first studied for one UAV as a trajectory or visiting-order problem \cite{liu2018,tong2019,tripathi2019}; work on several UAVs mostly measures age when the data are collected and optimises
+trajectories for a given fleet, often by reinforcement learning \cite{eldeeb2023,wang2023coop}. Gao \emph{et al.} \cite{gao2023} add the offloading time. The age at a ground station is minimised for one relaying UAV in \cite{gao2026} and, with flows in both directions, in \cite{zhao2025}. Our companion paper \cite{tvt} sizes one fleet at one depot for age at collection.
+
+\emph{Several bases.} Deng \emph{et al.} \cite{deng2025} divide given UAVs among moving ground vehicles by workload and learn trajectories for low age at the vehicles; Roy \emph{et al.} \cite{roy2025} plan one UAV per depot and report the age; Huang \emph{et al.} \cite{huang2026} place ground vehicles and size fleets under deadlines.
+In none of them do the bases share a band for uploads and backhaul or draw on one energy inventory. The workload rule of \cite{deng2025} is one of our references.
+
+\emph{Access and backhaul in one band.} The split of a band between access and backhaul is a standard variable in integrated access and backhaul \cite{madapatha2020}, also for UAVs, with throughput, power or cost as objectives \cite{fouda2018,huang2020,hu2022,geng2024}. In two-tier cellular networks, reverse time-division duplexing lets one tier use its access links
+while the other uses its backhaul, which keeps the strong signals of one tier away from the receivers of the other \cite{sanguinetti2015,wang2016}. The staggered maps of this paper apply the same principle to stations of equal rank and to frequency slices. We do not claim the principle; we ask what it is worth for age and energy, how to see
+that from one run, and what remains to be gained beyond it.
+
+\emph{Design by simulation.} Bayesian optimisation is the usual tool when each evaluation is expensive. Its composite, or grey-box, form models the parts of the objective separately \cite{astudillo2021}, as our competitor and the last phase of our method do with the ages of the stations. Multi-fidelity ranking uses a cheap model to choose what to simulate
+\cite{xu2016mo2tos}. Our cheap model is not separate from the simulator: it is read from the record of the runs already made. Derivatives from a single record are the subject of perturbation analysis \cite{hocao,cassandras}, which has been used to divide bandwidth between queues \cite{xiao}; Section~\ref{sec:queueprice} extends it to queues coupled by a shared band and interference.
+
+\section{System Model and Design Problem}\label{sec:model}
+\subsection{Stations, sensors and flights}
+$M$ sensors lie in a field with $G$ ground stations at given positions. Sensor $i$ generates data at $\lambda$~b/s into a buffer of $B$~bits, has weight $w_i$, and belongs to its nearest cluster centre, where a station stands; $\mathcal M_g$ is the
+set of sensors of station $g$. Station $g$ keeps $K_g$ rotary-wing UAVs in the air, each with its own territory and a fixed cyclic tour. A UAV flies at speed $v$ with power $P_f$ and hovers with power $P_h$ while a sensor uploads its buffer.
+All stations draw on one energy inventory: of the usable energy $U$, station $g$ holds the share $u_g$, $\sum_g u_g=1$, so a sortie of one of its UAVs has the energy $E_g=u_gU/K_g$. A UAV returns to its station when the energy left allows no
+further visit; a charged one replaces it at once and continues the tour where it stopped.
+
+\subsection{One band, reused by all stations}
+The band $W$ is divided into $S$ slices of width $\delta=W/S$. Station $g$ uses slice $s$ for uploads ($a_{gs}=1$), for the links from its UAVs to the station, called backhaul ($a_{gs}=2$), or not at all ($a_{gs}=0$). The matrix $a$ is the
+\emph{band map}. The map of one station does not restrict that of another, so a slice can carry uploads at one station and backhaul at the next; the price is interference. With $S^{\mathrm a}_g$ and $S^{\mathrm b}_g$ upload and backhaul slices, a hovering
+UAV of station $g$ receives at
+\begin{equation}\label{eq:c}
+C(t)=\delta\sum_{s:a_{gs}=1}\log_2\Bigl(1+\frac{g_a/(S^{\mathrm a}_g\delta)}{1+I_s(t)}\Bigr),
+\end{equation}
+where $g_a$ (Hz) is the received sensor power over the noise density and $I_s(t)$ the interference on slice $s$ over the noise: backhaul transmissions of UAVs of other stations and uploads to any other UAV, at the positions they have at time $t$.
+If $n$ UAVs of station $g$ have queued data, they share its backhaul slices equally and UAV $k$ at horizontal distance $d_k$ sends at
+\begin{equation}\label{eq:r}
+r_k(t)=\frac{\delta}{n}\sum_{s:a_{gs}=2}\log_2\Bigl(1+\frac{n\,g_b\,\ell(d_k)/(S^{\mathrm b}_g\delta)}{1+I_{gs}(t)}\Bigr),
+\end{equation}
+with $\ell(d)=(10^6+\Delta h^2)/(d^2+\Delta h^2)$, the budget $g_b$ (Hz) at 1~km and $I_{gs}(t)$ the interference at station $g$. A UAV sends first in, first out, also while it flies and hovers; what is still queued at landing is delivered at landing.
+Path loss is line of sight here; the tests add fading.
+
+\subsection{Age at the stations and the design problem}
+Let $V_i(t)$ be the time of the latest visit to sensor $i$ whose data have reached the station by time $t$. The age of sensor $i$ at the station is $t-V_i(t)$, and the age of station $g$ is
+$J_g=\sum_{i\in\mathcal M_g}w_i\langle t-V_i(t)\rangle$, with $\langle\cdot\rangle$ the mean over a long window of length $H$. We choose the band map, the energy shares and the fleets together:
+\begin{equation}\label{eq:prob}
+\min_{a,\,u,\,K}\ J=\sum_{g=1}^{G}J_g(a,u,K).
+\end{equation}
+The shares move in steps of 0.02 and $K_g\le 8$. The stations are coupled in two ways: through the energy, and through the interference that one station's map causes at another. Slices are interchangeable, so the number of different band maps is
+$\binom{3^G+S-1}{S}$ less those that leave a station without uploads: for $S=12$, about $2.6\times10^{9}$ for three stations, $3.5\times10^{14}$ for four and $1.1\times10^{20}$ for five. A table of all designs, which is
+practical for one station with a single split, is out of reach.
+% src: stations_numbers.py (inclusion-exclusion over stations without uploads; without that condition 2.7e9, 3.6e14, 1.2e20 as in OUTLINE_STATIONS.md)
+
+\section{What One Run Reveals}\label{sec:price}
+A simulation, or a day of real operation, returns more than the value of $J$. It records how each UAV spent its time, what its queue did, and who transmitted from where. This section turns that record, the \emph{log}, into the effect of any change of
+the design on every $J_g$, without another run.
+
+\subsection{Collection age and delivery penalty}
+Let $J^{\mathrm c}_g$ be the age of station $g$ if every visit were delivered at once, and $R_g=J_g-J^{\mathrm c}_g$ the delivery penalty. $R_g=R^{\mathrm L}_g+R^{\mathrm F}_g$, where $R^{\mathrm L}_g$ belongs to data delivered by landing. For one UAV, let
+$f$, $h$ and $c$ be the shares of time spent touring, hovering and commuting between tour and station, $f+h+c=1$; the commute is counted less the tour legs that it replaces. The tour is passed through at the rate $f$, so
+\begin{equation}\label{eq:jc}
+J^{\mathrm c}=\kappa/f,
+\end{equation}
+with $\kappa$ the collection age of the same tour flown without a stop.
+
+\begin{proposition}[prices of upload rate and energy]\label{prop:time}
+Let $\omega=(P_h-P_f)/P_f$, let the data collected per unit time and the commute per sortie be fixed, and let every UAV spend its sortie energy in full. If the upload time per bit changes by the factor $x$ and the sortie energy by the factor $1/y$, then
+\begin{equation}\label{eq:finite}
+h'=xh,\qquad c'=y\,c\,\frac{1+\omega h'}{1+\omega h},\qquad J^{\mathrm c\prime}=J^{\mathrm c}\,\frac{f}{1-h'-c'} .
+\end{equation}
+For small changes, with $C$ the upload rate and $E$ the sortie energy,
+\begin{equation}\label{eq:prices}
+\frac{\partial\ln J^{\mathrm c}}{\partial\ln E}=-\frac cf,\qquad
+\frac{\partial\ln J^{\mathrm c}}{\partial\ln C}=-\frac1f\Bigl(h+\frac{\omega h\,c}{1+\omega h}\Bigr).
+\end{equation}
+\end{proposition}
+\begin{proof}
+The hover share is the collected data rate over $C$, hence $h'=xh$. The mean power is $P_f(1+\omega h)$, so a sortie lasts $T=E/(P_f(1+\omega h))$, and $c$ is the fixed commute over $T$; this gives $c'$. Equation \eqref{eq:jc} gives $J^{\mathrm c\prime}$.
+With $x=1$, $\mathrm dc/\mathrm d\ln E=-c$ and $\mathrm d\ln J^{\mathrm c}=-\mathrm d\ln f=\mathrm dc/f$. With $y=1$, $\mathrm dh/\mathrm d\ln C=-h$ and $\mathrm dc/\mathrm d\ln C=-\omega hc/(1+\omega h)$, and again $\mathrm d\ln J^{\mathrm c}=(\mathrm dh+\mathrm dc)/f$.
+\end{proof}
+The two prices are read from three numbers in the log. A station whose UAVs commute much gains most from energy, one whose UAVs hover much from upload slices. The model behind them ignores that sorties consist of whole visits, which matters
+most for the energy: against measured changes the upload price has a correlation of 0.81 to 0.94, depending on the step, the energy price only 0.42 to 0.69.
+% src: DELIVERY_THEORY.md 10ay (check_log_prices.txt, check_log_prices2.txt)
+
+\subsection{The price of backhaul rate}\label{sec:queueprice}
+Multiply all backhaul rates by $e^{\theta}$. The queues of different UAVs are coupled: a queue that empties earlier leaves its share of the band to the others and stops disturbing the neighbouring stations. Let chunk $n$ of UAV $k$, with weight $w_n$, be
+delivered in flight at $D_n$ and lower the age of its sensor by $\alpha_n\ge0$ at that moment. Let $X_n$ be the bits that $k$ has sent since the start of its current busy period up to the end of the chunk, and write $r_k(t;\mathcal B)$ for its rate when
+$\mathcal B$ is the set of UAVs with queued data.
+\begin{proposition}[price of backhaul rate]\label{prop:queue}
+Let visits, uploads and landings not depend on the backhaul, and let no two events coincide. Then
+\begin{equation}\label{eq:queue}
+-\frac{\partial J}{\partial\theta}=\frac1H\sum_{n}w_n\alpha_n\,\frac{X_n+Q_k(D_n)}{r_k(D_n)},
+\end{equation}
+where the sum is over the chunks delivered in flight and
+\begin{equation}\label{eq:couple}
+Q_k(t)=\sum_{m:\,t_m<t}\frac{X_m+Q_m(t_m)}{r_m(t_m)}\bigl[r_k(t_m;\mathcal B\setminus m)-r_k(t_m;\mathcal B)\bigr]
+\end{equation}
+collects the other UAVs $m$ whose queues ran empty at times $t_m$ within the current busy period of $k$, with $X_m$ the bits that $m$ sent in the busy period that ended there.
+\end{proposition}
+\begin{proof}
+Lowering $D_n$ by $\epsilon$ lowers the time integral of the age of its sensor by $\alpha_n\epsilon$; data delivered by landing do not move. In flight, $\int_{s}^{D_n}r_k\,\mathrm dt=X_n$, where the start $s$ of the busy period is the end of an upload and does not
+move. Differentiating in $\theta$ gives $r_k(D_n)D_n'+X_n+(\text{jumps})=0$, because the rate itself has the derivative $r_k$. The set $\mathcal B$ changes at ends of uploads and at landings, which do not move, and where a queue $m$ runs empty. The
+same equation for the last chunk of $m$ shows that $t_m$ moves by $-(X_m+Q_m(t_m))/r_m(t_m)$; over that interval $r_k$ takes its value without $m$, which adds the corresponding term of \eqref{eq:couple}. Emptying times are ordered, so the recursion is well defined.
+\end{proof}
+\begin{corollary}\label{cor:lower}
+If no rate rises when a further UAV has queued data, then $Q\ge0$, and the price with $Q=0$ never exceeds the true one.
+\end{corollary}
+The condition holds for \eqref{eq:r}: $n^{-1}\log(1+n z)$ decreases in $n$, and a further transmitter adds interference. The derivation follows infinitesimal perturbation analysis, which is known for queues, including events that pass a
+perturbation on to other queues \cite{hocao,cassandras}, and has been used to share bandwidth between them \cite{xiao}; what is specific here is the coupling through a shared band and through interference between stations. Against finite differences, \eqref{eq:queue} has a ratio of 1.003 where stations
+use separate slices and 1.017 where all reuse the whole band; without the coupling the ratios are 0.88 and 0.75.
+% src: check_queue_price.txt (108 and 48 cases; ratios of sums P1 1.003, 1.017; P0 0.884, 0.752)
+
+We use the price as an elasticity: if all backhaul rates of station $g$ change by the factor $\varphi$, the penalty in flight and by landing is scaled by $\varphi^{-e_g}$ with $e_g=P_g/R_g$ and $P_g$ the station's part of \eqref{eq:queue} with $Q=0$. The coupling enters
+through the rates themselves, which are recomputed with the changed activity of the other UAVs as described next; using $Q$ as well would count it twice.
+
+\subsection{The value of a change of the band map}\label{sec:mapvalue}
+From the log we keep $N$ snapshots at equal intervals: the position of every UAV, whether it hovers, and whether it has queued data. For a candidate map we recompute \eqref{eq:c} and \eqref{eq:r} in every snapshot, with the interference
+that the candidate implies. This gives, for each station, the mean upload time per bit and the mean of $n/r$ under the old and the new map, hence $x_g$ and $\varphi_g$. A faster backhaul empties queues sooner, so the UAVs of that station transmit
+for less time; their contribution to the interference is scaled by the ratio of old to new rate, and the rates are computed once more. The predicted age of station $g$ is
+\begin{gather}
+J_g'=J^{\mathrm c\prime}_g+\min\{R'_g,\ \tfrac12 W_gT'_g\},\label{eq:pred}\\
+R'_g=\Bigl[R^{\mathrm L}_g\frac{T'_g}{T_g}+R^{\mathrm F}_g\frac{J^{\mathrm c\prime}_g}{J^{\mathrm c}_g}\Bigr]\varphi_g^{-e_g},\nonumber
+\end{gather}
+applied to each UAV and summed over the station, with $W_g$ the weight of its territory and $T'/T=(1+\omega h)/(y(1+\omega h'))$ the change of the sortie time. The limit $W_gT'_g/2$ is the penalty when everything is carried home. A change of the fleet replaces
+$\kappa$ by that of the new partition and moves the shares $h$ and $c$ by $K_g/K_g'$ and $K_g'/K_g$. The prediction equals the measured age at the design of the log and is an approximation elsewhere.
+
+\subsection{Staggered maps and the replayed queue}\label{sec:replay}
+Four kinds of interference meet in this problem. (i) A UAV that sends to its own station also reaches the others: both paths are line of sight and of similar length, so the disturbance is of the order of the signal. (ii) A sensor that uploads reaches a foreign station only along the ground and is hardly noticed there. (iii) A UAV
+that sends to its station disturbs foreign hovering UAVs, but the upload that it meets crosses only the hover height and has signal to spare. (iv) Uploads disturb each other moderately. If all stations use the same slices for backhaul (an \emph{aligned} map), the slow link meets (i). In a \emph{staggered} map each station has $b$ backhaul slices of its
+own, $Gb\le S$, and uploads on all others: the slow link meets only (ii), and (iii) falls on the fast one.
+
+The gain is far outside the range of a derivative. At equal slice counts, energy and fleets, staggering multiplies the backhaul rate by a median factor of 4.4. It can still be read from one aligned run, because in an aligned map no slice carries uploads at one station and backhaul at another: the backhaul does not touch the
+flights, so the logged visits, uploads and landings stand, and the logged queues can simply be \emph{served again} with all rates multiplied by $\varphi_g$. This replay is exact for the change of the backhaul; the change of the upload rate enters through \eqref{eq:finite}. The slope of the replayed penalty at $\varphi=1$ is the price \eqref{eq:queue}.
+% src: check_stag_replay.txt (median phi 4.4; 5.6 at 200 kHz, 3.4 at 1 MHz)
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{fig_stagger}
+\caption{Change of the age when the backhaul slices are staggered, at the same slice counts, energy and fleets: predicted from the log of the aligned run against simulated, 241 pairs. Left: with the price of the backhaul rate. Right: with the queue replayed at the new rate.}\label{fig:stagger}\end{figure}
+
+Fig.~\ref{fig:stagger} compares both predictions with simulations of 241 pairs of designs in which every sensor is served. Staggering lowers the age in 229 of them, by 21.6 on average at 200~kHz and 9.5 at 1~MHz (gains are $100\ln$ of the ratio of ages throughout, close to per cent when small). The replay has a correlation of 0.95 with the simulated changes and a mean absolute
+error of 3.1; the price has 0.78 and 8.2, because it gives no value to data that are carried home, although a backhaul that is several times faster would deliver them in flight. For the small changes that remain once a map is staggered, the price is sufficient, and the method below uses it.
+% src: check_stag_replay.txt; check_stag_value.txt (229 of 241); method30 against method29: check_method30.txt, check_method29.txt
+
+\section{Design Method and Certificate}\label{sec:method}
+\subsection{Design from the logs of a few runs}
+One log predicts well near its own design and worse far from it, and it can be near for one station and far for another. We therefore keep the logs of all runs and let every station use the log that is nearest \emph{for that station}. The distance of station $g$ between a
+candidate and a finished run is
+\begin{equation}\label{eq:dist}
+\Delta_g=N^{\mathrm{own}}_g+\tfrac14N^{\mathrm{oth}}_g+\frac{|\Delta u_g|}{0.02}+3\,|\Delta K_g|,
+\end{equation}
+where $N^{\mathrm{own}}_g$ counts the slices whose use at $g$ differs and $N^{\mathrm{oth}}_g$ the differences at other stations on slices that $g$ uses. Three consequences follow. A good setting that one run found for one station is combined with that of another station from another run. A
+run that turned out worse than predicted corrects the next plan, because its log is now the nearest one there. And at every design already simulated the prediction is exact.
+
+Algorithm~\ref{alg:design} states the method. The plan is a greedy descent on the predicted sum: the best of all changes of one slice at one station, of transfers of 1, 2 or 4 energy steps between two stations with or without one UAV more or less at either, and
+of fleet changes by one, until none lowers it. It is repeated from two randomly changed copies of the incumbent. The predicted age of each station is multiplied by $\exp(-0.025\,\gamma\sqrt{\Delta_g})$, with $\gamma$ running through 0, 1, 2, so that some
+plans prefer designs about which little is known. A design counts as feasible when every sensor can be reached, visited and left within the sortie energy; where a run has shown a tighter case to work, that case is the limit. A \emph{reach factor} $q\ge1$ makes this test stricter: every sensor must still be reached if uploads take $q$ times as long as in the run. The main test uses $q=1$; Section~\ref{sec:transfer} shows why $q=1.4$ is the better choice when a design will be used outside the simulator that produced it. The constants were set on
+development fields before the tests, whose seeds are new.
+
+The method has three phases. It begins with staggered maps, $b=1,\dots,\min(4,\lfloor S/G\rfloor)$, with energy and fleets from \eqref{eq:jc} and no tuning. Plans follow the prices up to run 40, without random copies and with $\gamma=0$ up to run 10. After run 40 little is left that a price can show, and every station gets a Gaussian process on the logarithm of its age, whose inputs are
+its slice counts, the numbers of slices on which its use meets each use of every other station, its energy share and its fleet; the next design maximises the expected improvement of the sum. This last phase is composite Bayesian optimisation \cite{astudillo2021} and no contribution of ours.
+\begin{algorithm}[t]
+\caption{Log-priced design}\label{alg:design}
+\begin{algorithmic}[1]
+\Require field, stations, budget of $L$ runs
+\State simulate the staggered maps, $b=1,\dots,\min(4,\lfloor S/G\rfloor)$, energy in steps to the station where \eqref{eq:jc} falls most
+\State store their logs; $d^\star\gets$ the best
+\While{fewer than $\min(L,40)$ runs}
+\State plan: minimise $\sum_gJ'_g$ from $d^\star$, each $J'_g$ from the log with the smallest $\Delta_g$
+\If{the planned design is new}
+\State simulate it and store its log
+\If{its age is below that of $d^\star$} it becomes $d^\star$ \EndIf
+\Else\ change $\gamma$ and the random copies; stop after 12 failures in a row
+\EndIf
+\EndWhile
+\State runs 41 to $L$: Gaussian process per station on all runs, expected improvement of the sum
+\State \Return $d^\star$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{A bound on what any design can reach}
+The best design of \eqref{eq:prob} is unknown, so a comparison with other methods does not show how much is left to gain. A bound does. Let $L_g(S^{\mathrm a},u,K)$ be the age of station $g$ when no other station disturbs it, with $S^{\mathrm a}$ slices for uploads, the other
+$S-S^{\mathrm a}$ for backhaul, energy share $u$ and $K$ UAVs.
+\begin{lemma}\label{lem:mono}
+For given visits, uploads and landings, let two systems have rates $r^{(2)}_k(t;\mathcal B)\ge r^{(1)}_k(t;\mathcal B)$ for all $k$, $t$, $\mathcal B$, neither rising when $\mathcal B$ grows. Then the age of every sensor is at every time at most as large in the second system as in the first.
+\end{lemma}
+\begin{proof}
+Suppose no queue is longer in system 2 up to time $t$. Then $\mathcal B^{(2)}\subseteq\mathcal B^{(1)}$, and a queue that is equally long in both drains at $r^{(2)}_k(\mathcal B^{(2)})\ge r^{(2)}_k(\mathcal B^{(1)})\ge r^{(1)}_k(\mathcal B^{(1)})$ in system 2, so it cannot become the
+longer one there. Data arrive and land at the same times. With first in, first out and the same chunks, a shorter queue has delivered at least as many of them.
+\end{proof}
+\begin{proposition}[bound without interference]\label{prop:bound}
+If a higher upload rate does not raise the age, every design has
+\begin{equation}\label{eq:bound}
+J\ \ge\ \underline J=\min_{\sum_gu_g=1}\ \sum_{g=1}^{G}\ \min_{S^{\mathrm a},\,K}L_g(S^{\mathrm a},u_g,K).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Remove the interference between stations, first from the uploads and then from the backhaul. All rates rise, and the age falls or stays, by assumption in the first step and by Lemma~\ref{lem:mono} in the second. Give unused slices to the backhaul: with the power spread over $n$ slices, $n\log(1+z/n)$ increases in $n$, so the same
+lemma applies. Every station now has a design with $S$ slices and no neighbours; only the energy still couples them.
+\end{proof}
+The bound needs $11\times8\times49=4312$ runs, each of which simulates all stations at once, and a dynamic programme over the energy steps, whatever the number of stations. The assumption on the upload rate holds in the model of Proposition~\ref{prop:time}
+but not always in simulation, because shorter hovers change where sorties end. We therefore also compute a \emph{cautious} bound, in which the upload rate of the undisturbed station may take any of seven values from 50\% to 100\% of its own and the best one counts.
+% src: check_gap_bound.py. For Section VII: check_gap_bound.txt (theory 10bg), check_small_exact.txt (theory 10bh), test 28 (theory 10bf); not yet inserted
+
+
+\section{Test Protocol}\label{sec:protocol}
+\emph{Simulators.} Designs are chosen in a time-stepped simulator of all stations together, in which every link meets the interference of the transmitters active at that moment. The tests of Section~\ref{sec:results} add fading: log-normal shadowing (6~dB) and Rician fading on uploads and backhaul, the backhaul shadowing correlated along the path \cite{gudmundson1991}.
+Two further simulators check the designs; nothing is chosen in them unless stated. The first is the event-driven simulator of \cite{tvt}, with sensor data rates of 0.5 to 1.5 times the mean that the planner does not know, separately written interference and delivery code, and two planners: a cluster patrol and C4, the territorial scheduler of \cite{tvt}. The second is
+built on ns-3 \cite{ns3}, which supplies the event engine, the spectrum channel, the interference and the decision whether a packet is received (Shannon capacity over its duration). There, the distance exponent is 2.2, fading is drawn per packet, and the access scheme differs: a station polls its UAVs in turn, the packet size follows the last measured rate, and lost
+packets are sent again.
+% src: network_f.c, event_stations_f.py, ns3sim/stations_ns3.cc
+
+\emph{Fields.} Three synthetic layout families on a 12.6~km square with 200 sensors (uniform clusters, ring, core) and two measured ones: 93 sensor nodes in Chicago and 151 highway detectors in Los Angeles \cite{li2018dcrnn}. Stations stand at the centres of a $k$-means clustering. Table~\ref{tab:par} lists the parameters. A run covers 12~h after 3~h of burn-in; designs are chosen on one tour start and
+channel draw and scored on seven others (three on ns-3).
+
+\begin{table}[t]\centering\footnotesize\caption{Parameters}\label{tab:par}
+\begin{tabular}{@{}ll@{}}\toprule
+Speed; flight, hover power & 20 m/s; 300 W, 400 W\\
+Sensor rate, buffer & $\lambda=5$ kb/s, $B=50$ Mb\\
+Stations, slices & $G=3,4,5$; $S=12$\\
+Band $W$ & 100, 200, 500 kHz, 1, 2 MHz\\
+Budgets $(g_a,g_b)$ & $(10^8,10^8)$, $(10^7,10^9)$ Hz\\
+Energy inventory & 3.0, 3.46, 3.04 MJ, 80\% usable\\
+Hover, mast height & 100 m, 10 m\\\bottomrule
+\end{tabular}\end{table}
+% src: heldout29_final.py, dyn_env.py DynParams; inventories paper/ring/core 3.0, Chicago 3.46, Los Angeles 3.04 MJ
+
+\emph{References.} The \emph{aligned} reference is the best of three designs in which all stations use the band in the same way: energy in proportion to load, energy by \eqref{eq:jc}, and UAVs divided by the workload rule of \cite{deng2025}. The \emph{full} reference adds the staggered map, with foreign backhaul slices used for uploads or left empty. In each, the slice counts, the
+energy rule and the fleets are tuned in the simulator in which the design is chosen; the staggered part alone takes about 620 runs. Both references are the best of their designs \emph{on the scoring draws}, which favours them.
+% src: check_staggered.py (606-644 runs)
+
+\emph{Competitors.} Per-station Bayesian optimisation starts from the same staggered runs as our method and uses the same candidate moves: once with our own Gaussian processes, which are also those of our third phase, and once with the BoTorch package \cite{botorch} (one model per station, composite objective, package defaults). In an earlier test, two general packages
+that see only the total age, Optuna \cite{optuna} and SMAC3 \cite{smac3}, did not reach the aligned reference in 160 runs, and are not repeated.
+% src: heldout28_score.txt (tpe 160 +3.0, smac 160 +0.4 against the aligned reference)
+
+\emph{Registration.} Fields, methods, scores and pass bars were fixed, and the hashes of all files committed, before any run on the test seeds, which no earlier file uses. An independent script simulated the stored designs again and recomputed every verdict. Bars were set after a replay on old fields. The full reference was introduced after an earlier test
+(41 settings), which had used the aligned one only; its gains against the full reference are given below as well.
+
+\section{Results}\label{sec:results}
+Gains are $100\ln$ of the ratio of ages; negative is better. Table~\ref{tab:main} summarises the main test: 36 settings with fading on new seeds, 30 of them designed in our simulator and 6 on ns-3. Of its 23 verdicts, 22 passed; the one that failed is treated in Section~\ref{sec:transfer}.
+% src: heldout29_score.txt, verify_heldout29.txt
+
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{Main test: change of the age, mean (median)}\label{tab:main}
+\begin{tabular}{@{}lrr@{}}\toprule
+ & against aligned & against full reference\\\midrule
+\multicolumn{3}{@{}l}{\emph{Own simulator, 30 settings}}\\
+Staggered, tuned ($\approx$620 runs) & $-9.8$ ($-3.7$) & --\\
+Ours, 4 runs & $-5.8$ ($-4.1$) & $+3.9$ ($+2.8$)\\
+Ours, 10 runs & $-11.7$ ($-8.7$) & $-2.0$ ($-1.4$)\\
+Ours, 40 runs & $-14.2$ ($-10.0$) & $-4.4$ ($-3.0$)\\
+Ours, 160 runs & $-17.7$ ($-11.6$) & $-7.9$ ($-6.5$)\\
+Bayesian opt., 40 runs & $-9.6$ ($-6.6$) & $+0.2$ ($-0.9$)\\
+Bayesian opt., 160 runs & $-15.9$ ($-11.6$) & $-6.1$ ($-4.6$)\\\midrule
+\multicolumn{3}{@{}l}{\emph{Designs of our simulator, scored elsewhere, 22 settings}}\\
+Ours, 40 runs, cluster patrol & $-15.4$ ($-9.4$) & $-5.2$ ($-3.9$)\\
+Ours, 40 runs, C4 & $-14.7$ ($-10.2$) & $-3.6$ ($-3.8$)\\
+Ours, 40 runs, ns-3 & $-14.4$ ($-11.1$) & $+3.6$ ($-3.0$)\\\midrule
+\multicolumn{3}{@{}l}{\emph{Designed on ns-3, 6 settings}}\\
+Ours, 40 runs & $-11.4$ ($-10.4$) & $-5.3$ ($-5.3$)\\
+Bayesian opt., 40 runs & $-8.7$ ($-8.8$) & $-2.6$ ($-3.4$)\\\bottomrule
+\end{tabular}\end{table}
+% src: heldout29_score.txt; results_numbers.txt
+
+\begin{figure*}[t]\centering\includegraphics[width=\textwidth]{fig_design}
+\caption{One setting of the main test (three stations, 200~kHz). Left: sensors, by the station that serves them, and stations. Right: the best aligned map and the map that our method found with 40 runs; its age is 25\% lower ($-28.6$). Slices are interchangeable and are sorted here by the station that uses them for backhaul.}\label{fig:design}\end{figure*}
+% src: heldout29_runs.csv, paper 304 G 3 200 kHz; 1 - exp(-0.286) = 0.249
+
+\subsection{What staggering gives and what is left}
+Fig.~\ref{fig:design} shows a typical case. In the aligned design all stations send on the same seven slices. The designed map gives each station two or three backhaul slices of its own, where the others upload, and changes energy and fleets.
+
+Over the 30 settings the tuned staggered split alone lowers the age by 9.8 against the best aligned design, in 29 of them; the median is 3.7, because the gain is concentrated where the band is narrow (Fig.~\ref{fig:band}). This is the larger part of the total gain, and it needs no new method, only the pattern. Our method finds a design as good as the tuned staggered one within 10 runs and goes on: 4.4 better with 40 runs (standard error 1.5) and 7.9 better with 160
+(1.3; better in 29 of 30 settings).
+% src: heldout29_score.txt; standard errors: make_figs_stations.py printout and results_numbers.txt
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{fig_band}
+\caption{Change of the age against the best aligned design, by bandwidth. Bars: means; markers: single settings.}\label{fig:band}\end{figure}
+
+Where the gain comes from depends on the band (Fig.~\ref{fig:band}). At 200~kHz the backhaul is the bottleneck and staggering does nearly everything ($-19.8$; ours $-21.0$ with 40 runs). At 1~MHz the backhaul is fast enough even when the maps are aligned, staggering gives only $-1.8$, and the gain of our method ($-11.0$) comes
+from the energy shares and the fleets: the best reference map with our energy and fleets is 8.7 better than with its own, while our map with the energy and fleets of the reference gains nothing. At 200~kHz neither part helps without the other. At 500~kHz and 2~MHz, with two settings each, all designs are within a few per cent of each other.
+% src: make_figs_stations.py printout (fig_band); check_gain_source.txt (1 MHz: -8.7 and -0.1 of -9.2; 200 kHz: +15.6 and +2.8 of -1.2)
+
+\subsection{Number of runs}
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{fig_runs}
+\caption{Change of the age against the best aligned design by the number of simulator runs, mean and standard error over the settings (left 30, right 6). Both methods start from the same staggered maps. The dashed line is the staggered map tuned with about 620 runs of our simulator.}\label{fig:runs}\end{figure}
+
+Fig.~\ref{fig:runs} compares our method with per-station Bayesian optimisation from the same first runs. Ours is better by 8.7 on average at 10 runs (standard error 1.8, median 6.1), 4.6 at 40 (1.9, median 1.9) and 1.8 at 160 (0.9, median 0.3). The prices matter while there are few data: from the same start, Bayesian optimisation needs about 40 runs to reach the tuned staggered design, ours fewer than 10. Beyond 40 runs both methods learn at the same rate, since our third
+phase is the competitor's model, started from better designs. The BoTorch package, tried in 16 settings, is 8.4 behind at 40 runs and 7.4 at 80. On ns-3, where a run takes about 4~s instead of 0.1~s, ours leads by 4.4, 4.5 and 2.7 at 10, 20 and 40 runs, but six settings do not resolve this (standard errors 2.0 to 2.4).
+% src: heldout29_score.txt (V6-V10, part n); paired standard errors 1.76, 1.88, 0.86; ns-3: 10 to 11 s for three draws, heldout29_score.txt, part n
+
+Which part of the method matters was tested earlier (32 settings, no fading, start from aligned maps, two nearest logs per station). Without the prices of energy and upload rate the gain at 40 runs fell from 15.1 to 9.3, without the queue price to 6.7, without interference in the recomputed rates to 8.0, and without all three to 3.9. The use of all logs matters as much: with the log of the
+best design alone the gain on 28 development settings was 7.9 instead of 14.4.
+% src: heldout27_score.txt; check_log_ablation.txt (last 40 -7.9, one 40 -14.4)
+
+\subsection{Other simulators}\label{sec:transfer}
+In the event-driven simulator staggering is worth as much as in our own on the same 22 settings ($-10.2$ and $-11.1$ with the two planners, $-11.3$ in ours), and our designs keep their lead. Under C4, however, the designs after 160 runs are no better than those after 40 ($-3.7$ and $-3.6$): what the later runs gain there is specific to the simulator of the search. On ns-3 staggering gives $-18.0$ on average and $-6.2$ in the median. Our 40-run designs, however, are on average 3.6 \emph{worse} there than the tuned staggered ones, although better in the median. The reason is a single one. In 18 of the 22 settings every sensor is
+served and our designs are 7.5 better; in the other four a distant sensor is out of reach on ns-3, and the age of an unserved sensor grows without limit. The search had used up the reach: in 20 of the 22 designs the sortie energy exceeds the need of the farthest sensor by less than 10\%, and uploads on ns-3 are slower than in the simulator that the search used.
+% src: heldout29_score.txt; results_numbers.txt; DELIVERY_THEORY.md 10bm
+
+@@T30@@
+
+\subsection{Distance to the best design}\label{sec:gap}
+The bound of Proposition~\ref{prop:bound} was computed for 20 settings of the earlier tests without fading, ten per bandwidth, with the earlier form of our method (40 runs, aligned start). At 1~MHz its designs are 2.3 above the bound on average and 4.8 at most, the best tuned aligned designs 9.5: hardly anything is left there for any method. At 200~kHz the distances are 15.9 and 46; part of the
+15.9 is slack, because the bound ignores interference. The cautious bound is lower by at most 0.7. The assumption on uploads fails for single stations in 27 of 327 cases, by up to 4\%.
+% src: check_gap_bound.txt (C 9.6 and 47.6, C2 9.5 and 45.8)
+
+Two stations with four slices, five fleet sizes and nine energy shares have 62\,550 designs, few enough to simulate all. In six such cases our method found the best one in five with 40 runs, Bayesian optimisation in three, and the bound lay below the best design in all six, by 2.7 on average.
+% src: check_small_exact.txt
+
+\section{Limits and Conclusion}\label{sec:end}
+All results are simulated, and two of the three simulators are ours; the third uses the channel, interference and reception models of ns-3 but our model of the flights. Station positions are given. The planners fly fixed territories and do not react to the backhaul. The energy price is the least accurate of the prices. The bound rests on an assumption about uploads that simulation contradicts now and
+then. Where a simulator runs in a fraction of a second, the number of runs matters little; it matters for detailed simulators and for trials in the field.
+
+For several stations that share one band and one energy inventory, three findings stand out. Staggering uploads and backhaul across stations, a principle known from cellular networks, is worth about a tenth of the age, and twice that where the band is narrow; one run of an aligned design shows whether it pays. The record of a run contains the prices of energy, upload rate, backhaul rate and
+band map, and a design that follows them matches a staggered design tuned with hundreds of runs after ten, and beats it after forty. And designs that look best in one simulator can stand at the edge of what the UAVs can reach, @@T30SHORT@@
+
+\begin{thebibliography}{99}
+\bibitem{kaul2012} S. Kaul, R. Yates, and M. Gruteser, ``Real-time status: How often should one update?'' in
+\emph{Proc. IEEE INFOCOM}, 2012, pp. 2731--2735.
+\bibitem{yates2021} R. D. Yates, Y. Sun, D. R. Brown, S. K. Kaul, E. Modiano, and S. Ulukus, ``Age of information: An
+introduction and survey,'' \emph{IEEE J. Sel. Areas Commun.}, vol. 39, no. 5, pp. 1183--1210, 2021.
+\bibitem{sanguinetti2015} L.~Sanguinetti, A.~L. Moustakas, and M.~Debbah, ``Interference management in 5G reverse TDD HetNets with wireless backhaul: A large system analysis,'' \emph{IEEE J. Sel. Areas Commun.}, vol.~33, no.~6, pp. 1187--1200, 2015.
+\bibitem{wang2016} N.~Wang, E.~Hossain, and V.~K. Bhargava, ``Joint downlink cell association and bandwidth allocation for wireless backhauling in two-tier HetNets with large-scale antenna arrays,'' \emph{IEEE Trans. Wireless Commun.}, vol.~15, no.~5, pp. 3251--3268, 2016.
+\bibitem{zeng2016} Y. Zeng, R. Zhang, and T. J. Lim, ``Wireless communications with unmanned aerial vehicles:
+Opportunities and challenges,'' \emph{IEEE Commun. Mag.}, vol. 54, no. 5, pp. 36--42, 2016.
+\bibitem{liu2018} J. Liu, X. Wang, B. Bai, and H. Dai, ``Age-optimal trajectory planning for UAV-assisted data
+collection,'' in \emph{Proc. IEEE INFOCOM Workshops}, 2018, pp. 553--558.
+\bibitem{tong2019} P. Tong, J. Liu, X. Wang, B. Bai, and H. Dai, ``UAV-enabled age-optimal data collection in wireless
+sensor networks,'' in \emph{Proc. IEEE ICC Workshops}, 2019, pp. 1--6.
+\bibitem{tripathi2019} V. Tripathi, R. Talak, and E. Modiano, ``Age optimal information gathering and dissemination on
+graphs,'' in \emph{Proc. IEEE INFOCOM}, 2019, pp. 2422--2430.
+\bibitem{eldeeb2023} E. Eldeeb, M. Shehab, and H. Alves, ``Age minimization in massive IoT via UAV swarm: A multi-agent
+reinforcement learning approach,'' arXiv:2309.14757, 2023.
+\bibitem{wang2023coop} X. Wang, M. Yi, J. Liu, Y. Zhang, M. Wang, and B. Bai, ``Cooperative data collection with multiple UAVs for information freshness in the Internet of Things,'' \emph{IEEE Trans. Commun.}, vol.~71, no.~5, pp.~2740--2755, 2023.
+\bibitem{gao2023} X. Gao, X. Zhu, and L. Zhai, ``AoI-sensitive data collection in multi-UAV-assisted wireless sensor
+networks,'' \emph{IEEE Trans. Wireless Commun.}, vol.~22, no.~8, pp.~5185--5197, Aug. 2023.
+\bibitem{gao2026} X. Gao, M. Moltafet, and H. R. Sadjadpour, ``Timely ground-station status delivery via UAV-assisted
+data collection and hierarchical RL,'' arXiv:2611.03884, 2026.
+\bibitem{zhao2025} M.~Zhao, Y.~Xiao, J.~Yao, T.~Wang, J.~Lee, and T.~Q.~S. Quek, ``Up-downlink AoI-driven multi-source data collection in UAV-assisted wireless sensor networks,'' \emph{IEEE Trans. Wireless Commun.}, vol.~24, no.~2, pp. 1178--1192, 2025.
+\bibitem{tvt} H. Singh, Y. Savalia, and M. Kumar, ``[Title of the TVT paper],'' submitted to \emph{IEEE Trans. Veh.
+Technol.}, 2026.
+\bibitem{deng2025} C.~Deng, X.~Fu, C.~Savaglio, and G.~Fortino, ``Low-AoI data collection for multi-UAVs-UGVs assisted large-scale IoT systems based on workload balancing,'' \emph{Ad Hoc Netw.}, vol.~174, art. 103844, 2025.
+\bibitem{roy2025} S.~Roy, N.~Mazumdar, and R.~Pamula, ``A multi-depot provisioned UAV swarm trajectory optimization scheme for collaborative data acquisition in a large-scale IoT environment,'' \emph{Ad Hoc Netw.}, vol.~178, art. 103974, 2025.
+\bibitem{huang2026} J.~Huang, F.~Shan, and J.~Luo, ``SLIM+: Jointly optimizing EIV placement and UAV fleet sizing for deadline-driven tasks,'' \emph{IEEE Trans. Mobile Comput.}, vol.~25, no.~10, pp. 17210--17225, Oct. 2026.
+\bibitem{madapatha2020} C. Madapatha, B. Makki, C. Fang, O. Teyeb, E. Dahlman, M.-S. Alouini, and T. Svensson, ``On
+integrated access and backhaul networks: Current status and potentials,'' \emph{IEEE Open J. Commun. Soc.}, vol. 1,
+pp. 1374--1389, 2020.
+\bibitem{fouda2018} A. Fouda, A. S. Ibrahim, I. Guvenc, and M. Ghosh, ``UAV-based in-band integrated access and
+backhaul for 5G communications,'' arXiv:1807.07230, 2018.
+\bibitem{huang2020} Y.~Huang, M.~Cui, G.~Zhang, and W.~Chen, ``Bandwidth, power and trajectory optimization for UAV base station networks with backhaul and user QoS constraints,'' \emph{IEEE Access}, vol.~8, pp. 67625--67634, 2020.
+\bibitem{hu2022} B.~Hu, L.~Wang, S.~Chen, J.~Cui, and L.~Chen, ``An uplink throughput optimization scheme for UAV-enabled urban emergency communications,'' \emph{IEEE Internet Things J.}, vol.~9, no.~6, pp. 4291--4302, 2022.
+\bibitem{geng2024} S.~Geng, Z.~Wei, J.~Zhao, F.~Shen, J.~Joung, and S.~Sun, ``Joint deployment and resource allocation for service provision in multi-UAV-assisted wireless networks,'' \emph{IEEE Internet Things J.}, vol.~11, no.~22, pp. 37269--37286, 2024.
+\bibitem{astudillo2021} R.~Astudillo and P.~I. Frazier, ``Thinking inside the box: A tutorial on grey-box Bayesian optimization,'' in \emph{Proc. Winter Simul. Conf.}, 2021, pp. 1--15.
+\bibitem{xu2016mo2tos} J.~Xu, S.~Zhang, E.~Huang, C.-H. Chen, L.~H. Lee, and N.~Celik, ``MO$^2$TOS: Multi-fidelity optimization with ordinal transformation and optimal sampling,'' \emph{Asia-Pac. J. Oper. Res.}, vol.~33, no.~3, art. 1650017, 2016.
+\bibitem{hocao} Y.~C. Ho and X.~Cao, ``Perturbation analysis and optimization of queueing networks,'' \emph{J. Optim. Theory Appl.}, vol.~40, no.~4, pp. 559--582, 1983.
+\bibitem{cassandras} C.~G. Cassandras, Y.~Wardi, B.~Melamed, G.~Sun, and C.~G. Panayiotou, ``Perturbation analysis for online control and optimization of stochastic fluid models,'' \emph{IEEE Trans. Autom. Control}, vol.~47, no.~8, pp. 1234--1248, Aug. 2002.
+\bibitem{xiao} N.~Xiao, F.~F. Wu, and S.-M. Lun, ``Dynamic bandwidth allocation using infinitesimal perturbation analysis,'' in \emph{Proc. IEEE INFOCOM}, 1994, pp. 383--389.
+\bibitem{gudmundson1991} M. Gudmundson, ``Correlation model for shadow fading in mobile radio systems,''
+\emph{Electron. Lett.}, vol. 27, no. 23, pp. 2145--2146, 1991.
+\bibitem{ns3} G.~F. Riley and T.~R. Henderson, ``The ns-3 network simulator,'' in \emph{Modeling and Tools for Network Simulation}. Berlin, Germany: Springer, 2010, pp. 15--34.
+\bibitem{li2018dcrnn} Y. Li, R. Yu, C. Shahabi, and Y. Liu, ``Diffusion convolutional recurrent neural network: Data-driven traffic forecasting,'' in \emph{Proc. Int. Conf. Learn. Represent. (ICLR)}, Vancouver, BC, Canada, 2018.
+\bibitem{botorch} M.~Balandat, B.~Karrer, D.~R. Jiang, S.~Daulton, B.~Letham, A.~G. Wilson, and E.~Bakshy, ``BoTorch: A framework for efficient Monte-Carlo Bayesian optimization,'' in \emph{Adv. Neural Inf. Process. Syst.}, vol.~33, 2020.
+\bibitem{optuna} T.~Akiba, S.~Sano, T.~Yanase, T.~Ohta, and M.~Koyama, ``Optuna: A next-generation hyperparameter optimization framework,'' in \emph{Proc. ACM SIGKDD}, 2019, pp. 2623--2631.
+\bibitem{smac3} M.~Lindauer \emph{et al.}, ``SMAC3: A versatile Bayesian optimization package for hyperparameter optimization,'' \emph{J. Mach. Learn. Res.}, vol.~23, no.~54, pp. 1--9, 2022.
+\end{thebibliography}
+\end{document}

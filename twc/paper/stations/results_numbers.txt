@@ -1,0 +1,79 @@
+Every number of Table II and of Sections VII-A to VII-C that comes from test 29, with paired standard errors over settings, from heldout29_runs.csv alone.
+Gains are 100 ln(age ratio); references are the best of their designs on the scoring draws.   python twc/paper/stations/results_numbers.py > twc/paper/stations/results_numbers.txt
+settings: 30 own simulator, 22 scored elsewhere, 6 designed on ns-3
+
+-- network, 30 settings
+full reference against aligned                             n 30  mean   -9.8  median   -3.7  se 2.26  better in 29
+ours 4 against aligned                                     n 30  mean   -5.8  median   -4.1  se 2.81  better in 19
+ours 4 against full                                        n 30  mean   +3.9  median   +2.8  se 1.63  better in 5
+ours 10 against aligned                                    n 30  mean  -11.7  median   -8.7  se 2.33  better in 26
+ours 10 against full                                       n 30  mean   -2.0  median   -1.4  se 1.39  better in 17
+ours 20 against aligned                                    n 30  mean  -13.3  median   -9.9  se 2.27  better in 27
+ours 20 against full                                       n 30  mean   -3.6  median   -2.6  se 1.49  better in 20
+ours 40 against aligned                                    n 30  mean  -14.2  median  -10.0  se 2.29  better in 27
+ours 40 against full                                       n 30  mean   -4.4  median   -3.0  se 1.50  better in 22
+ours 80 against aligned                                    n 30  mean  -16.0  median  -11.3  se 2.56  better in 28
+ours 80 against full                                       n 30  mean   -6.3  median   -4.9  se 1.48  better in 25
+ours 160 against aligned                                   n 30  mean  -17.7  median  -11.6  se 2.54  better in 30
+ours 160 against full                                      n 30  mean   -7.9  median   -6.5  se 1.34  better in 29
+sg 10 against aligned                                      n 30  mean   -3.1  median   -3.0  se 2.50  better in 16
+sg 10 against full                                         n 30  mean   +6.7  median   +6.2  se 1.46  better in 5
+sg 20 against aligned                                      n 30  mean   -6.2  median   -4.4  se 2.65  better in 17
+sg 20 against full                                         n 30  mean   +3.6  median   +1.3  se 1.22  better in 9
+sg 40 against aligned                                      n 30  mean   -9.6  median   -6.6  se 2.70  better in 23
+sg 40 against full                                         n 30  mean   +0.2  median   -0.9  se 1.08  better in 17
+sg 80 against aligned                                      n 30  mean  -13.9  median   -9.7  se 2.44  better in 28
+sg 80 against full                                         n 30  mean   -4.2  median   -3.2  se 0.87  better in 26
+sg 160 against aligned                                     n 30  mean  -15.9  median  -11.6  se 2.31  better in 30
+sg 160 against full                                        n 30  mean   -6.1  median   -4.6  se 0.98  better in 30
+ours 10 against sg 10                                      n 30  mean   -8.7  median   -6.1  se 1.76  better in 24
+ours 20 against sg 20                                      n 30  mean   -7.2  median   -3.4  se 1.81  better in 22
+ours 40 against sg 40                                      n 30  mean   -4.6  median   -1.9  se 1.88  better in 20
+ours 80 against sg 80                                      n 30  mean   -2.1  median   -0.5  se 1.20  better in 17
+ours 160 against sg 160                                    n 30  mean   -1.8  median   -0.3  se 0.86  better in 20
+-- network, 22 settings
+full reference against aligned                             n 22  mean  -11.3  median   -5.1  se 2.84  better in 21
+ours 40 against aligned                                    n 22  mean  -16.5  median  -11.7  se 2.76  better in 21
+ours 40 against full                                       n 22  mean   -5.1  median   -3.3  se 2.00  better in 16
+-- cluster_patrol, 22 settings
+full reference against aligned                             n 22  mean  -10.2  median   -5.8  se 2.35  better in 21
+ours 40 against aligned                                    n 22  mean  -15.4  median   -9.4  se 2.69  better in 21
+ours 40 against full                                       n 22  mean   -5.2  median   -3.9  se 2.08  better in 18
+ours 160 against aligned                                   n 22  mean  -18.6  median  -14.1  se 2.73  better in 22
+ours 160 against full                                      n 22  mean   -8.4  median   -7.2  se 1.73  better in 21
+-- cyc, 22 settings
+full reference against aligned                             n 22  mean  -11.1  median   -4.8  se 2.52  better in 16
+ours 40 against aligned                                    n 22  mean  -14.7  median  -10.2  se 2.91  better in 20
+ours 40 against full                                       n 22  mean   -3.6  median   -3.8  se 2.09  better in 14
+ours 160 against aligned                                   n 22  mean  -14.8  median  -11.3  se 2.91  better in 20
+ours 160 against full                                      n 22  mean   -3.7  median   -3.1  se 2.03  better in 16
+-- ns3_1, 22 settings
+full reference against aligned                             n 22  mean  -18.0  median   -6.2  se 9.38  better in 21
+ours 10 against aligned                                    n 22  mean  -11.9  median   -8.2  se 2.37  better in 21
+ours 10 against full                                       n 22  mean   +6.1  median   +0.0  se 9.94  better in 10
+ours 40 against aligned                                    n 22  mean  -14.4  median  -11.1  se 2.47  better in 21
+ours 40 against full                                       n 22  mean   +3.6  median   -3.0  se 10.06  better in 14
+ours 160 against aligned                                   n 22  mean  -11.0  median  -12.3  se 3.18  better in 18
+ours 160 against full                                      n 22  mean   +7.0  median   -0.9  se 7.24  better in 12
+-- ns3_1, 6 settings
+full reference against aligned                             n  6  mean   -6.2  median   -4.4  se 2.31  better in 5
+ours 4 against aligned                                     n  6  mean   -2.0  median   -3.0  se 1.74  better in 4
+ours 4 against full                                        n  6  mean   +4.2  median   +4.2  se 1.40  better in 0
+ours 10 against aligned                                    n  6  mean   -7.0  median   -7.9  se 1.74  better in 6
+ours 10 against full                                       n  6  mean   -0.8  median   -1.2  se 1.66  better in 4
+ours 20 against aligned                                    n  6  mean  -11.0  median   -9.5  se 2.96  better in 6
+ours 20 against full                                       n  6  mean   -4.8  median   -4.5  se 0.98  better in 6
+ours 40 against aligned                                    n  6  mean  -11.4  median  -10.4  se 2.92  better in 6
+ours 40 against full                                       n  6  mean   -5.3  median   -5.3  se 0.90  better in 6
+sg 10 against aligned                                      n  6  mean   -2.5  median   -3.0  se 1.61  better in 5
+sg 10 against full                                         n  6  mean   +3.6  median   +4.2  se 1.71  better in 1
+sg 20 against aligned                                      n  6  mean   -6.5  median   -5.5  se 1.59  better in 6
+sg 20 against full                                         n  6  mean   -0.3  median   -0.1  se 1.83  better in 3
+sg 40 against aligned                                      n  6  mean   -8.7  median   -8.8  se 1.05  better in 6
+sg 40 against full                                         n  6  mean   -2.6  median   -3.4  se 1.67  better in 4
+ours 10 against sg 10                                      n  6  mean   -4.4  median   -2.1  se 2.36  better in 3
+ours 20 against sg 20                                      n  6  mean   -4.5  median   -4.1  se 2.02  better in 4
+ours 40 against sg 40                                      n  6  mean   -2.7  median   -1.4  se 2.14  better in 3
+-- BoTorch, 16 settings
+bt 40 against ours 40                                      n 16  mean   +8.4  median   +5.9  se 3.06  better in 4
+bt 80 against ours 80                                      n 16  mean   +7.4  median   +3.6  se 3.14  better in 3
