@@ -38,9 +38,9 @@ Over the 30 settings the tuned staggered split alone lowers the age by 9.8 again
 \begin{figure}[t]\centering\includegraphics[width=\columnwidth]{fig_band}
 \caption{Change of the age against the best aligned design, by bandwidth. Bars: means; markers: single settings.}\label{fig:band}\end{figure}
 
-Where the gain comes from depends on the band (Fig.~\ref{fig:band}). At 200~kHz the backhaul is the bottleneck and staggering does nearly everything ($-19.8$; ours $-21.0$ with 40 runs). At 1~MHz the backhaul is fast enough even when the maps are aligned, staggering gives only $-1.8$, and the gain of our method ($-11.0$) comes from the energy, the fleets and
-uneven slice counts. At 500~kHz and 2~MHz, with two settings each, all designs are within a few per cent of each other.
-% src: make_figs_stations.py printout (fig_band)
+Where the gain comes from depends on the band (Fig.~\ref{fig:band}). At 200~kHz the backhaul is the bottleneck and staggering does nearly everything ($-19.8$; ours $-21.0$ with 40 runs). At 1~MHz the backhaul is fast enough even when the maps are aligned, staggering gives only $-1.8$, and the gain of our method ($-11.0$) comes
+from the energy shares and the fleets: the best reference map with our energy and fleets is 8.7 better than with its own, while our map with the energy and fleets of the reference gains nothing. At 200~kHz neither part helps without the other. At 500~kHz and 2~MHz, with two settings each, all designs are within a few per cent of each other.
+% src: make_figs_stations.py printout (fig_band); check_gain_source.txt (1 MHz: -8.7 and -0.1 of -9.2; 200 kHz: +15.6 and +2.8 of -1.2)
 
 \subsection{Number of runs}
 \begin{figure}[t]\centering\includegraphics[width=\columnwidth]{fig_runs}

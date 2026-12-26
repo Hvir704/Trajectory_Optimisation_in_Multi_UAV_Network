@@ -1316,3 +1316,7 @@ REPAIR under test: method31.py, reach margin (uploads q times as long as in the 
 
 ## 10bn. Reach margin, development (26 Dec 2026; method31.py, check_margin.txt; post hoc on the 22 settings of parts a and c of test 29)
 Designs of 40 runs scored on ns-3 (nothing chosen there), 100 ln against the full reference, and settings with every sensor served: no margin +3.6, 18 of 22;  q = 1.15 +2.3, 19;  q = 1.25 +1.3, 20;  q = 1.4 -4.8, 22.  Price in our own simulator: -5.1 / -4.6 / -3.9 / -3.7; C4: -3.6 / -3.3 / -3.5 / -2.9. Test 30 registers q = 1.4 (6a0cb69).
+
+## 10bo. Where the gain over the tuned staggered split comes from (26 Dec 2026; check_gain_source.txt; test 29, parts a-c, 40 runs, post hoc)
+1 MHz (11 settings): ours -9.2; reference map with OUR energy and fleets -8.7; our map with the reference energy and fleets -0.1: the gain is energy and fleets. 200 kHz (13): ours -1.2, the two swaps +15.6 and +2.8: only map and energy together work. The reference has three energy rules (load, collection model, workload), none tuned step by step;
+that is what the prices add. Our maps have different numbers of backhaul slices per station in 25 of 30 settings.
