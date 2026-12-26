@@ -1300,3 +1300,16 @@ NEGATIVE: the planner with replayed penalty curves instead of the price (method3
 Once the start is staggered, what is left are small changes, for which the price is good enough. The replay explains the pattern; the method keeps the price.
 NEGATIVE: a final selection of the design on fresh tour starts and channel draws at the same number of runs changes nothing (check_pick.txt: -0.05 to +0.08 in network_f, -0.5 to +0.7 in the event simulators). So the weaker transfer to C4 and ns-3 is not a matter of a lucky draw.
 PRIOR ART of the pattern: reverse TDD with in-band backhaul: Sanguinetti, Moustakas, Debbah, IEEE JSAC 2015, doi 10.1109/JSAC.2015.2416991 (DOI to be checked); Wang, Hossain, Bhargava, IEEE TWC 2016 (joint cell association and bandwidth allocation, reverse TDD and soft frequency reuse). Abstracts only.
+
+## 10bm. Test 29 (registered e6d48d8, 26 Dec 2026; HELDOUT29_FINAL.md; seeds 304-314, 36 settings with fading; raw runs 651e31d committed before scoring): 22/23
+OLD = best aligned reference, NEW = OLD plus the staggered split tuned with about 620 runs, both chosen on the scoring draws. 100 ln, mean (median).
+  network (30 settings): staggered - OLD -9.8, better in 29.  Ours against NEW at 4 / 10 / 20 / 40 / 80 / 160 runs: +3.9 (+2.8) / -2.0 (-1.4) / -3.6 (-2.6) / -4.4 (-3.0) / -6.3 (-4.9) / -7.9 (-6.5); against OLD: -5.8 / -11.7 / -13.3 / -14.2 / -16.0 / -17.7
+    Bayesian optimisation from the same staggered runs, against NEW, 10 / 20 / 40 / 80 / 160: +6.7 / +3.6 / +0.2 / -4.2 / -6.1;  BoTorch (16 settings) 40 / 80: +2.6 / -1.1;  same 16 settings, ours minus BoTorch: -8.4 / -7.4
+    ours 40 worse than NEW by more than 1 in 4 of 30; every sensor served by ours 40 in 30 of 30, by ours 160 in 27, by Bayesian optimisation 160 in 25
+    by bandwidth, ours 40 against NEW: 100 kHz -6.4, 200 kHz -1.2, 500 kHz +0.2, 1 MHz -9.2, 2 MHz -1.7
+  event simulator (22): cluster patrol -5.2 (-3.9), C4 -3.6 (-3.8) for ours 40 against NEW; staggered - OLD -10.2 and -11.1
+  ns-3, designs taken over (22): staggered - OLD -18.0; ours 40 against OLD -14.4, against NEW +3.6 (median -3.0): V13 FAILED
+  ns-3, method run on ns-3 (6): ours 4 / 10 / 20 / 40 against NEW +4.2 / -0.8 / -4.8 / -5.3, against OLD -11.4 at 40; Bayesian optimisation +3.6 / -0.3 / -2.6 at 10 / 20 / 40; every sensor served by ours 40 in 6 of 6
+CAUSE OF THE FAILURE (post hoc). In the 18 of 22 settings in which ours 40 serves every sensor on ns-3 it beats NEW by 7.5 (median 3.3); in the other 4 it is 54 worse (one: +206). Its sortie energy is only 1 to 9% above the need of the farthest sensor in 18 of 22; uploads are slower on ns-3, and the sensor is lost. The search drives designs to
+the edge of the reach in the simulator that it uses. The aligned and staggered references are at the edge or beyond as well (served on ns-3 in fewer than all settings), but choose the best of five designs on the scoring draws.
+REPAIR under test: method31.py, reach margin (uploads q times as long as in the run must still leave every sensor in reach).
