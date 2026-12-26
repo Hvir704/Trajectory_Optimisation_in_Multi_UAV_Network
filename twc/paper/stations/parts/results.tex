@@ -1,9 +1,9 @@
 \section{Results}\label{sec:results}
-Gains are $100\ln$ of the ratio of ages; negative is better. Table~\ref{tab:main} summarises the main test: 36 settings with fading on new seeds, 30 of them designed in our simulator and 6 on ns-3. Of its 23 verdicts, 22 passed; the one that failed is treated in Section~\ref{sec:transfer}.
+Gains are $100\ln$ of the ratio of ages; negative is better. Table~\ref{tab:main} summarises both tests. The main test has 36 settings with fading on new seeds, 30 of them designed in our simulator and 6 on ns-3. Of its 23 verdicts, 22 passed; the one that failed led to the second test (Section~\ref{sec:transfer}).
 % src: heldout29_score.txt, verify_heldout29.txt
 
 \begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
-\caption{Main test: change of the age, mean (median)}\label{tab:main}
+\caption{Change of the age, mean (median)}\label{tab:main}
 \begin{tabular}{@{}lrr@{}}\toprule
  & against aligned & against full reference\\\midrule
 \multicolumn{3}{@{}l}{\emph{Own simulator, 30 settings}}\\
@@ -20,7 +20,12 @@ Ours, 40 runs, C4 & $-14.7$ ($-10.2$) & $-3.6$ ($-3.8$)\\
 Ours, 40 runs, ns-3 & $-14.4$ ($-11.1$) & $+3.6$ ($-3.0$)\\\midrule
 \multicolumn{3}{@{}l}{\emph{Designed on ns-3, 6 settings}}\\
 Ours, 40 runs & $-11.4$ ($-10.4$) & $-5.3$ ($-5.3$)\\
-Bayesian opt., 40 runs & $-8.7$ ($-8.8$) & $-2.6$ ($-3.4$)\\\bottomrule
+Bayesian opt., 40 runs & $-8.7$ ($-8.8$) & $-2.6$ ($-3.4$)\\\midrule
+\multicolumn{3}{@{}l}{\emph{Second test: reach factor 1.4, 40 runs, 22 settings}}\\
+Own simulator & $-16.0$ ($-12.5$) & $-4.3$ ($-2.0$)\\
+Cluster patrol & $-14.2$ ($-10.7$) & $-3.5$ ($-2.3$)\\
+C4 & $-13.4$ ($-11.4$) & $-1.9$ ($-0.9$)\\
+ns-3 & $-18.6$ ($-10.7$) & $-7.7$ ($-3.0$)\\\bottomrule
 \end{tabular}\end{table}
 % src: heldout29_score.txt; results_numbers.txt
 
@@ -32,8 +37,8 @@ Bayesian opt., 40 runs & $-8.7$ ($-8.8$) & $-2.6$ ($-3.4$)\\\bottomrule
 Fig.~\ref{fig:design} shows a typical case. In the aligned design all stations send on the same seven slices. The designed map gives each station two or three backhaul slices of its own, where the others upload, and changes energy and fleets.
 
 Over the 30 settings the tuned staggered split alone lowers the age by 9.8 against the best aligned design, in 29 of them; the median is 3.7, because the gain is concentrated where the band is narrow (Fig.~\ref{fig:band}). On average this is the larger part of the total gain, and it needs no new method, only the pattern. Our method finds a design as good as the tuned staggered one within 10 runs and goes on: 4.4 better with 40 runs (standard error 1.5) and 7.9 better with 160
-(1.3; better in 29 of 30 settings).
-% src: heldout29_score.txt; standard errors: make_figs_stations.py printout and results_numbers.txt
+(1.3; better in 29 of 30 settings). In the earlier test (41 settings), the previous form of the method, which started from aligned maps, was 12.6 better than the aligned reference with 40 runs, but only 3.1 better than the full one.
+% src: heldout28_score.txt and DELIVERY_THEORY.md 10bi (-12.6, -3.1); heldout29_score.txt; standard errors: make_figs_stations.py printout and results_numbers.txt
 
 \begin{figure}[t]\centering\includegraphics[width=\columnwidth]{fig_band}
 \caption{Change of the age against the best aligned design, by bandwidth. Bars: means; markers: single settings.}\label{fig:band}\end{figure}
@@ -59,7 +64,10 @@ In the event-driven simulator staggering is worth as much as in our own on the s
 served and our designs are 7.5 better; in the other four a distant sensor is out of reach on ns-3, and the age of an unserved sensor grows without limit. The search had used up the reach: in 20 of the 22 designs the sortie energy exceeds the need of the farthest sensor by less than 10\%, and uploads on ns-3 are slower than in the simulator that the search used.
 % src: heldout29_score.txt; results_numbers.txt; DELIVERY_THEORY.md 10bm
 
-@@T30@@
+A second registered test repeated the comparison with the reach factor $q=1.4$ of Section~\ref{sec:method} (22 settings on new seeds, 40 runs, nothing chosen on ns-3; seven of eight verdicts passed). On ns-3 the designs without the margin leave a sensor unserved in 11 of the 22 settings, those with it in none. With the margin they are 18.6 better there than the best aligned designs (median 10.7) and
+7.7 better than the full reference (median 3.0, standard error 5.0). One setting with a gain of 104 carries more than half of the last mean; without it 3.1 remain. The margin has a price: in our own simulator the designs are 2.8 worse than without it (median 0.5), which is the verdict that failed (bar 2.5). They keep 4.3 against the full reference there, 3.5 with the cluster patrol and 1.9 with C4 (standard
+errors 1.6 to 1.9). Designs that will be used outside the simulator that produced them should be chosen with the margin.
+% src: heldout30_score.txt, verify_heldout30.txt, check_t30_served.txt
 
 \subsection{Distance to the best design}\label{sec:gap}
 The bound of Proposition~\ref{prop:bound} was computed for 20 settings of the earlier tests without fading, ten per bandwidth. At 1~MHz our designs lie 2.8 above it on average with 40 runs and 0.9 with 160 (2.7 at most), the tuned staggered designs 7.1 and the best aligned ones 7.5: after 160 runs hardly anything is left there for any method. At 200~kHz the distances are 15.1, 12.4, 21.6 and
@@ -74,4 +82,4 @@ All results are simulated, and two of the three simulators are ours; the third u
 then. Where a simulator runs in a fraction of a second, the number of runs matters little; it matters for detailed simulators and for trials in the field.
 
 For several stations that share one band and one energy inventory, three findings stand out. Staggering uploads and backhaul across stations, a principle known from cellular networks, is worth about a tenth of the age, and twice that where the band is narrow; one run of an aligned design shows whether it pays. The record of a run contains the prices of energy, upload rate, backhaul rate and
-band map, and a design that follows them matches a staggered design tuned with hundreds of runs after ten, and beats it after forty. And designs that look best in one simulator can stand at the edge of what the UAVs can reach, @@T30SHORT@@
+band map, and a design that follows them matches a staggered design tuned with hundreds of runs after ten, and beats it after forty. And designs that look best in one simulator can stand at the edge of what the UAVs can reach, and half of ours did so on ns-3; a margin on the upload time repairs this at a small price.

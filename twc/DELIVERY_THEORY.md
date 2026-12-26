@@ -1325,3 +1325,11 @@ that is what the prices add. Our maps have different numbers of backhaul slices 
 Above the bound, mean of 100 ln. 1 MHz: aligned 7.5, staggered (tuned) 7.1, ours 4 / 10 / 40 / 160 runs 8.7 / 3.4 / 2.8 / 0.9 (largest 2.7 at 160). 200 kHz: 44.7, 21.6, 26.2 / 19.8 / 15.1 / 12.4 (largest 17.4 at 160).
 The earlier form (40 runs, aligned start) had 2.3 and 15.9: the new form is no better at 40 runs in a 1 MHz band (2.8), and slightly better at 200 kHz (15.1). Chicago seed 284, G 4: 7.1 at 40 runs, 1.0 at 160.
 The slack at 200 kHz remains unknown: the bound removes all interference between stations.
+
+## 10bq. Test 30: the reach margin (registered 6a0cb69, raw runs c97ac28, seeds 315-320, 22 settings; heldout30_score.txt, check_t30_served.txt): 7 of 8
+ns-3, designs of 40 runs, nothing chosen there: every sensor served in 22 of 22 with q = 1.4, in 11 of 22 without margin (14 with 10 runs). The method of test 29 is therefore NOT safe outside its simulator; test 29 had shown 18 of 22.
+With margin against full / aligned reference, mean (median): network -4.3 (-2.0) / -16.0 (-12.5); cluster patrol -3.5 (-2.3) / -14.2 (-10.7); C4 -1.9 (-0.9) / -13.4 (-11.4); ns-3 -7.7 (-3.0) / -18.6 (-10.7).
+FAILED V7: price of the margin in our simulator +2.8 (median +0.5), bar 2.5.
+CAUTION (post hoc): the ns-3 mean against the full reference has a standard error of 5.0; one setting (core 318, G 4, 200 kHz, -103.8) carries more than half of it; without it -3.1. Better than the full reference in 14 of 22 there, 12 of 22 under C4 (standard error 1.6: not resolved). The full reference itself serves every sensor on ns-3 in 19 of 22, the aligned one in 17;
+on the 19 the gain is -10.0 (median -3.3), so unserved references do not inflate it.
+OPEN: budgets of 80 and 160 runs with the margin, and Bayesian optimisation with the same margin, are not tested.

@@ -1,0 +1,29 @@
+network, 22 settings: staggered minus OLD -11.7
+  plain 10  minus NEW: mean  -4.6, median  -2.2 (200 kHz -3.2, 1 MHz -6.1); worse by more than 1 in 5; all sensors served in 22; minus OLD -16.4
+  plain 40  minus NEW: mean  -7.1, median  -4.4 (200 kHz -7.0, 1 MHz -7.2); worse by more than 1 in 2; all sensors served in 22; minus OLD -18.8
+  margin 10 minus NEW: mean  -1.6, median  -0.7 (200 kHz +2.1, 1 MHz -5.3); worse by more than 1 in 6; all sensors served in 22; minus OLD -13.3
+  margin 40 minus NEW: mean  -4.3, median  -2.0 (200 kHz -1.7, 1 MHz -6.9); worse by more than 1 in 3; all sensors served in 22; minus OLD -16.0
+ns3_1, 22 settings: staggered minus OLD -10.9
+  plain 10  minus NEW: mean  +9.9, median  +2.0 (200 kHz +23.3, 1 MHz -3.5); worse by more than 1 in 12; all sensors served in 14; minus OLD -1.0
+  plain 40  minus NEW: mean +15.0, median  +3.5 (200 kHz +25.7, 1 MHz +4.3); worse by more than 1 in 12; all sensors served in 11; minus OLD +4.1
+  margin 10 minus NEW: mean  -5.2, median  -0.2 (200 kHz -5.1, 1 MHz -5.3); worse by more than 1 in 7; all sensors served in 22; minus OLD -16.1
+  margin 40 minus NEW: mean  -7.7, median  -3.0 (200 kHz -8.6, 1 MHz -6.8); worse by more than 1 in 7; all sensors served in 22; minus OLD -18.6
+cluster_patrol, 22 settings: staggered minus OLD -10.7
+  plain 10  minus NEW: mean  -3.2, median  -1.3 (200 kHz -1.8, 1 MHz -4.6); worse by more than 1 in 7; all sensors served in 22; minus OLD -13.9
+  plain 40  minus NEW: mean  -5.5, median  -4.2 (200 kHz -5.7, 1 MHz -5.4); worse by more than 1 in 3; all sensors served in 22; minus OLD -16.2
+  margin 10 minus NEW: mean  -0.9, median  -0.3 (200 kHz +2.4, 1 MHz -4.2); worse by more than 1 in 8; all sensors served in 22; minus OLD -11.6
+  margin 40 minus NEW: mean  -3.5, median  -2.3 (200 kHz -1.5, 1 MHz -5.6); worse by more than 1 in 6; all sensors served in 22; minus OLD -14.2
+cyc, 22 settings: staggered minus OLD -11.4
+  plain 10  minus NEW: mean  -3.3, median  -1.4 (200 kHz -2.9, 1 MHz -3.7); worse by more than 1 in 5; all sensors served in 22; minus OLD -14.7
+  plain 40  minus NEW: mean  -4.8, median  -3.3 (200 kHz -4.7, 1 MHz -4.9); worse by more than 1 in 3; all sensors served in 22; minus OLD -16.2
+  margin 10 minus NEW: mean  -0.9, median  -0.0 (200 kHz +1.4, 1 MHz -3.2); worse by more than 1 in 9; all sensors served in 22; minus OLD -12.3
+  margin 40 minus NEW: mean  -1.9, median  -0.9 (200 kHz +0.1, 1 MHz -3.9); worse by more than 1 in 8; all sensors served in 22; minus OLD -13.4
+V1 ns-3: settings in which margin 40 leaves a sensor unserved: +0.00 (bar +1) pass
+V2 ns-3: margin 40 minus NEW: -7.68 (bar -1) pass
+V3 ns-3: margin 40 minus OLD: -18.59 (bar -6) pass
+V4 C4: margin 40 minus NEW: -1.93 (bar +0) pass
+V5 cluster patrol: margin 40 minus NEW: -3.53 (bar -1) pass
+V6 network: margin 40 minus NEW: -4.31 (bar -1.5) pass
+V7 network: margin 40 minus plain 40 (price of the margin): +2.78 (bar +2.5) FAIL
+V8 ns-3: share in which margin 40 is worse than NEW by more than 1: +0.32 (bar +0.35) pass
+7 of 8 pass

@@ -1,7 +1,19 @@
 # Outline for the TWC paper: several ground stations sharing one band and one energy inventory
 
-Version 2, 26 Dec 2026. **Approved by Harshvir on 25 Dec, 19:13, with the four recommendations of section 2.** Draft 34 stays as it is. New text goes to twc/paper/stations/.
+Version 3, 26 Dec 2026. **Approved by Harshvir on 25 Dec, 19:13, with the four recommendations of section 2.** Draft 34 stays as it is. New text goes to twc/paper/stations/.
 Gains are 100 x the log ratio of age, so -10 means about 10% lower age. "Reference" = the better of two tuned conventional designs in which every station uses the whole band with one common split.
+
+## 0. What changed on 26 Dec (read this first; it replaces the numbers of sections 1, 3, 6 and 6a where they differ)
+- **The earlier headline (-12.6) is withdrawn as the main claim.** Most of it was a pattern that our references had lacked: *staggered* maps, where each station sends its backhaul on slices on which the others upload. The principle is known from cellular networks (reverse time-division duplexing with in-band backhaul, 2015-2016): cited, not claimed.
+- **References now include the tuned staggered split** (about 620 runs per setting). Method: starts from staggered maps, follows the prices to run 40, then a statistical model per station (method29.py).
+- **Test 29** (registered; 36 new settings; 22 of 23 verdicts; recompute agrees). Against the best aligned design, mean (median): tuned staggered -9.8 (-3.7); ours -11.7 / -14.2 / -17.7 with 10 / 40 / 160 runs. Against the full reference: -2.0 / -4.4 / -7.9. Bayesian optimisation from the same start: +6.7 / +0.2 / -6.1.
+- **Failed verdict of test 29:** designs carried over to a simulator built on ns-3 were 3.6 worse on average than the reference (median 3.0 better), because in 4 of 22 settings a far sensor was out of reach. Repair: a reach factor of 1.4.
+- **Test 30** of that repair: registered, 22 new settings, 7 of 8 verdicts. On ns-3 every sensor is served in 22 of 22 settings with the margin, in 11 without it. Against the full reference: ns-3 -7.7 (median -3.0, one setting carries more than half of the mean), own simulator -4.3 (-2.0), cluster patrol -3.5, C4 -1.9 (not resolved). Failed: the price of the margin is 2.8 (bar 2.5).
+- **Open after test 30:** the run-number curve and Bayesian optimisation with the same margin
+- **Distance to the bound with 160 runs** (20 settings, no fading, post hoc): 0.9 at 1 MHz, 12.4 at 200 kHz (tuned staggered 7.1 and 21.6).
+- **Where the gain beyond staggering comes from:** at 1 MHz from energy shares and fleets; at 200 kHz only from map, energy and fleets together.
+- **New title:** Age of Information in Multi-Station UAV Data Collection: Staggered Band Reuse and Design From a Few Runs (waits for approval).
+- **Text:** complete draft v2, 8 pages of 13, in twc/paper/stations/stations_v2.tex.
 
 ## 1. The paper in five sentences
 Several ground stations collect sensor data with UAV fleets. They reuse one band and draw on one energy inventory. We choose, for every station and band slice, whether it serves uploads, backhaul or nothing, together with the energy shares and the fleets, so that the age of the data at the stations is lowest. A single run already records how each UAV spends its time and what its queue does; we turn that record into prices for energy, upload rate, backhaul rate and any change of the band map. A planner that uses these prices needs about 10 to 40 runs where Bayesian optimisation needs 160, and its designs keep their gain in an independent simulator.
