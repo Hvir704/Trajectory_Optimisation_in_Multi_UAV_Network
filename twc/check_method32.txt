@@ -1,0 +1,28 @@
+Development for test 31 on 12 SEEN settings of test 30 (26 Dec 2026): ours and Bayesian optimisation with the same reach margin (method32.py) over the run number, and references tuned with that margin; own simulator (draws 1-7) and ns-3 (draws 1-3) for the references, 40 and 160 runs.
+python twc/check_method32.py run | table
+network, 12 settings: NEW minus OLD -13.0
+  NEWm     served 12; minus NEW: +0.4 (median +0.0, se 1.0; 200: +0.9 1000: +0.0; worse by > 1 in 1)
+  ours 10  served 12; minus NEW: -5.0 (median -4.2, se 2.6; 200: -0.5 1000: -9.5; worse by > 1 in 2); minus NEWm: -5.5 (median -3.7, se 2.4; 200: -1.4 1000: -9.5; worse by > 1 in 1)
+  ours 20  served 12; minus NEW: -7.3 (median -7.0, se 3.1; 200: -4.6 1000: -9.9; worse by > 1 in 2); minus NEWm: -7.7 (median -7.1, se 2.7; 200: -5.5 1000: -9.9; worse by > 1 in 1)
+  ours 40  served 12; minus NEW: -7.3 (median -7.0, se 3.1; 200: -4.6 1000: -10.0; worse by > 1 in 2); minus NEWm: -7.8 (median -7.1, se 2.6; 200: -5.5 1000: -10.0; worse by > 1 in 1)
+  ours 80  served 12; minus NEW: -6.6 (median -7.3, se 3.6; 200: -3.0 1000: -10.2; worse by > 1 in 2); minus NEWm: -7.0 (median -7.3, se 3.3; 200: -3.9 1000: -10.2; worse by > 1 in 1)
+  ours 160 served 12; minus NEW: -7.8 (median -7.4, se 3.4; 200: -5.5 1000: -10.2; worse by > 1 in 2); minus NEWm: -8.3 (median -7.4, se 3.0; 200: -6.4 1000: -10.2; worse by > 1 in 1)
+  sg 10    served 12; minus NEW: +2.7 (median +0.6, se 1.7; 200: +4.9 1000: +0.6; worse by > 1 in 6); minus NEWm: +2.3 (median +0.6, se 1.2; 200: +4.0 1000: +0.6; worse by > 1 in 6)
+  sg 20    served 12; minus NEW: +3.4 (median +0.6, se 2.3; 200: +6.6 1000: +0.1; worse by > 1 in 6); minus NEWm: +2.9 (median +0.6, se 2.0; 200: +5.7 1000: +0.1; worse by > 1 in 6)
+  sg 40    served 12; minus NEW: +2.6 (median -0.2, se 2.5; 200: +6.6 1000: -1.5; worse by > 1 in 5); minus NEWm: +2.1 (median -0.2, se 2.1; 200: +5.7 1000: -1.5; worse by > 1 in 5)
+  sg 80    served 12; minus NEW: +1.4 (median -0.6, se 2.1; 200: +4.2 1000: -1.4; worse by > 1 in 4); minus NEWm: +1.0 (median -0.1, se 1.6; 200: +3.4 1000: -1.4; worse by > 1 in 5)
+  sg 160   served 12; minus NEW: -0.0 (median -1.3, se 2.2; 200: +2.8 1000: -2.9; worse by > 1 in 3); minus NEWm: -0.5 (median -1.4, se 1.7; 200: +1.9 1000: -2.9; worse by > 1 in 3)
+  ours minus Bayesian optimisation, 10 runs: -7.8 (median -7.1, se 2.2), better in 9
+  ours minus Bayesian optimisation, 20 runs: -10.6 (median -10.4, se 2.5), better in 10
+  ours minus Bayesian optimisation, 40 runs: -9.9 (median -7.1, se 2.6), better in 10
+  ours minus Bayesian optimisation, 80 runs: -8.0 (median -7.5, se 2.5), better in 9
+  ours minus Bayesian optimisation, 160 runs: -7.8 (median -5.2, se 2.2), better in 9
+ns3_1, 12 settings: NEW minus OLD -12.6
+  NEWm     served 12; minus NEW: -6.8 (median +0.0, se 8.2; 200: -13.6 1000: +0.0; worse by > 1 in 1)
+  ours 40  served 12; minus NEW: -13.3 (median -6.8, se 8.8; 200: -17.0 1000: -9.6; worse by > 1 in 4); minus NEWm: -6.5 (median -6.2, se 2.6; 200: -3.4 1000: -9.6; worse by > 1 in 3)
+  ours 160 served 12; minus NEW: -13.5 (median -7.0, se 8.9; 200: -17.1 1000: -10.0; worse by > 1 in 3); minus NEWm: -6.7 (median -6.1, se 3.3; 200: -3.5 1000: -10.0; worse by > 1 in 2)
+  sg 40    served 12; minus NEW: -4.4 (median -1.0, se 7.2; 200: -6.3 1000: -2.6; worse by > 1 in 2); minus NEWm: +2.4 (median -0.3, se 2.6; 200: +7.3 1000: -2.6; worse by > 1 in 3)
+  sg 160   served 12; minus NEW: -5.2 (median -1.0, se 7.0; 200: -7.0 1000: -3.4; worse by > 1 in 3); minus NEWm: +1.6 (median -0.3, se 2.9; 200: +6.6 1000: -3.4; worse by > 1 in 4)
+  ours minus Bayesian optimisation, 40 runs: -8.9 (median -9.9, se 2.7), better in 9
+  ours minus Bayesian optimisation, 160 runs: -8.3 (median -6.1, se 2.7), better in 9
+0 of 0 pass, 12 settings
