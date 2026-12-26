@@ -239,3 +239,10 @@ CONSEQUENCES FOR THE SEVERAL-STATIONS PROBLEM
    registered reference set.
 5. With the rule added to the reference (best of C, C2 and the rule, setting by setting, 96 settings, post hoc): ours -13.6 mean / -9.8 median, against -14.5 / -12.2 without it; 200 kHz -21.6 / -18.9, 1 MHz -5.5 / -2.5; worse by more than 1 in 3 of 96.
    Use this as the more careful headline until a registered test has the rule in its reference.
+
+## Staggered band use, optimisation packages, ns-3 (26 Dec 2026)
+- Sanguinetti, Moustakas, Debbah, "Interference management in 5G reverse TDD HetNets with wireless backhaul: a large system analysis", IEEE JSAC 33(6), 2015, doi 10.1109/JSAC.2015.2416991; Wang, Hossain, Bhargava, "Joint downlink cell association and bandwidth allocation for
+  wireless backhauling in two-tier HetNets with large-scale antenna arrays", IEEE TWC 15(5), 2016, doi 10.1109/TWC.2016.2519401. ABSTRACTS ONLY. Reverse time-division duplexing: access of one tier while the other uses its backhaul. This is the principle of our staggered maps:
+  CITE IT, NEVER CLAIM IT. Claimable, as far as searched: its worth for age, the prediction from one aligned run, and what a design gains beyond it.
+- Competitors and tools cited: BoTorch (Balandat 2020), Optuna (Akiba 2019), SMAC3 (Lindauer 2022), ns-3 (Riley and Henderson 2010), shadowing correlation (Gudmundson 1991), measured sensors of Los Angeles (Li 2018).
+- SLIM+ (doi 10.1109/TMC.2026.3690854): authors Jianping Huang, Feng Shan, Junzhou Luo (record looked up 26 Dec).
