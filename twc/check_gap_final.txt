@@ -1,0 +1,36 @@
+Distance to the lower bound for the method in its FINAL form (method29.py: staggered start, prices, statistics) and for the tuned staggered split. Same 20 settings of tests 26 and 27 and the same stored bounds as check_gap_bound.py (no fading, tour start 0). Post hoc, seen seeds (26 Dec 2026).
+100 ln(age / bound); in brackets against the cautious bound. "old" = the earlier form of the method, 40 runs, aligned start.   python twc/check_gap_final.py [run | table]
+paper             seed 272 G 4 W   200 ga 1e+08: aligned 37.9 (38.1), staggered 16.6 (16.8), old 40 14.4 (14.6), ours 4 23.4 (23.5), ours 10 14.6 (14.8), ours 40 14.4 (14.6), ours 160 10.9 (11.1)
+paper             seed 273 G 3 W   200 ga 1e+08: aligned 33.4 (33.4), staggered 17.4 (17.4), old 40 16.1 (16.1), ours 4 17.4 (17.4), ours 10 16.1 (16.1), ours 40 12.1 (12.1), ours 160 10.2 (10.2)
+paper             seed 274 G 3 W   200 ga 1e+08: aligned 38.1 (38.4), staggered 22.0 (22.3), old 40 17.0 (17.3), ours 4 25.8 (26.1), ours 10 17.3 (17.7), ours 40 15.3 (15.6), ours 160 13.7 (14.0)
+paper             seed 277 G 4 W   200 ga 1e+08: aligned 33.0 (33.3), staggered 10.2 (10.5), old 40 14.4 (14.6), ours 4 16.3 (16.6), ours 10 13.0 (13.3), ours 40 10.7 (10.9), ours 160 9.2 (9.5)
+core              seed 281 G 3 W   200 ga 1e+08: aligned 81.7 (81.7), staggered 22.3 (22.3), old 40 11.2 (11.2), ours 4 23.4 (23.4), ours 10 15.2 (15.2), ours 40 13.0 (13.0), ours 160 11.1 (11.1)
+core              seed 281 G 4 W   200 ga 1e+08: aligned 89.2 (89.3), staggered 43.4 (43.5), old 40 28.4 (28.5), ours 4 57.8 (57.9), ours 10 55.1 (55.2), ours 40 29.7 (29.8), ours 160 17.4 (17.5)
+paper             seed 282 G 5 W   200 ga 1e+08: aligned 29.2 (29.2), staggered 20.2 (20.2), old 40 19.4 (19.4), ours 4 20.2 (20.2), ours 10 16.6 (16.6), ours 40 16.6 (16.6), ours 160 13.3 (13.4)
+paper             seed 282 G 5 W   200 ga 1e+07: aligned 32.4 (32.4), staggered 21.9 (21.9), old 40 14.9 (14.9), ours 4 21.9 (21.9), ours 10 21.4 (21.4), ours 40 14.8 (14.8), ours 160 14.8 (14.8)
+paper             seed 287 G 3 W   200 ga 1e+08: aligned 32.4 (32.4), staggered 19.9 (19.9), old 40 11.7 (11.7), ours 4 38.6 (38.6), ours 10 15.2 (15.2), ours 40 11.7 (11.7), ours 160 11.5 (11.5)
+paper             seed 291 G 5 W   200 ga 1e+07: aligned 39.4 (39.4), staggered 22.0 (22.0), old 40 11.9 (11.9), ours 4 16.7 (16.7), ours 10 13.7 (13.7), ours 40 12.2 (12.2), ours 160 11.9 (11.9)
+paper             seed 272 G 4 W  1000 ga 1e+08: aligned 9.3 (9.3), staggered 8.6 (8.6), old 40 2.9 (2.9), ours 4 8.6 (8.6), ours 10 3.2 (3.2), ours 40 2.8 (2.8), ours 160 2.7 (2.7)
+paper             seed 274 G 4 W  1000 ga 1e+08: aligned 1.5 (1.5), staggered 1.2 (1.2), old 40 1.8 (1.8), ours 4 1.5 (1.5), ours 10 1.3 (1.3), ours 40 1.3 (1.3), ours 160 0.4 (0.4)
+paper             seed 275 G 4 W  1000 ga 1e+08: aligned 12.8 (12.8), staggered 11.7 (11.7), old 40 1.3 (1.3), ours 4 11.7 (11.7), ours 10 1.9 (1.9), ours 40 1.7 (1.7), ours 160 0.4 (0.4)
+core              seed 280 G 3 W  1000 ga 1e+08: aligned 28.3 (28.3), staggered 27.3 (27.3), old 40 1.5 (1.5), ours 4 27.3 (27.3), ours 10 7.1 (7.1), ours 40 6.2 (6.2), ours 160 0.5 (0.5)
+paper             seed 282 G 5 W  1000 ga 1e+08: aligned 6.2 (6.2), staggered 6.3 (6.3), old 40 3.9 (3.9), ours 4 6.3 (6.3), ours 10 6.2 (6.2), ours 40 2.2 (2.2), ours 160 1.2 (1.2)
+paper             seed 283 G 5 W  1000 ga 1e+07: aligned 6.4 (6.4), staggered 7.0 (7.0), old 40 2.9 (2.9), ours 4 3.0 (3.0), ours 10 3.0 (3.0), ours 40 3.0 (3.0), ours 160 1.7 (1.7)
+real:chicago_aot  seed 284 G 3 W  1000 ga 1e+08: aligned 3.3 (3.3), staggered 3.1 (3.1), old 40 0.7 (0.7), ours 4 3.1 (3.1), ours 10 0.1 (0.1), ours 40 0.1 (0.1), ours 160 0.1 (0.1)
+real:chicago_aot  seed 284 G 4 W  1000 ga 1e+07: aligned 1.3 (2.0), staggered 1.0 (1.7), old 40 2.6 (3.3), ours 4 12.1 (12.9), ours 10 7.1 (7.8), ours 40 7.1 (7.8), ours 160 1.0 (1.8)
+paper             seed 288 G 3 W  1000 ga 1e+08: aligned 4.9 (4.9), staggered 3.8 (3.8), old 40 1.0 (1.0), ours 4 5.4 (5.4), ours 10 1.2 (1.2), ours 40 1.2 (1.2), ours 160 0.5 (0.5)
+real:chicago_aot  seed 292 G 4 W  1000 ga 1e+07: aligned 0.9 (1.5), staggered 0.7 (1.3), old 40 4.8 (5.4), ours 4 7.6 (8.2), ours 10 2.6 (3.2), ours 40 2.6 (3.2), ours 160 0.1 (0.7)
+W 200 kHz, aligned  : above the bound mean 44.7, median 35.6, largest 89.2, smallest 29.2; above the cautious bound 44.8; 10 settings
+W 200 kHz, staggered: above the bound mean 21.6, median 21.0, largest 43.4, smallest 10.2; above the cautious bound 21.7; 10 settings
+W 200 kHz, old 40   : above the bound mean 15.9, median 14.7, largest 28.4, smallest 11.2; above the cautious bound 16.0; 10 settings
+W 200 kHz, ours 4   : above the bound mean 26.2, median 22.6, largest 57.8, smallest 16.3; above the cautious bound 26.2; 10 settings
+W 200 kHz, ours 10  : above the bound mean 19.8, median 15.7, largest 55.1, smallest 13.0; above the cautious bound 19.9; 10 settings
+W 200 kHz, ours 40  : above the bound mean 15.1, median 13.7, largest 29.7, smallest 10.7; above the cautious bound 15.1; 10 settings
+W 200 kHz, ours 160 : above the bound mean 12.4, median 11.7, largest 17.4, smallest 9.2; above the cautious bound 12.5; 10 settings
+W 1000 kHz, aligned  : above the bound mean 7.5, median 5.5, largest 28.3, smallest 0.9; above the cautious bound 7.6; 10 settings
+W 1000 kHz, staggered: above the bound mean 7.1, median 5.0, largest 27.3, smallest 0.7; above the cautious bound 7.2; 10 settings
+W 1000 kHz, old 40   : above the bound mean 2.3, median 2.2, largest 4.8, smallest 0.7; above the cautious bound 2.5; 10 settings
+W 1000 kHz, ours 4   : above the bound mean 8.7, median 6.9, largest 27.3, smallest 1.5; above the cautious bound 8.8; 10 settings
+W 1000 kHz, ours 10  : above the bound mean 3.4, median 2.8, largest 7.1, smallest 0.1; above the cautious bound 3.5; 10 settings
+W 1000 kHz, ours 40  : above the bound mean 2.8, median 2.4, largest 7.1, smallest 0.1; above the cautious bound 2.9; 10 settings
+W 1000 kHz, ours 160 : above the bound mean 0.9, median 0.5, largest 2.7, smallest 0.1; above the cautious bound 1.0; 10 settings

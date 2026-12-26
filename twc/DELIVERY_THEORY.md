@@ -1320,3 +1320,8 @@ Designs of 40 runs scored on ns-3 (nothing chosen there), 100 ln against the ful
 ## 10bo. Where the gain over the tuned staggered split comes from (26 Dec 2026; check_gain_source.txt; test 29, parts a-c, 40 runs, post hoc)
 1 MHz (11 settings): ours -9.2; reference map with OUR energy and fleets -8.7; our map with the reference energy and fleets -0.1: the gain is energy and fleets. 200 kHz (13): ours -1.2, the two swaps +15.6 and +2.8: only map and energy together work. The reference has three energy rules (load, collection model, workload), none tuned step by step;
 that is what the prices add. Our maps have different numbers of backhaul slices per station in 25 of 30 settings.
+
+## 10bp. Distance to the bound for the final method (26 Dec 2026; check_gap_final.txt; post hoc, seen seeds, no fading, 20 settings and stored bounds of 10bg)
+Above the bound, mean of 100 ln. 1 MHz: aligned 7.5, staggered (tuned) 7.1, ours 4 / 10 / 40 / 160 runs 8.7 / 3.4 / 2.8 / 0.9 (largest 2.7 at 160). 200 kHz: 44.7, 21.6, 26.2 / 19.8 / 15.1 / 12.4 (largest 17.4 at 160).
+The earlier form (40 runs, aligned start) had 2.3 and 15.9: the new form is no better at 40 runs in a 1 MHz band (2.8), and slightly better at 200 kHz (15.1). Chicago seed 284, G 4: 7.1 at 40 runs, 1.0 at 160.
+The slack at 200 kHz remains unknown: the bound removes all interference between stations.

@@ -31,7 +31,7 @@ Bayesian opt., 40 runs & $-8.7$ ($-8.8$) & $-2.6$ ($-3.4$)\\\bottomrule
 \subsection{What staggering gives and what is left}
 Fig.~\ref{fig:design} shows a typical case. In the aligned design all stations send on the same seven slices. The designed map gives each station two or three backhaul slices of its own, where the others upload, and changes energy and fleets.
 
-Over the 30 settings the tuned staggered split alone lowers the age by 9.8 against the best aligned design, in 29 of them; the median is 3.7, because the gain is concentrated where the band is narrow (Fig.~\ref{fig:band}). This is the larger part of the total gain, and it needs no new method, only the pattern. Our method finds a design as good as the tuned staggered one within 10 runs and goes on: 4.4 better with 40 runs (standard error 1.5) and 7.9 better with 160
+Over the 30 settings the tuned staggered split alone lowers the age by 9.8 against the best aligned design, in 29 of them; the median is 3.7, because the gain is concentrated where the band is narrow (Fig.~\ref{fig:band}). On average this is the larger part of the total gain, and it needs no new method, only the pattern. Our method finds a design as good as the tuned staggered one within 10 runs and goes on: 4.4 better with 40 runs (standard error 1.5) and 7.9 better with 160
 (1.3; better in 29 of 30 settings).
 % src: heldout29_score.txt; standard errors: make_figs_stations.py printout and results_numbers.txt
 
@@ -62,9 +62,9 @@ served and our designs are 7.5 better; in the other four a distant sensor is out
 @@T30@@
 
 \subsection{Distance to the best design}\label{sec:gap}
-The bound of Proposition~\ref{prop:bound} was computed for 20 settings of the earlier tests without fading, ten per bandwidth, with the earlier form of our method (40 runs, aligned start). At 1~MHz its designs are 2.3 above the bound on average and 4.8 at most, the best tuned aligned designs 9.5: hardly anything is left there for any method. At 200~kHz the distances are 15.9 and 46; part of the
-15.9 is slack, because the bound ignores interference. The cautious bound is lower by at most 0.7. The assumption on uploads fails for single stations in 27 of 327 cases, by up to 4\%.
-% src: check_gap_bound.txt (C 9.6 and 47.6, C2 9.5 and 45.8)
+The bound of Proposition~\ref{prop:bound} was computed for 20 settings of the earlier tests without fading, ten per bandwidth. At 1~MHz our designs lie 2.8 above it on average with 40 runs and 0.9 with 160 (2.7 at most), the tuned staggered designs 7.1 and the best aligned ones 7.5: after 160 runs hardly anything is left there for any method. At 200~kHz the distances are 15.1, 12.4, 21.6 and
+44.7. Part of the 12.4 is slack, because the bound ignores all interference between stations; how much is not known. The cautious bound is lower by at most 0.7. The assumption on uploads fails for single stations in 27 of 327 cases, by up to 4\%.
+% src: check_gap_final.txt (post hoc, seen seeds; aligned = better of C and C2 in each setting); cautious bound and failures of the assumption: check_gap_bound.txt
 
 Two stations with four slices, five fleet sizes and nine energy shares have 62\,550 designs, few enough to simulate all. In six such cases our method found the best one in five with 40 runs, Bayesian optimisation in three, and the bound lay below the best design in all six, by 2.7 on average.
 % src: check_small_exact.txt
