@@ -1,0 +1,8 @@
+10 refs, 357 CSV blobs, 268 with a seed column; seeds used: 1-9944578, 242 distinct; largest five [8372552, 9535879, 9758090, 9925823, 9944578]
+315 free
+316 free
+317 free
+318 free
+319 free
+320 free
+results_v2.zip: 88 CSVs with a seed column read; seeds 315-320 absent
