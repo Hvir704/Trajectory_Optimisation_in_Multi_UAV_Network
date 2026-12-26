@@ -1,0 +1,2 @@
+36 settings; network: 542 rows again, largest relative difference 0.0e+00, ns3_1: 30 rows again, largest relative difference 0.0e+00, event: 51 rows again, largest relative difference 0.0e+00 ; service flags that differ 0
+verdicts 1:pass 2:pass 3:pass 4:pass 5:pass 6:pass 7:pass 8:pass 9:pass 10:pass 11:pass 12:pass 13:FAIL 14:pass 15:pass 16:pass 17:pass 18:pass 19:pass 20:pass 21:pass 22:pass 23:pass -> 22 of 23
