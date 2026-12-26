@@ -1,0 +1,32 @@
+\section{Test Protocol}\label{sec:protocol}
+\emph{Simulators.} Designs are chosen in a time-stepped simulator of all stations together, in which every link meets the interference of the transmitters active at that moment. The tests of Section~\ref{sec:results} add fading: log-normal shadowing (6~dB) and Rician fading on uploads and backhaul, the backhaul shadowing correlated along the path \cite{gudmundson1991}.
+Two further simulators check the designs; nothing is chosen in them unless stated. The first is the event-driven simulator of \cite{tvt}, with sensor data rates of 0.5 to 1.5 times the mean that the planner does not know, separately written interference and delivery code, and two planners: a cluster patrol and C4, the territorial scheduler of \cite{tvt}. The second is
+built on ns-3 \cite{ns3}, which supplies the event engine, the spectrum channel, the interference and the decision whether a packet is received (Shannon capacity over its duration). There, the distance exponent is 2.2, fading is drawn per packet, and the access scheme differs: a station polls its UAVs in turn, the packet size follows the last measured rate, and lost
+packets are sent again.
+% src: network_f.c, event_stations_f.py, ns3sim/stations_ns3.cc
+
+\emph{Fields.} Three synthetic layout families on a 12.6~km square with 200 sensors (uniform clusters, ring, core) and two measured ones: 93 sensor nodes in Chicago and 151 highway detectors in Los Angeles \cite{li2018dcrnn}. Stations stand at the centres of a $k$-means clustering. Table~\ref{tab:par} lists the parameters. A run covers 12~h after 3~h of burn-in; designs are chosen on one tour start and
+channel draw and scored on seven others (three on ns-3).
+
+\begin{table}[t]\centering\footnotesize\caption{Parameters}\label{tab:par}
+\begin{tabular}{@{}ll@{}}\toprule
+Speed; flight, hover power & 20 m/s; 300 W, 400 W\\
+Sensor rate, buffer & $\lambda=5$ kb/s, $B=50$ Mb\\
+Stations, slices & $G=3,4,5$; $S=12$\\
+Band $W$ & 100, 200, 500 kHz, 1, 2 MHz\\
+Budgets $(g_a,g_b)$ & $(10^8,10^8)$, $(10^7,10^9)$ Hz\\
+Energy inventory & 3.0, 3.46, 3.04 MJ, 80\% usable\\
+Hover, mast height & 100 m, 10 m\\\bottomrule
+\end{tabular}\end{table}
+% src: heldout29_final.py, dyn_env.py DynParams; inventories paper/ring/core 3.0, Chicago 3.46, Los Angeles 3.04 MJ
+
+\emph{References.} The \emph{aligned} reference is the best of three designs in which all stations use the band in the same way: energy in proportion to load, energy by \eqref{eq:jc}, and UAVs divided by the workload rule of \cite{deng2025}. The \emph{full} reference adds the staggered map, with foreign backhaul slices used for uploads or left empty. In each, the slice counts, the
+energy rule and the fleets are tuned in the simulator in which the design is chosen; the staggered part alone takes about 620 runs. Both references are the best of their designs \emph{on the scoring draws}, which favours them.
+% src: check_staggered.py (606-644 runs)
+
+\emph{Competitors.} Per-station Bayesian optimisation starts from the same staggered runs as our method and uses the same candidate moves: once with our own Gaussian processes, which are also those of our third phase, and once with the BoTorch package \cite{botorch} (one model per station, composite objective, package defaults). In an earlier test, two general packages
+that see only the total age, Optuna \cite{optuna} and SMAC3 \cite{smac3}, did not reach the aligned reference in 160 runs, and are not repeated.
+% src: heldout28_score.txt (tpe 160 +3.0, smac 160 +0.4 against the aligned reference)
+
+\emph{Registration.} Fields, methods, scores and pass bars were fixed, and the hashes of all files committed, before any run on the test seeds, which no earlier file uses. An independent script simulated the stored designs again and recomputed every verdict. Bars were set after a replay on old fields. The full reference was introduced after an earlier test
+(41 settings), which had used the aligned one only; its gains against the full reference are given below as well.

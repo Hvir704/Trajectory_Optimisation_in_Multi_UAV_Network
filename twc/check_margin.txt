@@ -1,0 +1,9 @@
+Does a reach margin repair the transfer to ns-3? (26 Dec 2026, POST HOC on the 22 settings of parts a and c of test 29.) method31 with q = 1.15, 1.25, 1.4 at 40 runs and q = 1.25 at 160, against method29 (stored). 100 ln against the full reference of the same simulator.   python twc/check_margin.py
+ours 10     | network  -2.8 /  -1.9 (200 kHz +0.9, 1 MHz -6.4), served 21 | ns3_1  +6.1 /  +0.0 (200 kHz +18.6, 1 MHz -6.3), served 17 | cyc  +nan /  +nan (200 kHz +nan, 1 MHz +nan), served 0
+ours 40     | network  -5.1 /  -3.3 (200 kHz -1.1, 1 MHz -9.2), served 22 | ns3_1  +3.6 /  -3.0 (200 kHz +16.2, 1 MHz -8.9), served 18 | cyc  -3.6 /  -3.8 (200 kHz -0.3, 1 MHz -6.8), served 22
+ours 160    | network  -9.3 /  -7.1 (200 kHz -7.1, 1 MHz -11.5), served 19 | ns3_1  +7.0 /  -0.9 (200 kHz +18.8, 1 MHz -4.8), served 13 | cyc  -3.7 /  -3.1 (200 kHz -1.4, 1 MHz -5.9), served 19
+q 1.15 40   | network  -4.6 /  -3.3 (200 kHz -0.4, 1 MHz -8.9), served 22 | ns3_1  +2.3 /  -2.6 (200 kHz +12.0, 1 MHz -7.5), served 19 | cyc  -3.3 /  -2.9 (200 kHz +0.5, 1 MHz -7.0), served 22
+q 1.25 10   | network  -0.8 /  +0.6 (200 kHz +4.7, 1 MHz -6.2), served 22 | ns3_1  +1.2 /  -0.8 (200 kHz +8.4, 1 MHz -6.0), served 21 | cyc  -3.6 /  -2.9 (200 kHz -0.3, 1 MHz -6.8), served 22
+q 1.25 40   | network  -3.9 /  -2.4 (200 kHz +1.1, 1 MHz -8.9), served 22 | ns3_1  +1.3 /  -1.8 (200 kHz +11.2, 1 MHz -8.6), served 20 | cyc  -3.5 /  -2.6 (200 kHz -0.1, 1 MHz -7.0), served 22
+q 1.25 160  | network  -4.6 /  -3.2 (200 kHz +0.7, 1 MHz -9.9), served 22 | ns3_1  -0.7 /  -2.8 (200 kHz -0.8, 1 MHz -0.7), served 21 | cyc  -3.2 /  -2.4 (200 kHz +0.3, 1 MHz -6.7), served 22
+q 1.4 40    | network  -3.7 /  -2.7 (200 kHz +1.5, 1 MHz -8.9), served 22 | ns3_1  -4.8 /  -2.3 (200 kHz -0.8, 1 MHz -8.7), served 22 | cyc  -2.9 /  -2.6 (200 kHz +1.4, 1 MHz -7.2), served 22

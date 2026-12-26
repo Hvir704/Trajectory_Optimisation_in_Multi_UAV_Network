@@ -1,0 +1,47 @@
+% NEW TWC paper (several stations), text v2, 26 Dec 2026, FOR HARSHVIR'S APPROVAL. Sections III-V follow v1 with marked changes (stations_v2_diff.pdf); the rest is new. Draft 34 and main.tex are not changed.
+% Every number carries a "src:" comment with the committed file it comes from (branch twc-explore, folder twc/). Gains are 100 x ln of the ratio of ages.
+\documentclass[journal]{IEEEtran}
+\usepackage{amsmath,amssymb,amsthm,booktabs,cite,algorithm,algpseudocode,url,graphicx}
+\graphicspath{{figs/}}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+\title{Age of Information in Multi-Station UAV Data Collection: Staggered Band Reuse and Design From a Few Runs}
+\author{Harshvir~Singh, Yug~Savalia, and Manish~Kumar\thanks{Text v2, 26 December 2026. Affiliations to be added.}}
+\maketitle
+\begin{abstract}
+@@ABSTRACT@@
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+UAVs that collect data from ground sensors are often served by more than one ground station, because a battery limits how far a UAV can fly from its base. The stations compete for two things. They share the energy that charges the fleets, and they share the radio band, which
+carries two kinds of links: from the sensors to the hovering UAVs (uploads) and from the UAVs to their station (backhaul). If the data are to be fresh where they are used, at the station, both links matter. A slow upload keeps a UAV hovering and
+lengthens its tour; a slow backhaul lets data wait on board. Every hertz given to one is taken from the other, and every station that reuses it disturbs its neighbours.
+
+We ask how to divide the band and the energy among several stations, and how many UAVs to fly at each, so that the age of information \cite{kaul2012,yates2021} at the stations is lowest. For every station and every slice of the band we decide whether it carries uploads, backhaul or nothing. Three stations
+and twelve slices already allow $2.6\times10^{9}$ different band maps, before energy and fleets are chosen, and the age of a design is known only after a simulation of the flights. Listing all designs is out of the question, and a search that treats the simulator as a black box needs many runs.
+
+This paper makes four contributions.
+\begin{enumerate}
+\item \emph{When staggering pays.} Placing the backhaul of one station on slices where the other stations upload is a known remedy in cellular networks with in-band backhaul \cite{sanguinetti2015,wang2016}. We show how much it is worth for age, and that one run of an \emph{aligned} design, in which all stations use the same
+slices for the same purpose, predicts it: the logged queues are served again at the rates of the staggered map (Section~\ref{sec:replay}).
+\item \emph{Prices from one run.} We give closed forms for the value of upload rate and sortie energy, and the exact derivative of the age with respect to the backhaul rate when queues are coupled by a shared band and by interference. With them one run prices every change of the band map, the energy and the fleets (Section~\ref{sec:price}).
+\item \emph{A design method and a certificate.} The method starts from staggered maps, follows the prices, and hands over to a statistical model when prices no longer help. A bound that needs one run per single-station setting tells how far any design can be from the best one (Section~\ref{sec:method}).
+\item \emph{Evidence on data the method has not seen.} All claims were fixed before the runs. The reference includes a fully tuned staggered design, the competitors include a published Bayesian optimisation package, and the designs are checked in an event-driven simulator with two planners and in one built on ns-3 (Sections~\ref{sec:protocol} and~\ref{sec:results}).
+\end{enumerate}
+
+\section{Related Work}\label{sec:related}
+\emph{Age in UAV data collection.} UAVs are an established tool for collecting sensor data \cite{zeng2016}. Age-optimal collection was first studied for one UAV as a trajectory or visiting-order problem \cite{liu2018,tong2019,tripathi2019}; work on several UAVs mostly measures age when the data are collected and optimises
+trajectories for a given fleet, often by reinforcement learning \cite{eldeeb2023,wang2023coop}. Gao \emph{et al.} \cite{gao2023} add the offloading time. The age at a ground station is minimised for one relaying UAV in \cite{gao2026} and, with flows in both directions, in \cite{zhao2025}. Our companion paper \cite{tvt} sizes one fleet at one depot for age at collection.
+
+\emph{Several bases.} Deng \emph{et al.} \cite{deng2025} divide given UAVs among moving ground vehicles by workload and learn trajectories for low age at the vehicles; Roy \emph{et al.} \cite{roy2025} plan one UAV per depot and report the age; Huang \emph{et al.} \cite{huang2026} place ground vehicles and size fleets under deadlines.
+In none of them do the bases share a band for uploads and backhaul or draw on one energy inventory. The workload rule of \cite{deng2025} is one of our references.
+
+\emph{Access and backhaul in one band.} The split of a band between access and backhaul is a standard variable in integrated access and backhaul \cite{madapatha2020}, also for UAVs, with throughput, power or cost as objectives \cite{fouda2018,huang2020,hu2022,geng2024}. In two-tier cellular networks, reverse time-division duplexing lets one tier use its access links
+while the other uses its backhaul, which keeps the strong signals of one tier away from the receivers of the other \cite{sanguinetti2015,wang2016}. The staggered maps of this paper apply the same principle to stations of equal rank and to frequency slices. We do not claim the principle; we ask what it is worth for age and energy, how to see
+that from one run, and what remains to be gained beyond it.
+
+\emph{Design by simulation.} Bayesian optimisation is the usual tool when each evaluation is expensive. Its composite, or grey-box, form models the parts of the objective separately \cite{astudillo2021}, as our competitor and the last phase of our method do with the ages of the stations. Multi-fidelity ranking uses a cheap model to choose what to simulate
+\cite{xu2016mo2tos}. Our cheap model is not separate from the simulator: it is read from the record of the runs already made. Derivatives from a single record are the subject of perturbation analysis \cite{hocao,cassandras}, which has been used to divide bandwidth between queues \cite{xiao}; Section~\ref{sec:queueprice} extends it to queues coupled by a shared band and interference.
+

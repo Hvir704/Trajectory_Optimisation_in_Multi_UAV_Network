@@ -1313,3 +1313,6 @@ OLD = best aligned reference, NEW = OLD plus the staggered split tuned with abou
 CAUSE OF THE FAILURE (post hoc). In the 18 of 22 settings in which ours 40 serves every sensor on ns-3 it beats NEW by 7.5 (median 3.3); in the other 4 it is 54 worse (one: +206). Its sortie energy is only 1 to 9% above the need of the farthest sensor in 20 of 22; uploads are slower on ns-3, and the sensor is lost. The search drives designs to
 the edge of the reach in the simulator that it uses. The aligned and staggered references are at the edge or beyond as well (served on ns-3 in fewer than all settings), but choose the best of five designs on the scoring draws.
 REPAIR under test: method31.py, reach margin (uploads q times as long as in the run must still leave every sensor in reach).
+
+## 10bn. Reach margin, development (26 Dec 2026; method31.py, check_margin.txt; post hoc on the 22 settings of parts a and c of test 29)
+Designs of 40 runs scored on ns-3 (nothing chosen there), 100 ln against the full reference, and settings with every sensor served: no margin +3.6, 18 of 22;  q = 1.15 +2.3, 19;  q = 1.25 +1.3, 20;  q = 1.4 -4.8, 22.  Price in our own simulator: -5.1 / -4.6 / -3.9 / -3.7; C4: -3.6 / -3.3 / -3.5 / -2.9. Test 30 registers q = 1.4 (6a0cb69).
